@@ -15,7 +15,12 @@ impl Bitmap {
 
     /// Reads only the dimensions from an image file, without decoding pixels.
     pub fn from_file(path: impl AsRef<Path>) -> Option<Self> {
-        let (width, height) = image::image_dimensions(path).ok()?;
+        let bytes = osb_core::io::read(path).ok()?;
+        let (width, height) = image::ImageReader::new(std::io::Cursor::new(bytes))
+            .with_guessed_format()
+            .ok()?
+            .into_dimensions()
+            .ok()?;
         Some(Bitmap {
             width: width as f64,
             height: height as f64,

@@ -1,0 +1,12 @@
+// NewQuaternion instantiates a new Quaternion object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewQuaternion(x float64, y float64, z float64, w float64) *Quaternion {
+	this := Quaternion{}
+	this.X = x
+	this.Y = y
+	this.Z = z
+	this.W = w
+	return &this
+}

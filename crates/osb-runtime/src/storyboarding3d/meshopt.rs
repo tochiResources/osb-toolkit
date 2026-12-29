@@ -39,15 +39,9 @@ pub fn merge_triangles_to_quads(mesh: &ParsedMesh, tolerance: f64) -> ParsedMesh
             continue;
         }
         if let Some(quad) = try_merge(mesh, index, &edges, &used, tolerance) {
-            // A merged quad keeps its material only when both triangles share it.
-            let material = if mesh.faces[quad.other].material == face.material {
-                face.material.clone()
-            } else {
-                None
-            };
             faces.push(Face {
                 indices: quad.quad,
-                material,
+                material: face.material.clone(),
             });
             used[index] = true;
             used[quad.other] = true;
@@ -86,7 +80,7 @@ fn try_merge(
                 continue;
             }
             let other = &mesh.faces[other_index];
-            if other.indices.len() != 3 {
+            if other.indices.len() != 3 || other.material != face.material {
                 continue;
             }
             let Some(d) = other

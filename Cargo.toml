@@ -4,15 +4,11 @@ members = ["crates/*"]
 default-members = ["crates/osb-runtime"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.21.1"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/tochiResources/osb-toolkit"
 authors = ["T0chi"]
-
-[workspace.dependencies]
-thiserror = "2"
-rustfft = "6"
 
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
@@ -20,6 +16,9 @@ dbg_macro = "deny"
 todo = "deny"
 unimplemented = "deny"
 
+# Thin LTO with the default codegen units: clean release builds take about half
+# as long as fat LTO with one codegen unit (native 17 min instead of 37, WASM
+# 8 min instead of 15 on a desktop) at no measured runtime cost (building the
+# Reality Distortion `.aep`: 53.3 s against 52.9 s). It adds no build artifacts.
 [profile.release]
-lto = true
-codegen-units = 1
+lto = "thin"

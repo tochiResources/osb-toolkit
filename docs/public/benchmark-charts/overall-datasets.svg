@@ -1,0 +1,381 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1216" height="862" viewBox="0 0 1216 862" role="img">
+  <defs>
+    <linearGradient id="crownGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3a3"/>
+      <stop offset="0.55" stop-color="#f7c948"/>
+      <stop offset="1" stop-color="#d99a16"/>
+    </linearGradient>
+<linearGradient id="crownSilver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#cbd5e1"/>
+      <stop offset="1" stop-color="#94a3b8"/>
+    </linearGradient>
+<linearGradient id="crownBronze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fcd9b6"/>
+      <stop offset="0.55" stop-color="#cd7f32"/>
+      <stop offset="1" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="barGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#eab308"/>
+    </linearGradient>
+  </defs>
+  <rect width="1216" height="862" rx="18" fill="#0b1020"/>
+  <rect x="1" y="1" width="1214" height="860" rx="17" fill="none" stroke="#1e293b"/>
+  <text x="34" y="42" fill="#f1f5f9" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="25" font-weight="700">Overall comparison by dataset</text>
+  <text x="34" y="68" fill="#94a3b8" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13">For each benchmark dataset, the median of an SDK’s six operation ratios within that dataset (1.00x = fastest in every operation).</text>
+  <text x="34" y="87" fill="#94a3b8" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" opacity="0.85">Gold/silver/bronze crowns = top three in that panel · exact median time shown after the ratio</text>
+  <g font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+    <g>
+        <rect x="30" y="102" width="566" height="226" rx="13" fill="#111936" stroke="#1e293b"/>
+        <text x="46" y="127" fill="#f1f5f9" font-size="14" font-weight="700">small (generated) · 10,000 commands</text>
+        <text x="580" y="127" text-anchor="end" fill="#94a3b8" font-size="10.5">median ratio vs fastest · log scale</text>
+        <line x1="138.0" y1="148" x2="138.0" y2="312" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="138.0" y="325" text-anchor="middle" fill="#94a3b8" font-size="10">1x</text><line x1="266.0" y1="148" x2="266.0" y2="312" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="266.0" y="325" text-anchor="middle" fill="#94a3b8" font-size="10">2x</text><line x1="435.3" y1="148" x2="435.3" y2="312" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="435.3" y="325" text-anchor="middle" fill="#94a3b8" font-size="10">5x</text>
+        <text x="46" y="168" fill="#fde68a" font-size="12" font-weight="700">Rust</text>
+            <g transform="translate(112 156) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownGold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="157.0" width="5.0" height="16" rx="4" fill="url(#barGold)"/>
+            <text x="151" y="169" fill="#fde68a" font-size="11.5" font-weight="700">1.00x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="192" fill="#f1f5f9" font-size="12" font-weight="500">TypeScript</text>
+            <g transform="translate(112 180) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownSilver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="181.0" width="84.1" height="16" rx="4" fill="#60a5fa"/>
+            <text x="230.0946548421385" y="193" fill="#94a3b8" font-size="11.5" font-weight="500">1.58x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="216" fill="#f1f5f9" font-size="12" font-weight="500">C#</text>
+            <g transform="translate(112 204) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownBronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="205.0" width="370.0" height="16" rx="4" fill="#34d399"/>
+            <text x="516.0266408056075" y="217" fill="#94a3b8" font-size="11.5" font-weight="500">7.41x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="240" fill="#f1f5f9" font-size="12" font-weight="500">C++</text>
+            
+            <rect x="138.0" y="229.0" width="376.2" height="16" rx="4" fill="#f59e0b"/>
+            <text x="522.1706252440192" y="241" fill="#94a3b8" font-size="11.5" font-weight="500">7.66x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="264" fill="#f1f5f9" font-size="12" font-weight="500">Python</text>
+            
+            <rect x="138.0" y="253.0" width="380.6" height="16" rx="4" fill="#38bdf8"/>
+            <text x="526.6166661466762" y="265" fill="#94a3b8" font-size="11.5" font-weight="500">7.85x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="288" fill="#f1f5f9" font-size="12" font-weight="500">Java</text>
+            
+            <rect x="138.0" y="277.0" width="380.8" height="16" rx="4" fill="#f472b6"/>
+            <text x="526.8279915286486" y="289" fill="#94a3b8" font-size="11.5" font-weight="500">7.86x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="312" fill="#f1f5f9" font-size="12" font-weight="500">Go</text>
+            
+            <rect x="138.0" y="301.0" width="384.0" height="16" rx="4" fill="#fb923c"/>
+            <text x="530" y="313" fill="#94a3b8" font-size="11.5" font-weight="500">8.00x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+      </g>
+<g>
+        <rect x="620" y="102" width="566" height="226" rx="13" fill="#111936" stroke="#1e293b"/>
+        <text x="636" y="127" fill="#f1f5f9" font-size="14" font-weight="700">medium (generated) · 96,000 commands</text>
+        <text x="1170" y="127" text-anchor="end" fill="#94a3b8" font-size="10.5">median ratio vs fastest · log scale</text>
+        <line x1="728.0" y1="148" x2="728.0" y2="312" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="728.0" y="325" text-anchor="middle" fill="#94a3b8" font-size="10">1x</text><line x1="857.4" y1="148" x2="857.4" y2="312" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="857.4" y="325" text-anchor="middle" fill="#94a3b8" font-size="10">2x</text><line x1="1028.5" y1="148" x2="1028.5" y2="312" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="1028.5" y="325" text-anchor="middle" fill="#94a3b8" font-size="10">5x</text>
+        <text x="636" y="168" fill="#fde68a" font-size="12" font-weight="700">Rust</text>
+            <g transform="translate(702 156) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownGold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="157.0" width="5.0" height="16" rx="4" fill="url(#barGold)"/>
+            <text x="741" y="169" fill="#fde68a" font-size="11.5" font-weight="700">1.00x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="192" fill="#f1f5f9" font-size="12" font-weight="500">TypeScript</text>
+            <g transform="translate(702 180) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownSilver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="181.0" width="71.7" height="16" rx="4" fill="#60a5fa"/>
+            <text x="807.6974179975238" y="193" fill="#94a3b8" font-size="11.5" font-weight="500">1.47x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="216" fill="#f1f5f9" font-size="12" font-weight="500">C++</text>
+            <g transform="translate(702 204) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownBronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="205.0" width="375.7" height="16" rx="4" fill="#f59e0b"/>
+            <text x="1111.7414624425705" y="217" fill="#94a3b8" font-size="11.5" font-weight="500">7.48x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="240" fill="#f1f5f9" font-size="12" font-weight="500">C#</text>
+            
+            <rect x="728.0" y="229.0" width="376.9" height="16" rx="4" fill="#34d399"/>
+            <text x="1112.9325098448567" y="241" fill="#94a3b8" font-size="11.5" font-weight="500">7.53x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="264" fill="#f1f5f9" font-size="12" font-weight="500">Python</text>
+            
+            <rect x="728.0" y="253.0" width="380.8" height="16" rx="4" fill="#38bdf8"/>
+            <text x="1116.7670539540466" y="265" fill="#94a3b8" font-size="11.5" font-weight="500">7.69x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="288" fill="#f1f5f9" font-size="12" font-weight="500">Go</text>
+            
+            <rect x="728.0" y="277.0" width="381.3" height="16" rx="4" fill="#fb923c"/>
+            <text x="1117.280778719376" y="289" fill="#94a3b8" font-size="11.5" font-weight="500">7.71x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="312" fill="#f1f5f9" font-size="12" font-weight="500">Java</text>
+            
+            <rect x="728.0" y="301.0" width="384.0" height="16" rx="4" fill="#f472b6"/>
+            <text x="1120" y="313" fill="#94a3b8" font-size="11.5" font-weight="500">7.82x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+      </g>
+<g>
+        <rect x="30" y="346" width="566" height="226" rx="13" fill="#111936" stroke="#1e293b"/>
+        <text x="46" y="371" fill="#f1f5f9" font-size="14" font-weight="700">large (generated) · 1,000,000 commands</text>
+        <text x="580" y="371" text-anchor="end" fill="#94a3b8" font-size="10.5">median ratio vs fastest · log scale</text>
+        <line x1="138.0" y1="392" x2="138.0" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="138.0" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">1x</text><line x1="258.2" y1="392" x2="258.2" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="258.2" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">2x</text><line x1="417.2" y1="392" x2="417.2" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="417.2" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">5x</text>
+        <text x="46" y="412" fill="#fde68a" font-size="12" font-weight="700">Rust</text>
+            <g transform="translate(112 400) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownGold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="401.0" width="5.0" height="16" rx="4" fill="url(#barGold)"/>
+            <text x="151" y="413" fill="#fde68a" font-size="11.5" font-weight="700">1.00x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="436" fill="#f1f5f9" font-size="12" font-weight="500">TypeScript</text>
+            <g transform="translate(112 424) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownSilver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="425.0" width="88.1" height="16" rx="4" fill="#60a5fa"/>
+            <text x="234.09485153023488" y="437" fill="#94a3b8" font-size="11.5" font-weight="500">1.66x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="460" fill="#f1f5f9" font-size="12" font-weight="500">C++</text>
+            <g transform="translate(112 448) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownBronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="449.0" width="327.3" height="16" rx="4" fill="#f59e0b"/>
+            <text x="473.28925586241905" y="461" fill="#94a3b8" font-size="11.5" font-weight="500">6.60x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="484" fill="#f1f5f9" font-size="12" font-weight="500">Java</text>
+            
+            <rect x="138.0" y="473.0" width="330.7" height="16" rx="4" fill="#f472b6"/>
+            <text x="476.7422919592533" y="485" fill="#94a3b8" font-size="11.5" font-weight="500">6.73x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="508" fill="#f1f5f9" font-size="12" font-weight="500">C#</text>
+            
+            <rect x="138.0" y="497.0" width="333.0" height="16" rx="4" fill="#34d399"/>
+            <text x="479.00179104632633" y="509" fill="#94a3b8" font-size="11.5" font-weight="500">6.82x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="532" fill="#f1f5f9" font-size="12" font-weight="500">Go</text>
+            
+            <rect x="138.0" y="521.0" width="347.7" height="16" rx="4" fill="#fb923c"/>
+            <text x="493.7472048905489" y="533" fill="#94a3b8" font-size="11.5" font-weight="500">7.42x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="556" fill="#f1f5f9" font-size="12" font-weight="500">Python</text>
+            
+            <rect x="138.0" y="545.0" width="384.0" height="16" rx="4" fill="#38bdf8"/>
+            <text x="530" y="557" fill="#94a3b8" font-size="11.5" font-weight="500">9.15x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+      </g>
+<g>
+        <rect x="620" y="346" width="566" height="226" rx="13" fill="#111936" stroke="#1e293b"/>
+        <text x="636" y="371" fill="#f1f5f9" font-size="14" font-weight="700">SHIKI - Angelic layer (Kurubukko Remix) · 188,875 commands</text>
+        <text x="1170" y="371" text-anchor="end" fill="#94a3b8" font-size="10.5">median ratio vs fastest · log scale</text>
+        <line x1="728.0" y1="392" x2="728.0" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="728.0" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">1x</text><line x1="841.3" y1="392" x2="841.3" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="841.3" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">2x</text><line x1="991.0" y1="392" x2="991.0" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="991.0" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">5x</text><line x1="1104.2" y1="392" x2="1104.2" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="1104.2" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">10x</text>
+        <text x="636" y="412" fill="#fde68a" font-size="12" font-weight="700">Rust</text>
+            <g transform="translate(702 400) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownGold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="401.0" width="5.0" height="16" rx="4" fill="url(#barGold)"/>
+            <text x="741" y="413" fill="#fde68a" font-size="11.5" font-weight="700">1.00x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="436" fill="#f1f5f9" font-size="12" font-weight="500">TypeScript</text>
+            <g transform="translate(702 424) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownSilver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="425.0" width="90.5" height="16" rx="4" fill="#60a5fa"/>
+            <text x="826.549632546939" y="437" fill="#94a3b8" font-size="11.5" font-weight="500">1.74x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="460" fill="#f1f5f9" font-size="12" font-weight="500">Go</text>
+            <g transform="translate(702 448) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownBronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="449.0" width="310.2" height="16" rx="4" fill="#fb923c"/>
+            <text x="1046.248887389705" y="461" fill="#94a3b8" font-size="11.5" font-weight="500">6.68x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="484" fill="#f1f5f9" font-size="12" font-weight="500">Java</text>
+            
+            <rect x="728.0" y="473.0" width="314.9" height="16" rx="4" fill="#f472b6"/>
+            <text x="1050.8742889373082" y="485" fill="#94a3b8" font-size="11.5" font-weight="500">6.87x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="508" fill="#f1f5f9" font-size="12" font-weight="500">C++</text>
+            
+            <rect x="728.0" y="497.0" width="321.3" height="16" rx="4" fill="#f59e0b"/>
+            <text x="1057.3129991049361" y="509" fill="#94a3b8" font-size="11.5" font-weight="500">7.15x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="532" fill="#f1f5f9" font-size="12" font-weight="500">C#</text>
+            
+            <rect x="728.0" y="521.0" width="327.1" height="16" rx="4" fill="#34d399"/>
+            <text x="1063.1238677588808" y="533" fill="#94a3b8" font-size="11.5" font-weight="500">7.40x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="556" fill="#f1f5f9" font-size="12" font-weight="500">Python</text>
+            
+            <rect x="728.0" y="545.0" width="384.0" height="16" rx="4" fill="#38bdf8"/>
+            <text x="1120" y="557" fill="#94a3b8" font-size="11.5" font-weight="500">10.49x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+      </g>
+<g>
+        <rect x="30" y="590" width="566" height="226" rx="13" fill="#111936" stroke="#1e293b"/>
+        <text x="46" y="615" fill="#f1f5f9" font-size="14" font-weight="700">compllege / Diverse System / wavforme - Taishi.App.Team//songs_compilation::1 · 112,036 commands</text>
+        <text x="580" y="615" text-anchor="end" fill="#94a3b8" font-size="10.5">median ratio vs fastest · log scale</text>
+        <line x1="138.0" y1="636" x2="138.0" y2="800" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="138.0" y="813" text-anchor="middle" fill="#94a3b8" font-size="10">1x</text><line x1="252.9" y1="636" x2="252.9" y2="800" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="252.9" y="813" text-anchor="middle" fill="#94a3b8" font-size="10">2x</text><line x1="404.8" y1="636" x2="404.8" y2="800" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="404.8" y="813" text-anchor="middle" fill="#94a3b8" font-size="10">5x</text><line x1="519.7" y1="636" x2="519.7" y2="800" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="519.7" y="813" text-anchor="middle" fill="#94a3b8" font-size="10">10x</text>
+        <text x="46" y="656" fill="#fde68a" font-size="12" font-weight="700">Rust</text>
+            <g transform="translate(112 644) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownGold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="645.0" width="5.0" height="16" rx="4" fill="url(#barGold)"/>
+            <text x="151" y="657" fill="#fde68a" font-size="11.5" font-weight="700">1.00x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="680" fill="#f1f5f9" font-size="12" font-weight="500">TypeScript</text>
+            <g transform="translate(112 668) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownSilver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="669.0" width="144.1" height="16" rx="4" fill="#60a5fa"/>
+            <text x="290.10938908566635" y="681" fill="#94a3b8" font-size="11.5" font-weight="500">2.39x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="704" fill="#f1f5f9" font-size="12" font-weight="500">C++</text>
+            <g transform="translate(112 692) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownBronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="693.0" width="317.0" height="16" rx="4" fill="#f59e0b"/>
+            <text x="463.0338227552256" y="705" fill="#94a3b8" font-size="11.5" font-weight="500">6.77x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="728" fill="#f1f5f9" font-size="12" font-weight="500">C#</text>
+            
+            <rect x="138.0" y="717.0" width="333.4" height="16" rx="4" fill="#34d399"/>
+            <text x="479.42296284654816" y="729" fill="#94a3b8" font-size="11.5" font-weight="500">7.47x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="752" fill="#f1f5f9" font-size="12" font-weight="500">Go</text>
+            
+            <rect x="138.0" y="741.0" width="349.7" height="16" rx="4" fill="#fb923c"/>
+            <text x="495.7128529052089" y="753" fill="#94a3b8" font-size="11.5" font-weight="500">8.25x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="776" fill="#f1f5f9" font-size="12" font-weight="500">Java</text>
+            
+            <rect x="138.0" y="765.0" width="366.8" height="16" rx="4" fill="#f472b6"/>
+            <text x="512.7604979003784" y="777" fill="#94a3b8" font-size="11.5" font-weight="500">9.14x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="46" y="800" fill="#f1f5f9" font-size="12" font-weight="500">Python</text>
+            
+            <rect x="138.0" y="789.0" width="384.0" height="16" rx="4" fill="#38bdf8"/>
+            <text x="530" y="801" fill="#94a3b8" font-size="11.5" font-weight="500">10.14x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+      </g>
+<g>
+        <rect x="620" y="590" width="566" height="226" rx="13" fill="#111936" stroke="#1e293b"/>
+        <text x="636" y="615" fill="#f1f5f9" font-size="14" font-weight="700">Endorfin. &amp; Feryquitous - Sincuvate · 217,725 commands</text>
+        <text x="1170" y="615" text-anchor="end" fill="#94a3b8" font-size="10.5">median ratio vs fastest · log scale</text>
+        <line x1="728.0" y1="636" x2="728.0" y2="800" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="728.0" y="813" text-anchor="middle" fill="#94a3b8" font-size="10">1x</text><line x1="879.4" y1="636" x2="879.4" y2="800" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="879.4" y="813" text-anchor="middle" fill="#94a3b8" font-size="10">2x</text><line x1="1079.6" y1="636" x2="1079.6" y2="800" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="1079.6" y="813" text-anchor="middle" fill="#94a3b8" font-size="10">5x</text>
+        <text x="636" y="656" fill="#fde68a" font-size="12" font-weight="700">Rust</text>
+            <g transform="translate(702 644) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownGold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="645.0" width="5.0" height="16" rx="4" fill="url(#barGold)"/>
+            <text x="741" y="657" fill="#fde68a" font-size="11.5" font-weight="700">1.00x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="680" fill="#f1f5f9" font-size="12" font-weight="500">TypeScript</text>
+            <g transform="translate(702 668) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownSilver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="669.0" width="47.0" height="16" rx="4" fill="#60a5fa"/>
+            <text x="782.9719902927402" y="681" fill="#94a3b8" font-size="11.5" font-weight="500">1.24x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="704" fill="#f1f5f9" font-size="12" font-weight="500">Java</text>
+            <g transform="translate(702 692) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownBronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="693.0" width="348.4" height="16" rx="4" fill="#f472b6"/>
+            <text x="1084.428777019016" y="705" fill="#94a3b8" font-size="11.5" font-weight="500">4.93x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="728" fill="#f1f5f9" font-size="12" font-weight="500">C++</text>
+            
+            <rect x="728.0" y="717.0" width="353.0" height="16" rx="4" fill="#f59e0b"/>
+            <text x="1089.0267916005698" y="729" fill="#94a3b8" font-size="11.5" font-weight="500">5.03x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="752" fill="#f1f5f9" font-size="12" font-weight="500">Go</text>
+            
+            <rect x="728.0" y="741.0" width="357.7" height="16" rx="4" fill="#fb923c"/>
+            <text x="1093.6880173951754" y="753" fill="#94a3b8" font-size="11.5" font-weight="500">5.14x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="776" fill="#f1f5f9" font-size="12" font-weight="500">C#</text>
+            
+            <rect x="728.0" y="765.0" width="360.7" height="16" rx="4" fill="#34d399"/>
+            <text x="1096.6702323544196" y="777" fill="#94a3b8" font-size="11.5" font-weight="500">5.21x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+<text x="636" y="800" fill="#f1f5f9" font-size="12" font-weight="500">Python</text>
+            
+            <rect x="728.0" y="789.0" width="384.0" height="16" rx="4" fill="#38bdf8"/>
+            <text x="1120" y="801" fill="#94a3b8" font-size="11.5" font-weight="500">5.80x <tspan fill="#94a3b8" font-weight="400">· median of 6 ops</tspan></text>
+      </g>
+  </g>
+  <text x="34" y="846" fill="#94a3b8" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" opacity="0.75">Generated from osbTK benchmarks · win32 10.0.19045, AMD Ryzen 7 1800X Eight-Core Processor</text>
+</svg>

@@ -1,10 +1,10 @@
 //! The animations library: easing evaluation.
 
 use crate::error::Error;
-use crate::models::Easing;
+use crate::models::OsbEasing;
 
 /// Applies a named easing to a normalized time in `0..1`.
-pub fn apply_easing(easing: Easing, t: f64) -> Result<f64, Error> {
+pub fn apply_easing(easing: OsbEasing, t: f64) -> Result<f64, Error> {
     crate::Client::apply_easing(easing, t)
 }
 

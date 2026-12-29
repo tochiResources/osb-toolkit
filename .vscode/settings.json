@@ -61,5 +61,6 @@
     },
     "[html]": {
         "editor.defaultFormatter": "oxc.oxc-vscode"
-    }
+    },
+    "cmake.sourceDirectory": "packages/cpp"
 }

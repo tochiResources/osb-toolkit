@@ -5,28 +5,45 @@ flowchart BT
     classDef surf fill:#e0f7f7,stroke:#2a9d8f,color:#123
     classDef entry fill:#f3e8ff,stroke:#8b5cf6,color:#123
 
-    core["osb-core<br/>math · io · io-wasm · curve"]:::base
+    core["osb-core<br/>math · host-aware io · io-wasm · curve"]:::base
 
-    runtime["osb-runtime<br/>common · animations · storyboarding · storyboarding3d · render<br/>diagnostics · optimize"]:::core
-    api["osb-api"]:::core
+    ae["osb-ae<br/>.aep / .aepx reader"]:::base
+
+    runtime["osb-runtime<br/>common · animations · storyboarding · storyboarding3d · world<br/>preview · render · mapset · assets · audio · diagnostics · optimize<br/>import · after_effects · context · host · instance · params"]:::core
+    api["osb-api<br/>wire models · scene child conversion · OpenAPI metadata<br/>command factories · text · image effects · conventions<br/>interop · project"]:::core
     image["osb-image"]:::lib
-    imagegen["osb-image-gen"]:::lib
+    imagegen["osb-image-gen<br/>shapes · atlases · text"]:::lib
     media["osb-media"]:::lib
-    parser["osb-parser-ae"]:::lib
+    project["osb-project<br/>containers · manifests · database · adapters"]:::lib
+    scriptgen["osb-scriptgen<br/>C# / SDK scripts"]:::lib
 
     native["osb-native<br/>C ABI + JSON bridge"]:::entry
-    sdk["osb-sdk"]:::surf
-    wasm["osb-wasm"]:::surf
+    sdk["osb-sdk<br/>models + osb_client + runtime/generator/helpers"]:::surf
+    wasm["osb-wasm<br/>wasm-bindgen exec + Runtime"]:::surf
 
     core --> runtime
     runtime --> api
-    api --> imagegen
+
     core --> image
-    core --> media
-    core --> parser
-    core --> imagegen
     image --> api
+
+    core --> media
+    runtime --> media
     media --> api
+
+    core --> imagegen
+    image --> imagegen
+    api --> imagegen
+
+    core --> ae
+    ae --> runtime
+
+    core --> project
+    runtime --> project
+    project --> api
+
+    runtime --> scriptgen
+    scriptgen --> api
 
     core --> native
     runtime --> native
@@ -34,8 +51,13 @@ flowchart BT
     image --> native
     imagegen --> native
     media --> native
+    ae --> native
+    project --> native
+    scriptgen --> native
 
     native --> sdk
     core --> sdk
+    ae --> sdk
+
     native --> wasm
     core --> wasm

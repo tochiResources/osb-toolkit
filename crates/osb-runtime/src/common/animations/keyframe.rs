@@ -1,17 +1,17 @@
-use crate::common::animations::Easing;
+use crate::common::animations::OsbEasing;
 
 /// A single keyframe: a value at a point in time (milliseconds) plus the easing
 /// that governs the segment **from this keyframe to the next**.
 ///
-/// Easing is per-segment (like a CSS timing function or a GSAP ease), so a
+/// OsbEasing is per-segment (like a CSS timing function or a GSAP ease), so a
 /// keyframed channel preserves the shape of motion - not just the values - and
 /// the command <-> channel bridge can round-trip a command's easing. The default
-/// is [`Easing::None`] (linear).
+/// is [`OsbEasing::None`] (linear).
 #[derive(Debug, Clone, PartialEq)]
 pub struct Keyframe<T> {
     pub time: f64,
     pub value: T,
-    pub easing: Easing,
+    pub easing: OsbEasing,
 }
 
 impl<T> Keyframe<T> {
@@ -20,12 +20,12 @@ impl<T> Keyframe<T> {
         Keyframe {
             time,
             value,
-            easing: Easing::None,
+            easing: OsbEasing::None,
         }
     }
 
     /// A keyframe whose outgoing segment uses `easing`.
-    pub const fn with_easing(time: f64, value: T, easing: Easing) -> Self {
+    pub const fn with_easing(time: f64, value: T, easing: OsbEasing) -> Self {
         Keyframe {
             time,
             value,

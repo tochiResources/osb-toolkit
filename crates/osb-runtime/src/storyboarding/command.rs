@@ -1,4 +1,4 @@
-use crate::animations::Easing;
+use crate::animations::{CubicBezierEasing, OsbEasing};
 use crate::math::{Color4, Vec2};
 
 /// The kinds of command a sprite timeline can hold.
@@ -106,7 +106,12 @@ impl ParameterTypeValue {
 pub struct Command {
     pub start_time: f64,
     pub end_time: f64,
-    pub easing: Easing,
+    pub easing: OsbEasing,
+    /// The intensity applied to the named easing (`1` leaves it unchanged).
+    pub easing_intensity: f64,
+    /// An optional CSS-style cubic-bezier custom easing.
+    /// When set it takes precedence over `easing` during sampling.
+    pub cubic_bezier: Option<CubicBezierEasing>,
     pub start_value: CommandValue,
     pub end_value: CommandValue,
 }
@@ -115,7 +120,7 @@ impl Command {
     pub fn new(
         start_time: f64,
         end_time: f64,
-        easing: Easing,
+        easing: OsbEasing,
         start_value: CommandValue,
         end_value: CommandValue,
     ) -> Self {
@@ -123,8 +128,40 @@ impl Command {
             start_time,
             end_time,
             easing,
+            easing_intensity: 1.0,
+            cubic_bezier: None,
             start_value,
             end_value,
+        }
+    }
+
+    /// Whether this command interpolates linearly (no named easing deviation,
+    /// no cubic-bezier curve and no easing intensity).
+    pub fn is_linear(&self) -> bool {
+        self.cubic_bezier.is_none()
+            && self.easing == OsbEasing::None
+            && (self.easing_intensity - 1.0).abs() <= 1e-12
+    }
+
+    /// The eased normalized progress in `0..=1` at `time`.
+    pub fn eased_progress(&self, time: f64) -> f64 {
+        if time <= self.start_time {
+            return 0.0;
+        }
+        if time >= self.end_time {
+            return 1.0;
+        }
+        let span = self.end_time - self.start_time;
+        if span <= 0.0 {
+            return 1.0;
+        }
+        let t = ((time - self.start_time) / span).clamp(0.0, 1.0);
+        match self.cubic_bezier {
+            Some(curve) => curve.apply(t),
+            None => {
+                let warped = crate::common::animations::intensity_time(t, self.easing_intensity);
+                self.easing.apply(warped as f32) as f64
+            }
         }
     }
 
@@ -135,13 +172,7 @@ impl Command {
         if time >= self.end_time {
             return self.end_value;
         }
-        let span = self.end_time - self.start_time;
-        let t = if span <= 0.0 {
-            1.0
-        } else {
-            ((time - self.start_time) / span) as f32
-        };
-        let eased = self.easing.apply(t) as f64;
+        let eased = self.eased_progress(time);
         self.start_value.lerp(&self.end_value, eased)
     }
 }

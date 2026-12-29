@@ -7,6 +7,5 @@
         "lib": ["ES2022", "DOM", "DOM.Iterable"],
         "types": ["node"]
     },
-    "exclude": ["**/dist", "**/node_modules", "apps", "packages"],
-    "include": ["src", "scripts", "dbx.config.ts", "package.json"]
+    "include": ["scripts/**/*,ts", "vite.config.ts", "package.json"]
 }

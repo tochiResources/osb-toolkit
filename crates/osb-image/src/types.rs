@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 /// Image metadata.
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ImageInfo {
     /// The image width in pixels.
@@ -63,7 +63,7 @@ impl ImageColor {
 }
 
 /// A crop rectangle.
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ImageCrop {
     /// The left edge.
@@ -162,7 +162,7 @@ pub struct ImagePattern {
 }
 
 /// Fine-grained image processing options (all optional; applied in order).
-#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, ToSchema, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ImageOptions {
     /// Resize to this width (the height is derived when omitted).
@@ -249,7 +249,7 @@ pub struct ImageOptions {
 }
 
 /// An image processing request: read `path`, apply `options`, write `output`.
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, PartialEq)]
 pub struct ImageProcessRequest {
     /// The input file path.
     pub path: String,

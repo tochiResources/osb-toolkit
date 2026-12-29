@@ -1,0 +1,19 @@
+<Project>
+
+  <!-- .NET Framework projects (packages.config, and PackageReference without a
+       runtime identifier) do not copy the package's runtimes/<rid>/native files.
+       Copy every Windows architecture's library into osbtk-native/<arch>/ of the
+       output, where the SDK's loader picks the one matching the process. -->
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework'">
+    <None Include="$(MSBuildThisFileDirectory)..\..\runtimes\win-x86\native\osb_native.dll"
+          Condition="Exists('$(MSBuildThisFileDirectory)..\..\runtimes\win-x86\native\osb_native.dll')"
+          Link="osbtk-native\x86\osb_native.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)..\..\runtimes\win-x64\native\osb_native.dll"
+          Condition="Exists('$(MSBuildThisFileDirectory)..\..\runtimes\win-x64\native\osb_native.dll')"
+          Link="osbtk-native\x64\osb_native.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)..\..\runtimes\win-arm64\native\osb_native.dll"
+          Condition="Exists('$(MSBuildThisFileDirectory)..\..\runtimes\win-arm64\native\osb_native.dll')"
+          Link="osbtk-native\arm64\osb_native.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+</Project>

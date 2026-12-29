@@ -1,0 +1,17 @@
+// NewCubicBezierEasing instantiates a new CubicBezierEasing object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCubicBezierEasing(x1 float64, y1 float64, x2 float64, y2 float64, intensity ...float64) *CubicBezierEasing {
+	this := CubicBezierEasing{}
+	value := 1.0
+	if len(intensity) > 0 {
+		value = intensity[0]
+	}
+	this.Intensity = &value
+	this.X1 = x1
+	this.Y1 = y1
+	this.X2 = x2
+	this.Y2 = y2
+	return &this
+}

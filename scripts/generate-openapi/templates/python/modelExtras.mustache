@@ -1,0 +1,93 @@
+{{#vendorExtensions.x-osbtk-py-child-unions}}
+{{#list}}
+    @field_validator("{{field}}", mode='before')
+    @classmethod
+    def _coerce_child_union_{{field}}(cls, value):
+        if value is None:
+            return value
+        return [
+            item
+            if isinstance(item, {{union}}) or not isinstance(item, ({{#branches}}{{.}}{{^-last}}, {{/-last}}{{/branches}}))
+            else {{union}}(item)
+            for item in value
+        ]
+{{/list}}
+{{#scalar}}
+    @field_validator("{{field}}", mode='before')
+    @classmethod
+    def _coerce_child_union_{{field}}(cls, value):
+        if value is None or isinstance(value, {{union}}):
+            return value
+        if isinstance(value, ({{#branches}}{{.}}{{^-last}}, {{/-last}}{{/branches}})):
+            return {{union}}(value)
+        return value
+{{/scalar}}
+{{/vendorExtensions.x-osbtk-py-child-unions}}
+{{#vendorExtensions.x-osbtk-py-required-ctor}}
+    def __init__(
+        self,
+{{#requiredVars}}
+{{^isReadOnly}}
+        {{name}}: {{vendorExtensions.x-osbtk-py-ctor-type}} = _MODEL_FIELD_UNSET,
+{{/isReadOnly}}
+{{/requiredVars}}
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+{{#requiredVars}}
+{{^isReadOnly}}
+        if {{name}} is not _MODEL_FIELD_UNSET:
+            data["{{name}}"] = {{name}}
+{{/isReadOnly}}
+{{/requiredVars}}
+        super().__init__(**data)
+
+{{/vendorExtensions.x-osbtk-py-required-ctor}}
+{{#vendorExtensions.x-osbtk-py-cubic-bezier}}
+    def __init__(
+        self,
+        x1: Optional[float] = None,
+        y1: Optional[float] = None,
+        x2: Optional[float] = None,
+        y2: Optional[float] = None,
+        intensity: Optional[float] = None,
+        **data: Any,
+    ) -> None:
+        if x1 is not None:
+            data.update({"x1": x1, "y1": y1, "x2": x2, "y2": y2, "intensity": 1.0 if intensity is None else intensity})
+        super().__init__(**data)
+
+{{/vendorExtensions.x-osbtk-py-cubic-bezier}}
+{{#vendorExtensions.x-osbtk-py-easing}}
+    def __init__(
+        self,
+        value: Optional[OsbEasing] = None,
+        intensity: Optional[float] = None,
+        **data: Any,
+    ) -> None:
+        if value is not None:
+            data.update({"value": value, "intensity": 1.0 if intensity is None else intensity})
+        super().__init__(**data)
+
+{{/vendorExtensions.x-osbtk-py-easing}}
+{{#vendorExtensions.x-osbtk-py-vector2}}
+{{>pyMathVector2}}
+{{/vendorExtensions.x-osbtk-py-vector2}}
+{{#vendorExtensions.x-osbtk-py-vector3}}
+{{>pyMathVector3}}
+{{/vendorExtensions.x-osbtk-py-vector3}}
+{{#vendorExtensions.x-osbtk-py-vector4}}
+{{>pyMathVector4}}
+{{/vendorExtensions.x-osbtk-py-vector4}}
+{{#vendorExtensions.x-osbtk-py-box2}}
+{{>pyMathBox2}}
+{{/vendorExtensions.x-osbtk-py-box2}}
+{{#vendorExtensions.x-osbtk-py-quaternion}}
+{{>pyMathQuaternion}}
+{{/vendorExtensions.x-osbtk-py-quaternion}}
+{{#vendorExtensions.x-osbtk-py-color4}}
+{{>pyMathColor4}}
+{{/vendorExtensions.x-osbtk-py-color4}}
+{{#vendorExtensions.x-osbtk-py-matrix4}}
+{{>pyMathMatrix4}}
+{{/vendorExtensions.x-osbtk-py-matrix4}}

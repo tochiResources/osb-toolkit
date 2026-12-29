@@ -156,10 +156,13 @@ impl Triangle {
             return None;
         }
         let s: Vec<Vec4> = clips.iter().map(|c| camera.clip_to_screen(*c)).collect();
-        // Backface cull: a clockwise triangle faces away; a mirrored parent
-        // reverses the winding.
+        // Back/front-face culling: a clockwise triangle faces away; a mirrored
+        // parent reverses the winding. The camera carries the configurable
+        // occlusion settings (default: cull backfaces only).
         let cross = (s[2].x - s[0].x) * (s[1].y - s[0].y) - (s[2].y - s[0].y) * (s[1].x - s[0].x);
-        let cull = if mirrored { cross < 0.0 } else { cross > 0.0 };
+        let facing_back = if mirrored { cross < 0.0 } else { cross > 0.0 };
+        let cull =
+            (camera.backface_culling && facing_back) || (camera.front_face_culling && !facing_back);
         if cull {
             return None;
         }

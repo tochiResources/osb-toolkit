@@ -1,0 +1,53 @@
+{
+    "extends": "./tsconfig.default.json",
+    "include": [
+        "src",
+        "tests",
+        "vite.config.ts",
+        "../../package.json"
+    ],
+    "compilerOptions": {
+        "composite": false,
+        "paths": {
+            "@tochii/osb-toolkit-docs/*": [
+                "../../docs/src/*"
+            ],
+            "@tochii/osb-sdk-js/generated/models": [
+                "../js/src/generated/models/index.ts"
+            ],
+            "@tochii/osb-sdk-js/generated/client/runtime": [
+                "../js/src/generated/client/runtime/index.ts"
+            ],
+            "@tochii/osb-sdk-js/generated/client/libraries": [
+                "../js/src/generated/client/libraries/index.ts"
+            ],
+            "@tochii/osb-sdk-js/generated/client/core": [
+                "../js/src/generated/client/core/index.ts"
+            ],
+            "@tochii/osb-sdk-js/generated/client": [
+                "../js/src/generated/client/index.ts"
+            ],
+            "@tochii/osb-sdk-js/generated/api": [
+                "../js/src/generated/api/index.ts"
+            ],
+            "@tochii/osb-sdk-js/generated": [
+                "../js/src/generated/index.ts"
+            ],
+            "@tochii/osb-sdk-js/core": [
+                "../js/src/core/index.ts"
+            ],
+            "@tochii/osb-sdk-js/client/helpers": [
+                "../js/src/client/helpers/index.ts"
+            ],
+            "@tochii/osb-sdk-js/client": [
+                "../js/src/client/index.ts"
+            ],
+            "@tochii/osb-sdk-js/*": [
+                "../js/src/*"
+            ],
+            "@tochii/osb-sdk-js": [
+                "../js/src/index.ts"
+            ]
+        }
+    }
+}

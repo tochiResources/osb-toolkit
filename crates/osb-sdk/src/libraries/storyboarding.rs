@@ -62,7 +62,7 @@ pub mod commands {
     /// Sets an easing on every command (apply an easing to a whole group/scene).
     pub fn set_easing(
         commands: Vec<StoryboardCommand>,
-        easing: crate::models::Easing,
+        easing: crate::models::OsbEasing,
     ) -> Result<Vec<StoryboardCommand>, Error> {
         command_call(
             "setEasing",
@@ -74,7 +74,7 @@ pub mod commands {
     pub fn apply_easing(
         commands: Vec<StoryboardCommand>,
         kind: StoryboardCommandKind,
-        easing: crate::models::Easing,
+        easing: crate::models::OsbEasing,
         samples: usize,
     ) -> Result<Vec<StoryboardCommand>, Error> {
         command_call(

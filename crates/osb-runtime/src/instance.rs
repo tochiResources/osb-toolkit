@@ -60,7 +60,7 @@ impl EffectInstance {
 
     /// A mutable authoring view over the storyboard and context; invalidates the
     /// build cache.
-    pub fn runtime_mut(&mut self) -> Runtime<'_> {
+    pub fn sb_mut(&mut self) -> Runtime<'_> {
         self.built = false;
         Runtime::new(&mut self.storyboard, &mut self.context)
     }
@@ -126,6 +126,7 @@ impl EffectInstance {
                 height,
                 time,
                 concurrency: self.concurrency,
+                gpu: None,
             },
         )
     }
@@ -158,7 +159,7 @@ mod tests {
             storyboard
                 .layer(OsbLayer::Background)
                 .create_sprite("sb/white.png", OsbOrigin::TopLeft)
-                .fade(0.0, 1000.0, 1.0, 1.0, crate::animations::Easing::None);
+                .fade(0.0, 1000.0, 1.0, 1.0, crate::animations::OsbEasing::None);
             storyboard
         }
 

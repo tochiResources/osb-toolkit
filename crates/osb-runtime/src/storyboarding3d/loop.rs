@@ -241,7 +241,10 @@ fn verify_period(samples: &[(f64, f64)], period: f64, tolerance: f64) -> Option<
             matched += 1;
         }
     }
-    if matched == 0 || error > tolerance {
+    // Require the period to be covered by a meaningful portion of the samples;
+    // otherwise a single matching endpoint pair can masquerade as a loop.
+    let minimum_matches = (samples.len() / 2).max(2);
+    if matched < minimum_matches || error > tolerance {
         None
     } else {
         Some(error)

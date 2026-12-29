@@ -1,0 +1,105 @@
+/* tslint:disable */
+/* eslint-disable */
+{{>licenseInfo}}
+
+import * as runtime from '../../runtime{{importFileExtension}}';
+{{#imports}}
+import {
+    type {{className}},
+    {{className}}FromWire,
+    {{className}}ToWire,
+} from '../../models/index{{importFileExtension}}';
+{{/imports}}
+
+{{#operations}}
+/**
+ * {{#lambda.indented_star_1}}{{{unescapedDescription}}}{{/lambda.indented_star_1}}
+ */
+export class {{classname}} {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
+
+{{#operation}}
+    /**
+     * {{&notes}}
+     {{#summary}}
+     * @summary {{&summary}}
+     {{/summary}}
+     {{#allParams}}
+     * @param {{paramName}} {{description}}
+     {{/allParams}}
+     {{#isDeprecated}}
+     * @deprecated
+     {{/isDeprecated}}
+     */
+    {{#vendorExtensions.x-osbtk-async}}
+    async {{nickname}}(
+        {{#allParams}}{{paramName}}{{^required}}?{{/required}}: {{#isEnum}}{{{datatypeWithEnum}}}{{/isEnum}}{{^isEnum}}{{{dataType}}}{{#isNullable}} | null{{/isNullable}}{{/isEnum}}{{#-last}}{{/-last}}{{/allParams}}
+    ): Promise<{{>apisReturnType}}> {
+        {{#allParams}}
+        {{#required}}
+        if ({{paramName}} == null) {
+            throw new runtime.RequiredError(
+                '{{paramName}}',
+                'Required parameter "{{paramName}}" was null or undefined when calling {{nickname}}().'
+            );
+        }
+
+        {{/required}}
+        {{/allParams}}
+        {{#hasBodyParam}}
+        const requestParameters = { {{#bodyParam}}{{paramName}}: {{paramName}},{{/bodyParam}} };
+        {{/hasBodyParam}}
+        const response = await runtime.requestAsync(this.configuration, {
+            path: `{{{path}}}`,
+            method: '{{httpMethod}}',
+            headers: {
+                {{#bodyParam}}'Content-Type': 'application/json',{{/bodyParam}}
+            },
+            {{#hasBodyParam}}
+            {{#bodyParam}}
+            body: {{#isFreeFormObject}}{{paramName}}{{/isFreeFormObject}}{{^isFreeFormObject}}{{dataType}}ToWire({{paramName}}){{/isFreeFormObject}},
+            onProgress: ({{paramName}} as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
+            {{/bodyParam}}
+            {{/hasBodyParam}}
+        });
+        return {{returnBaseType}}FromWire(response.json());
+    }
+    {{/vendorExtensions.x-osbtk-async}}
+    {{^vendorExtensions.x-osbtk-async}}
+    {{nickname}}(
+        {{#allParams}}{{paramName}}{{^required}}?{{/required}}: {{#isEnum}}{{{datatypeWithEnum}}}{{/isEnum}}{{^isEnum}}{{{dataType}}}{{#isNullable}} | null{{/isNullable}}{{/isEnum}}{{/allParams}}
+    ): {{>apisReturnType}} {
+        {{#allParams}}
+        {{#required}}
+        if ({{paramName}} == null) {
+            throw new runtime.RequiredError(
+                '{{paramName}}',
+                'Required parameter "{{paramName}}" was null or undefined when calling {{nickname}}().'
+            );
+        }
+
+        {{/required}}
+        {{/allParams}}
+        {{#hasBodyParam}}
+        const requestParameters = { {{#bodyParam}}{{paramName}}: {{paramName}},{{/bodyParam}} };
+        {{/hasBodyParam}}
+        const response = runtime.request(this.configuration, {
+            path: `{{{path}}}`,
+            method: '{{httpMethod}}',
+            headers: {
+                {{#bodyParam}}'Content-Type': 'application/json',{{/bodyParam}}
+            },
+            {{#hasBodyParam}}
+            {{#bodyParam}}
+            body: {{#isFreeFormObject}}{{paramName}}{{/isFreeFormObject}}{{^isFreeFormObject}}{{dataType}}ToWire({{paramName}}){{/isFreeFormObject}},
+            onProgress: ({{paramName}} as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
+            {{/bodyParam}}
+            {{/hasBodyParam}}
+        });
+        return {{returnBaseType}}FromWire(response.json());
+    }
+    {{/vendorExtensions.x-osbtk-async}}
+
+{{/operation}}
+}
+{{/operations}}

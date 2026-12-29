@@ -39,6 +39,7 @@ pub mod r#loop;
 pub mod mesh;
 pub mod meshopt;
 pub mod node;
+pub mod occlusion;
 pub mod optimize;
 pub mod orientation;
 pub mod parser;
@@ -48,14 +49,18 @@ pub mod subdivide;
 pub mod text;
 pub mod world;
 
-pub use camera::{CameraState, DofSample, OrthographicCamera, PerspectiveCamera};
+pub use camera::{
+    dof_at_distance, lod_at_distance, Camera, Camera3d, CameraState, DofSample, LodSample,
+    OrthographicCamera, PerspectiveCamera, DEFAULT_LOD_RATIOS,
+};
 pub use clip::{clip_near, in_front, to_clip};
 pub use gltf::parse_gltf;
 pub use helpers::{
     orbit, path_follow, pulse, scatter, spin, stagger, tumble, Axis, Channel, FlattenMode,
 };
 pub use input::{
-    bake_input, build_scene, Bake3dInput, CameraInput, NodeInput, OptionsInput, TimelineClipInput,
+    bake_input, build_camera, build_scene, build_scene_with_camera, Bake3dInput, CameraInput,
+    CameraKind, Keyframe4, MeshFaceInput, NodeInput, NodeKind, OptionsInput, TimelineClipInput,
     TimelineInput, TimelineKeyInput, TransformTimeline3dInput,
 };
 pub use mesh::{Face, LineSegment, MeshData, MeshSprite, Quad, Triangle};
@@ -64,10 +69,11 @@ pub use node::{
     state_of, LeafMeta, Line3d, Mesh3d, Node3d, Object3d, Object3dState, RotationMode, Sprite3d,
     SpriteState, TransformTimeline3d, Triangle3d,
 };
+pub use occlusion::{OcclusionMethod, OcclusionOptions, ResolvedOcclusion};
 pub use optimize::{BakedCommand, BakedValue, CommandKind};
 pub use orientation::{
-    AxisAnchor, BillboardKind, LegacyAxis, ProjectionContext, ResolvedSprite, SpriteOrientation,
-    SpriteProjection,
+    resolve, AutoFlipSettings, AxisAnchor, BillboardKind, LegacyAxis, ProjectionContext,
+    ResolvedSprite, SpriteOrientation, SpriteProjection,
 };
 pub use parser::{parse_obj, parse_stl, ObjParseOptions, ParsedMesh, UpAxis};
 pub use procedural::{cache_key, generate, GeneratedSprite, SpriteGenOptions, SpriteManifest};
@@ -78,4 +84,7 @@ pub use text::{layout_text, text_plane, Glyph, GlyphAtlas, PlacedGlyph, TextOpti
 pub use world::{bake_to_storyboard, StoryboardScene, World3d};
 
 /// The osu! storyboard canvas size (`OsuHitObject.StoryboardSize`).
-pub const STORYBOARD_SIZE: (f64, f64) = (854.0, 480.0);
+pub const STORYBOARD_SIZE: (f64, f64) = (
+    crate::common::StoryboardField::SIZE_WIDESCREEN.x,
+    crate::common::StoryboardField::SIZE_WIDESCREEN.y,
+);

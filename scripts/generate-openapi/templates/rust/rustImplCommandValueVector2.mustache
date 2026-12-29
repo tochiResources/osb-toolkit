@@ -1,0 +1,8 @@
+
+impl CommandValueVector2 {
+    /// Builds a 2D vector command value.
+    pub fn vector2(value: models::Vector2) -> Self {
+        Self { kind: Kind::Vector2, value: Box::new(value) }
+    }
+}
+

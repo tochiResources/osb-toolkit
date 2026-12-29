@@ -48,6 +48,20 @@ impl Texture {
         })
     }
 
+    /// Encodes this RGBA8 texture as PNG bytes.
+    pub fn to_png_bytes(&self) -> Result<Vec<u8>, String> {
+        let image = image::RgbaImage::from_raw(self.width, self.height, self.pixels.clone())
+            .ok_or_else(|| "texture buffer size mismatch".to_string())?;
+        let mut bytes = Vec::new();
+        image
+            .write_to(
+                &mut std::io::Cursor::new(&mut bytes),
+                image::ImageFormat::Png,
+            )
+            .map_err(|error| error.to_string())?;
+        Ok(bytes)
+    }
+
     /// Nearest-neighbour sample; returns transparent black outside the bounds.
     pub fn sample(&self, x: f64, y: f64) -> [u8; 4] {
         if x < 0.0 || y < 0.0 || x >= self.width as f64 || y >= self.height as f64 {
@@ -63,21 +77,44 @@ impl Texture {
     }
 }
 
+/// Hands out [`TextureStore::id`] values; never reused within a process.
+static NEXT_STORE_ID: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+
+fn next_store_id() -> u64 {
+    NEXT_STORE_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+}
+
 /// Resolves sprite texture paths to loaded textures, honouring user overrides.
-#[derive(Debug, Default, Clone)]
+#[derive(Debug, Clone)]
 pub struct TextureStore {
     textures: HashMap<String, Texture>,
+    id: u64,
+}
+
+impl Default for TextureStore {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl TextureStore {
     pub fn new() -> Self {
         TextureStore {
             textures: HashMap::new(),
+            id: next_store_id(),
         }
+    }
+
+    /// Identifies this store's current contents: it changes on every insert, so a
+    /// cache keyed by it (the GPU compositor's uploaded textures) never serves
+    /// stale pixels. A clone shares the id until either side is changed.
+    pub fn id(&self) -> u64 {
+        self.id
     }
 
     pub fn insert(&mut self, path: impl Into<String>, texture: Texture) {
         self.textures.insert(normalize(&path.into()), texture);
+        self.id = next_store_id();
     }
 
     /// Registers an override so a script's default path resolves to a host asset.
@@ -87,6 +124,25 @@ impl TextureStore {
 
     pub fn get(&self, path: &str) -> Option<&Texture> {
         self.textures.get(&normalize(path))
+    }
+
+    /// The texture for `path` with the store's own (normalized) name for it.
+    pub fn get_entry(&self, path: &str) -> Option<(&str, &Texture)> {
+        self.textures
+            .get_key_value(&normalize(path))
+            .map(|(name, texture)| (name.as_str(), texture))
+    }
+
+    /// Every stored texture as `(normalized path, texture)` sorted by path for
+    /// deterministic output.
+    pub fn entries(&self) -> Vec<(&str, &Texture)> {
+        let mut entries: Vec<(&str, &Texture)> = self
+            .textures
+            .iter()
+            .map(|(path, texture)| (path.as_str(), texture))
+            .collect();
+        entries.sort_by(|a, b| a.0.cmp(b.0));
+        entries
     }
 
     pub fn len(&self) -> usize {

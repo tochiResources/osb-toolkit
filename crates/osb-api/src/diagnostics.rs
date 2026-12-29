@@ -3,5 +3,6 @@
 //! one definition.
 
 pub use osb_runtime::diagnostics::{
-    Diagnostic, DiagnosticCode, DiagnosticReport, DiagnosticSeverity,
+    Diagnostic, DiagnosticCode, DiagnosticReport, DiagnosticSeverity, FrameStats,
+    FrameStatsOptions, FrameStatsReport,
 };

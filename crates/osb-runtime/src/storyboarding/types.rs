@@ -18,6 +18,13 @@ pub struct SpriteHandle {
     pub sprite: usize,
 }
 
+/// A stable, non-borrowing handle to a sound sample in the [`super::Storyboard`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct SampleHandle {
+    pub layer: usize,
+    pub sample: usize,
+}
+
 /// How an animation advances after its final frame.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, ToSchema)]
 pub enum OsbLoopType {

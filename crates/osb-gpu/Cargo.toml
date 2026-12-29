@@ -1,0 +1,16 @@
+[package]
+name = "osb-gpu"
+description = "wgpu compute backend for osb-toolkit: headless GPU detection, effect kernels and GPU-only effects."
+version = "0.21.1"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/tochiResources/osb-toolkit"
+authors = ["T0chi"]
+
+[dependencies]
+wgpu = "30.0.1"
+bytemuck = "1"
+pollster = "1"
+
+[lints]
+workspace = true

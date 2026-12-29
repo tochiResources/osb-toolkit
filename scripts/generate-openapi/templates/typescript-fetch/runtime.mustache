@@ -1,0 +1,551 @@
+/* tslint:disable */
+/* eslint-disable */
+{{>licenseInfo}}
+import { ErrorCode, TochiResError } from '@tochii/errors';
+
+export const BASE_PATH = "{{{basePath}}}".replace(/\/+$/, "");
+
+export interface ConfigurationParameters {
+    basePath?: string; // override base path
+    fetchApi?: FetchAPI; // override for fetch implementation
+    middleware?: Middleware[]; // middleware to apply before/after fetch requests
+    queryParamsStringify?: (params: HTTPQuery) => string; // stringify function for query strings
+    username?: string; // parameter for basic security
+    password?: string; // parameter for basic security
+    apiKey?: string | ((name: string) => string); // parameter for apiKey security
+    accessToken?: string | ((name?: string, scopes?: string[]) => string); // parameter for oauth2 security
+    headers?: HTTPHeaders; //header params we want to use on every request
+    credentials?: RequestCredentials; //value for the credentials param we want to use on each request
+}
+
+export class Configuration {
+    constructor(private configuration: ConfigurationParameters = {}) {}
+
+    set config(configuration: Configuration) {
+        this.configuration = configuration;
+    }
+
+    get basePath(): string {
+        return this.configuration.basePath != null ? this.configuration.basePath : BASE_PATH;
+    }
+
+    get fetchApi(): FetchAPI | undefined {
+        return this.configuration.fetchApi;
+    }
+
+    get middleware(): Middleware[] {
+        return this.configuration.middleware || [];
+    }
+
+    get queryParamsStringify(): (params: HTTPQuery) => string {
+        return this.configuration.queryParamsStringify || querystring;
+    }
+
+    get username(): string | undefined {
+        return this.configuration.username;
+    }
+
+    get password(): string | undefined {
+        return this.configuration.password;
+    }
+
+    get apiKey(): ((name: string) => string) | undefined {
+        const apiKey = this.configuration.apiKey;
+        if (apiKey) {
+            return typeof apiKey === 'function' ? apiKey : () => apiKey;
+        }
+        return undefined;
+    }
+
+    get accessToken(): ((name?: string, scopes?: string[]) => string) | undefined {
+        const accessToken = this.configuration.accessToken;
+        if (accessToken) {
+            return typeof accessToken === 'function' ? accessToken : () => accessToken;
+        }
+        return undefined;
+    }
+
+    get headers(): HTTPHeaders | undefined {
+        return this.configuration.headers;
+    }
+
+    get credentials(): RequestCredentials | undefined {
+        return this.configuration.credentials;
+    }
+}
+
+export const DefaultConfig = new Configuration();
+
+export interface FetchHeaders {
+    get(name: string): string | null;
+}
+
+/**
+ * The synchronous response returned by the bridge transport.
+ */
+export interface FetchResponse {
+    readonly status: number;
+    readonly statusText: string;
+    readonly url: string;
+    readonly headers: FetchHeaders;
+    json(): any;
+    text(): string;
+    blob(): Blob;
+    clone(): FetchResponse;
+}
+
+/** A fetch implementation resolving synchronously or asynchronously to a response. */
+export type FetchAPI = (url: string, init: RequestInit) => FetchResponse | Promise<FetchResponse>;
+
+interface FetchResponseInit {
+    status?: number;
+    statusText?: string;
+    url?: string;
+    headers?: Record<string, string>;
+}
+
+/** Builds a synchronous JSON response backed by a parsed JSON value. */
+export function jsonResponse(value: unknown, status: number = 200, url: string = ''): FetchResponse {
+    const body = value === undefined ? null : value;
+    let text: string | undefined;
+    const normalized = new Map<string, string>();
+    normalized.set('content-type', 'application/json');
+    const headers: FetchHeaders = {
+        get(name: string): string | null {
+            return normalized.get(name.toLowerCase()) ?? null;
+        },
+    };
+    const statusText = status >= 200 && status < 300 ? 'OK' : 'Error';
+    const serialize = (): string => (text ??= JSON.stringify(body));
+    const response: FetchResponse = {
+        status,
+        statusText,
+        url,
+        headers,
+        json(): any {
+            return body;
+        },
+        text(): string {
+            return serialize();
+        },
+        blob(): Blob {
+            return new Blob([serialize()], { type: 'application/json' });
+        },
+        clone(): FetchResponse {
+            return buildFetchResponse(body, { status, statusText, url, headers: Object.fromEntries(normalized) });
+        },
+    };
+    return response;
+}
+
+/** Builds a synchronous response from explicit fields. */
+export function buildFetchResponse(body: unknown, init: FetchResponseInit = {}): FetchResponse {
+    const status = init.status ?? 200;
+    const statusText = init.statusText ?? (status >= 200 && status < 300 ? 'OK' : 'Error');
+    const url = init.url ?? '';
+    let text: string | undefined;
+    const normalized = new Map<string, string>();
+    for (const [key, headerValue] of Object.entries(init.headers ?? { 'Content-Type': 'application/json' })) {
+        normalized.set(key.toLowerCase(), headerValue);
+    }
+    const headers: FetchHeaders = {
+        get(name: string): string | null {
+            return normalized.get(name.toLowerCase()) ?? null;
+        },
+    };
+    const serialize = (): string =>
+        (text ??= typeof body === 'string' ? body : JSON.stringify(body === undefined ? null : body));
+    return {
+        status,
+        statusText,
+        url,
+        headers,
+        json(): any {
+            return typeof body === 'string' ? JSON.parse(body) : body === undefined ? null : body;
+        },
+        text(): string {
+            return serialize();
+        },
+        blob(): Blob {
+            return new Blob([serialize()], { type: headers.get('Content-Type') ?? 'application/octet-stream' });
+        },
+        clone(): FetchResponse {
+            return buildFetchResponse(body, {
+                status,
+                statusText,
+                url,
+                headers: Object.fromEntries(normalized),
+            });
+        },
+    };
+}
+
+export type Json = any;
+export type HTTPMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'OPTIONS' | 'HEAD';
+export type HTTPHeaders = { [key: string]: string };
+export type HTTPQuery = { [key: string]: string | number | null | boolean | Array<string | number | null | boolean> | Set<string | number | null | boolean> | HTTPQuery };
+export type HTTPBody = Json | FormData | URLSearchParams;
+export type HTTPRequestInit = { headers?: HTTPHeaders; method: HTTPMethod; credentials?: RequestCredentials; body?: HTTPBody };
+export type ModelPropertyNaming = 'camelCase' | 'snake_case' | 'PascalCase' | 'original';
+
+export interface FetchParams {
+    url: string;
+    init: RequestInit;
+}
+
+/** Request-scoped progress callback passed through middleware into the bridge. */
+export const REQUEST_PROGRESS: unique symbol = Symbol('osbtk.requestProgress');
+
+export interface RequestOpts {
+    path: string;
+    method: HTTPMethod;
+    headers: HTTPHeaders;
+    query?: HTTPQuery;
+    body?: HTTPBody;
+    onProgress?: (event: any) => void;
+}
+
+export function querystring(params: HTTPQuery, prefix: string = ''): string {
+    return Object.keys(params)
+        .map(key => querystringSingleKey(key, params[key], prefix))
+        .filter(part => part.length > 0)
+        .join('&');
+}
+
+function querystringSingleKey(key: string, value: string | number | null | undefined | boolean | Array<string | number | null | boolean> | Set<string | number | null | boolean> | HTTPQuery, keyPrefix: string = ''): string {
+    const fullKey = keyPrefix + (keyPrefix.length ? `[${key}]` : key);
+    if (value instanceof Array) {
+        const multiValue = value.map(singleValue => encodeURIComponent(String(singleValue)))
+            .join(`&${encodeURIComponent(fullKey)}=`);
+        return `${encodeURIComponent(fullKey)}=${multiValue}`;
+    }
+    if (value instanceof Set) {
+        const valueAsArray = Array.from(value);
+        return querystringSingleKey(key, valueAsArray, keyPrefix);
+    }
+    if (value instanceof Date) {
+        return `${encodeURIComponent(fullKey)}=${encodeURIComponent(serializeDateTime(value))}`;
+    }
+    if (value instanceof Object) {
+        return querystring(value as HTTPQuery, fullKey);
+    }
+    return `${encodeURIComponent(fullKey)}=${encodeURIComponent(String(value))}`;
+}
+
+export function exists(json: any, key: string) {
+    const value = json[key];
+    return value !== null && value !== undefined;
+}
+
+/**
+ * Every generated date call site routes through these.
+ *
+ * `format: date` is a calendar date, with no time and no offset, so it is converted
+ * against the local calendar on both ends: they have to agree or the date shifts by
+ * a day. `format: date-time` is an instant and uses UTC.
+ */
+export function serializeDateTime(value: Date): string {
+    return value.toISOString();
+}
+
+export function serializeDate(value: Date): string {
+    if (isNaN(value.getTime())) {
+        throw new RangeError('Invalid time value');
+    }
+    const year = ('000' + value.getFullYear()).slice(-4);
+    const month = ('0' + (value.getMonth() + 1)).slice(-2);
+    const day = ('0' + value.getDate()).slice(-2);
+    return `${year}-${month}-${day}`;
+}
+
+export function parseDate(value: Date | string): Date {
+    if (value instanceof Date) {
+        return value;
+    }
+    // `new Date("2026-08-05")` would parse as UTC midnight: a different day west of UTC.
+    // Local midnight is the stated day everywhere. setFullYear avoids the 1900 offset the
+    // multi-argument constructor applies to years 0-99.
+    const fullDate = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
+    if (fullDate) {
+        const year = Number(fullDate[1]);
+        const month = Number(fullDate[2]) - 1;
+        const day = Number(fullDate[3]);
+        const date = new Date(0);
+        date.setFullYear(year, month, day);
+        date.setHours(0, 0, 0, 0);
+        // Out-of-range components (or a day the local zone skipped) silently roll over,
+        // which would hand back a date the server never sent.
+        if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) {
+            return new Date(NaN);
+        }
+        return date;
+    }
+    return new Date(value);
+}
+
+export function parseDateTime(value: any): Date {
+    return new Date(value);
+}
+
+export function mapValues(data: any, fn: (item: any) => any) {
+    const result: { [key: string]: any } = {};
+    for (const key of Object.keys(data)) {
+        result[key] = fn(data[key]);
+    }
+    return result;
+}
+
+// Pass-through serializer for `any`-typed properties in form data. See #1877.
+export function anyToWire(value: any): any {
+    return value;
+}
+
+export function canConsumeForm(consumes: Consume[]): boolean {
+    for (const consume of consumes) {
+        if (consume.contentType?.startsWith('multipart/form-data') == true) {
+            return true;
+        }
+    }
+    return false;
+}
+
+export interface Consume {
+    contentType: string;
+}
+
+export interface RequestContext {
+    fetch: FetchAPI;
+    url: string;
+    init: RequestInit;
+}
+
+export interface ResponseContext {
+    fetch: FetchAPI;
+    url: string;
+    init: RequestInit;
+    response: FetchResponse;
+}
+
+export interface ErrorContext {
+    fetch: FetchAPI;
+    url: string;
+    init: RequestInit;
+    error: unknown;
+    response?: FetchResponse;
+}
+
+export interface Middleware {
+    pre?(context: RequestContext): FetchParams | void;
+    post?(context: ResponseContext): FetchResponse | void;
+    onError?(context: ErrorContext): FetchResponse | void;
+}
+
+/** Map an HTTP status code to the matching shared error code. */
+function errorCodeForStatus(status: number): ErrorCode {
+    switch (status) {
+        case 400:
+            return ErrorCode.ApiBadRequest;
+        case 401:
+            return ErrorCode.ApiUnauthorized;
+        case 403:
+            return ErrorCode.ApiForbidden;
+        case 404:
+            return ErrorCode.ApiNotFound;
+        case 408:
+        case 504:
+            return ErrorCode.ApiTimeout;
+        case 409:
+            return ErrorCode.ApiConflict;
+        case 422:
+            return ErrorCode.ApiUnprocessable;
+        case 429:
+            return ErrorCode.ApiTooManyRequests;
+        case 503:
+            return ErrorCode.ApiUnavailable;
+        default:
+            return status >= 500 ? ErrorCode.ApiUnavailable : ErrorCode.ApiBadRequest;
+    }
+}
+
+export class ResponseError extends TochiResError {
+    override name = 'ResponseError';
+
+    constructor(public response: FetchResponse, msg?: string) {
+        super(errorCodeForStatus(response.status), msg ?? 'Response returned an error code', {
+            context: {
+                status: response.status,
+                statusText: response.statusText,
+                url: response.url,
+            },
+        });
+    }
+}
+
+export class FetchError extends TochiResError {
+    override name = 'FetchError';
+
+    constructor(cause: Error, msg?: string) {
+        super(ErrorCode.ApiUnavailable, msg ?? 'The request failed', { cause });
+    }
+}
+
+export class RequiredError extends TochiResError {
+    override name = 'RequiredError';
+
+    constructor(public field: string, msg?: string) {
+        super(ErrorCode.ValidationFailed, msg ?? `Missing required parameter '${field}'`, {
+            context: { field },
+        });
+    }
+}
+
+export const COLLECTION_FORMATS = {
+    csv: ",",
+    ssv: " ",
+    tsv: "\t",
+    pipes: "|",
+};
+
+function isJsonMime(mime: string | null | undefined): boolean {
+    if (!mime) {
+        return false;
+    }
+    return /^(:?application\/json|[^;/ \t]+\/[^;/ \t]+[+]json)[ \t]*(:?;.*)?$/i.test(mime);
+}
+
+function isFormData(value: any): value is FormData {
+    return typeof FormData !== "undefined" && value instanceof FormData;
+}
+
+function isBlob(value: any): value is Blob {
+    return typeof Blob !== 'undefined' && value instanceof Blob;
+}
+
+function isPromiseLike<T>(value: unknown): value is PromiseLike<T> {
+    return typeof value === 'object' && value !== null && typeof (value as PromiseLike<T>).then === 'function';
+}
+
+function createFetchParams(configuration: Configuration, context: RequestOpts): FetchParams {
+    let url = configuration.basePath + context.path;
+    if (context.query !== undefined && Object.keys(context.query).length !== 0) {
+        url += '?' + configuration.queryParamsStringify(context.query);
+    }
+
+    const headers = Object.assign({}, configuration.headers, context.headers);
+    Object.keys(headers).forEach(key => headers[key] === undefined ? delete headers[key] : {});
+
+    const initParams: RequestInit = {
+        method: context.method,
+        headers,
+        body: context.body as BodyInit | undefined,
+        credentials: configuration.credentials,
+    };
+
+    const body: any = initParams.body;
+    const init = { ...initParams, body } as RequestInit & {
+        [REQUEST_PROGRESS]?: (event: any) => void;
+    };
+    if (context.onProgress) {
+        init[REQUEST_PROGRESS] = context.onProgress;
+    }
+    return { url, init };
+}
+
+function defaultFetchApi(): FetchAPI {
+    throw new Error('No fetchApi is configured for this SDK client.');
+}
+
+function middlewareFetch(
+    configuration: Configuration,
+    fetchParams: FetchParams,
+    middlewares: Middleware[],
+    fetch: FetchAPI
+): FetchResponse | Promise<FetchResponse> {
+    let current = fetchParams;
+    for (const middleware of middlewares) {
+        if (middleware.pre) {
+            current = middleware.pre({ fetch, ...current }) || current;
+        }
+    }
+    const runPost = (response: FetchResponse): FetchResponse => {
+        let result = response;
+        for (const middleware of middlewares) {
+            if (middleware.post) {
+                result = middleware.post({
+                    fetch,
+                    url: current.url,
+                    init: current.init,
+                    response: result.clone(),
+                }) || result;
+            }
+        }
+        return result;
+    };
+    const runError = (error: unknown): FetchResponse | undefined => {
+        let response: FetchResponse | undefined;
+        for (const middleware of middlewares) {
+            if (middleware.onError) {
+                response = middleware.onError({
+                    fetch,
+                    url: current.url,
+                    init: current.init,
+                    error,
+                    response: response ? response.clone() : undefined,
+                }) || response;
+            }
+        }
+        return response;
+    };
+    let fetched: FetchResponse | Promise<FetchResponse>;
+    try {
+        fetched = (configuration.fetchApi ?? defaultFetchApi())(current.url, current.init);
+    } catch (error) {
+        const recovered = runError(error);
+        if (recovered !== undefined) {
+            return runPost(recovered);
+        }
+        if (error instanceof Error) {
+            throw new FetchError(error, 'The request failed and the interceptors did not return an alternative response');
+        }
+        throw error;
+    }
+    if (isPromiseLike<FetchResponse>(fetched)) {
+        return Promise.resolve(fetched).then(runPost, error => {
+            const recovered = runError(error);
+            if (recovered !== undefined) {
+                return runPost(recovered);
+            }
+            if (error instanceof Error) {
+                throw new FetchError(error, 'The request failed and the interceptors did not return an alternative response');
+            }
+            throw error;
+        });
+    }
+    return runPost(fetched);
+}
+
+function assertSuccess(response: FetchResponse): FetchResponse {
+    if (response && response.status >= 200 && response.status < 300) {
+        return response;
+    }
+    throw new ResponseError(response, 'Response returned an error code');
+}
+
+/** Executes a bridge request synchronously. */
+export function request(configuration: Configuration, context: RequestOpts): FetchResponse {
+    const fetch = configuration.fetchApi ?? defaultFetchApi();
+    const response = middlewareFetch(configuration, createFetchParams(configuration, context), configuration.middleware, fetch);
+    if (isPromiseLike<FetchResponse>(response)) {
+        throw new Error(
+            'A synchronous operation received an asynchronous fetchApi result. Use an asynchronous operation for hosts that resolve asynchronously.'
+        );
+    }
+    return assertSuccess(response);
+}
+
+/** Executes a bridge request asynchronously for operations with inherently async host work. */
+export async function requestAsync(configuration: Configuration, context: RequestOpts): Promise<FetchResponse> {
+    const fetch = configuration.fetchApi ?? defaultFetchApi();
+    const response = await middlewareFetch(configuration, createFetchParams(configuration, context), configuration.middleware, fetch);
+    return assertSuccess(response);
+}

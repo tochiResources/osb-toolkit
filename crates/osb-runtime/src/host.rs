@@ -307,7 +307,7 @@ mod tests {
             storyboard
                 .layer(OsbLayer::Background)
                 .create_sprite("sb/white.png", OsbOrigin::TopLeft)
-                .fade(0.0, 1000.0, 1.0, 1.0, crate::animations::Easing::None);
+                .fade(0.0, 1000.0, 1.0, 1.0, crate::animations::OsbEasing::None);
             storyboard
         }
     }

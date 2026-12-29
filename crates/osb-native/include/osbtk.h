@@ -31,16 +31,6 @@ extern "C" {
 char *osbtk_version(void);
 
 /**
- * Bakes a `Bake3dInput` JSON into baked command-span JSON.
- *
- * # Safety
- *
- * `input_json` must be a NUL-terminated UTF-8 C string, or null (which returns
- * an error JSON). The result must be released with [`osbtk_string_free`].
- */
-char *osbtk_bake3d(const char *input_json);
-
-/**
  * Runs a JSON request (`{"op": "...", ...}`) against the runtime, returning JSON.
  *
  * # Safety

@@ -49,7 +49,7 @@ pub struct Scene2dSprite {
 }
 
 /// A node in the 2D scene tree.
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dNode {
     /// A label.
@@ -73,6 +73,20 @@ pub struct Scene2dNode {
     /// Whether children inherit this node's transform.
     #[serde(default = "default_true")]
     pub inherits_transform: bool,
+}
+
+impl Default for Scene2dNode {
+    fn default() -> Self {
+        Scene2dNode {
+            name: String::new(),
+            transform: None,
+            sprite: None,
+            children: Vec::new(),
+            inherits_opacity: true,
+            inherits_color: true,
+            inherits_transform: true,
+        }
+    }
 }
 
 fn default_true() -> bool {
@@ -102,6 +116,9 @@ pub struct Scene2dOptions {
     pub tolerance_1d: f64,
     /// Decimal places.
     pub decimals: u32,
+    /// Resolve leaves concurrently (default on).
+    #[serde(default = "default_true")]
+    pub multithreaded: bool,
 }
 
 impl Default for Scene2dOptions {
@@ -113,6 +130,7 @@ impl Default for Scene2dOptions {
             tolerance_2d: 0.1,
             tolerance_1d: 0.001,
             decimals: 3,
+            multithreaded: true,
         }
     }
 }

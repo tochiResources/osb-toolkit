@@ -1,0 +1,381 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1216" height="862" viewBox="0 0 1216 862" role="img">
+  <defs>
+    <linearGradient id="crownGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3a3"/>
+      <stop offset="0.55" stop-color="#f7c948"/>
+      <stop offset="1" stop-color="#d99a16"/>
+    </linearGradient>
+<linearGradient id="crownSilver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#cbd5e1"/>
+      <stop offset="1" stop-color="#94a3b8"/>
+    </linearGradient>
+<linearGradient id="crownBronze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fcd9b6"/>
+      <stop offset="0.55" stop-color="#cd7f32"/>
+      <stop offset="1" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="barGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#eab308"/>
+    </linearGradient>
+  </defs>
+  <rect width="1216" height="862" rx="18" fill="#0b1020"/>
+  <rect x="1" y="1" width="1214" height="860" rx="17" fill="none" stroke="#1e293b"/>
+  <text x="34" y="42" fill="#f1f5f9" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="25" font-weight="700">Overall comparison by operation</text>
+  <text x="34" y="68" fill="#94a3b8" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13">Median across 6 completed scenarios per SDK; each bar is that median relative to the fastest SDK for the operation.</text>
+  <text x="34" y="87" fill="#94a3b8" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" opacity="0.85">Gold/silver/bronze crowns = top three in that panel · exact median time shown after the ratio</text>
+  <g font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+    <g>
+        <rect x="30" y="102" width="566" height="226" rx="13" fill="#111936" stroke="#1e293b"/>
+        <text x="46" y="127" fill="#f1f5f9" font-size="14" font-weight="700">Parsing.parseOsb</text>
+        <text x="580" y="127" text-anchor="end" fill="#94a3b8" font-size="10.5">median ratio vs fastest · log scale</text>
+        <line x1="138.0" y1="148" x2="138.0" y2="312" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="138.0" y="325" text-anchor="middle" fill="#94a3b8" font-size="10">1x</text><line x1="270.4" y1="148" x2="270.4" y2="312" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="270.4" y="325" text-anchor="middle" fill="#94a3b8" font-size="10">2x</text><line x1="445.3" y1="148" x2="445.3" y2="312" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="445.3" y="325" text-anchor="middle" fill="#94a3b8" font-size="10">5x</text>
+        <text x="46" y="168" fill="#fde68a" font-size="12" font-weight="700">Rust</text>
+            <g transform="translate(112 156) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownGold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="157.0" width="5.0" height="16" rx="4" fill="url(#barGold)"/>
+            <text x="151" y="169" fill="#fde68a" font-size="11.5" font-weight="700">1.00x <tspan fill="#94a3b8" font-weight="400">· 248 ms</tspan></text>
+<text x="46" y="192" fill="#f1f5f9" font-size="12" font-weight="500">TypeScript</text>
+            <g transform="translate(112 180) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownSilver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="181.0" width="134.8" height="16" rx="4" fill="#60a5fa"/>
+            <text x="280.8056496293002" y="193" fill="#94a3b8" font-size="11.5" font-weight="500">2.03x <tspan fill="#94a3b8" font-weight="400">· 503 ms</tspan></text>
+<text x="46" y="216" fill="#f1f5f9" font-size="12" font-weight="500">C#</text>
+            <g transform="translate(112 204) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownBronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="205.0" width="361.6" height="16" rx="4" fill="#34d399"/>
+            <text x="507.5695869381459" y="217" fill="#94a3b8" font-size="11.5" font-weight="500">6.64x <tspan fill="#94a3b8" font-weight="400">· 1.65 s</tspan></text>
+<text x="46" y="240" fill="#f1f5f9" font-size="12" font-weight="500">C++</text>
+            
+            <rect x="138.0" y="229.0" width="365.1" height="16" rx="4" fill="#f59e0b"/>
+            <text x="511.14112541370986" y="241" fill="#94a3b8" font-size="11.5" font-weight="500">6.77x <tspan fill="#94a3b8" font-weight="400">· 1.68 s</tspan></text>
+<text x="46" y="264" fill="#f1f5f9" font-size="12" font-weight="500">Go</text>
+            
+            <rect x="138.0" y="253.0" width="372.1" height="16" rx="4" fill="#fb923c"/>
+            <text x="518.0624567011293" y="265" fill="#94a3b8" font-size="11.5" font-weight="500">7.02x <tspan fill="#94a3b8" font-weight="400">· 1.74 s</tspan></text>
+<text x="46" y="288" fill="#f1f5f9" font-size="12" font-weight="500">Python</text>
+            
+            <rect x="138.0" y="277.0" width="374.9" height="16" rx="4" fill="#38bdf8"/>
+            <text x="520.8680610037038" y="289" fill="#94a3b8" font-size="11.5" font-weight="500">7.12x <tspan fill="#94a3b8" font-weight="400">· 1.77 s</tspan></text>
+<text x="46" y="312" fill="#f1f5f9" font-size="12" font-weight="500">Java</text>
+            
+            <rect x="138.0" y="301.0" width="384.0" height="16" rx="4" fill="#f472b6"/>
+            <text x="530" y="313" fill="#94a3b8" font-size="11.5" font-weight="500">7.47x <tspan fill="#94a3b8" font-weight="400">· 1.86 s</tspan></text>
+      </g>
+<g>
+        <rect x="620" y="102" width="566" height="226" rx="13" fill="#111936" stroke="#1e293b"/>
+        <text x="636" y="127" fill="#f1f5f9" font-size="14" font-weight="700">Diagnostics.diagnoseOsb</text>
+        <text x="1170" y="127" text-anchor="end" fill="#94a3b8" font-size="10.5">median ratio vs fastest · log scale</text>
+        <line x1="728.0" y1="148" x2="728.0" y2="312" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="728.0" y="325" text-anchor="middle" fill="#94a3b8" font-size="10">1x</text><line x1="855.0" y1="148" x2="855.0" y2="312" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="855.0" y="325" text-anchor="middle" fill="#94a3b8" font-size="10">2x</text><line x1="1022.9" y1="148" x2="1022.9" y2="312" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="1022.9" y="325" text-anchor="middle" fill="#94a3b8" font-size="10">5x</text>
+        <text x="636" y="168" fill="#fde68a" font-size="12" font-weight="700">Rust</text>
+            <g transform="translate(702 156) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownGold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="157.0" width="5.0" height="16" rx="4" fill="url(#barGold)"/>
+            <text x="741" y="169" fill="#fde68a" font-size="11.5" font-weight="700">1.00x <tspan fill="#94a3b8" font-weight="400">· 338 ms</tspan></text>
+<text x="636" y="192" fill="#f1f5f9" font-size="12" font-weight="500">TypeScript</text>
+            <g transform="translate(702 180) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownSilver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="181.0" width="116.3" height="16" rx="4" fill="#60a5fa"/>
+            <text x="852.3335430981815" y="193" fill="#94a3b8" font-size="11.5" font-weight="500">1.89x <tspan fill="#94a3b8" font-weight="400">· 637 ms</tspan></text>
+<text x="636" y="216" fill="#f1f5f9" font-size="12" font-weight="500">C++</text>
+            <g transform="translate(702 204) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownBronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="205.0" width="359.1" height="16" rx="4" fill="#f59e0b"/>
+            <text x="1095.1232900388807" y="217" fill="#94a3b8" font-size="11.5" font-weight="500">7.10x <tspan fill="#94a3b8" font-weight="400">· 2.40 s</tspan></text>
+<text x="636" y="240" fill="#f1f5f9" font-size="12" font-weight="500">Python</text>
+            
+            <rect x="728.0" y="229.0" width="373.9" height="16" rx="4" fill="#38bdf8"/>
+            <text x="1109.9350949704544" y="241" fill="#94a3b8" font-size="11.5" font-weight="500">7.70x <tspan fill="#94a3b8" font-weight="400">· 2.60 s</tspan></text>
+<text x="636" y="264" fill="#f1f5f9" font-size="12" font-weight="500">C#</text>
+            
+            <rect x="728.0" y="253.0" width="377.8" height="16" rx="4" fill="#34d399"/>
+            <text x="1113.8426964046212" y="265" fill="#94a3b8" font-size="11.5" font-weight="500">7.86x <tspan fill="#94a3b8" font-weight="400">· 2.65 s</tspan></text>
+<text x="636" y="288" fill="#f1f5f9" font-size="12" font-weight="500">Go</text>
+            
+            <rect x="728.0" y="277.0" width="379.6" height="16" rx="4" fill="#fb923c"/>
+            <text x="1115.5606155835103" y="289" fill="#94a3b8" font-size="11.5" font-weight="500">7.93x <tspan fill="#94a3b8" font-weight="400">· 2.68 s</tspan></text>
+<text x="636" y="312" fill="#f1f5f9" font-size="12" font-weight="500">Java</text>
+            
+            <rect x="728.0" y="301.0" width="384.0" height="16" rx="4" fill="#f472b6"/>
+            <text x="1120" y="313" fill="#94a3b8" font-size="11.5" font-weight="500">8.13x <tspan fill="#94a3b8" font-weight="400">· 2.74 s</tspan></text>
+      </g>
+<g>
+        <rect x="30" y="346" width="566" height="226" rx="13" fill="#111936" stroke="#1e293b"/>
+        <text x="46" y="371" fill="#f1f5f9" font-size="14" font-weight="700">Optimize.optimizeOsb</text>
+        <text x="580" y="371" text-anchor="end" fill="#94a3b8" font-size="10.5">median ratio vs fastest · log scale</text>
+        <line x1="138.0" y1="392" x2="138.0" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="138.0" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">1x</text><line x1="303.8" y1="392" x2="303.8" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="303.8" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">2x</text><line x1="523.0" y1="392" x2="523.0" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="523.0" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">5x</text>
+        <text x="46" y="412" fill="#fde68a" font-size="12" font-weight="700">Rust</text>
+            <g transform="translate(112 400) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownGold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="401.0" width="5.0" height="16" rx="4" fill="url(#barGold)"/>
+            <text x="151" y="413" fill="#fde68a" font-size="11.5" font-weight="700">1.00x <tspan fill="#94a3b8" font-weight="400">· 614 ms</tspan></text>
+<text x="46" y="436" fill="#f1f5f9" font-size="12" font-weight="500">TypeScript</text>
+            <g transform="translate(112 424) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownSilver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="425.0" width="116.7" height="16" rx="4" fill="#60a5fa"/>
+            <text x="262.69816110450796" y="437" fill="#94a3b8" font-size="11.5" font-weight="500">1.63x <tspan fill="#94a3b8" font-weight="400">· 999 ms</tspan></text>
+<text x="46" y="460" fill="#f1f5f9" font-size="12" font-weight="500">C++</text>
+            <g transform="translate(112 448) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownBronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="449.0" width="351.2" height="16" rx="4" fill="#f59e0b"/>
+            <text x="497.22473212153284" y="461" fill="#94a3b8" font-size="11.5" font-weight="500">4.34x <tspan fill="#94a3b8" font-weight="400">· 2.66 s</tspan></text>
+<text x="46" y="484" fill="#f1f5f9" font-size="12" font-weight="500">C#</text>
+            
+            <rect x="138.0" y="473.0" width="361.2" height="16" rx="4" fill="#34d399"/>
+            <text x="507.20747324119213" y="485" fill="#94a3b8" font-size="11.5" font-weight="500">4.53x <tspan fill="#94a3b8" font-weight="400">· 2.78 s</tspan></text>
+<text x="46" y="508" fill="#f1f5f9" font-size="12" font-weight="500">Go</text>
+            
+            <rect x="138.0" y="497.0" width="377.1" height="16" rx="4" fill="#fb923c"/>
+            <text x="523.0634305933961" y="509" fill="#94a3b8" font-size="11.5" font-weight="500">4.84x <tspan fill="#94a3b8" font-weight="400">· 2.97 s</tspan></text>
+<text x="46" y="532" fill="#f1f5f9" font-size="12" font-weight="500">Python</text>
+            
+            <rect x="138.0" y="521.0" width="380.3" height="16" rx="4" fill="#38bdf8"/>
+            <text x="526.2507715412387" y="533" fill="#94a3b8" font-size="11.5" font-weight="500">4.90x <tspan fill="#94a3b8" font-weight="400">· 3.01 s</tspan></text>
+<text x="46" y="556" fill="#f1f5f9" font-size="12" font-weight="500">Java</text>
+            
+            <rect x="138.0" y="545.0" width="384.0" height="16" rx="4" fill="#f472b6"/>
+            <text x="530" y="557" fill="#94a3b8" font-size="11.5" font-weight="500">4.98x <tspan fill="#94a3b8" font-weight="400">· 3.05 s</tspan></text>
+      </g>
+<g>
+        <rect x="620" y="346" width="566" height="226" rx="13" fill="#111936" stroke="#1e293b"/>
+        <text x="636" y="371" fill="#f1f5f9" font-size="14" font-weight="700">IO.exportStoryboard + write</text>
+        <text x="1170" y="371" text-anchor="end" fill="#94a3b8" font-size="10.5">median ratio vs fastest · log scale</text>
+        <line x1="728.0" y1="392" x2="728.0" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="728.0" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">1x</text><line x1="801.6" y1="392" x2="801.6" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="801.6" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">2x</text><line x1="898.9" y1="392" x2="898.9" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="898.9" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">5x</text><line x1="972.5" y1="392" x2="972.5" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="972.5" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">10x</text><line x1="1046.1" y1="392" x2="1046.1" y2="556" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="1046.1" y="569" text-anchor="middle" fill="#94a3b8" font-size="10">20x</text>
+        <text x="636" y="412" fill="#fde68a" font-size="12" font-weight="700">Rust</text>
+            <g transform="translate(702 400) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownGold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="401.0" width="5.0" height="16" rx="4" fill="url(#barGold)"/>
+            <text x="741" y="413" fill="#fde68a" font-size="11.5" font-weight="700">1.00x <tspan fill="#94a3b8" font-weight="400">· 1.81 s</tspan></text>
+<text x="636" y="436" fill="#f1f5f9" font-size="12" font-weight="500">TypeScript</text>
+            <g transform="translate(702 424) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownSilver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="425.0" width="35.4" height="16" rx="4" fill="#60a5fa"/>
+            <text x="771.3538811854858" y="437" fill="#94a3b8" font-size="11.5" font-weight="500">1.40x <tspan fill="#94a3b8" font-weight="400">· 2.52 s</tspan></text>
+<text x="636" y="460" fill="#f1f5f9" font-size="12" font-weight="500">C++</text>
+            <g transform="translate(702 448) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownBronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="449.0" width="109.3" height="16" rx="4" fill="#f59e0b"/>
+            <text x="845.3461979279607" y="461" fill="#94a3b8" font-size="11.5" font-weight="500">2.80x <tspan fill="#94a3b8" font-weight="400">· 5.06 s</tspan></text>
+<text x="636" y="484" fill="#f1f5f9" font-size="12" font-weight="500">Java</text>
+            
+            <rect x="728.0" y="473.0" width="157.9" height="16" rx="4" fill="#f472b6"/>
+            <text x="893.9422401753367" y="485" fill="#94a3b8" font-size="11.5" font-weight="500">4.43x <tspan fill="#94a3b8" font-weight="400">· 8.00 s</tspan></text>
+<text x="636" y="508" fill="#f1f5f9" font-size="12" font-weight="500">C#</text>
+            
+            <rect x="728.0" y="497.0" width="178.2" height="16" rx="4" fill="#34d399"/>
+            <text x="914.219694528608" y="509" fill="#94a3b8" font-size="11.5" font-weight="500">5.36x <tspan fill="#94a3b8" font-weight="400">· 9.68 s</tspan></text>
+<text x="636" y="532" fill="#f1f5f9" font-size="12" font-weight="500">Go</text>
+            
+            <rect x="728.0" y="521.0" width="192.6" height="16" rx="4" fill="#fb923c"/>
+            <text x="928.6342806126121" y="533" fill="#94a3b8" font-size="11.5" font-weight="500">6.14x <tspan fill="#94a3b8" font-weight="400">· 11.09 s</tspan></text>
+<text x="636" y="556" fill="#f1f5f9" font-size="12" font-weight="500">Python</text>
+            
+            <rect x="728.0" y="545.0" width="384.0" height="16" rx="4" fill="#38bdf8"/>
+            <text x="1120" y="557" fill="#94a3b8" font-size="11.5" font-weight="500">37.22x <tspan fill="#94a3b8" font-weight="400">· 67.23 s</tspan></text>
+      </g>
+<g>
+        <rect x="30" y="590" width="566" height="226" rx="13" fill="#111936" stroke="#1e293b"/>
+        <text x="46" y="615" fill="#f1f5f9" font-size="14" font-weight="700">Media.exportStoryboardVideo / frame</text>
+        <text x="580" y="615" text-anchor="end" fill="#94a3b8" font-size="10.5">median ratio vs fastest · log scale</text>
+        <line x1="138.0" y1="636" x2="138.0" y2="800" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="138.0" y="813" text-anchor="middle" fill="#94a3b8" font-size="10">1x</text><line x1="266.0" y1="636" x2="266.0" y2="800" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="266.0" y="813" text-anchor="middle" fill="#94a3b8" font-size="10">2x</text><line x1="435.3" y1="636" x2="435.3" y2="800" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="435.3" y="813" text-anchor="middle" fill="#94a3b8" font-size="10">5x</text>
+        <text x="46" y="656" fill="#fde68a" font-size="12" font-weight="700">Rust</text>
+            <g transform="translate(112 644) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownGold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="645.0" width="5.0" height="16" rx="4" fill="url(#barGold)"/>
+            <text x="151" y="657" fill="#fde68a" font-size="11.5" font-weight="700">1.00x <tspan fill="#94a3b8" font-weight="400">· 16.4 ms</tspan></text>
+<text x="46" y="680" fill="#f1f5f9" font-size="12" font-weight="500">TypeScript</text>
+            <g transform="translate(112 668) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownSilver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="669.0" width="124.7" height="16" rx="4" fill="#60a5fa"/>
+            <text x="270.73152309547726" y="681" fill="#94a3b8" font-size="11.5" font-weight="500">1.96x <tspan fill="#94a3b8" font-weight="400">· 32.2 ms</tspan></text>
+<text x="46" y="704" fill="#f1f5f9" font-size="12" font-weight="500">C#</text>
+            <g transform="translate(112 692) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownBronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/>
+  </g>
+            <rect x="138.0" y="693.0" width="371.9" height="16" rx="4" fill="#34d399"/>
+            <text x="517.9129105053287" y="705" fill="#94a3b8" font-size="11.5" font-weight="500">7.49x <tspan fill="#94a3b8" font-weight="400">· 123 ms</tspan></text>
+<text x="46" y="728" fill="#f1f5f9" font-size="12" font-weight="500">Java</text>
+            
+            <rect x="138.0" y="717.0" width="374.1" height="16" rx="4" fill="#f472b6"/>
+            <text x="520.1020324117782" y="729" fill="#94a3b8" font-size="11.5" font-weight="500">7.58x <tspan fill="#94a3b8" font-weight="400">· 124 ms</tspan></text>
+<text x="46" y="752" fill="#f1f5f9" font-size="12" font-weight="500">Python</text>
+            
+            <rect x="138.0" y="741.0" width="374.7" height="16" rx="4" fill="#38bdf8"/>
+            <text x="520.6878594032447" y="753" fill="#94a3b8" font-size="11.5" font-weight="500">7.60x <tspan fill="#94a3b8" font-weight="400">· 125 ms</tspan></text>
+<text x="46" y="776" fill="#f1f5f9" font-size="12" font-weight="500">Go</text>
+            
+            <rect x="138.0" y="765.0" width="376.1" height="16" rx="4" fill="#fb923c"/>
+            <text x="522.0965961759628" y="777" fill="#94a3b8" font-size="11.5" font-weight="500">7.66x <tspan fill="#94a3b8" font-weight="400">· 126 ms</tspan></text>
+<text x="46" y="800" fill="#f1f5f9" font-size="12" font-weight="500">C++</text>
+            
+            <rect x="138.0" y="789.0" width="384.0" height="16" rx="4" fill="#f59e0b"/>
+            <text x="530" y="801" fill="#94a3b8" font-size="11.5" font-weight="500">8.00x <tspan fill="#94a3b8" font-weight="400">· 131 ms</tspan></text>
+      </g>
+<g>
+        <rect x="620" y="590" width="566" height="226" rx="13" fill="#111936" stroke="#1e293b"/>
+        <text x="636" y="615" fill="#f1f5f9" font-size="14" font-weight="700">Media.exportStoryboardVideo / second</text>
+        <text x="1170" y="615" text-anchor="end" fill="#94a3b8" font-size="10.5">median ratio vs fastest · log scale</text>
+        <line x1="728.0" y1="636" x2="728.0" y2="800" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="728.0" y="813" text-anchor="middle" fill="#94a3b8" font-size="10">1x</text><line x1="856.0" y1="636" x2="856.0" y2="800" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="856.0" y="813" text-anchor="middle" fill="#94a3b8" font-size="10">2x</text><line x1="1025.3" y1="636" x2="1025.3" y2="800" stroke="#1f2a44" stroke-width="1"/>
+                  <text x="1025.3" y="813" text-anchor="middle" fill="#94a3b8" font-size="10">5x</text>
+        <text x="636" y="656" fill="#fde68a" font-size="12" font-weight="700">Rust</text>
+            <g transform="translate(702 644) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownGold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="645.0" width="5.0" height="16" rx="4" fill="url(#barGold)"/>
+            <text x="741" y="657" fill="#fde68a" font-size="11.5" font-weight="700">1.00x <tspan fill="#94a3b8" font-weight="400">· 394 ms</tspan></text>
+<text x="636" y="680" fill="#f1f5f9" font-size="12" font-weight="500">TypeScript</text>
+            <g transform="translate(702 668) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownSilver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="669.0" width="124.7" height="16" rx="4" fill="#60a5fa"/>
+            <text x="860.7484948569208" y="681" fill="#94a3b8" font-size="11.5" font-weight="500">1.96x <tspan fill="#94a3b8" font-weight="400">· 774 ms</tspan></text>
+<text x="636" y="704" fill="#f1f5f9" font-size="12" font-weight="500">C#</text>
+            <g transform="translate(702 692) scale(0.625)">
+    <path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#crownBronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/>
+    <circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/>
+    <path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/>
+  </g>
+            <rect x="728.0" y="693.0" width="371.9" height="16" rx="4" fill="#34d399"/>
+            <text x="1107.9181203146368" y="705" fill="#94a3b8" font-size="11.5" font-weight="500">7.49x <tspan fill="#94a3b8" font-weight="400">· 2.95 s</tspan></text>
+<text x="636" y="728" fill="#f1f5f9" font-size="12" font-weight="500">Java</text>
+            
+            <rect x="728.0" y="717.0" width="374.1" height="16" rx="4" fill="#f472b6"/>
+            <text x="1110.104982409324" y="729" fill="#94a3b8" font-size="11.5" font-weight="500">7.58x <tspan fill="#94a3b8" font-weight="400">· 2.98 s</tspan></text>
+<text x="636" y="752" fill="#f1f5f9" font-size="12" font-weight="500">Python</text>
+            
+            <rect x="728.0" y="741.0" width="374.7" height="16" rx="4" fill="#38bdf8"/>
+            <text x="1110.6966522677687" y="753" fill="#94a3b8" font-size="11.5" font-weight="500">7.60x <tspan fill="#94a3b8" font-weight="400">· 2.99 s</tspan></text>
+<text x="636" y="776" fill="#f1f5f9" font-size="12" font-weight="500">Go</text>
+            
+            <rect x="728.0" y="765.0" width="376.1" height="16" rx="4" fill="#fb923c"/>
+            <text x="1112.1010148452008" y="777" fill="#94a3b8" font-size="11.5" font-weight="500">7.66x <tspan fill="#94a3b8" font-weight="400">· 3.02 s</tspan></text>
+<text x="636" y="800" fill="#f1f5f9" font-size="12" font-weight="500">C++</text>
+            
+            <rect x="728.0" y="789.0" width="384.0" height="16" rx="4" fill="#f59e0b"/>
+            <text x="1120" y="801" fill="#94a3b8" font-size="11.5" font-weight="500">8.00x <tspan fill="#94a3b8" font-weight="400">· 3.15 s</tspan></text>
+      </g>
+  </g>
+  <text x="34" y="846" fill="#94a3b8" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" opacity="0.75">Generated from osbTK benchmarks · win32 10.0.19045, AMD Ryzen 7 1800X Eight-Core Processor</text>
+</svg>

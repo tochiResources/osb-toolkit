@@ -5,6 +5,11 @@ contract: every error carries a stable code, a coarse category, optional
 structured context and an optional cause chain. The C# binding uses the matching
 `TochiRes.Errors` NuGet package, so codes cross the language boundary unchanged.
 
+**Contents**
+
+- [TypeScript](#typescript)
+- [C#](#c)
+
 ## TypeScript
 
 | Class           | Default code                              | Category     |
@@ -19,17 +24,20 @@ structured context and an optional cause chain. The C# binding uses the matching
 
 ```ts
 import { ErrorCode, TochiResError } from '@tochii/errors';
-import { ResponseError, osb } from '@tochii/osb-sdk-js';
+import { ResponseError, createStoryboard } from '@tochii/osb-sdk-js';
 
 try {
-  await osb.audio.fft({ path: 'missing.wav' });
+    createStoryboard(generator => {
+        const audio = generator.createAudio();
+        audio.fft({ path: 'missing.wav' });
+    });
 } catch (error) {
-  if (error instanceof TochiResError) {
-    console.error(error.code, error.category, error.message);
-  }
-  if (error instanceof ResponseError) {
-    console.error(error.response.status);
-  }
+    if (error instanceof TochiResError) {
+        console.error(error.code, error.category, error.message);
+    }
+    if (error instanceof ResponseError) {
+        console.error(error.response.status);
+    }
 }
 ```
 
@@ -49,7 +57,10 @@ using tochiRes.osbTK;
 
 try
 {
-    osb.Audio.Fft("missing.wav");
+    osb.Storyboarding.CreateStoryboard(sb =>
+    {
+        sb.CreateAudio().Fft("missing.wav");
+    });
 }
 catch (TochiResException error)
 {

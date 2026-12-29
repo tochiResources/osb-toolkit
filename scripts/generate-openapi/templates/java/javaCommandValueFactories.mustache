@@ -1,0 +1,26 @@
+  /** Creates a scalar command endpoint value. */
+  public static CommandValue scalar(double value) {
+    return new CommandValue(new CommandValueScalar().kind(CommandValueScalar.KindEnum.SCALAR).value(value));
+  }
+
+  /** Creates a 2D vector command endpoint value. */
+  public static CommandValue vector2(Vector2 value) {
+    return new CommandValue(new CommandValueVector2().kind(CommandValueVector2.KindEnum.VECTOR2).value(value));
+  }
+
+  /** Creates a color command endpoint value. */
+  public static CommandValue color(Color4 value) {
+    return new CommandValue(new CommandValueColor().kind(CommandValueColor.KindEnum.COLOR).value(value));
+  }
+
+  /** Creates a parameter command endpoint value. */
+  public static CommandValue parameter(ParameterValue value) {
+    return new CommandValue(new CommandValueParameter().kind(CommandValueParameter.KindEnum.PARAMETER).value(value));
+  }
+
+  /** Creates an absent command endpoint value. */
+  public static CommandValue none() {
+    return new CommandValue(new CommandValueNone().kind(CommandValueNone.KindEnum.NONE));
+  }
+
+
