@@ -9,6 +9,8 @@ export default defineConfig({
     outDir: 'dist',
     title: 'osbTK',
     description: 'SDKs and tools for osu! storyboard development.',
+    // Served from `docs/public/favicon.svg`.
+    head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]],
     cleanUrls: true,
     themeConfig: {
         nav: [
