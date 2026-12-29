@@ -1,8 +1,27 @@
 # Changelog
 
-## 0.21.5 (December 2026)
+## 0.21.6 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Build system</summary>
+
+#### Docs
+- Add a `railpack.json` for Railway and raise the docs build heap to 8 GB ([#c203ef5](https://github.com/tochiResources/osb-toolkit/commit/c203ef5) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+### Package changes
+
+#### Added
+- `@tochii/osb-toolkit-docs`
+  - `cross-env` `catalog:`
+
+<!-- release:end -->
+
+
+## 0.21.5 (December 2026)
 
 <details>
 <summary>CI</summary>
@@ -10,9 +29,6 @@
 - Set up Python and install the Python SDK dependencies before `test:python` ([#40b3380](https://github.com/tochiResources/osb-toolkit/commit/40b3380) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.21.4 (December 2026)
 

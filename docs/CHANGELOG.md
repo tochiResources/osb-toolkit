@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.19.5 (December 2026)
+## 0.19.6 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Build system</summary>
+
+#### Docs
+- Add a `railpack.json` for Railway and raise the docs build heap to 8 GB ([#c203ef5](https://github.com/tochiResources/osb-toolkit/commit/c203ef5) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.19.5 (December 2026)
 
 <details>
 <summary>Documentation</summary>
@@ -10,9 +23,6 @@
 - Refresh the C# benchmark results now that video exports use the GPU ([#68d5421](https://github.com/tochiResources/osb-toolkit/commit/68d5421) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.19.4 (December 2026)
 
