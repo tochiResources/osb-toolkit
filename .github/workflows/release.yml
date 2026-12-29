@@ -96,7 +96,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.23.1
+        uses: voidzero-dev/setup-vp@v1.23.2
         with:
           node-version: "22"
           cache: true
@@ -174,7 +174,7 @@ jobs:
           key: "${{ matrix.name }}"
           cache-on-failure: true
       - name: Cache NuGet packages
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
           key: "nuget-${{ runner.os }}-${{ hashFiles('packages/csharp/**/*.csproj', 'examples/csharp/**/*.csproj') }}"

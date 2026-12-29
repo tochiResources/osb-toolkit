@@ -39,7 +39,7 @@ jobs:
           tool: wasm-bindgen@0.2.129
       - name: Install clang for the WASM SQLite
         run: sudo apt-get update && sudo apt-get install -y clang llvm
-      - uses: mozilla-actions/sccache-action@v0.0.9
+      - uses: mozilla-actions/sccache-action@v0.0.11
       - name: Checkout
         uses: actions/checkout@v7
         with:
@@ -63,13 +63,13 @@ jobs:
           cache: pip
           cache-dependency-path: packages/python/pyproject.toml
       - name: Cache NuGet packages
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
           key: "nuget-${{ runner.os }}-${{ hashFiles('packages/csharp/**/*.csproj', 'examples/csharp/**/*.csproj') }}"
           restore-keys: "nuget-${{ runner.os }}-"
       - name: Cache Cargo registry
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |-
             ~/.cargo/registry/index
@@ -78,7 +78,7 @@ jobs:
           key: "cargo-registry-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'examples/rust/Cargo.lock') }}"
           restore-keys: "cargo-registry-${{ runner.os }}-"
       - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.23.1
+        uses: voidzero-dev/setup-vp@v1.23.2
         with:
           node-version: "22"
           cache: true
