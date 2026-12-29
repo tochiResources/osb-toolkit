@@ -8,10 +8,12 @@
 // up to date, so the benchmark never re-links a separate binary. All outputs
 // are kept under `artifacts/media-bench/<id>/` so the videos/GIFs can be
 // watched later; timings and metadata go to `results.json` (and, with
-// `--write`, a media section in `docs/benchmarks.md`).
+// `--write`, a media section in `docs/benchmarks.md`). With `--full`, each
+// storyboard is also exported to video over its whole length, from 0 s to its
+// end, as `<id>-full.mp4`.
 //
 // Usage: yarn bench:media [--seconds 15] [--only 2301567,582089]
-//        [--runs 1] [--write]
+//        [--runs 1] [--full] [--write]
 // Local-only retained benchmark; never run by CI.
 import { spawnSync } from 'node:child_process';
 import {
@@ -61,6 +63,7 @@ const ONLY = (option('--only') ?? '')
     .map(value => value.trim())
     .filter(Boolean);
 const WRITE = process.argv.includes('--write');
+const FULL = process.argv.includes('--full');
 
 interface Fixture {
     id: number;
@@ -131,9 +134,11 @@ async function benchmarkFixture(
         preview !== undefined && Number.isFinite(preview) && preview >= 0 ? preview : 0;
     const end = previewMs / 1000 + SECONDS;
     const videoPath = `${outputBase}.mp4`;
+    const fullVideoPath = `${outputBase}-full.mp4`;
     const gifPath = `${outputBase}.gif`;
     const framesDir = `${outputBase}-frames`;
     rmSync(videoPath, { force: true });
+    rmSync(fullVideoPath, { force: true });
     rmSync(gifPath, { force: true });
     rmSync(framesDir, { recursive: true, force: true });
 
@@ -183,6 +188,31 @@ async function benchmarkFixture(
             fps: OPTIONS.frames.fps,
         }).count;
     }, RUNS);
+    let fullVideo: Record<string, unknown> | undefined;
+    if (FULL) {
+        // The whole storyboard: an explicit 0 s start (unset starts at the preview
+        // time) and no end.
+        const { end: _clipEnd, ...whole } = base;
+        let fullDuration = 0;
+        const fullMs = await median(async () => {
+            fullDuration = (
+                await Media.exportStoryboardVideo({
+                    ...whole,
+                    start: 0,
+                    output: fullVideoPath,
+                    width: OPTIONS.video.width,
+                    height: OPTIONS.video.height,
+                    fps: OPTIONS.video.fps,
+                })
+            ).duration;
+        }, RUNS);
+        fullVideo = {
+            ms: Number(fullMs.toFixed(1)),
+            duration: Number(fullDuration.toFixed(3)),
+            ...OPTIONS.video,
+            path: fullVideoPath,
+        };
+    }
     const round = (value: number, digits: number) => Number(value.toFixed(digits));
     return {
         previewTimeMs: previewMs,
@@ -207,6 +237,7 @@ async function benchmarkFixture(
             ...OPTIONS.frames,
             path: framesDir,
         },
+        ...(fullVideo ? { fullVideo } : {}),
     };
 }
 
@@ -240,8 +271,9 @@ async function main(): Promise<void> {
         const video = timings.video as { ms: number; duration: number };
         const gif = timings.gif as { ms: number; duration: number };
         const frames = timings.framesExport as { ms: number; count: number };
+        const full = timings.fullVideo as { ms: number; duration: number } | undefined;
         console.log(
-            `    video ${video.ms} ms (${video.duration}s) | gif ${gif.ms} ms (${gif.duration}s) | frames ${frames.ms} ms (${frames.count})`
+            `    video ${video.ms} ms (${video.duration}s) | gif ${gif.ms} ms (${gif.duration}s) | frames ${frames.ms} ms (${frames.count})${full ? ` | full video ${full.ms} ms (${full.duration}s)` : ''}`
         );
     }
 
@@ -253,6 +285,7 @@ async function main(): Promise<void> {
         options: {
             seconds: SECONDS,
             runs: RUNS,
+            full: FULL,
             video: { ...OPTIONS.video, crf: 40, preset: 'ultrafast' },
             gif: OPTIONS.gif,
             frames: OPTIONS.frames,
@@ -264,22 +297,24 @@ async function main(): Promise<void> {
     const report = [
         '### Media export clips (preview-time start, gameplay + autopilot cursor)',
         '',
-        `Rendered on ${machine} with the shared \`osb_native\` library (loaded through the JS SDK's \`/native\` entry): video 640x360/24 fps (CRF 40, ultrafast), GIF 480x270/12 fps and PNG frames 640x360/2 fps. Gameplay hit objects (including follow points) and a generated autopilot cursor are enabled. Each clip starts at the beatmap's preview time (the request leaves \`start\` unset; \`end = preview + ${SECONDS}s\`) and lasts ${SECONDS} s.`,
+        `Rendered on ${machine} with the shared \`osb_native\` library (loaded through the JS SDK's \`/native\` entry): video 640x360/24 fps (CRF 40, ultrafast), GIF 480x270/12 fps and PNG frames 640x360/2 fps. Gameplay hit objects (including follow points) and a generated autopilot cursor are enabled. Each clip starts at the beatmap's preview time (the request leaves \`start\` unset; \`end = preview + ${SECONDS}s\`) and lasts ${SECONDS} s.${FULL ? ' The full video renders the whole storyboard, from 0 s to its end, at the video settings.' : ''}`,
         '',
-        '| Storyboard | Preview | Video | GIF | Frames | Retained video |',
-        '| --- | --- | --- | --- | --- | --- |',
+        `| Storyboard | Preview | Video | GIF | Frames |${FULL ? ' Full video |' : ''} Retained video |`,
+        `| --- | --- | --- | --- | --- |${FULL ? ' --- |' : ''} --- |`,
         ...entries.map(entry => {
             const preview = entry.previewTimeMs as number;
             const video = entry.video as { ms: number; duration: number };
             const gif = entry.gif as { ms: number; duration: number };
             const frames = entry.framesExport as { ms: number; count: number };
+            const full = entry.fullVideo as { ms: number; duration: number } | undefined;
             return [
                 `| ${entry.name}`,
                 `${(preview / 1000).toFixed(3)} s`,
                 `${video.ms.toFixed(1)} ms (${video.duration.toFixed(3)} s)`,
                 `${gif.ms.toFixed(1)} ms (${gif.duration.toFixed(3)} s)`,
                 `${frames.ms.toFixed(1)} ms (${frames.count} frames)`,
-                `\`artifacts/media-bench/${entry.id}/${entry.id}.mp4\` |`,
+                ...(full ? [`${full.ms.toFixed(1)} ms (${full.duration.toFixed(3)} s)`] : []),
+                `\`artifacts/media-bench/${entry.id}/${entry.id}${full ? '-full' : ''}.mp4\` |`,
             ].join(' | ');
         }),
         '',
