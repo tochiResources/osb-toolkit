@@ -1,8 +1,35 @@
 # Changelog
 
-## 0.20.0 (December 2026)
+## 0.20.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Performance</summary>
+
+#### Java
+- Decode tagged `oneOf` values by their tag and validate only at the outermost read ([#d2f0820](https://github.com/tochiResources/osb-toolkit/commit/d2f0820) by [T0chi](https://github.com/T0chi))
+
+#### Go
+- Decode tagged `oneOf` values by their tag and check required keys on raw JSON ([#2924c20](https://github.com/tochiResources/osb-toolkit/commit/2924c20) by [T0chi](https://github.com/T0chi))
+
+#### Csharp
+- Decode tagged `oneOf` values by their `kind`/`mode` instead of trying every branch ([#66d9034](https://github.com/tochiResources/osb-toolkit/commit/66d9034) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+#### Openapi
+- Regenerate the SDK clients and reference for `0.19.2` ([#1e6fa16](https://github.com/tochiResources/osb-toolkit/commit/1e6fa16) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.20.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -50,8 +77,6 @@
 - Bump `thiserror`, `i_overlay` and `zip` to their latest compatible versions ([#50fd205](https://github.com/tochiResources/osb-toolkit/commit/50fd205) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
 
 
 ## 0.19.2 (December 2026)

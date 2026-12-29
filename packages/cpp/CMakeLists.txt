@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(osbtk VERSION 0.20.0 LANGUAGES CXX)
+project(osbtk VERSION 0.20.1 LANGUAGES CXX)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)

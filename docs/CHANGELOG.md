@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.19.0 (December 2026)
+## 0.19.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Chores</summary>
+
+#### Openapi
+- Regenerate the SDK clients and reference for `0.19.2` ([#1e6fa16](https://github.com/tochiResources/osb-toolkit/commit/1e6fa16) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.19.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -22,9 +35,6 @@
 - Bump `openapi-generator-cli`, `mermaid`, `puppeteer` and `chart.js` ([#cc1769a](https://github.com/tochiResources/osb-toolkit/commit/cc1769a) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.18.1 (December 2026)
 
