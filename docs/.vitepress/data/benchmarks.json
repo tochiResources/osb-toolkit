@@ -1,6 +1,6 @@
 {
     "machine": "win32 10.0.19045, AMD Ryzen 7 1800X Eight-Core Processor",
-    "generatedAt": "2026-12-29T13:12:02.802Z",
+    "generatedAt": "2026-12-29T15:43:30.140Z",
     "sdks": [
         {
             "id": "rust",
@@ -34,7 +34,7 @@
     "transport": {
         "rust": 3.79,
         "cpp": 0.19,
-        "csharp": 7.34,
+        "csharp": 7.13,
         "java": 13.42,
         "go": 18.92,
         "python": 2.65,
@@ -91,24 +91,24 @@
                 },
                 "csharp": {
                     "parseOsbMs": 7,
-                    "diagnoseOsbMs": 8.1,
-                    "optimizeOsbMs": 20.3,
-                    "exportOsbMs": 354.9,
-                    "videoExportMs": 1072.5,
+                    "diagnoseOsbMs": 9.4,
+                    "optimizeOsbMs": 20.9,
+                    "exportOsbMs": 374.6,
+                    "videoExportMs": 1331.7,
                     "videoFrames": 300,
                     "videoSeconds": 12.5,
                     "io": {
                         "native": {
                             "writeMs": 8,
-                            "readMs": 2.2
+                            "readMs": 1.9
                         },
                         "memory": {
-                            "writeMs": 2.5,
+                            "writeMs": 2.2,
                             "readMs": 1.9
                         }
                     },
-                    "videoMsPerFrame": 3.58,
-                    "videoMsPerSecond": 85.8
+                    "videoMsPerFrame": 4.44,
+                    "videoMsPerSecond": 106.54
                 },
                 "java": {
                     "parseOsbMs": 6.9,
@@ -245,25 +245,25 @@
                     "videoMsPerSecond": 86.51
                 },
                 "csharp": {
-                    "parseOsbMs": 55.4,
-                    "diagnoseOsbMs": 65.6,
-                    "optimizeOsbMs": 163.8,
-                    "exportOsbMs": 3030.1,
-                    "videoExportMs": 5968.5,
+                    "parseOsbMs": 55.9,
+                    "diagnoseOsbMs": 66.1,
+                    "optimizeOsbMs": 163.5,
+                    "exportOsbMs": 3243.2,
+                    "videoExportMs": 3937.3,
                     "videoFrames": 1104,
                     "videoSeconds": 46,
                     "io": {
                         "native": {
-                            "writeMs": 30.3,
-                            "readMs": 15.6
+                            "writeMs": 27.1,
+                            "readMs": 16.5
                         },
                         "memory": {
-                            "writeMs": 30.3,
-                            "readMs": 30.8
+                            "writeMs": 24,
+                            "readMs": 18
                         }
                     },
-                    "videoMsPerFrame": 5.41,
-                    "videoMsPerSecond": 129.75
+                    "videoMsPerFrame": 3.57,
+                    "videoMsPerSecond": 85.59
                 },
                 "java": {
                     "parseOsbMs": 71.7,
@@ -400,25 +400,25 @@
                     "videoMsPerSecond": 365.48
                 },
                 "csharp": {
-                    "parseOsbMs": 548.3,
-                    "diagnoseOsbMs": 622.4,
-                    "optimizeOsbMs": 1652.7,
-                    "exportOsbMs": 30002.8,
-                    "videoExportMs": 151737,
+                    "parseOsbMs": 577.6,
+                    "diagnoseOsbMs": 645.2,
+                    "optimizeOsbMs": 1716.1,
+                    "exportOsbMs": 28375.6,
+                    "videoExportMs": 76787,
                     "videoFrames": 5100,
                     "videoSeconds": 212.5,
                     "io": {
                         "native": {
-                            "writeMs": 417,
-                            "readMs": 337.1
+                            "writeMs": 396.1,
+                            "readMs": 156.2
                         },
                         "memory": {
-                            "writeMs": 382.4,
-                            "readMs": 321
+                            "writeMs": 363.2,
+                            "readMs": 159.3
                         }
                     },
-                    "videoMsPerFrame": 29.75,
-                    "videoMsPerSecond": 714.06
+                    "videoMsPerFrame": 15.06,
+                    "videoMsPerSecond": 361.35
                 },
                 "java": {
                     "parseOsbMs": 630.1,
@@ -556,25 +556,25 @@
                     "videoMsPerSecond": 183.47
                 },
                 "csharp": {
-                    "parseOsbMs": 139.1,
-                    "diagnoseOsbMs": 559.4,
-                    "optimizeOsbMs": 459.7,
-                    "exportOsbMs": 3471.5,
-                    "videoExportMs": 52151.6,
+                    "parseOsbMs": 139.5,
+                    "diagnoseOsbMs": 560.1,
+                    "optimizeOsbMs": 461,
+                    "exportOsbMs": 3458.6,
+                    "videoExportMs": 21405.7,
                     "videoFrames": 2841,
                     "videoSeconds": 118.375,
                     "io": {
                         "native": {
-                            "writeMs": 146.3,
-                            "readMs": 82.5
+                            "writeMs": 133.2,
+                            "readMs": 74.3
                         },
                         "memory": {
-                            "writeMs": 86.8,
-                            "readMs": 83.6
+                            "writeMs": 77.1,
+                            "readMs": 72.5
                         }
                     },
-                    "videoMsPerFrame": 18.36,
-                    "videoMsPerSecond": 440.56
+                    "videoMsPerFrame": 7.53,
+                    "videoMsPerSecond": 180.83
                 },
                 "java": {
                     "parseOsbMs": 169.3,
@@ -712,25 +712,25 @@
                     "videoMsPerSecond": 166.26
                 },
                 "csharp": {
-                    "parseOsbMs": 92.9,
-                    "diagnoseOsbMs": 475,
-                    "optimizeOsbMs": 278.8,
-                    "exportOsbMs": 3998,
-                    "videoExportMs": 150786.7,
+                    "parseOsbMs": 89.6,
+                    "diagnoseOsbMs": 470.6,
+                    "optimizeOsbMs": 274.1,
+                    "exportOsbMs": 3591.8,
+                    "videoExportMs": 75537.9,
                     "videoFrames": 10850,
                     "videoSeconds": 452.083,
                     "io": {
                         "native": {
-                            "writeMs": 305.1,
-                            "readMs": 35
+                            "writeMs": 276.7,
+                            "readMs": 44.5
                         },
                         "memory": {
-                            "writeMs": 51.5,
-                            "readMs": 46.9
+                            "writeMs": 52.9,
+                            "readMs": 41.9
                         }
                     },
-                    "videoMsPerFrame": 13.9,
-                    "videoMsPerSecond": 333.54
+                    "videoMsPerFrame": 6.96,
+                    "videoMsPerSecond": 167.09
                 },
                 "java": {
                     "parseOsbMs": 113.8,
@@ -868,25 +868,25 @@
                     "videoMsPerSecond": 180.12
                 },
                 "csharp": {
-                    "parseOsbMs": 152.8,
-                    "diagnoseOsbMs": 596.5,
-                    "optimizeOsbMs": 486.2,
-                    "exportOsbMs": 7007,
-                    "videoExportMs": 35365,
+                    "parseOsbMs": 149.9,
+                    "diagnoseOsbMs": 600.9,
+                    "optimizeOsbMs": 496.6,
+                    "exportOsbMs": 7308.9,
+                    "videoExportMs": 19256.7,
                     "videoFrames": 2453,
                     "videoSeconds": 102.208,
                     "io": {
                         "native": {
-                            "writeMs": 170,
-                            "readMs": 85.8
+                            "writeMs": 153.1,
+                            "readMs": 54.8
                         },
                         "memory": {
-                            "writeMs": 102.1,
-                            "readMs": 85.9
+                            "writeMs": 95.1,
+                            "readMs": 92.1
                         }
                     },
-                    "videoMsPerFrame": 14.42,
-                    "videoMsPerSecond": 346.01
+                    "videoMsPerFrame": 7.85,
+                    "videoMsPerSecond": 188.41
                 },
                 "java": {
                     "parseOsbMs": 195.3,
@@ -1024,25 +1024,25 @@
                     "videoMsPerSecond": 446.23
                 },
                 "csharp": {
-                    "parseOsbMs": 626.9,
-                    "diagnoseOsbMs": 2151,
-                    "optimizeOsbMs": 1674.9,
-                    "exportOsbMs": 21420.6,
-                    "videoExportMs": 374294.7,
+                    "parseOsbMs": 640.3,
+                    "diagnoseOsbMs": 2167.4,
+                    "optimizeOsbMs": 1702.8,
+                    "exportOsbMs": 21839.6,
+                    "videoExportMs": 171796.9,
                     "videoFrames": 9204,
                     "videoSeconds": 383.5,
                     "io": {
                         "native": {
-                            "writeMs": 307.1,
-                            "readMs": 242.5
+                            "writeMs": 255,
+                            "readMs": 204.6
                         },
                         "memory": {
-                            "writeMs": 279.2,
-                            "readMs": 232
+                            "writeMs": 243.9,
+                            "readMs": 192.9
                         }
                     },
-                    "videoMsPerFrame": 40.67,
-                    "videoMsPerSecond": 976
+                    "videoMsPerFrame": 18.67,
+                    "videoMsPerSecond": 447.97
                 },
                 "java": {
                     "parseOsbMs": 736,
@@ -1146,7 +1146,7 @@
                 "times": {
                     "rust": 363.5,
                     "cpp": 464.3,
-                    "csharp": 461.9,
+                    "csharp": 419.4,
                     "java": 510.5,
                     "go": 502.9,
                     "python": 383.2,
@@ -1163,7 +1163,7 @@
                 "times": {
                     "rust": 373.8,
                     "cpp": 476.7,
-                    "csharp": 469.2,
+                    "csharp": 429,
                     "java": 525.7,
                     "go": 512.6,
                     "python": 398.9,
@@ -1180,7 +1180,7 @@
                 "times": {
                     "rust": 179.6,
                     "cpp": 239.1,
-                    "csharp": 200.7,
+                    "csharp": 193.1,
                     "java": 240.5,
                     "go": 206.1,
                     "python": 187.2,
@@ -1197,7 +1197,7 @@
                 "times": {
                     "rust": 984.5,
                     "cpp": 1022.6,
-                    "csharp": 1042,
+                    "csharp": 959.6,
                     "java": 1099.9,
                     "go": 1049.9,
                     "python": 966.5,
@@ -1214,7 +1214,7 @@
                 "times": {
                     "rust": 377.2,
                     "cpp": 480.2,
-                    "csharp": 459,
+                    "csharp": 429,
                     "java": 516.7,
                     "go": 522.7,
                     "python": 398.4,
@@ -1231,7 +1231,7 @@
                 "times": {
                     "rust": 381.3,
                     "cpp": 488.8,
-                    "csharp": 457.9,
+                    "csharp": 434.4,
                     "java": 537.2,
                     "go": 585.3,
                     "python": 399.9,
@@ -1248,7 +1248,7 @@
                 "times": {
                     "rust": 369.4,
                     "cpp": 465.4,
-                    "csharp": 433.3,
+                    "csharp": 418.7,
                     "java": 518.1,
                     "go": 502.4,
                     "python": 391.2,
@@ -1265,7 +1265,7 @@
                 "times": {
                     "rust": 1381.4,
                     "cpp": 1696.4,
-                    "csharp": 1805.4,
+                    "csharp": 1710.5,
                     "java": 2099,
                     "go": 2396.2,
                     "python": 1461.6,
@@ -1282,7 +1282,7 @@
                 "times": {
                     "rust": 393.2,
                     "cpp": 481.9,
-                    "csharp": 467.9,
+                    "csharp": 454.4,
                     "java": 524.7,
                     "go": 515.3,
                     "python": 403.5,
@@ -1299,7 +1299,7 @@
                 "times": {
                     "rust": 745.6,
                     "cpp": 783.1,
-                    "csharp": 762.7,
+                    "csharp": 721.9,
                     "java": 798.6,
                     "go": 746.6,
                     "python": 745.6,
@@ -1324,7 +1324,7 @@
                 "id": "rust",
                 "title": "Rust (in-process)",
                 "rank": 1,
-                "overallRatio": 2.4574040736497778,
+                "overallRatio": 2.32804664027947,
                 "slowdownRatio": 1,
                 "metrics": {
                     "parseOsbMs": {
@@ -1334,7 +1334,7 @@
                     },
                     "diagnoseOsbMs": {
                         "medianMs": 239.1,
-                        "ratio": 2.339606859054789,
+                        "ratio": 2.3425345043914683,
                         "slowdownRatio": 1
                     },
                     "optimizeOsbMs": {
@@ -1344,7 +1344,7 @@
                     },
                     "exportOsbMs": {
                         "medianMs": 1552.5,
-                        "ratio": 2.5752012882447666,
+                        "ratio": 2.313558776167472,
                         "slowdownRatio": 1.670252824098978
                     },
                     "videoMsPerFrame": {
@@ -1363,7 +1363,7 @@
                 "id": "cpp",
                 "title": "C++",
                 "rank": 2,
-                "overallRatio": 2.197292976517025,
+                "overallRatio": 2.0735886177280363,
                 "slowdownRatio": 1.2256796319531578,
                 "metrics": {
                     "parseOsbMs": {
@@ -1373,7 +1373,7 @@
                     },
                     "diagnoseOsbMs": {
                         "medianMs": 289,
-                        "ratio": 1.9356401384083044,
+                        "ratio": 1.9380622837370243,
                         "slowdownRatio": 1.2086992890004182
                     },
                     "optimizeOsbMs": {
@@ -1383,7 +1383,7 @@
                     },
                     "exportOsbMs": {
                         "medianMs": 1625.9,
-                        "ratio": 2.4589458146257455,
+                        "ratio": 2.209114951719048,
                         "slowdownRatio": 1.7492200107584723
                     },
                     "videoMsPerFrame": {
@@ -1402,7 +1402,7 @@
                 "id": "go",
                 "title": "Go",
                 "rank": 3,
-                "overallRatio": 1.7746851530856345,
+                "overallRatio": 1.6636712148511443,
                 "slowdownRatio": 1.1840894131682331,
                 "metrics": {
                     "parseOsbMs": {
@@ -1412,7 +1412,7 @@
                     },
                     "diagnoseOsbMs": {
                         "medianMs": 501.8,
-                        "ratio": 1.1147867676365084,
+                        "ratio": 1.1161817457154244,
                         "slowdownRatio": 2.098703471350899
                     },
                     "optimizeOsbMs": {
@@ -1422,7 +1422,7 @@
                     },
                     "exportOsbMs": {
                         "medianMs": 1829.5,
-                        "ratio": 2.185296529106313,
+                        "ratio": 1.9632686526373326,
                         "slowdownRatio": 1.9682625067240451
                     },
                     "videoMsPerFrame": {
@@ -1441,7 +1441,7 @@
                 "id": "python",
                 "title": "Python",
                 "rank": 4,
-                "overallRatio": 1.3832946047887782,
+                "overallRatio": 1.3651095046487063,
                 "slowdownRatio": 1.012881416791502,
                 "metrics": {
                     "parseOsbMs": {
@@ -1451,7 +1451,7 @@
                     },
                     "diagnoseOsbMs": {
                         "medianMs": 436.9,
-                        "ratio": 1.2803845273517969,
+                        "ratio": 1.28198672465095,
                         "slowdownRatio": 1.8272689251359264
                     },
                     "optimizeOsbMs": {
@@ -1461,7 +1461,7 @@
                     },
                     "exportOsbMs": {
                         "medianMs": 2913.3,
-                        "ratio": 1.3723269144955892,
+                        "ratio": 1.2328974015721004,
                         "slowdownRatio": 3.1342657342657345
                     },
                     "videoMsPerFrame": {
@@ -1480,7 +1480,7 @@
                 "id": "java",
                 "title": "Java",
                 "rank": 5,
-                "overallRatio": 1.3390323413190448,
+                "overallRatio": 1.2755947302515525,
                 "slowdownRatio": 1.3754082933953145,
                 "metrics": {
                     "parseOsbMs": {
@@ -1490,7 +1490,7 @@
                     },
                     "diagnoseOsbMs": {
                         "medianMs": 396.2,
-                        "ratio": 1.4119131751640586,
+                        "ratio": 1.4136799596163554,
                         "slowdownRatio": 1.657047260560435
                     },
                     "optimizeOsbMs": {
@@ -1500,7 +1500,7 @@
                     },
                     "exportOsbMs": {
                         "medianMs": 3157.6,
-                        "ratio": 1.266151507474031,
+                        "ratio": 1.1375095008867495,
                         "slowdownRatio": 3.3970952124798277
                     },
                     "videoMsPerFrame": {
@@ -1519,38 +1519,38 @@
                 "id": "csharp",
                 "title": "C#",
                 "rank": 6,
-                "overallRatio": 1.2022507255145771,
-                "slowdownRatio": 1.9400405729792378,
+                "overallRatio": 1.198831432370023,
+                "slowdownRatio": 1.150140382993603,
                 "metrics": {
                     "parseOsbMs": {
-                        "medianMs": 139.1,
-                        "ratio": 1.222861250898634,
-                        "slowdownRatio": 1.1401639344262295
+                        "medianMs": 139.5,
+                        "ratio": 1.2193548387096773,
+                        "slowdownRatio": 1.1434426229508197
                     },
                     "diagnoseOsbMs": {
-                        "medianMs": 559.4,
+                        "medianMs": 560.1,
                         "ratio": 1,
-                        "slowdownRatio": 2.339606859054789
+                        "slowdownRatio": 2.3425345043914683
                     },
                     "optimizeOsbMs": {
-                        "medianMs": 459.7,
-                        "ratio": 1.18164020013052,
-                        "slowdownRatio": 1.1535759096612297
+                        "medianMs": 461,
+                        "ratio": 1.1783080260303689,
+                        "slowdownRatio": 1.1568381430363865
                     },
                     "exportOsbMs": {
-                        "medianMs": 3998,
+                        "medianMs": 3591.8,
                         "ratio": 1,
-                        "slowdownRatio": 4.301237224314147
+                        "slowdownRatio": 3.8642280796126953
                     },
                     "videoMsPerFrame": {
-                        "medianMs": 14.42,
-                        "ratio": 2.0041608876560333,
-                        "slowdownRatio": 1.9407806191117094
+                        "medianMs": 7.53,
+                        "ratio": 3.837981407702523,
+                        "slowdownRatio": 1.0134589502018843
                     },
                     "videoMsPerSecond": {
-                        "medianMs": 346.01,
-                        "ratio": 2.0048553510014164,
-                        "slowdownRatio": 1.9393005268467662
+                        "medianMs": 180.83,
+                        "ratio": 3.8361997456174306,
+                        "slowdownRatio": 1.0135074543212645
                     }
                 }
             },
@@ -1568,7 +1568,7 @@
                     },
                     "diagnoseOsbMs": {
                         "medianMs": 254.3,
-                        "ratio": 2.1997640581989772,
+                        "ratio": 2.202516712544239,
                         "slowdownRatio": 1.0635717273107488
                     },
                     "optimizeOsbMs": {
@@ -1578,7 +1578,7 @@
                     },
                     "exportOsbMs": {
                         "medianMs": 929.5,
-                        "ratio": 4.301237224314147,
+                        "ratio": 3.8642280796126953,
                         "slowdownRatio": 1
                     },
                     "videoMsPerFrame": {
