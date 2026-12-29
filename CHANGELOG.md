@@ -1,8 +1,74 @@
 # Changelog
 
-## 0.19.2 (December 2026)
+## 0.20.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+#### Runtime
+- Keep mapset paths for AE footage and count image-sequence frames on disk ([#06d6764](https://github.com/tochiResources/osb-toolkit/commit/06d6764) by [T0chi](https://github.com/T0chi))
+
+#### Api
+- Add `Project.clearData` to drop the stored project rows while keeping settings ([#d6e02ce](https://github.com/tochiResources/osb-toolkit/commit/d6e02ce) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Runtime
+- Bake Gamma/Pedestal/Gain colour as `C` commands instead of one texture per layer ([#a8307c4](https://github.com/tochiResources/osb-toolkit/commit/a8307c4) by [T0chi](https://github.com/T0chi))
+- Write `.osb` files in the stable layout with shorthand commands and merged holds ([#79bdade](https://github.com/tochiResources/osb-toolkit/commit/79bdade) by [T0chi](https://github.com/T0chi))
+
+#### Native
+- Apply keyframe sampling and `EasingFit` to baked AE storyboards ([#782b2b0](https://github.com/tochiResources/osb-toolkit/commit/782b2b0) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Performance</summary>
+
+#### Runtime
+- Move command loop detection into `optimize/loops` and make it faster ([#6da36e1](https://github.com/tochiResources/osb-toolkit/commit/6da36e1) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Refactors</summary>
+
+#### Core
+- Clear the `clippy` lints new in Rust `1.101` ([#d64c3a0](https://github.com/tochiResources/osb-toolkit/commit/d64c3a0) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Build system</summary>
+
+#### Deps-dev
+- Bump `openapi-generator-cli`, `mermaid`, `puppeteer` and `chart.js` ([#cc1769a](https://github.com/tochiResources/osb-toolkit/commit/cc1769a) by [T0chi](https://github.com/T0chi))
+
+#### Deps
+- Bump `thiserror`, `i_overlay` and `zip` to their latest compatible versions ([#50fd205](https://github.com/tochiResources/osb-toolkit/commit/50fd205) by [T0chi](https://github.com/T0chi))
+- Bump `es-toolkit` to `1.54.0` for the `compat` `template` injection advisory ([#d2d6a70](https://github.com/tochiResources/osb-toolkit/commit/d2d6a70) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+### Package changes
+
+#### Updated
+- `@tochii/osb-toolkit`
+  - `@openapitools/openapi-generator-cli` `^2.44.1` → `^2.45.0`
+  - `mermaid` `^12.4.1` → `^13.0.0`
+  - `puppeteer` `^25.14.0` → `^26.3.0`
+- `@tochii/osb-toolkit-docs`
+  - `chart.js` `^4.6.3` → `^4.6.4`
+
+<!-- release:end -->
+
+
+## 0.19.2 (December 2026)
 
 <details>
 <summary>Bug fixes</summary>
@@ -39,9 +105,6 @@
 - Bump the SDK specs, reference and Rust examples lockfile to `0.19.0` ([#a80c5e5](https://github.com/tochiResources/osb-toolkit/commit/a80c5e5) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.19.1 (December 2026)
 

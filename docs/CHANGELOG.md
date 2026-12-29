@@ -1,8 +1,32 @@
 # Changelog
 
-## 0.18.1 (December 2026)
+## 0.19.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+#### Runtime
+- Keep mapset paths for AE footage and count image-sequence frames on disk ([#06d6764](https://github.com/tochiResources/osb-toolkit/commit/06d6764) by [T0chi](https://github.com/T0chi))
+
+#### Api
+- Add `Project.clearData` to drop the stored project rows while keeping settings ([#d6e02ce](https://github.com/tochiResources/osb-toolkit/commit/d6e02ce) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Build system</summary>
+
+#### Deps-dev
+- Bump `openapi-generator-cli`, `mermaid`, `puppeteer` and `chart.js` ([#cc1769a](https://github.com/tochiResources/osb-toolkit/commit/cc1769a) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.18.1 (December 2026)
 
 <details>
 <summary>Bug fixes</summary>
@@ -34,9 +58,6 @@
 - Bump the SDK specs, reference and Rust examples lockfile to `0.19.0` ([#a80c5e5](https://github.com/tochiResources/osb-toolkit/commit/a80c5e5) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.18.0 (December 2026)
 
