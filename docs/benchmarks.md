@@ -102,7 +102,7 @@ top of the results records the exact options used for the current tables.
 
 Measured on win32 10.0.19045, AMD Ryzen 7 1800X Eight-Core Processor. The ratio beside each figure is against the Rust SDK.
 
-Snapshot options: 1 timed run, 0 warm-ups, 1,000 version calls, video 0.5s clip from the export start time.
+Snapshot options: default timed runs, 1 warm-up, 10,000 version calls, full-length video.
 
 ### Per-call transport
 
@@ -110,13 +110,13 @@ Snapshot options: 1 timed run, 0 warm-ups, 1,000 version calls, video 0.5s clip 
 
 | SDK               | `Engine.version` per call |
 | ----------------- | ------------------------- |
-| Rust (in-process) | 3.12 µs                   |
-| C++               | 0.23 µs                   |
-| C#                | 194.61 µs                 |
-| Java              | 2240.12 µs                |
-| Go                | 27.74 µs                  |
-| Python            | 2.78 µs                   |
-| TypeScript (WASM) | 32.31 µs                  |
+| Rust (in-process) | 3.79 µs                   |
+| C++               | 0.19 µs                   |
+| C#                | 7.34 µs                   |
+| Java              | 13.42 µs                  |
+| Go                | 18.92 µs                  |
+| Python            | 2.65 µs                   |
+| TypeScript (WASM) | 15.83 µs                  |
 
 <BenchmarkChart transport />
 
@@ -124,29 +124,29 @@ Snapshot options: 1 timed run, 0 warm-ups, 1,000 version calls, video 0.5s clip 
 
 10,000 commands, 0.3 MB.
 
-| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export          | Video / frame   | Video / second |
-| ----------------- | ------------------ | ------------------------- | ---------------------- | --------------- | --------------- | -------------- |
-| Rust (in-process) | 12.0 ms            | 19.4 ms                   | 25.7 ms                | 123 ms          | 94.5 ms         | 2.27 s         |
-| C++               | 13.8 ms (1.15x)    | 20.4 ms (1.05x)           | 29.0 ms (1.13x)        | 90.9 ms (0.74x) | 105 ms (1.11x)  | 2.52 s (1.11x) |
-| C#                | 29.3 ms (2.44x)    | 27.3 ms (1.41x)           | 45.8 ms (1.78x)        | 505 ms (4.09x)  | 7.0 ms (0.07x)  | 168 ms (0.07x) |
-| Java              | 43.5 ms (3.63x)    | 40.1 ms (2.07x)           | 63.9 ms (2.49x)        | 411 ms (3.33x)  | 96.7 ms (1.02x) | 2.32 s (1.02x) |
-| Go                | 12.2 ms (1.02x)    | 18.2 ms (0.94x)           | 33.8 ms (1.32x)        | 128 ms (1.04x)  | 88.9 ms (0.94x) | 2.13 s (0.94x) |
-| Python            | 10.9 ms (0.91x)    | 16.9 ms (0.87x)           | 23.5 ms (0.91x)        | 3.13 s (25.34x) | 94.8 ms (1.00x) | 2.28 s (1.00x) |
-| TypeScript (WASM) | 53.8 ms (4.48x)    | 56.7 ms (2.92x)           | 49.9 ms (1.94x)        | 301 ms (2.44x)  | 21.8 ms (0.23x) | 524 ms (0.23x) |
+| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export          | Video / frame  | Video / second  |
+| ----------------- | ------------------ | ------------------------- | ---------------------- | --------------- | -------------- | --------------- |
+| Rust (in-process) | 7.2 ms             | 8.6 ms                    | 20.0 ms                | 95.1 ms         | 4.4 ms         | 106 ms          |
+| C++               | 8.5 ms (1.18x)     | 9.8 ms (1.14x)            | 21.0 ms (1.05x)        | 90.3 ms (0.95x) | 4.3 ms (0.98x) | 104 ms (0.98x)  |
+| C#                | 7.0 ms (0.97x)     | 8.1 ms (0.94x)            | 20.3 ms (1.02x)        | 355 ms (3.73x)  | 3.6 ms (0.81x) | 85.8 ms (0.81x) |
+| Java              | 6.9 ms (0.96x)     | 8.4 ms (0.98x)            | 23.2 ms (1.16x)        | 160 ms (1.68x)  | 4.5 ms (1.02x) | 108 ms (1.02x)  |
+| Go                | 6.8 ms (0.94x)     | 8.1 ms (0.94x)            | 24.4 ms (1.22x)        | 99.0 ms (1.04x) | 4.5 ms (1.01x) | 107 ms (1.01x)  |
+| Python            | 5.0 ms (0.69x)     | 6.3 ms (0.73x)            | 14.5 ms (0.72x)        | 293 ms (3.08x)  | 4.3 ms (0.98x) | 103 ms (0.98x)  |
+| TypeScript (WASM) | 7.8 ms (1.08x)     | 9.2 ms (1.07x)            | 16.4 ms (0.82x)        | 44.4 ms (0.47x) | 5.2 ms (1.19x) | 125 ms (1.19x)  |
 
 <BenchmarkChart scenario="small" />
 
 **IO context** (`IO.writeString` / `IO.readString` of the scenario storyboard text, native file system and in-memory context):
 
-| SDK               | Native write   | Native read    | Memory write   | Memory read     |
-| ----------------- | -------------- | -------------- | -------------- | --------------- |
-| Rust (in-process) | 1.3 ms         | 7.4 ms         | 0.7 ms         | 0.3 ms          |
-| C++               | 4.7 ms (3.62x) | 6.8 ms (0.92x) | 3.8 ms (5.43x) | 1.8 ms (6.00x)  |
-| C#                | 3.3 ms (2.54x) | 7.9 ms (1.07x) | 3.0 ms (4.29x) | 2.1 ms (7.00x)  |
-| Java              | 7.0 ms (5.38x) | 8.4 ms (1.14x) | 6.0 ms (8.57x) | 4.7 ms (15.67x) |
-| Go                | 7.4 ms (5.69x) | 7.6 ms (1.03x) | 6.3 ms (9.00x) | 6.3 ms (21.00x) |
-| Python            | 1.1 ms (0.85x) | 7.3 ms (0.99x) | 0.4 ms (0.57x) | 0.2 ms (0.67x)  |
-| TypeScript (WASM) | 1.9 ms (1.46x) | 9.0 ms (1.22x) | 1.6 ms (2.29x) | 0.7 ms (2.33x)  |
+| SDK               | Native write   | Native read     | Memory write    | Memory read     |
+| ----------------- | -------------- | --------------- | --------------- | --------------- |
+| Rust (in-process) | 7.5 ms         | 0.2 ms          | 0.2 ms          | 0.1 ms          |
+| C++               | 8.1 ms (1.08x) | 1.3 ms (6.50x)  | 2.5 ms (12.50x) | 1.2 ms (12.00x) |
+| C#                | 8.0 ms (1.07x) | 2.2 ms (11.00x) | 2.5 ms (12.50x) | 1.9 ms (19.00x) |
+| Java              | 6.5 ms (0.87x) | 4.8 ms (24.00x) | 5.8 ms (29.00x) | 4.2 ms (42.00x) |
+| Go                | 8.0 ms (1.07x) | 6.8 ms (34.00x) | 6.7 ms (33.50x) | 6.0 ms (60.00x) |
+| Python            | 0.8 ms (0.11x) | 0.3 ms (1.50x)  | 0.4 ms (2.00x)  | 0.2 ms (2.00x)  |
+| TypeScript (WASM) | 7.8 ms (1.04x) | 0.8 ms (4.00x)  | 2.0 ms (10.00x) | 0.5 ms (5.00x)  |
 
 <BenchmarkChart scenario="small" io />
 
@@ -154,29 +154,29 @@ Snapshot options: 1 timed run, 0 warm-ups, 1,000 version calls, video 0.5s clip 
 
 96,000 commands, 2.4 MB.
 
-| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export           | Video / frame   | Video / second |
-| ----------------- | ------------------ | ------------------------- | ---------------------- | ---------------- | --------------- | -------------- |
-| Rust (in-process) | 97.7 ms            | 350 ms                    | 221 ms                 | 1.21 s           | 110 ms          | 2.64 s         |
-| C++               | 112 ms (1.14x)     | 348 ms (1.00x)            | 244 ms (1.10x)         | 760 ms (0.63x)   | 118 ms (1.07x)  | 2.83 s (1.07x) |
-| C#                | 115 ms (1.18x)     | 332 ms (0.95x)            | 259 ms (1.17x)         | 3.17 s (2.62x)   | 32.6 ms (0.30x) | 783 ms (0.30x) |
-| Java              | 151 ms (1.55x)     | 376 ms (1.08x)            | 382 ms (1.73x)         | 2.12 s (1.75x)   | 120 ms (1.09x)  | 2.89 s (1.09x) |
-| Go                | 94.4 ms (0.97x)    | 333 ms (0.95x)            | 269 ms (1.22x)         | 1.18 s (0.98x)   | 115 ms (1.05x)  | 2.76 s (1.05x) |
-| Python            | 102 ms (1.05x)     | 322 ms (0.92x)            | 218 ms (0.99x)         | 31.64 s (26.16x) | 118 ms (1.07x)  | 2.84 s (1.07x) |
-| TypeScript (WASM) | 265 ms (2.71x)     | 704 ms (2.01x)            | 316 ms (1.43x)         | 2.63 s (2.18x)   | 73.6 ms (0.67x) | 1.77 s (0.67x) |
+| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export         | Video / frame  | Video / second  |
+| ----------------- | ------------------ | ------------------------- | ---------------------- | -------------- | -------------- | --------------- |
+| Rust (in-process) | 51.5 ms            | 61.6 ms                   | 141 ms                 | 777 ms         | 3.5 ms         | 83.5 ms         |
+| C++               | 68.2 ms (1.32x)    | 78.6 ms (1.28x)           | 175 ms (1.24x)         | 758 ms (0.98x) | 3.6 ms (1.03x) | 86.5 ms (1.04x) |
+| C#                | 55.4 ms (1.08x)    | 65.6 ms (1.06x)           | 164 ms (1.16x)         | 3.03 s (3.90x) | 5.4 ms (1.55x) | 130 ms (1.55x)  |
+| Java              | 71.7 ms (1.39x)    | 84.6 ms (1.37x)           | 198 ms (1.40x)         | 1.27 s (1.64x) | 3.6 ms (1.04x) | 87.0 ms (1.04x) |
+| Go                | 52.1 ms (1.01x)    | 65.0 ms (1.06x)           | 195 ms (1.39x)         | 759 ms (0.98x) | 3.6 ms (1.04x) | 86.7 ms (1.04x) |
+| Python            | 46.2 ms (0.90x)    | 55.9 ms (0.91x)           | 139 ms (0.98x)         | 2.53 s (3.26x) | 3.5 ms (1.01x) | 84.6 ms (1.01x) |
+| TypeScript (WASM) | 65.0 ms (1.26x)    | 81.0 ms (1.31x)           | 155 ms (1.10x)         | 392 ms (0.50x) | 7.6 ms (2.17x) | 181 ms (2.17x)  |
 
 <BenchmarkChart scenario="medium" />
 
 **IO context** (`IO.writeString` / `IO.readString` of the scenario storyboard text, native file system and in-memory context):
 
-| SDK               | Native write    | Native read     | Memory write    | Memory read      |
-| ----------------- | --------------- | --------------- | --------------- | ---------------- |
-| Rust (in-process) | 10.3 ms         | 7.6 ms          | 7.3 ms          | 3.6 ms           |
-| C++               | 40.6 ms (3.94x) | 16.6 ms (2.18x) | 37.8 ms (5.18x) | 17.0 ms (4.72x)  |
-| C#                | 31.3 ms (3.04x) | 18.2 ms (2.39x) | 23.7 ms (3.25x) | 16.5 ms (4.58x)  |
-| Java              | 48.9 ms (4.75x) | 36.7 ms (4.83x) | 46.9 ms (6.42x) | 32.3 ms (8.97x)  |
-| Go                | 72.0 ms (6.99x) | 53.6 ms (7.05x) | 52.8 ms (7.23x) | 49.6 ms (13.78x) |
-| Python            | 13.9 ms (1.35x) | 12.7 ms (1.67x) | 10.5 ms (1.44x) | 5.9 ms (1.64x)   |
-| TypeScript (WASM) | 8.6 ms (0.83x)  | 9.4 ms (1.24x)  | 7.1 ms (0.97x)  | 3.9 ms (1.08x)   |
+| SDK               | Native write    | Native read      | Memory write    | Memory read      |
+| ----------------- | --------------- | ---------------- | --------------- | ---------------- |
+| Rust (in-process) | 8.4 ms          | 3.4 ms           | 7.3 ms          | 3.3 ms           |
+| C++               | 39.7 ms (4.73x) | 16.9 ms (4.97x)  | 36.5 ms (5.00x) | 16.2 ms (4.91x)  |
+| C#                | 30.3 ms (3.61x) | 15.6 ms (4.59x)  | 30.3 ms (4.15x) | 30.8 ms (9.33x)  |
+| Java              | 44.6 ms (5.31x) | 28.7 ms (8.44x)  | 42.6 ms (5.84x) | 28.2 ms (8.55x)  |
+| Go                | 52.0 ms (6.19x) | 48.2 ms (14.18x) | 50.0 ms (6.85x) | 47.0 ms (14.24x) |
+| Python            | 10.8 ms (1.29x) | 5.6 ms (1.65x)   | 10.0 ms (1.37x) | 5.5 ms (1.67x)   |
+| TypeScript (WASM) | 15.6 ms (1.86x) | 4.7 ms (1.38x)   | 14.2 ms (1.95x) | 3.6 ms (1.09x)   |
 
 <BenchmarkChart scenario="medium" io />
 
@@ -184,15 +184,15 @@ Snapshot options: 1 timed run, 0 warm-ups, 1,000 version calls, video 0.5s clip 
 
 1,000,000 commands, 25.3 MB.
 
-| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export            | Video / frame  | Video / second  |
-| ----------------- | ------------------ | ------------------------- | ---------------------- | ----------------- | -------------- | --------------- |
-| Rust (in-process) | 965 ms             | 9.45 s                    | 2.23 s                 | 22.77 s           | 879 ms         | 21.10 s         |
-| C++               | 1.15 s (1.19x)     | 9.12 s (0.97x)            | 2.49 s (1.12x)         | 8.10 s (0.36x)    | 848 ms (0.96x) | 20.36 s (0.96x) |
-| C#                | 1.01 s (1.04x)     | 9.16 s (0.97x)            | 2.37 s (1.06x)         | 38.07 s (1.67x)   | 756 ms (0.86x) | 18.16 s (0.86x) |
-| Java              | 1.12 s (1.16x)     | 9.02 s (0.95x)            | 2.98 s (1.34x)         | 26.37 s (1.16x)   | 834 ms (0.95x) | 20.03 s (0.95x) |
-| Go                | 961 ms (1.00x)     | 8.85 s (0.94x)            | 2.68 s (1.20x)         | 17.24 s (0.76x)   | 824 ms (0.94x) | 19.78 s (0.94x) |
-| Python            | 973 ms (1.01x)     | 8.88 s (0.94x)            | 2.24 s (1.01x)         | 5.47 min (14.42x) | 826 ms (0.94x) | 19.83 s (0.94x) |
-| TypeScript (WASM) | 7.45 s (7.73x)     | 19.57 s (2.07x)           | 3.02 s (1.36x)         | 37.62 s (1.65x)   | 1.62 s (1.84x) | 38.79 s (1.84x) |
+| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export          | Video / frame   | Video / second |
+| ----------------- | ------------------ | ------------------------- | ---------------------- | --------------- | --------------- | -------------- |
+| Rust (in-process) | 506 ms             | 600 ms                    | 1.40 s                 | 14.04 s         | 15.7 ms         | 377 ms         |
+| C++               | 688 ms (1.36x)     | 781 ms (1.30x)            | 1.71 s (1.22x)         | 8.27 s (0.59x)  | 15.2 ms (0.97x) | 365 ms (0.97x) |
+| C#                | 548 ms (1.08x)     | 622 ms (1.04x)            | 1.65 s (1.18x)         | 30.00 s (2.14x) | 29.8 ms (1.89x) | 714 ms (1.89x) |
+| Java              | 630 ms (1.25x)     | 794 ms (1.32x)            | 1.91 s (1.37x)         | 19.62 s (1.40x) | 15.1 ms (0.96x) | 362 ms (0.96x) |
+| Go                | 509 ms (1.01x)     | 595 ms (0.99x)            | 1.82 s (1.30x)         | 7.24 s (0.52x)  | 15.2 ms (0.97x) | 364 ms (0.97x) |
+| Python            | 546 ms (1.08x)     | 637 ms (1.06x)            | 1.48 s (1.06x)         | 25.22 s (1.80x) | 15.1 ms (0.96x) | 362 ms (0.96x) |
+| TypeScript (WASM) | 655 ms (1.29x)     | 784 ms (1.31x)            | 1.48 s (1.06x)         | 4.17 s (0.30x)  | 23.5 ms (1.50x) | 564 ms (1.50x) |
 
 <BenchmarkChart scenario="large" />
 
@@ -200,13 +200,13 @@ Snapshot options: 1 timed run, 0 warm-ups, 1,000 version calls, video 0.5s clip 
 
 | SDK               | Native write   | Native read     | Memory write   | Memory read     |
 | ----------------- | -------------- | --------------- | -------------- | --------------- |
-| Rust (in-process) | 116 ms         | 48.6 ms         | 91.7 ms        | 49.8 ms         |
-| C++               | 432 ms (3.72x) | 181 ms (3.73x)  | 421 ms (4.60x) | 187 ms (3.75x)  |
-| C#                | 284 ms (2.45x) | 201 ms (4.13x)  | 255 ms (2.78x) | 192 ms (3.86x)  |
-| Java              | 596 ms (5.13x) | 342 ms (7.04x)  | 432 ms (4.71x) | 342 ms (6.86x)  |
-| Go                | 620 ms (5.35x) | 516 ms (10.62x) | 550 ms (6.00x) | 515 ms (10.34x) |
-| Python            | 141 ms (1.21x) | 70.8 ms (1.46x) | 115 ms (1.25x) | 58.7 ms (1.18x) |
-| TypeScript (WASM) | 108 ms (0.93x) | 54.1 ms (1.11x) | 101 ms (1.10x) | 41.4 ms (0.83x) |
+| Rust (in-process) | 113 ms         | 49.8 ms         | 94.4 ms        | 41.0 ms         |
+| C++               | 446 ms (3.96x) | 186 ms (3.74x)  | 420 ms (4.45x) | 179 ms (4.36x)  |
+| C#                | 417 ms (3.70x) | 337 ms (6.77x)  | 382 ms (4.05x) | 321 ms (7.83x)  |
+| Java              | 529 ms (4.70x) | 338 ms (6.78x)  | 493 ms (5.23x) | 336 ms (8.20x)  |
+| Go                | 546 ms (4.84x) | 493 ms (9.89x)  | 521 ms (5.52x) | 483 ms (11.78x) |
+| Python            | 136 ms (1.20x) | 63.1 ms (1.27x) | 113 ms (1.19x) | 54.0 ms (1.32x) |
+| TypeScript (WASM) | 198 ms (1.76x) | 52.7 ms (1.06x) | 170 ms (1.80x) | 43.8 ms (1.07x) |
 
 <BenchmarkChart scenario="large" io />
 
@@ -214,29 +214,29 @@ Snapshot options: 1 timed run, 0 warm-ups, 1,000 version calls, video 0.5s clip 
 
 188,875 commands, 7.7 MB.
 
-| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export           | Video / frame  | Video / second  |
-| ----------------- | ------------------ | ------------------------- | ---------------------- | ---------------- | -------------- | --------------- |
-| Rust (in-process) | 212 ms             | 391 ms                    | 545 ms                 | 2.06 s           | 408 ms         | 9.80 s          |
-| C++               | 262 ms (1.24x)     | 429 ms (1.10x)            | 643 ms (1.18x)         | 1.68 s (0.82x)   | 393 ms (0.96x) | 9.44 s (0.96x)  |
-| C#                | 235 ms (1.11x)     | 1.01 s (2.59x)            | 607 ms (1.11x)         | 3.85 s (1.87x)   | 285 ms (0.70x) | 6.85 s (0.70x)  |
-| Java              | 288 ms (1.36x)     | 751 ms (1.92x)            | 753 ms (1.38x)         | 3.77 s (1.83x)   | 368 ms (0.90x) | 8.83 s (0.90x)  |
-| Go                | 205 ms (0.97x)     | 702 ms (1.79x)            | 679 ms (1.25x)         | 2.63 s (1.28x)   | 410 ms (1.00x) | 9.84 s (1.00x)  |
-| Python            | 212 ms (1.00x)     | 673 ms (1.72x)            | 543 ms (1.00x)         | 22.83 s (11.11x) | 392 ms (0.96x) | 9.41 s (0.96x)  |
-| TypeScript (WASM) | 622 ms (2.94x)     | 668 ms (1.71x)            | 768 ms (1.41x)         | 4.72 s (2.30x)   | 1.37 s (3.36x) | 32.91 s (3.36x) |
+| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export         | Video / frame   | Video / second |
+| ----------------- | ------------------ | ------------------------- | ---------------------- | -------------- | --------------- | -------------- |
+| Rust (in-process) | 128 ms             | 239 ms                    | 399 ms                 | 1.55 s         | 7.7 ms          | 184 ms         |
+| C++               | 170 ms (1.33x)     | 289 ms (1.21x)            | 495 ms (1.24x)         | 1.63 s (1.05x) | 7.6 ms (1.00x)  | 183 ms (1.00x) |
+| C#                | 139 ms (1.08x)     | 559 ms (2.34x)            | 460 ms (1.15x)         | 3.47 s (2.24x) | 18.4 ms (2.40x) | 441 ms (2.40x) |
+| Java              | 169 ms (1.32x)     | 414 ms (1.73x)            | 543 ms (1.36x)         | 3.16 s (2.03x) | 7.6 ms (1.00x)  | 183 ms (1.00x) |
+| Go                | 125 ms (0.97x)     | 502 ms (2.10x)            | 536 ms (1.35x)         | 1.94 s (1.25x) | 7.7 ms (1.00x)  | 184 ms (1.00x) |
+| Python            | 122 ms (0.95x)     | 437 ms (1.83x)            | 407 ms (1.02x)         | 1.96 s (1.26x) | 7.6 ms (0.99x)  | 182 ms (0.99x) |
+| TypeScript (WASM) | 200 ms (1.56x)     | 254 ms (1.06x)            | 421 ms (1.06x)         | 930 ms (0.60x) | 43.0 ms (5.61x) | 1.03 s (5.61x) |
 
 <BenchmarkChart scenario="beatmapset-2301567" />
 
 **IO context** (`IO.writeString` / `IO.readString` of the scenario storyboard text, native file system and in-memory context):
 
-| SDK               | Native write    | Native read    | Memory write    | Memory read     |
-| ----------------- | --------------- | -------------- | --------------- | --------------- |
-| Rust (in-process) | 29.7 ms         | 126 ms         | 25.5 ms         | 12.6 ms         |
-| C++               | 126 ms (4.25x)  | 131 ms (1.04x) | 129 ms (5.06x)  | 54.6 ms (4.33x) |
-| C#                | 74.3 ms (2.50x) | 160 ms (1.27x) | 135 ms (5.29x)  | 97.3 ms (7.72x) |
-| Java              | 185 ms (6.23x)  | 126 ms (1.00x) | 165 ms (6.47x)  | 126 ms (9.97x)  |
-| Go                | 178 ms (5.99x)  | 168 ms (1.34x) | 176 ms (6.89x)  | 166 ms (13.15x) |
-| Python            | 33.1 ms (1.11x) | 151 ms (1.20x) | 32.2 ms (1.26x) | 16.8 ms (1.33x) |
-| TypeScript (WASM) | 33.6 ms (1.13x) | 129 ms (1.03x) | 31.9 ms (1.25x) | 11.5 ms (0.91x) |
+| SDK               | Native write    | Native read     | Memory write    | Memory read     |
+| ----------------- | --------------- | --------------- | --------------- | --------------- |
+| Rust (in-process) | 132 ms          | 11.9 ms         | 20.3 ms         | 9.9 ms          |
+| C++               | 135 ms (1.03x)  | 54.4 ms (4.57x) | 127 ms (6.24x)  | 52.6 ms (5.31x) |
+| C#                | 146 ms (1.11x)  | 82.5 ms (6.93x) | 86.8 ms (4.28x) | 83.6 ms (8.44x) |
+| Java              | 173 ms (1.32x)  | 128 ms (10.71x) | 173 ms (8.51x)  | 123 ms (12.39x) |
+| Go                | 164 ms (1.25x)  | 155 ms (13.00x) | 161 ms (7.93x)  | 154 ms (15.58x) |
+| Python            | 37.1 ms (0.28x) | 18.8 ms (1.58x) | 32.7 ms (1.61x) | 17.1 ms (1.73x) |
+| TypeScript (WASM) | 131 ms (1.00x)  | 16.6 ms (1.39x) | 43.8 ms (2.16x) | 10.7 ms (1.08x) |
 
 <BenchmarkChart scenario="beatmapset-2301567" io />
 
@@ -244,29 +244,29 @@ Snapshot options: 1 timed run, 0 warm-ups, 1,000 version calls, video 0.5s clip 
 
 112,036 commands, 4.2 MB.
 
-| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export           | Video / frame   | Video / second    |
-| ----------------- | ------------------ | ------------------------- | ---------------------- | ---------------- | --------------- | ----------------- |
-| Rust (in-process) | 138 ms             | 2.14 min                  | 345 ms                 | 1.28 s           | 13.60 s         | 5.44 min          |
-| C++               | 186 ms (1.35x)     | 2.05 min (0.96x)          | 386 ms (1.12x)         | 978 ms (0.77x)   | 11.84 s (0.87x) | 4.74 min (0.87x)  |
-| C#                | 157 ms (1.14x)     | 2.07 min (0.97x)          | 507 ms (1.47x)         | 3.62 s (2.84x)   | 11.78 s (0.87x) | 4.71 min (0.87x)  |
-| Java              | 199 ms (1.44x)     | 2.43 min (1.14x)          | 507 ms (1.47x)         | 2.37 s (1.86x)   | 17.20 s (1.26x) | 6.88 min (1.26x)  |
-| Go                | 135 ms (0.98x)     | 2.01 min (0.94x)          | 423 ms (1.23x)         | 1.31 s (1.02x)   | 11.72 s (0.86x) | 4.69 min (0.86x)  |
-| Python            | 134 ms (0.98x)     | 2.20 min (1.03x)          | 336 ms (0.97x)         | 34.55 s (27.09x) | 12.59 s (0.93x) | 5.04 min (0.93x)  |
-| TypeScript (WASM) | 399 ms (2.90x)     | 5.76 min (2.70x)          | 473 ms (1.37x)         | 2.77 s (2.17x)   | 32.74 s (2.41x) | 13.09 min (2.41x) |
+| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export         | Video / frame   | Video / second |
+| ----------------- | ------------------ | ------------------------- | ---------------------- | -------------- | --------------- | -------------- |
+| Rust (in-process) | 82.5 ms            | 188 ms                    | 237 ms                 | 943 ms         | 7.0 ms          | 169 ms         |
+| C++               | 111 ms (1.34x)     | 219 ms (1.16x)            | 293 ms (1.24x)         | 960 ms (1.02x) | 6.9 ms (0.98x)  | 166 ms (0.98x) |
+| C#                | 92.9 ms (1.13x)    | 475 ms (2.53x)            | 279 ms (1.18x)         | 4.00 s (4.24x) | 13.9 ms (1.97x) | 334 ms (1.97x) |
+| Java              | 114 ms (1.38x)     | 297 ms (1.58x)            | 342 ms (1.44x)         | 1.80 s (1.90x) | 6.9 ms (0.98x)  | 166 ms (0.98x) |
+| Go                | 84.4 ms (1.02x)    | 436 ms (2.32x)            | 321 ms (1.35x)         | 1.01 s (1.07x) | 6.9 ms (0.98x)  | 166 ms (0.98x) |
+| Python            | 78.5 ms (0.95x)    | 391 ms (2.08x)            | 245 ms (1.03x)         | 2.91 s (3.09x) | 6.9 ms (0.98x)  | 165 ms (0.98x) |
+| TypeScript (WASM) | 93.6 ms (1.13x)    | 184 ms (0.98x)            | 269 ms (1.14x)         | 504 ms (0.54x) | 40.3 ms (5.71x) | 967 ms (5.72x) |
 
 <BenchmarkChart scenario="beatmapset-1777727" />
 
 **IO context** (`IO.writeString` / `IO.readString` of the scenario storyboard text, native file system and in-memory context):
 
-| SDK               | Native write    | Native read     | Memory write    | Memory read      |
-| ----------------- | --------------- | --------------- | --------------- | ---------------- |
-| Rust (in-process) | 19.6 ms         | 275 ms          | 13.5 ms         | 6.7 ms           |
-| C++               | 81.2 ms (4.14x) | 273 ms (0.99x)  | 68.7 ms (5.09x) | 30.2 ms (4.51x)  |
-| C#                | 96.3 ms (4.91x) | 212 ms (0.77x)  | 88.5 ms (6.56x) | 32.9 ms (4.91x)  |
-| Java              | 107 ms (5.46x)  | 74.0 ms (0.27x) | 105 ms (7.78x)  | 68.2 ms (10.18x) |
-| Go                | 116 ms (5.94x)  | 270 ms (0.98x)  | 102 ms (7.59x)  | 97.9 ms (14.61x) |
-| Python            | 75.9 ms (3.87x) | 314 ms (1.14x)  | 22.1 ms (1.64x) | 9.4 ms (1.40x)   |
-| TypeScript (WASM) | 14.6 ms (0.74x) | 274 ms (1.00x)  | 17.4 ms (1.29x) | 6.4 ms (0.96x)   |
+| SDK               | Native write    | Native read      | Memory write    | Memory read      |
+| ----------------- | --------------- | ---------------- | --------------- | ---------------- |
+| Rust (in-process) | 275 ms          | 6.9 ms           | 11.5 ms         | 5.8 ms           |
+| C++               | 277 ms (1.01x)  | 28.3 ms (4.10x)  | 67.2 ms (5.84x) | 27.5 ms (4.74x)  |
+| C#                | 305 ms (1.11x)  | 35.0 ms (5.07x)  | 51.5 ms (4.48x) | 46.9 ms (8.09x)  |
+| Java              | 81.4 ms (0.30x) | 56.5 ms (8.19x)  | 80.4 ms (6.99x) | 53.9 ms (9.29x)  |
+| Go                | 268 ms (0.97x)  | 92.0 ms (13.33x) | 90.0 ms (7.83x) | 89.5 ms (15.43x) |
+| Python            | 19.1 ms (0.07x) | 9.7 ms (1.41x)   | 16.6 ms (1.44x) | 8.8 ms (1.52x)   |
+| TypeScript (WASM) | 275 ms (1.00x)  | 8.7 ms (1.26x)   | 26.4 ms (2.30x) | 6.1 ms (1.05x)   |
 
 <BenchmarkChart scenario="beatmapset-1777727" io />
 
@@ -274,29 +274,29 @@ Snapshot options: 1 timed run, 0 warm-ups, 1,000 version calls, video 0.5s clip 
 
 217,725 commands, 7.6 MB.
 
-| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export            | Video / frame  | Video / second  |
-| ----------------- | ------------------ | ------------------------- | ---------------------- | ----------------- | -------------- | --------------- |
-| Rust (in-process) | 241 ms             | 665 ms                    | 623 ms                 | 2.56 s            | 612 ms         | 14.68 s         |
-| C++               | 294 ms (1.22x)     | 675 ms (1.02x)            | 701 ms (1.12x)         | 2.05 s (0.80x)    | 538 ms (0.88x) | 12.90 s (0.88x) |
-| C#                | 271 ms (1.12x)     | 1.32 s (1.98x)            | 717 ms (1.15x)         | 6.62 s (2.58x)    | 187 ms (0.30x) | 4.48 s (0.30x)  |
-| Java              | 333 ms (1.38x)     | 999 ms (1.50x)            | 1.21 s (1.94x)         | 4.98 s (1.94x)    | 570 ms (0.93x) | 13.68 s (0.93x) |
-| Go                | 244 ms (1.01x)     | 976 ms (1.47x)            | 762 ms (1.22x)         | 2.54 s (0.99x)    | 585 ms (0.96x) | 14.03 s (0.96x) |
-| Python            | 243 ms (1.01x)     | 975 ms (1.47x)            | 612 ms (0.98x)         | 1.10 min (25.82x) | 623 ms (1.02x) | 14.96 s (1.02x) |
-| TypeScript (WASM) | 733 ms (3.04x)     | 1.32 s (1.99x)            | 856 ms (1.37x)         | 5.51 s (2.15x)    | 529 ms (0.86x) | 12.69 s (0.86x) |
+| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export         | Video / frame   | Video / second |
+| ----------------- | ------------------ | ------------------------- | ---------------------- | -------------- | --------------- | -------------- |
+| Rust (in-process) | 135 ms             | 255 ms                    | 431 ms                 | 1.81 s         | 7.4 ms          | 178 ms         |
+| C++               | 187 ms (1.38x)     | 310 ms (1.22x)            | 526 ms (1.22x)         | 1.83 s (1.01x) | 7.5 ms (1.01x)  | 180 ms (1.01x) |
+| C#                | 153 ms (1.13x)     | 597 ms (2.34x)            | 486 ms (1.13x)         | 7.01 s (3.88x) | 14.4 ms (1.94x) | 346 ms (1.94x) |
+| Java              | 195 ms (1.44x)     | 396 ms (1.55x)            | 605 ms (1.40x)         | 3.87 s (2.14x) | 7.7 ms (1.03x)  | 184 ms (1.03x) |
+| Go                | 147 ms (1.09x)     | 562 ms (2.21x)            | 577 ms (1.34x)         | 1.83 s (1.01x) | 7.5 ms (1.01x)  | 180 ms (1.01x) |
+| Python            | 138 ms (1.02x)     | 474 ms (1.86x)            | 435 ms (1.01x)         | 5.70 s (3.15x) | 7.5 ms (1.01x)  | 179 ms (1.01x) |
+| TypeScript (WASM) | 170 ms (1.26x)     | 273 ms (1.07x)            | 464 ms (1.08x)         | 975 ms (0.54x) | 31.6 ms (4.25x) | 757 ms (4.24x) |
 
 <BenchmarkChart scenario="beatmapset-1382661" />
 
 **IO context** (`IO.writeString` / `IO.readString` of the scenario storyboard text, native file system and in-memory context):
 
-| SDK               | Native write    | Native read    | Memory write    | Memory read     |
-| ----------------- | --------------- | -------------- | --------------- | --------------- |
-| Rust (in-process) | 101 ms          | 165 ms         | 91.2 ms         | 12.9 ms         |
-| C++               | 340 ms (3.37x)  | 186 ms (1.12x) | 130 ms (1.42x)  | 56.4 ms (4.37x) |
-| C#                | 83.0 ms (0.82x) | 141 ms (0.85x) | 75.8 ms (0.83x) | 60.8 ms (4.71x) |
-| Java              | 234 ms (2.32x)  | 160 ms (0.97x) | 323 ms (3.54x)  | 147 ms (11.39x) |
-| Go                | 263 ms (2.60x)  | 202 ms (1.22x) | 237 ms (2.60x)  | 194 ms (15.02x) |
-| Python            | 127 ms (1.26x)  | 213 ms (1.29x) | 50.3 ms (0.55x) | 17.6 ms (1.36x) |
-| TypeScript (WASM) | 25.4 ms (0.25x) | 161 ms (0.97x) | 24.6 ms (0.27x) | 12.2 ms (0.95x) |
+| SDK               | Native write    | Native read     | Memory write    | Memory read     |
+| ----------------- | --------------- | --------------- | --------------- | --------------- |
+| Rust (in-process) | 152 ms          | 11.6 ms         | 20.7 ms         | 9.6 ms          |
+| C++               | 153 ms (1.01x)  | 56.3 ms (4.85x) | 134 ms (6.47x)  | 55.3 ms (5.76x) |
+| C#                | 170 ms (1.12x)  | 85.8 ms (7.40x) | 102 ms (4.93x)  | 85.9 ms (8.95x) |
+| Java              | 224 ms (1.48x)  | 151 ms (13.05x) | 194 ms (9.35x)  | 136 ms (14.17x) |
+| Go                | 174 ms (1.15x)  | 163 ms (14.03x) | 164 ms (7.91x)  | 161 ms (16.73x) |
+| Python            | 32.6 ms (0.21x) | 17.6 ms (1.52x) | 31.8 ms (1.54x) | 17.1 ms (1.78x) |
+| TypeScript (WASM) | 152 ms (1.00x)  | 15.7 ms (1.35x) | 43.5 ms (2.10x) | 11.4 ms (1.19x) |
 
 <BenchmarkChart scenario="beatmapset-1382661" io />
 
@@ -304,15 +304,15 @@ Snapshot options: 1 timed run, 0 warm-ups, 1,000 version calls, video 0.5s clip 
 
 491,311 commands, 20.7 MB.
 
-| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export            | Video / frame  | Video / second  |
-| ----------------- | ------------------ | ------------------------- | ---------------------- | ----------------- | -------------- | --------------- |
-| Rust (in-process) | 3.20 s             | 4.77 s                    | 4.21 s                 | 7.61 s            | 712 ms         | 17.07 s         |
-| C++               | 3.31 s (1.04x)     | 4.75 s (1.00x)            | 4.42 s (1.05x)         | 5.56 s (0.73x)    | 711 ms (1.00x) | 17.05 s (1.00x) |
-| C#                | 3.25 s (1.02x)     | 6.42 s (1.35x)            | 4.84 s (1.15x)         | 18.31 s (2.41x)   | 610 ms (0.86x) | 14.63 s (0.86x) |
-| Java              | 3.24 s (1.01x)     | 5.53 s (1.16x)            | 4.71 s (1.12x)         | 11.58 s (1.52x)   | 749 ms (1.05x) | 17.96 s (1.05x) |
-| Go                | 3.18 s (0.99x)     | 5.83 s (1.22x)            | 4.63 s (1.10x)         | 6.87 s (0.90x)    | 713 ms (1.00x) | 17.09 s (1.00x) |
-| Python            | 3.12 s (0.97x)     | 5.99 s (1.26x)            | 4.14 s (0.98x)         | 2.77 min (21.84x) | 666 ms (0.94x) | 15.97 s (0.94x) |
-| TypeScript (WASM) | 8.37 s (2.62x)     | 7.50 s (1.57x)            | 4.99 s (1.18x)         | 14.78 s (1.94x)   | 1.49 s (2.10x) | 35.83 s (2.10x) |
+| SDK               | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export          | Video / frame   | Video / second |
+| ----------------- | ------------------ | ------------------------- | ---------------------- | --------------- | --------------- | -------------- |
+| Rust (in-process) | 610 ms             | 1.03 s                    | 1.53 s                 | 6.31 s          | 18.8 ms         | 452 ms         |
+| C++               | 746 ms (1.22x)     | 1.17 s (1.14x)            | 1.79 s (1.17x)         | 5.52 s (0.88x)  | 18.6 ms (0.99x) | 446 ms (0.99x) |
+| C#                | 627 ms (1.03x)     | 2.15 s (2.09x)            | 1.67 s (1.09x)         | 21.42 s (3.39x) | 40.7 ms (2.16x) | 976 ms (2.16x) |
+| Java              | 736 ms (1.21x)     | 1.46 s (1.42x)            | 2.02 s (1.32x)         | 11.77 s (1.86x) | 18.6 ms (0.99x) | 448 ms (0.99x) |
+| Go                | 613 ms (1.01x)     | 1.96 s (1.90x)            | 1.89 s (1.23x)         | 5.26 s (0.83x)  | 18.5 ms (0.98x) | 444 ms (0.98x) |
+| Python            | 605 ms (0.99x)     | 2.05 s (1.99x)            | 1.52 s (0.99x)         | 15.51 s (2.46x) | 18.5 ms (0.98x) | 445 ms (0.98x) |
+| TypeScript (WASM) | 624 ms (1.02x)     | 990 ms (0.96x)            | 1.54 s (1.00x)         | 3.01 s (0.48x)  | 28.9 ms (1.54x) | 694 ms (1.54x) |
 
 <BenchmarkChart scenario="beatmapset-582089" />
 
@@ -320,13 +320,13 @@ Snapshot options: 1 timed run, 0 warm-ups, 1,000 version calls, video 0.5s clip 
 
 | SDK               | Native write    | Native read     | Memory write    | Memory read     |
 | ----------------- | --------------- | --------------- | --------------- | --------------- |
-| Rust (in-process) | 92.7 ms         | 76.1 ms         | 110 ms          | 45.6 ms         |
-| C++               | 435 ms (4.69x)  | 160 ms (2.10x)  | 357 ms (3.25x)  | 146 ms (3.19x)  |
-| C#                | 1.40 s (15.08x) | 255 ms (3.35x)  | 296 ms (2.70x)  | 241 ms (5.27x)  |
-| Java              | 853 ms (9.21x)  | 427 ms (5.61x)  | 623 ms (5.68x)  | 453 ms (9.94x)  |
-| Go                | 629 ms (6.79x)  | 445 ms (5.85x)  | 474 ms (4.32x)  | 438 ms (9.61x)  |
-| Python            | 139 ms (1.50x)  | 122 ms (1.61x)  | 82.3 ms (0.75x) | 44.3 ms (0.97x) |
-| TypeScript (WASM) | 87.7 ms (0.95x) | 98.2 ms (1.29x) | 68.6 ms (0.62x) | 31.9 ms (0.70x) |
+| Rust (in-process) | 94.5 ms         | 34.8 ms         | 72.1 ms         | 32.0 ms         |
+| C++               | 361 ms (3.82x)  | 153 ms (4.40x)  | 348 ms (4.82x)  | 150 ms (4.69x)  |
+| C#                | 307 ms (3.25x)  | 243 ms (6.97x)  | 279 ms (3.87x)  | 232 ms (7.25x)  |
+| Java              | 489 ms (5.18x)  | 331 ms (9.50x)  | 467 ms (6.47x)  | 336 ms (10.51x) |
+| Go                | 437 ms (4.62x)  | 407 ms (11.69x) | 419 ms (5.82x)  | 403 ms (12.59x) |
+| Python            | 81.7 ms (0.86x) | 37.5 ms (1.08x) | 64.0 ms (0.89x) | 33.6 ms (1.05x) |
+| TypeScript (WASM) | 335 ms (3.54x)  | 43.1 ms (1.24x) | 308 ms (4.28x)  | 32.4 ms (1.01x) |
 
 <BenchmarkChart scenario="beatmapset-582089" io />
 
@@ -336,16 +336,16 @@ Measured on [SHIKI - Angelic layer (Kurubukko Remix)](https://osu.ppy.sh/beatmap
 
 | Pass                                                       | Commands                     | Size                          | Rust (in-process) | C++            | C#             | Java           | Go             | Python         | TypeScript (WASM) |
 | ---------------------------------------------------------- | ---------------------------- | ----------------------------- | ----------------- | -------------- | -------------- | -------------- | -------------- | -------------- | ----------------- |
-| `removeRedundant`: Remove zero-duration no-op commands     | 187,977 -> 183,242 (-2.5%)   | 7.75 MB -> 7.55 MB (-2.5%)    | 673 ms            | 753 ms (1.12x) | 669 ms (0.99x) | 874 ms (1.30x) | 695 ms (1.03x) | 552 ms (0.82x) | 711 ms (1.06x)    |
-| `deduplicate`: Remove duplicate commands                   | 187,977 -> 187,683 (-0.2%)   | 7.75 MB -> 7.72 MB (-0.4%)    | 555 ms            | 619 ms (1.11x) | 586 ms (1.06x) | 849 ms (1.53x) | 656 ms (1.18x) | 581 ms (1.05x) | 734 ms (1.32x)    |
-| `mergeAdjacent`: Merge continuous commands                 | 187,977 -> 39,649 (-78.9%)   | 7.75 MB -> 1.55 MB (-80.0%)   | 293 ms            | 331 ms (1.13x) | 311 ms (1.06x) | 523 ms (1.78x) | 311 ms (1.06x) | 288 ms (0.98x) | 423 ms (1.44x)    |
-| `deduplicateSprites`: Remove duplicate sprites             | 187,977 -> 187,977 (0.0%)    | 7.75 MB -> 7.73 MB (-0.3%)    | 1.12 s            | 1.19 s (1.07x) | 1.15 s (1.03x) | 1.39 s (1.24x) | 1.25 s (1.12x) | 1.07 s (0.95x) | 1.60 s (1.43x)    |
-| `removeInvisibleSprites`: Remove never-drawn sprites       | 187,977 -> 187,977 (0.0%)    | 7.75 MB -> 7.73 MB (-0.3%)    | 546 ms            | 620 ms (1.14x) | 584 ms (1.07x) | 864 ms (1.58x) | 667 ms (1.22x) | 562 ms (1.03x) | 751 ms (1.37x)    |
-| `flattenLoops`: Expand loop groups                         | 199,152 -> 199,152 (0.0%)    | 7.75 MB -> 8.01 MB (+3.4%)    | 545 ms            | 644 ms (1.18x) | 582 ms (1.07x) | 864 ms (1.59x) | 689 ms (1.26x) | 562 ms (1.03x) | 730 ms (1.34x)    |
-| `flattenTriggers`: Expand trigger groups                   | 187,977 -> 187,977 (0.0%)    | 7.75 MB -> 7.73 MB (-0.3%)    | 536 ms            | 609 ms (1.14x) | 577 ms (1.08x) | 888 ms (1.66x) | 668 ms (1.25x) | 553 ms (1.03x) | 717 ms (1.34x)    |
-| `splitThreshold`: Split commands longer than 1000 ms       | 187,977 -> 803,743 (+327.6%) | 7.75 MB -> 50.62 MB (+553.4%) | 1.98 s            | 2.20 s (1.11x) | 2.27 s (1.15x) | 2.96 s (1.49x) | 3.02 s (1.53x) | 2.01 s (1.02x) | 2.24 s (1.13x)    |
-| `sortSprites`: Sort sprites by earliest command            | 187,977 -> 187,977 (0.0%)    | 7.75 MB -> 7.73 MB (-0.3%)    | 563 ms            | 634 ms (1.13x) | 608 ms (1.08x) | 882 ms (1.57x) | 678 ms (1.20x) | 572 ms (1.02x) | 741 ms (1.31x)    |
-| `all`: Combine the shrinking passes (except split/flatten) | 187,977 -> 35,012 (-81.4%)   | 7.75 MB -> 1.35 MB (-82.6%)   | 831 ms            | 875 ms (1.05x) | 836 ms (1.01x) | 1.02 s (1.23x) | 853 ms (1.03x) | 799 ms (0.96x) | 1.28 s (1.54x)    |
+| `removeRedundant`: Remove zero-duration no-op commands     | 187,977 -> 183,242 (-2.5%)   | 7.75 MB -> 7.46 MB (-3.7%)    | 364 ms            | 464 ms (1.28x) | 462 ms (1.27x) | 511 ms (1.40x) | 503 ms (1.38x) | 383 ms (1.05x) | 391 ms (1.08x)    |
+| `deduplicate`: Remove duplicate commands                   | 187,977 -> 187,683 (-0.2%)   | 7.75 MB -> 7.55 MB (-2.5%)    | 374 ms            | 477 ms (1.28x) | 469 ms (1.26x) | 526 ms (1.41x) | 513 ms (1.37x) | 399 ms (1.07x) | 411 ms (1.10x)    |
+| `mergeAdjacent`: Merge continuous commands                 | 187,977 -> 39,649 (-78.9%)   | 7.75 MB -> 1.41 MB (-81.8%)   | 180 ms            | 239 ms (1.33x) | 201 ms (1.12x) | 241 ms (1.34x) | 206 ms (1.15x) | 187 ms (1.04x) | 210 ms (1.17x)    |
+| `deduplicateSprites`: Remove duplicate sprites             | 187,977 -> 187,977 (0.0%)    | 7.75 MB -> 7.56 MB (-2.5%)    | 985 ms            | 1.02 s (1.04x) | 1.04 s (1.06x) | 1.10 s (1.12x) | 1.05 s (1.07x) | 967 ms (0.98x) | 969 ms (0.98x)    |
+| `removeInvisibleSprites`: Remove never-drawn sprites       | 187,977 -> 187,977 (0.0%)    | 7.75 MB -> 7.56 MB (-2.5%)    | 377 ms            | 480 ms (1.27x) | 459 ms (1.22x) | 517 ms (1.37x) | 523 ms (1.39x) | 398 ms (1.06x) | 406 ms (1.08x)    |
+| `flattenLoops`: Expand loop groups                         | 199,152 -> 199,152 (0.0%)    | 7.75 MB -> 7.84 MB (+1.2%)    | 381 ms            | 489 ms (1.28x) | 458 ms (1.20x) | 537 ms (1.41x) | 585 ms (1.54x) | 400 ms (1.05x) | 404 ms (1.06x)    |
+| `flattenTriggers`: Expand trigger groups                   | 187,977 -> 187,977 (0.0%)    | 7.75 MB -> 7.56 MB (-2.5%)    | 369 ms            | 465 ms (1.26x) | 433 ms (1.17x) | 518 ms (1.40x) | 502 ms (1.36x) | 391 ms (1.06x) | 397 ms (1.07x)    |
+| `splitThreshold`: Split commands longer than 1000 ms       | 187,977 -> 803,743 (+327.6%) | 7.75 MB -> 49.52 MB (+539.2%) | 1.38 s            | 1.70 s (1.23x) | 1.81 s (1.31x) | 2.10 s (1.52x) | 2.40 s (1.73x) | 1.46 s (1.06x) | 1.34 s (0.97x)    |
+| `sortSprites`: Sort sprites by earliest command            | 187,977 -> 187,977 (0.0%)    | 7.75 MB -> 7.56 MB (-2.5%)    | 393 ms            | 482 ms (1.23x) | 468 ms (1.19x) | 525 ms (1.33x) | 515 ms (1.31x) | 404 ms (1.03x) | 421 ms (1.07x)    |
+| `all`: Combine the shrinking passes (except split/flatten) | 187,977 -> 35,012 (-81.4%)   | 7.75 MB -> 1.28 MB (-83.5%)   | 746 ms            | 783 ms (1.05x) | 763 ms (1.02x) | 799 ms (1.07x) | 747 ms (1.00x) | 746 ms (1.00x) | 776 ms (1.04x)    |
 
 <OptimizationChart />
 
@@ -355,15 +355,15 @@ Measured on [SHIKI - Angelic layer (Kurubukko Remix)](https://osu.ppy.sh/beatmap
 
 Median of each SDK's per-dataset time for every operation over the 7 completed scenarios, with each median shown as a speedup relative to the slowest SDK in its column (1.00x = slowest; higher is faster). The **overall** figure is the median of an SDK's column speedups (higher wins), and the top three are marked with gold, silver and bronze crowns.
 
-| #   | SDK                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export          | Video / frame  | Video / second  | Overall   |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------------- | ---------------------- | --------------- | -------------- | --------------- | --------- |
-| 1   | <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="Overall winner" style="display:inline-block;vertical-align:-3px;margin-right:6px"><defs><linearGradient id="osbtk-crown-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a3"/><stop offset="0.55" stop-color="#f7c948"/><stop offset="1" stop-color="#d99a16"/></linearGradient></defs><path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#osbtk-crown-gold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/><circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/><circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/><rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/><path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/></svg> **C#**    | 235 ms (2.65x)     | 1.32 s (1.00x)            | 607 ms (1.27x)         | 3.85 s (8.98x)  | 285 ms (4.81x) | 6.85 s (4.81x)  | **3.73x** |
-| 2   | <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="Second place" style="display:inline-block;vertical-align:-3px;margin-right:6px"><defs><linearGradient id="osbtk-crown-silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#cbd5e1"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs><path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#osbtk-crown-silver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/><circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/><circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/><rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/><path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/></svg> **C++** | 262 ms (2.37x)     | 675 ms (1.96x)            | 643 ms (1.20x)         | 1.68 s (20.59x) | 538 ms (2.55x) | 12.90 s (2.55x) | 2.46x     |
-| 3   | <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="Third place" style="display:inline-block;vertical-align:-3px;margin-right:6px"><defs><linearGradient id="osbtk-crown-bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd9b6"/><stop offset="0.55" stop-color="#cd7f32"/><stop offset="1" stop-color="#92400e"/></linearGradient></defs><path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#osbtk-crown-bronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/><circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/><circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/><rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/><path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/></svg> **Go**   | 205 ms (3.03x)     | 976 ms (1.35x)            | 679 ms (1.13x)         | 2.54 s (13.58x) | 585 ms (2.35x) | 14.03 s (2.35x) | 2.35x     |
-| 4   | Java                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 288 ms (2.16x)     | 999 ms (1.32x)            | 753 ms (1.02x)         | 3.77 s (9.16x)  | 570 ms (2.41x) | 13.68 s (2.41x) | 2.28x     |
-| 5   | Rust (in-process)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 212 ms (2.94x)     | 665 ms (1.99x)            | 545 ms (1.41x)         | 2.06 s (16.81x) | 612 ms (2.24x) | 14.68 s (2.24x) | 2.24x     |
-| 6   | Python                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 212 ms (2.93x)     | 975 ms (1.36x)            | 543 ms (1.42x)         | 34.55 s (1.00x) | 623 ms (2.20x) | 14.96 s (2.20x) | 1.81x     |
-| 7   | TypeScript (WASM)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 622 ms (1.00x)     | 1.32 s (1.00x)            | 768 ms (1.00x)         | 4.72 s (7.31x)  | 1.37 s (1.00x) | 32.91 s (1.00x) | 1.00x     |
+| #   | SDK                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export         | Video / frame   | Video / second | Overall   |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------------- | ---------------------- | -------------- | --------------- | -------------- | --------- |
+| 1   | <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="Overall winner" style="display:inline-block;vertical-align:-3px;margin-right:6px"><defs><linearGradient id="osbtk-crown-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a3"/><stop offset="0.55" stop-color="#f7c948"/><stop offset="1" stop-color="#d99a16"/></linearGradient></defs><path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#osbtk-crown-gold)" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="4" r="1.7" fill="#fff7cc" stroke="#a16207" stroke-width="0.9"/><circle cx="2.7" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/><circle cx="21.3" cy="7.2" r="1.4" fill="#fff7cc" stroke="#a16207" stroke-width="0.8"/><rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#b7791f"/><path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fde68a" opacity="0.7"/></svg> **Rust (in-process)** | 128 ms (1.33x)     | 239 ms (2.34x)            | 399 ms (1.36x)         | 1.55 s (2.58x) | 7.4 ms (3.89x)  | 178 ms (3.89x) | **2.46x** |
+| 2   | <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="Second place" style="display:inline-block;vertical-align:-3px;margin-right:6px"><defs><linearGradient id="osbtk-crown-silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#cbd5e1"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs><path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#osbtk-crown-silver)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="4" r="1.7" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/><circle cx="2.7" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/><circle cx="21.3" cy="7.2" r="1.4" fill="#f8fafc" stroke="#475569" stroke-width="0.8"/><rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#64748b"/><path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#f1f5f9" opacity="0.7"/></svg> **C++**             | 170 ms (1.00x)     | 289 ms (1.94x)            | 495 ms (1.10x)         | 1.63 s (2.46x) | 7.5 ms (3.85x)  | 180 ms (3.85x) | 2.20x     |
+| 3   | <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="Third place" style="display:inline-block;vertical-align:-3px;margin-right:6px"><defs><linearGradient id="osbtk-crown-bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd9b6"/><stop offset="0.55" stop-color="#cd7f32"/><stop offset="1" stop-color="#92400e"/></linearGradient></defs><path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#osbtk-crown-bronze)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="4" r="1.7" fill="#fff7ed" stroke="#78350f" stroke-width="0.9"/><circle cx="2.7" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/><circle cx="21.3" cy="7.2" r="1.4" fill="#fff7ed" stroke="#78350f" stroke-width="0.8"/><rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="#92400e"/><path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="#fed7aa" opacity="0.7"/></svg> **Go**               | 125 ms (1.36x)     | 502 ms (1.11x)            | 536 ms (1.01x)         | 1.83 s (2.19x) | 7.5 ms (3.84x)  | 180 ms (3.84x) | 1.77x     |
+| 4   | Python                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | 122 ms (1.39x)     | 437 ms (1.28x)            | 407 ms (1.34x)         | 2.91 s (1.37x) | 7.5 ms (3.87x)  | 179 ms (3.87x) | 1.38x     |
+| 5   | Java                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 169 ms (1.00x)     | 396 ms (1.41x)            | 543 ms (1.00x)         | 3.16 s (1.27x) | 7.6 ms (3.79x)  | 183 ms (3.79x) | 1.34x     |
+| 6   | C#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 139 ms (1.22x)     | 559 ms (1.00x)            | 460 ms (1.18x)         | 4.00 s (1.00x) | 14.4 ms (2.00x) | 346 ms (2.00x) | 1.20x     |
+| 7   | TypeScript (WASM)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 170 ms (1.00x)     | 254 ms (2.20x)            | 421 ms (1.29x)         | 930 ms (4.30x) | 28.9 ms (1.00x) | 694 ms (1.00x) | 1.15x     |
 
 <OverallChart />
 
@@ -373,14 +373,14 @@ Median of each SDK's per-dataset time for every operation over the 7 completed s
 
 ### Media export clips (preview-time start, gameplay + autopilot cursor)
 
-Rendered on win32 10.0.19045, AMD Ryzen 7 1800X Eight-Core Processor with the shared `osb_native` library (loaded through the JS SDK's `/native` entry): video 640x360/24 fps (CRF 40, ultrafast), GIF 480x270/12 fps and PNG frames 640x360/2 fps. Gameplay hit objects (including follow points) and a generated autopilot cursor are enabled. Each clip starts at the beatmap's preview time (the request leaves `start` unset; `end = preview + 15s`) and lasts 15 s.
+Rendered on win32 10.0.19045, AMD Ryzen 7 1800X Eight-Core Processor with the shared `osb_native` library (loaded through the JS SDK's `/native` entry): video 640x360/24 fps (CRF 40, ultrafast), GIF 480x270/12 fps and PNG frames 640x360/2 fps. Gameplay hit objects (including follow points) and a generated autopilot cursor are enabled. Each clip starts at the beatmap's preview time (the request leaves `start` unset; `end = preview + 15s`) and lasts 15 s. The full video renders the whole storyboard, from 0 s to its end, at the video settings.
 
-| Storyboard                                                                    | Preview   | Video                 | GIF                   | Frames                | Retained video                              |
-| ----------------------------------------------------------------------------- | --------- | --------------------- | --------------------- | --------------------- | ------------------------------------------- |
-| SHIKI - Angelic layer (Kurubukko Remix)                                       | 202.300 s | 10203.5 ms (15.000 s) | 24347.1 ms (15.000 s) | 1273.9 ms (30 frames) | `artifacts/media-bench/2301567/2301567.mp4` |
-| compllege / Diverse System / wavforme - Taishi.App.Team//songs_compilation::1 | 553.443 s | 17666.0 ms (15.000 s) | 30136.9 ms (15.000 s) | 8361.9 ms (30 frames) | `artifacts/media-bench/1777727/1777727.mp4` |
-| Endorfin. & Feryquitous - Sincuvate                                           | 111.736 s | 8330.4 ms (15.000 s)  | 21696.5 ms (15.000 s) | 1954.1 ms (30 frames) | `artifacts/media-bench/1382661/1382661.mp4` |
-| Camellia vs Akira Complex - Reality Distortion                                | 258.653 s | 13158.5 ms (15.000 s) | 22805.7 ms (15.000 s) | 3328.0 ms (30 frames) | `artifacts/media-bench/582089/582089.mp4`   |
+| Storyboard                                                                    | Preview   | Video                 | GIF                   | Frames                | Full video               | Retained video                                   |
+| ----------------------------------------------------------------------------- | --------- | --------------------- | --------------------- | --------------------- | ------------------------ | ------------------------------------------------ |
+| SHIKI - Angelic layer (Kurubukko Remix)                                       | 202.300 s | 10714.9 ms (15.000 s) | 25812.2 ms (15.000 s) | 1286.8 ms (30 frames) | 146403.3 ms (320.792 s)  | `artifacts/media-bench/2301567/2301567-full.mp4` |
+| compllege / Diverse System / wavforme - Taishi.App.Team//songs_compilation::1 | 553.443 s | 18513.9 ms (15.000 s) | 32675.9 ms (15.000 s) | 8747.0 ms (30 frames) | 737652.0 ms (1005.542 s) | `artifacts/media-bench/1777727/1777727-full.mp4` |
+| Endorfin. & Feryquitous - Sincuvate                                           | 111.736 s | 8360.4 ms (15.000 s)  | 22717.3 ms (15.000 s) | 1729.3 ms (30 frames) | 94432.8 ms (213.958 s)   | `artifacts/media-bench/1382661/1382661-full.mp4` |
+| Camellia vs Akira Complex - Reality Distortion                                | 258.653 s | 13566.8 ms (15.000 s) | 23424.1 ms (15.000 s) | 3011.5 ms (30 frames) | 406924.1 ms (642.167 s)  | `artifacts/media-bench/582089/582089-full.mp4`   |
 
 Raw timings and retained artifact paths: `artifacts/media-bench/results.json`.
 
