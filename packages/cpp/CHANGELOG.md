@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.21.3 (December 2026)
+## 0.21.4 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Cpp
+- Keep the storyboard alive in the `osb_client` test instead of reading a dangling reference ([#e23cf38](https://github.com/tochiResources/osb-toolkit/commit/e23cf38) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.21.3 (December 2026)
 
 <details>
 <summary>Bug fixes</summary>
@@ -11,8 +24,6 @@
 - Run the C++ SDK tests with `pwsh` so `test:cpp` also works on Linux CI ([#62edc0a](https://github.com/tochiResources/osb-toolkit/commit/62edc0a) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
 
 
 ## 0.21.1 (December 2026)

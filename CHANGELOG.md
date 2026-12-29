@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.21.3 (December 2026)
+## 0.21.4 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Cpp
+- Keep the storyboard alive in the `osb_client` test instead of reading a dangling reference ([#e23cf38](https://github.com/tochiResources/osb-toolkit/commit/e23cf38) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.21.3 (December 2026)
 
 <details>
 <summary>Bug fixes</summary>
@@ -18,9 +31,6 @@
 - Refresh the C# benchmark results now that video exports use the GPU ([#68d5421](https://github.com/tochiResources/osb-toolkit/commit/68d5421) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.21.2 (December 2026)
 
