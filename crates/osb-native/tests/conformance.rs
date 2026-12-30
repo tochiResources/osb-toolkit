@@ -265,6 +265,43 @@ fn marks_the_built_storyboard_main_composition_as_imported() {
 }
 
 #[test]
+fn aep_plan_sampling_sets_layer_quality_and_sampling() {
+    let osb = "[Events]\nSprite,Foreground,Centre,\"a.png\",0,0\n F,0,0,1000,1\nSprite,Foreground,Centre,\"b.png\",0,0\n F,0,0,1000,1\n";
+    let mut plan = call(json!({
+        "op": "ImportPlan.create",
+        "text": osb,
+        "options": { "sampling": "bicubic", "detectLoops": false }
+    }));
+    assert_eq!(plan["sampling"], "bicubic", "{plan}");
+    plan["layers"][0]["sampling"] = json!("bilinear");
+    let document = call(json!({
+        "op": "AfterEffects.buildAep",
+        "plan": plan,
+        "options": { "fps": 30 }
+    }));
+    let binary = call(json!({ "op": "AfterEffects.writeAep", "document": document }));
+    let project = call(json!({ "op": "AfterEffects.parseAep", "bytes": binary["bytes"] }));
+    let layers: Vec<Value> = project["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|item| item["layers"].as_array())
+        .flatten()
+        .cloned()
+        .collect();
+    let sampling = |name: &str| {
+        let layer = layers
+            .iter()
+            .find(|layer| layer["name"] == name)
+            .unwrap_or_else(|| panic!("layer {name} missing"));
+        assert_eq!(layer["quality"], "best", "{layer}");
+        layer["sampling"].as_str().unwrap().to_string()
+    };
+    assert_eq!(sampling("a"), "bilinear");
+    assert_eq!(sampling("b"), "bicubic");
+}
+
+#[test]
 fn builds_an_executable_aep_from_storyboard_and_plan() {
     let osb = "[Events]\nSprite,Foreground,Centre,\"dot.png\",100,100\n M,0,0,1000,100,200,300,400\n V,0,0,1000,1,1,2,0.5\n R,0,0,1000,0,180\n F,0,0,1000,1,0\n";
     let storyboard = parse(osb);
@@ -293,8 +330,9 @@ fn builds_an_executable_aep_from_storyboard_and_plan() {
         .iter()
         .find(|layer| layer["name"] == "dot")
         .expect("sprite layer");
-    // osu! samples sprites nearest-neighbour: After Effects' Draft quality.
+    // Import plans default to Draft (nearest-neighbour) sprite sampling.
     assert_eq!(layer["quality"], "draft", "{layer}");
+    assert_eq!(layer["sampling"], "bilinear", "{layer}");
     let channels = layer["channels"].as_array().unwrap();
     let channel = |property: &str, axis: &str| {
         channels

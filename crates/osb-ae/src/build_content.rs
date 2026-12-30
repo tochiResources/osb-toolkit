@@ -56,6 +56,9 @@ impl LayerSpec {
         if self.guide {
             flags[0] |= 0x02;
         }
+        if self.sampling == crate::LayerSamplingMode::Bicubic {
+            flags[0] |= 0x40;
+        }
         if self.adjustment {
             flags[1] |= 0x02;
         }

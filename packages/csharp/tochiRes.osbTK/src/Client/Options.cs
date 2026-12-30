@@ -391,6 +391,94 @@ public sealed class AeParseLiveOptions
 }
 
 /// <summary>
+/// `AfterEffects.toLiveSnapshot`: a project as live-extraction database rows.
+/// </summary>
+public sealed class AeToLiveSnapshotOptions
+{
+    /// <summary>
+    /// The `.aep` file bytes (used when `project` is absent).
+    /// </summary>
+    public List<int> Bytes { get; set; }
+
+    /// <summary>
+    /// How the `.aep` is parsed (custom easing intensity, project root, ...).
+    /// </summary>
+    public AeParseOptions Options { get; set; }
+
+    /// <summary>
+    /// The `.aep` file path (used when `project` is absent and `bytes` is empty).
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// A parsed project (from `parseAep`, `parseAepx` or `parseLive`). Give `path` or `bytes`
+    /// instead to parse a `.aep` and convert it in one call, without the project leaving the
+    /// toolkit.
+    /// </summary>
+    public AeProject Project { get; set; }
+
+    /// <summary>
+    /// Which compositions and layers are written.
+    /// </summary>
+    public AeLiveSnapshotOptions Snapshot { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of AeToLiveSnapshotOptions.
+    /// </summary>
+    public AeToLiveSnapshotOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of AeToLiveSnapshotOptions with positional values.
+    /// </summary>
+    public AeToLiveSnapshotOptions(List<int> Bytes)
+    {
+        this.Bytes = Bytes;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeToLiveSnapshotOptions with positional values.
+    /// </summary>
+    public AeToLiveSnapshotOptions(List<int> Bytes, AeParseOptions Options)
+    {
+        this.Bytes = Bytes;
+        this.Options = Options;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeToLiveSnapshotOptions with positional values.
+    /// </summary>
+    public AeToLiveSnapshotOptions(List<int> Bytes, AeParseOptions Options, string Path)
+    {
+        this.Bytes = Bytes;
+        this.Options = Options;
+        this.Path = Path;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeToLiveSnapshotOptions with positional values.
+    /// </summary>
+    public AeToLiveSnapshotOptions(List<int> Bytes, AeParseOptions Options, string Path, AeProject Project)
+    {
+        this.Bytes = Bytes;
+        this.Options = Options;
+        this.Path = Path;
+        this.Project = Project;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeToLiveSnapshotOptions with positional values.
+    /// </summary>
+    public AeToLiveSnapshotOptions(List<int> Bytes, AeParseOptions Options, string Path, AeProject Project, AeLiveSnapshotOptions Snapshot)
+    {
+        this.Bytes = Bytes;
+        this.Options = Options;
+        this.Path = Path;
+        this.Project = Project;
+        this.Snapshot = Snapshot;
+    }
+}
+
+/// <summary>
 /// `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
 /// </summary>
 public sealed class AeWriteDocumentOptions

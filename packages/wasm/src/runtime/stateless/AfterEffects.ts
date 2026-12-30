@@ -57,6 +57,13 @@ export class AfterEffects {
     }
 
     /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+     */
+    static toLiveSnapshot(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.toLiveSnapshot' });
+    }
+
+    /**
      * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
      */
     static writeAep(request: StatelessRequest = {}): Json {

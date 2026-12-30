@@ -37,6 +37,11 @@ import {
     AeDocumentParseRequestToWire,
 } from '../../models/index';
 import {
+    type AeLiveSnapshotExport,
+    AeLiveSnapshotExportFromWire,
+    AeLiveSnapshotExportToWire,
+} from '../../models/index';
+import {
     type AeParseAepRequest,
     AeParseAepRequestFromWire,
     AeParseAepRequestToWire,
@@ -55,6 +60,11 @@ import {
     type AeProject,
     AeProjectFromWire,
     AeProjectToWire,
+} from '../../models/index';
+import {
+    type AeToLiveSnapshotRequest,
+    AeToLiveSnapshotRequestFromWire,
+    AeToLiveSnapshotRequestToWire,
 } from '../../models/index';
 import {
     type AeWriteDocumentRequest,
@@ -261,6 +271,34 @@ export class AfterEffectsAPI {
             onProgress: (aeParseLiveRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
         return AeProjectFromWire(response.json());
+    }
+
+    /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+     * @summary Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+     * @param aeToLiveSnapshotRequest 
+     */
+    toLiveSnapshot(
+        aeToLiveSnapshotRequest: AeToLiveSnapshotRequest
+    ): AeLiveSnapshotExport {
+        if (aeToLiveSnapshotRequest == null) {
+            throw new runtime.RequiredError(
+                'aeToLiveSnapshotRequest',
+                'Required parameter "aeToLiveSnapshotRequest" was null or undefined when calling toLiveSnapshot().'
+            );
+        }
+
+        const requestParameters = { aeToLiveSnapshotRequest: aeToLiveSnapshotRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/AfterEffects.toLiveSnapshot`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: AeToLiveSnapshotRequestToWire(aeToLiveSnapshotRequest),
+            onProgress: (aeToLiveSnapshotRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
+        });
+        return AeLiveSnapshotExportFromWire(response.json());
     }
 
     /**

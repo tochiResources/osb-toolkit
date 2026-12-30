@@ -28,6 +28,8 @@ type ImportPlanLayer struct {
 	OsbLayer OsbLayer `json:"osbLayer"`
 	// The sample (samples).
 	Sample NullableStoryboardSample `json:"sample,omitempty"`
+	// The layer's sampling mode; falls back to the composition's.
+	Sampling NullableSamplingMode `json:"sampling,omitempty"`
 	// The sprite or animation with its cleaned commands (sprites and animations).
 	Sprite NullableStoryboardSprite `json:"sprite,omitempty"`
 	// When the layer is visible.
@@ -172,6 +174,49 @@ func (o *ImportPlanLayer) UnsetSample() {
 	o.Sample.Unset()
 }
 
+// GetSampling returns the Sampling field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImportPlanLayer) GetSampling() SamplingMode {
+	if o == nil || IsNil(o.Sampling.Get()) {
+		var ret SamplingMode
+		return ret
+	}
+	return *o.Sampling.Get()
+}
+
+// GetSamplingOk returns a tuple with the Sampling field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImportPlanLayer) GetSamplingOk() (*SamplingMode, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Sampling.Get(), o.Sampling.IsSet()
+}
+
+// HasSampling returns a boolean if a field has been set.
+func (o *ImportPlanLayer) HasSampling() bool {
+	if o != nil && o.Sampling.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSampling gets a reference to the given NullableSamplingMode and assigns it to the Sampling field.
+func (o *ImportPlanLayer) SetSampling(v SamplingMode) {
+	o.Sampling.Set(&v)
+}
+
+// SetSamplingNil sets the value for Sampling to be an explicit nil
+func (o *ImportPlanLayer) SetSamplingNil() {
+	o.Sampling.Set(nil)
+}
+
+// UnsetSampling ensures that no value is present for Sampling, not even an explicit nil
+func (o *ImportPlanLayer) UnsetSampling() {
+	o.Sampling.Unset()
+}
+
 // GetSprite returns the Sprite field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ImportPlanLayer) GetSprite() StoryboardSprite {
 	if o == nil || IsNil(o.Sprite.Get()) {
@@ -254,6 +299,9 @@ func (o ImportPlanLayer) ToMap() (map[string]interface{}, error) {
 	toSerialize["osbLayer"] = o.OsbLayer
 	if o.Sample.IsSet() {
 		toSerialize["sample"] = o.Sample.Get()
+	}
+	if o.Sampling.IsSet() {
+		toSerialize["sampling"] = o.Sampling.Get()
 	}
 	if o.Sprite.IsSet() {
 		toSerialize["sprite"] = o.Sprite.Get()

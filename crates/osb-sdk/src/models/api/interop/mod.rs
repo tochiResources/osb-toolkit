@@ -18,6 +18,8 @@ mod ae_parse_aepx_request;
 pub use self::ae_parse_aepx_request::AeParseAepxRequest;
 mod ae_parse_live_request;
 pub use self::ae_parse_live_request::AeParseLiveRequest;
+mod ae_to_live_snapshot_request;
+pub use self::ae_to_live_snapshot_request::AeToLiveSnapshotRequest;
 mod ae_write_document_request;
 pub use self::ae_write_document_request::AeWriteDocumentRequest;
 mod ae_write_result;

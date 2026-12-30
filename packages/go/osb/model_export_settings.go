@@ -24,7 +24,7 @@ type ExportSettings struct {
 	NumberFormat NullableString `json:"numberFormat,omitempty"`
 	// Maximum decimal places for formatted numbers.
 	NumberPrecision NullableInt32 `json:"numberPrecision,omitempty"`
-	// Split sprites whose command count exceeds `commandSplitThreshold` (default `true`).
+	// Split sprites whose command count exceeds `commandSplitThreshold` (default `false`).
 	OptimiseSprites NullableBool `json:"optimiseSprites,omitempty"`
 	// Emit move coordinates as floats (`false` rounds them to integers).
 	UseFloatForMove NullableBool `json:"useFloatForMove,omitempty"`

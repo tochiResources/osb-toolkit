@@ -142,6 +142,32 @@ func (c afterEffectsBase) ParseLive(ctx context.Context, options osbClient.AePar
 	return c.api().ParseLive(ctx).AeParseLiveRequest(*body).Execute()
 }
 
+// ToLiveSnapshot: Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+//
+// ctx: The request context.
+// options: `AfterEffects.toLiveSnapshot`: a project as live-extraction database rows.
+//
+// returns: The rows, the written compositions and the left-out layers
+func (c afterEffectsBase) ToLiveSnapshot(ctx context.Context, options osbClient.AeToLiveSnapshotOptions) (*osb.AeLiveSnapshotExport, *http.Response, error) {
+	body := osb.NewAeToLiveSnapshotRequest()
+	if options.Bytes != nil {
+		body.SetBytes(options.Bytes)
+	}
+	if options.Options != nil {
+		body.SetOptions(*options.Options)
+	}
+	if options.Path != nil {
+		body.SetPath(*options.Path)
+	}
+	if options.Project != nil {
+		body.SetProject(*options.Project)
+	}
+	if options.Snapshot != nil {
+		body.SetSnapshot(*options.Snapshot)
+	}
+	return c.api().ToLiveSnapshot(ctx).AeToLiveSnapshotRequest(*body).Execute()
+}
+
 // WriteAep: Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
 //
 // ctx: The request context.

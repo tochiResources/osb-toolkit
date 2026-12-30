@@ -10,6 +10,7 @@ import type { AeDocument } from '../models/interop/AeDocument';
 import type { AeDocumentFormat } from '../models/interop/AeDocumentFormat';
 import type { AeLiveEnrichment } from '../models/interop/AeLiveEnrichment';
 import type { AeLiveSnapshot } from '../models/interop/AeLiveSnapshot';
+import type { AeLiveSnapshotOptions } from '../models/interop/AeLiveSnapshotOptions';
 import type { AeParseOptions } from '../models/interop/AeParseOptions';
 import type { AeProject } from '../models/interop/AeProject';
 import type { AeProjectionMode } from '../models/interop/AeProjectionMode';
@@ -336,6 +337,41 @@ export interface AeParseLiveOptions {
 /** Type guard for {@link AeParseLiveOptions}. */
 export function isAeParseLiveOptions(value: unknown): value is AeParseLiveOptions {
     return typeof value === 'object' && value !== null && ('snapshot' in value);
+}
+
+/**
+ * `AfterEffects.toLiveSnapshot`: a project as live-extraction database rows.
+ */
+export interface AeToLiveSnapshotOptions {
+    /**
+     * The `.aep` file bytes (used when `project` is absent).
+     */
+    bytes?: number[];
+    /**
+     * How the `.aep` is parsed (custom easing intensity, project root, ...).
+     */
+    options?: AeParseOptions | null;
+    /**
+     * The `.aep` file path (used when `project` is absent and `bytes` is empty).
+     */
+    path?: string | null;
+    /**
+     * A parsed project (from `parseAep`, `parseAepx` or `parseLive`). Give `path` or `bytes`
+     * instead to parse a `.aep` and convert it in one call, without the project leaving the
+     * toolkit.
+     */
+    project?: AeProject | null;
+    /**
+     * Which compositions and layers are written.
+     */
+    snapshot?: AeLiveSnapshotOptions | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link AeToLiveSnapshotOptions}. */
+export function isAeToLiveSnapshotOptions(value: unknown): value is AeToLiveSnapshotOptions {
+    return typeof value === 'object' && value !== null && ('bytes' in value || 'options' in value || 'path' in value || 'project' in value || 'snapshot' in value);
 }
 
 /**

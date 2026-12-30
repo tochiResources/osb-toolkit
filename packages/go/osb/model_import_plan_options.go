@@ -32,6 +32,8 @@ type ImportPlanOptions struct {
 	PrefixLayer *bool `json:"prefixLayer,omitempty"`
 	// Merge layers that share a sprite when their active intervals do not overlap.
 	ReuseSprites *bool `json:"reuseSprites,omitempty"`
+	// The composition's sampling mode for rendered sprites (default `draft`).
+	Sampling NullableSamplingMode `json:"sampling,omitempty"`
 	// The composition width; 854 by default.
 	Width NullableFloat64 `json:"width,omitempty"`
 }
@@ -326,6 +328,49 @@ func (o *ImportPlanOptions) SetReuseSprites(v bool) {
 	o.ReuseSprites = &v
 }
 
+// GetSampling returns the Sampling field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImportPlanOptions) GetSampling() SamplingMode {
+	if o == nil || IsNil(o.Sampling.Get()) {
+		var ret SamplingMode
+		return ret
+	}
+	return *o.Sampling.Get()
+}
+
+// GetSamplingOk returns a tuple with the Sampling field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImportPlanOptions) GetSamplingOk() (*SamplingMode, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Sampling.Get(), o.Sampling.IsSet()
+}
+
+// HasSampling returns a boolean if a field has been set.
+func (o *ImportPlanOptions) HasSampling() bool {
+	if o != nil && o.Sampling.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSampling gets a reference to the given NullableSamplingMode and assigns it to the Sampling field.
+func (o *ImportPlanOptions) SetSampling(v SamplingMode) {
+	o.Sampling.Set(&v)
+}
+
+// SetSamplingNil sets the value for Sampling to be an explicit nil
+func (o *ImportPlanOptions) SetSamplingNil() {
+	o.Sampling.Set(nil)
+}
+
+// UnsetSampling ensures that no value is present for Sampling, not even an explicit nil
+func (o *ImportPlanOptions) UnsetSampling() {
+	o.Sampling.Unset()
+}
+
 // GetWidth returns the Width field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ImportPlanOptions) GetWidth() float64 {
 	if o == nil || IsNil(o.Width.Get()) {
@@ -399,6 +444,9 @@ func (o ImportPlanOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ReuseSprites) {
 		toSerialize["reuseSprites"] = o.ReuseSprites
+	}
+	if o.Sampling.IsSet() {
+		toSerialize["sampling"] = o.Sampling.Get()
 	}
 	if o.Width.IsSet() {
 		toSerialize["width"] = o.Width.Get()

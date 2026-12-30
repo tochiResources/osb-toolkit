@@ -84,6 +84,20 @@ struct AeParseLiveOptions {
     AeLiveSnapshot snapshot = {};
 };
 
+/// `AfterEffects.toLiveSnapshot`: a project as live-extraction database rows.
+struct AeToLiveSnapshotOptions {
+    /// The `.aep` file bytes (used when `project` is absent).
+    std::optional<std::vector<int>> bytes;
+    /// How the `.aep` is parsed (custom easing intensity, project root, ...).
+    std::optional<AeParseOptions> options;
+    /// The `.aep` file path (used when `project` is absent and `bytes` is empty).
+    std::optional<std::string> path;
+    /// A parsed project (from `parseAep`, `parseAepx` or `parseLive`). Give `path` or `bytes` instead to parse a `.aep` and convert it in one call, without the project leaving the toolkit.
+    std::optional<AeProject> project;
+    /// Which compositions and layers are written.
+    std::optional<AeLiveSnapshotOptions> snapshot;
+};
+
 /// `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
 struct AeWriteDocumentOptions {
     /// Write even when the target format reports losses (default false).

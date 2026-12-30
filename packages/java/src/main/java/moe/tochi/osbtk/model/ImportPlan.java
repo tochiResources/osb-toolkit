@@ -24,6 +24,7 @@ import java.util.List;
 import moe.tochi.osbtk.model.ImportAudio;
 import moe.tochi.osbtk.model.ImportPlanLayer;
 import moe.tochi.osbtk.model.ImportStructure;
+import moe.tochi.osbtk.model.SamplingMode;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -79,6 +80,11 @@ public class ImportPlan {
   @SerializedName(SERIALIZED_NAME_LAYERS)
   @javax.annotation.Nonnull
   private List<ImportPlanLayer> layers = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_SAMPLING = "sampling";
+  @SerializedName(SERIALIZED_NAME_SAMPLING)
+  @javax.annotation.Nullable
+  private SamplingMode sampling;
 
   public static final String SERIALIZED_NAME_STRUCTURE = "structure";
   @SerializedName(SERIALIZED_NAME_STRUCTURE)
@@ -221,6 +227,25 @@ public class ImportPlan {
   }
 
 
+  public ImportPlan sampling(@javax.annotation.Nullable SamplingMode sampling) {
+    this.sampling = sampling;
+    return this;
+  }
+
+  /**
+   * The composition&#39;s sampling mode for rendered sprites (&#x60;draft&#x60; when planned with defaults).
+   * @return sampling
+   */
+  @javax.annotation.Nullable
+  public SamplingMode getSampling() {
+    return sampling;
+  }
+
+  public void setSampling(@javax.annotation.Nullable SamplingMode sampling) {
+    this.sampling = sampling;
+  }
+
+
   public ImportPlan structure(@javax.annotation.Nonnull ImportStructure structure) {
     this.structure = structure;
     return this;
@@ -293,6 +318,7 @@ public class ImportPlan {
         Objects.equals(this.duration, importPlan.duration) &&
         Objects.equals(this.height, importPlan.height) &&
         Objects.equals(this.layers, importPlan.layers) &&
+        Objects.equals(this.sampling, importPlan.sampling) &&
         Objects.equals(this.structure, importPlan.structure) &&
         Objects.equals(this.timeOffset, importPlan.timeOffset) &&
         Objects.equals(this.width, importPlan.width);
@@ -304,7 +330,7 @@ public class ImportPlan {
 
   @Override
   public int hashCode() {
-    return Objects.hash(audio, composition, duration, height, layers, structure, timeOffset, width);
+    return Objects.hash(audio, composition, duration, height, layers, sampling, structure, timeOffset, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -323,6 +349,7 @@ public class ImportPlan {
     sb.append("    duration: ").append(toIndentedString(duration)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    layers: ").append(toIndentedString(layers)).append("\n");
+    sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
     sb.append("    structure: ").append(toIndentedString(structure)).append("\n");
     sb.append("    timeOffset: ").append(toIndentedString(timeOffset)).append("\n");
     sb.append("    width: ").append(toIndentedString(width)).append("\n");
@@ -344,7 +371,7 @@ public class ImportPlan {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("audio", "composition", "duration", "height", "layers", "structure", "timeOffset", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("audio", "composition", "duration", "height", "layers", "sampling", "structure", "timeOffset", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("composition", "duration", "height", "layers", "structure", "timeOffset", "width"));
@@ -394,6 +421,10 @@ public class ImportPlan {
         for (int i = 0; i < jsonArraylayers.size(); i++) {
           ImportPlanLayer.validateJsonElement(jsonArraylayers.get(i));
         }
+      }
+      // validate the optional field `sampling`
+      if (jsonObj.get("sampling") != null && !jsonObj.get("sampling").isJsonNull()) {
+        SamplingMode.validateJsonElement(jsonObj.get("sampling"));
       }
       // validate the required field `structure`
       ImportStructure.validateJsonElement(jsonObj.get("structure"));

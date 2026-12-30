@@ -20,6 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.interop.import_layer_kind import ImportLayerKind
 from osbtk.models.core.osb_layer import OsbLayer
+from osbtk.models.storyboard.sampling_mode import SamplingMode
 from osbtk.models.storyboard.storyboard_sample import StoryboardSample
 from osbtk.models.storyboard.storyboard_sprite import StoryboardSprite
 from osbtk.models.interop.visibility_window import VisibilityWindow
@@ -38,9 +39,10 @@ class ImportPlanLayer(BaseModel):
     name: StrictStr = Field(description="The host layer name.")
     osb_layer: OsbLayer = Field(description="The osu! layer it came from.", alias="osbLayer")
     sample: Optional[StoryboardSample] = Field(default=None, description="The sample (samples).")
+    sampling: Optional[SamplingMode] = Field(default=None, description="The layer's sampling mode; falls back to the composition's.")
     sprite: Optional[StoryboardSprite] = Field(default=None, description="The sprite or animation with its cleaned commands (sprites and animations).")
     visibility: VisibilityWindow = Field(description="When the layer is visible.")
-    __properties: ClassVar[List[str]] = ["kind", "name", "osbLayer", "sample", "sprite", "visibility"]
+    __properties: ClassVar[List[str]] = ["kind", "name", "osbLayer", "sample", "sampling", "sprite", "visibility"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -132,6 +134,11 @@ class ImportPlanLayer(BaseModel):
         if self.sample is None and "sample" in self.model_fields_set:
             _dict['sample'] = None
 
+        # set to None if sampling (nullable) is None
+        # and model_fields_set contains the field
+        if self.sampling is None and "sampling" in self.model_fields_set:
+            _dict['sampling'] = None
+
         # set to None if sprite (nullable) is None
         # and model_fields_set contains the field
         if self.sprite is None and "sprite" in self.model_fields_set:
@@ -153,6 +160,7 @@ class ImportPlanLayer(BaseModel):
             "name": obj.get("name"),
             "osbLayer": obj.get("osbLayer"),
             "sample": StoryboardSample.from_dict(obj["sample"]) if obj.get("sample") is not None else None,
+            "sampling": obj.get("sampling"),
             "sprite": StoryboardSprite.from_dict(obj["sprite"]) if obj.get("sprite") is not None else None,
             "visibility": VisibilityWindow.from_dict(obj["visibility"]) if obj.get("visibility") is not None else None
         })

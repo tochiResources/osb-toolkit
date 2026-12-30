@@ -48,6 +48,14 @@ pub struct ImportPlanOptions {
     /// Merge layers that share a sprite when their active intervals do not overlap.
     #[serde(rename = "reuseSprites", skip_serializing_if = "Option::is_none")]
     pub reuse_sprites: Option<bool>,
+    /// The composition's sampling mode for rendered sprites (default `draft`).
+    #[serde(
+        rename = "sampling",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sampling: Option<Option<models::SamplingMode>>,
     /// The composition width; 854 by default.
     #[serde(
         rename = "width",
@@ -69,6 +77,7 @@ impl ImportPlanOptions {
             include_audio: None,
             prefix_layer: None,
             reuse_sprites: None,
+            sampling: None,
             width: None,
         }
     }

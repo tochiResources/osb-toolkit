@@ -88,6 +88,11 @@ public class AeLayerRow {
   @javax.annotation.Nullable
   private Boolean autoGen = false;
 
+  public static final String SERIALIZED_NAME_BLENDING_MODE = "blending_mode";
+  @SerializedName(SERIALIZED_NAME_BLENDING_MODE)
+  @javax.annotation.Nullable
+  private String blendingMode;
+
   public static final String SERIALIZED_NAME_COLLAPSE_TRANSFORMATIONS = "collapse_transformations";
   @SerializedName(SERIALIZED_NAME_COLLAPSE_TRANSFORMATIONS)
   @javax.annotation.Nullable
@@ -188,6 +193,11 @@ public class AeLayerRow {
   @javax.annotation.Nullable
   private String layerName = "";
 
+  public static final String SERIALIZED_NAME_LAYER_STYLES_JSON = "layer_styles_json";
+  @SerializedName(SERIALIZED_NAME_LAYER_STYLES_JSON)
+  @javax.annotation.Nullable
+  private String layerStylesJson;
+
   public static final String SERIALIZED_NAME_LAYER_TYPE = "layer_type";
   @SerializedName(SERIALIZED_NAME_LAYER_TYPE)
   @javax.annotation.Nullable
@@ -232,6 +242,16 @@ public class AeLayerRow {
   @SerializedName(SERIALIZED_NAME_PATH)
   @javax.annotation.Nullable
   private String path;
+
+  public static final String SERIALIZED_NAME_PRIMITIVE_JSON = "primitive_json";
+  @SerializedName(SERIALIZED_NAME_PRIMITIVE_JSON)
+  @javax.annotation.Nullable
+  private String primitiveJson;
+
+  public static final String SERIALIZED_NAME_PUPPET_JSON = "puppet_json";
+  @SerializedName(SERIALIZED_NAME_PUPPET_JSON)
+  @javax.annotation.Nullable
+  private String puppetJson;
 
   public static final String SERIALIZED_NAME_QUALITY = "quality";
   @SerializedName(SERIALIZED_NAME_QUALITY)
@@ -426,6 +446,25 @@ public class AeLayerRow {
 
   public void setAutoGen(@javax.annotation.Nullable Boolean autoGen) {
     this.autoGen = autoGen;
+  }
+
+
+  public AeLayerRow blendingMode(@javax.annotation.Nullable String blendingMode) {
+    this.blendingMode = blendingMode;
+    return this;
+  }
+
+  /**
+   * The blending mode name (&#x60;Normal&#x60;, &#x60;Add&#x60;, &#x60;Screen&#x60;, ...).
+   * @return blendingMode
+   */
+  @javax.annotation.Nullable
+  public String getBlendingMode() {
+    return blendingMode;
+  }
+
+  public void setBlendingMode(@javax.annotation.Nullable String blendingMode) {
+    this.blendingMode = blendingMode;
   }
 
 
@@ -814,6 +853,25 @@ public class AeLayerRow {
   }
 
 
+  public AeLayerRow layerStylesJson(@javax.annotation.Nullable String layerStylesJson) {
+    this.layerStylesJson = layerStylesJson;
+    return this;
+  }
+
+  /**
+   * The layer styles (drop shadow, stroke, ...) as JSON.
+   * @return layerStylesJson
+   */
+  @javax.annotation.Nullable
+  public String getLayerStylesJson() {
+    return layerStylesJson;
+  }
+
+  public void setLayerStylesJson(@javax.annotation.Nullable String layerStylesJson) {
+    this.layerStylesJson = layerStylesJson;
+  }
+
+
   public AeLayerRow layerType(@javax.annotation.Nullable AeLayerType layerType) {
     this.layerType = layerType;
     return this;
@@ -983,6 +1041,44 @@ public class AeLayerRow {
 
   public void setPath(@javax.annotation.Nullable String path) {
     this.path = path;
+  }
+
+
+  public AeLayerRow primitiveJson(@javax.annotation.Nullable String primitiveJson) {
+    this.primitiveJson = primitiveJson;
+    return this;
+  }
+
+  /**
+   * A 3D primitive (extruded text/shape or model) as JSON.
+   * @return primitiveJson
+   */
+  @javax.annotation.Nullable
+  public String getPrimitiveJson() {
+    return primitiveJson;
+  }
+
+  public void setPrimitiveJson(@javax.annotation.Nullable String primitiveJson) {
+    this.primitiveJson = primitiveJson;
+  }
+
+
+  public AeLayerRow puppetJson(@javax.annotation.Nullable String puppetJson) {
+    this.puppetJson = puppetJson;
+    return this;
+  }
+
+  /**
+   * The Puppet effect&#39;s mesh and pins as JSON.
+   * @return puppetJson
+   */
+  @javax.annotation.Nullable
+  public String getPuppetJson() {
+    return puppetJson;
+  }
+
+  public void setPuppetJson(@javax.annotation.Nullable String puppetJson) {
+    this.puppetJson = puppetJson;
   }
 
 
@@ -1231,6 +1327,7 @@ public class AeLayerRow {
         Objects.equals(this.audioLevelLeft, aeLayerRow.audioLevelLeft) &&
         Objects.equals(this.audioLevelRight, aeLayerRow.audioLevelRight) &&
         Objects.equals(this.autoGen, aeLayerRow.autoGen) &&
+        Objects.equals(this.blendingMode, aeLayerRow.blendingMode) &&
         Objects.equals(this.collapseTransformations, aeLayerRow.collapseTransformations) &&
         Objects.equals(this.comment, aeLayerRow.comment) &&
         Objects.equals(this.compId, aeLayerRow.compId) &&
@@ -1251,6 +1348,7 @@ public class AeLayerRow {
         Objects.equals(this.layerIndex, aeLayerRow.layerIndex) &&
         Objects.equals(this.layerKind, aeLayerRow.layerKind) &&
         Objects.equals(this.layerName, aeLayerRow.layerName) &&
+        Objects.equals(this.layerStylesJson, aeLayerRow.layerStylesJson) &&
         Objects.equals(this.layerType, aeLayerRow.layerType) &&
         Objects.equals(this.locked, aeLayerRow.locked) &&
         Objects.equals(this.motionBlur, aeLayerRow.motionBlur) &&
@@ -1260,6 +1358,8 @@ public class AeLayerRow {
         Objects.equals(this.parentLayerId, aeLayerRow.parentLayerId) &&
         Objects.equals(this.parentName, aeLayerRow.parentName) &&
         Objects.equals(this.path, aeLayerRow.path) &&
+        Objects.equals(this.primitiveJson, aeLayerRow.primitiveJson) &&
+        Objects.equals(this.puppetJson, aeLayerRow.puppetJson) &&
         Objects.equals(this.quality, aeLayerRow.quality) &&
         Objects.equals(this.sampling, aeLayerRow.sampling) &&
         Objects.equals(this.shy, aeLayerRow.shy) &&
@@ -1280,7 +1380,7 @@ public class AeLayerRow {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, adjustmentLayer, aeLayerId, audioEnabled, audioLevelLeft, audioLevelRight, autoGen, collapseTransformations, comment, compId, dimensionsSeparated, durationMs, effectsEnabled, endMs, frameBlending, frameRate, guideLayer, hasKeyAtEnd, hasKeyAtStart, id, label, layerBitmapHeight, layerBitmapWidth, layerGroup, layerIndex, layerKind, layerName, layerType, locked, motionBlur, name, origin, parentIndex, parentLayerId, parentName, path, quality, sampling, shy, solo, sourceItemId, startMs, stretch, threeD, threeDPerChar, timeRemapJson, visible, wasThreeD);
+    return Objects.hash(additive, adjustmentLayer, aeLayerId, audioEnabled, audioLevelLeft, audioLevelRight, autoGen, blendingMode, collapseTransformations, comment, compId, dimensionsSeparated, durationMs, effectsEnabled, endMs, frameBlending, frameRate, guideLayer, hasKeyAtEnd, hasKeyAtStart, id, label, layerBitmapHeight, layerBitmapWidth, layerGroup, layerIndex, layerKind, layerName, layerStylesJson, layerType, locked, motionBlur, name, origin, parentIndex, parentLayerId, parentName, path, primitiveJson, puppetJson, quality, sampling, shy, solo, sourceItemId, startMs, stretch, threeD, threeDPerChar, timeRemapJson, visible, wasThreeD);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1301,6 +1401,7 @@ public class AeLayerRow {
     sb.append("    audioLevelLeft: ").append(toIndentedString(audioLevelLeft)).append("\n");
     sb.append("    audioLevelRight: ").append(toIndentedString(audioLevelRight)).append("\n");
     sb.append("    autoGen: ").append(toIndentedString(autoGen)).append("\n");
+    sb.append("    blendingMode: ").append(toIndentedString(blendingMode)).append("\n");
     sb.append("    collapseTransformations: ").append(toIndentedString(collapseTransformations)).append("\n");
     sb.append("    comment: ").append(toIndentedString(comment)).append("\n");
     sb.append("    compId: ").append(toIndentedString(compId)).append("\n");
@@ -1321,6 +1422,7 @@ public class AeLayerRow {
     sb.append("    layerIndex: ").append(toIndentedString(layerIndex)).append("\n");
     sb.append("    layerKind: ").append(toIndentedString(layerKind)).append("\n");
     sb.append("    layerName: ").append(toIndentedString(layerName)).append("\n");
+    sb.append("    layerStylesJson: ").append(toIndentedString(layerStylesJson)).append("\n");
     sb.append("    layerType: ").append(toIndentedString(layerType)).append("\n");
     sb.append("    locked: ").append(toIndentedString(locked)).append("\n");
     sb.append("    motionBlur: ").append(toIndentedString(motionBlur)).append("\n");
@@ -1330,6 +1432,8 @@ public class AeLayerRow {
     sb.append("    parentLayerId: ").append(toIndentedString(parentLayerId)).append("\n");
     sb.append("    parentName: ").append(toIndentedString(parentName)).append("\n");
     sb.append("    path: ").append(toIndentedString(path)).append("\n");
+    sb.append("    primitiveJson: ").append(toIndentedString(primitiveJson)).append("\n");
+    sb.append("    puppetJson: ").append(toIndentedString(puppetJson)).append("\n");
     sb.append("    quality: ").append(toIndentedString(quality)).append("\n");
     sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
     sb.append("    shy: ").append(toIndentedString(shy)).append("\n");
@@ -1360,7 +1464,7 @@ public class AeLayerRow {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "adjustment_layer", "ae_layer_id", "audio_enabled", "audio_level_left", "audio_level_right", "auto_gen", "collapse_transformations", "comment", "comp_id", "dimensions_separated", "duration_ms", "effects_enabled", "end_ms", "frame_blending", "frame_rate", "guide_layer", "has_key_at_end", "has_key_at_start", "id", "label", "layer_bitmap_height", "layer_bitmap_width", "layer_group", "layer_index", "layer_kind", "layer_name", "layer_type", "locked", "motion_blur", "name", "origin", "parent_index", "parent_layer_id", "parent_name", "path", "quality", "sampling", "shy", "solo", "source_item_id", "start_ms", "stretch", "three_d", "three_d_per_char", "time_remap_json", "visible", "was_three_d"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "adjustment_layer", "ae_layer_id", "audio_enabled", "audio_level_left", "audio_level_right", "auto_gen", "blending_mode", "collapse_transformations", "comment", "comp_id", "dimensions_separated", "duration_ms", "effects_enabled", "end_ms", "frame_blending", "frame_rate", "guide_layer", "has_key_at_end", "has_key_at_start", "id", "label", "layer_bitmap_height", "layer_bitmap_width", "layer_group", "layer_index", "layer_kind", "layer_name", "layer_styles_json", "layer_type", "locked", "motion_blur", "name", "origin", "parent_index", "parent_layer_id", "parent_name", "path", "primitive_json", "puppet_json", "quality", "sampling", "shy", "solo", "source_item_id", "start_ms", "stretch", "three_d", "three_d_per_char", "time_remap_json", "visible", "was_three_d"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1387,6 +1491,9 @@ public class AeLayerRow {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("blending_mode") != null && !jsonObj.get("blending_mode").isJsonNull()) && !jsonObj.get("blending_mode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `blending_mode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("blending_mode").toString()));
+      }
       if ((jsonObj.get("comment") != null && !jsonObj.get("comment").isJsonNull()) && !jsonObj.get("comment").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `comment` to be a primitive type in the JSON string but got `%s`", jsonObj.get("comment").toString()));
       }
@@ -1402,6 +1509,9 @@ public class AeLayerRow {
       }
       if ((jsonObj.get("layer_name") != null && !jsonObj.get("layer_name").isJsonNull()) && !jsonObj.get("layer_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `layer_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("layer_name").toString()));
+      }
+      if ((jsonObj.get("layer_styles_json") != null && !jsonObj.get("layer_styles_json").isJsonNull()) && !jsonObj.get("layer_styles_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `layer_styles_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("layer_styles_json").toString()));
       }
       // validate the optional field `layer_type`
       if (jsonObj.get("layer_type") != null && !jsonObj.get("layer_type").isJsonNull()) {
@@ -1419,6 +1529,12 @@ public class AeLayerRow {
       }
       if ((jsonObj.get("path") != null && !jsonObj.get("path").isJsonNull()) && !jsonObj.get("path").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("path").toString()));
+      }
+      if ((jsonObj.get("primitive_json") != null && !jsonObj.get("primitive_json").isJsonNull()) && !jsonObj.get("primitive_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `primitive_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("primitive_json").toString()));
+      }
+      if ((jsonObj.get("puppet_json") != null && !jsonObj.get("puppet_json").isJsonNull()) && !jsonObj.get("puppet_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `puppet_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("puppet_json").toString()));
       }
       if ((jsonObj.get("quality") != null && !jsonObj.get("quality").isJsonNull()) && !jsonObj.get("quality").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `quality` to be a primitive type in the JSON string but got `%s`", jsonObj.get("quality").toString()));

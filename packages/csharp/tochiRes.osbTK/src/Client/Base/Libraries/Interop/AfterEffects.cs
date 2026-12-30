@@ -219,6 +219,40 @@ public abstract class AfterEffects
     public static Model.AeProject ParseLive(AeParseLiveOptions options) => Api.ParseLive(new Model.AeParseLiveRequest(enrichment: options.Enrichment, options: options.Options, snapshot: options.Snapshot));
 
     /// <summary>
+    /// Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+    /// </summary>
+    /// <returns>The rows, the written compositions and the left-out layers</returns>
+    public static Model.AeLiveSnapshotExport ToLiveSnapshot() =>
+        ToLiveSnapshot(new AeToLiveSnapshotOptions {  });
+
+    /// <summary>
+    /// Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+    /// </summary>
+    /// <param name="bytes">The `.aep` file bytes (used when `project` is absent).</param>
+    /// <returns>The rows, the written compositions and the left-out layers</returns>
+    public static Model.AeLiveSnapshotExport ToLiveSnapshot(List<int> bytes) =>
+        ToLiveSnapshot(new AeToLiveSnapshotOptions { Bytes = bytes });
+
+    /// <summary>
+    /// Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+    /// </summary>
+    /// <param name="bytes">The `.aep` file bytes (used when `project` is absent).</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The rows, the written compositions and the left-out layers</returns>
+    public static Model.AeLiveSnapshotExport ToLiveSnapshot(List<int> bytes, AeToLiveSnapshotOptions options)
+    {
+        options.Bytes = bytes;
+        return ToLiveSnapshot(options);
+    }
+
+    /// <summary>
+    /// Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+    /// </summary>
+    /// <param name="options">`AfterEffects.toLiveSnapshot`: a project as live-extraction database rows.</param>
+    /// <returns>The rows, the written compositions and the left-out layers</returns>
+    public static Model.AeLiveSnapshotExport ToLiveSnapshot(AeToLiveSnapshotOptions options) => Api.ToLiveSnapshot(new Model.AeToLiveSnapshotRequest(bytes: options.Bytes, options: options.Options, path: options.Path, project: options.Project, snapshot: options.Snapshot));
+
+    /// <summary>
     /// Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
     /// </summary>
     /// <param name="document">The document to serialise.</param>

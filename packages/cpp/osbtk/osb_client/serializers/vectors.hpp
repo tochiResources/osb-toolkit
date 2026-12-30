@@ -158,96 +158,6 @@ inline std::string json(const std::vector<AeTextRow>& value) {
     });
 }
 
-inline std::string json(const std::vector<AeDocumentChunk>& value) {
-    return detail::array_json(value, [](const AeDocumentChunk& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<sdk::Vector2>& value) {
-    return detail::array_json(value, [](const sdk::Vector2& item) {
-        return detail::vec(item);
-    });
-}
-
-inline std::string json(const std::vector<SliderSegment>& value) {
-    return detail::array_json(value, [](const SliderSegment& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<HitSample>& value) {
-    return detail::array_json(value, [](const HitSample& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<std::string>& value) {
-    return detail::array_json(value, [](const std::string& item) {
-        return sdk::detail::quote(item);
-    });
-}
-
-inline std::string json(const std::vector<double>& value) {
-    return detail::array_json(value, [](const double& item) {
-        return sdk::detail::number(item);
-    });
-}
-
-inline std::string json(const std::vector<ChannelKeyframe>& value) {
-    return detail::array_json(value, [](const ChannelKeyframe& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<BeatmapBreak>& value) {
-    return detail::array_json(value, [](const BeatmapBreak& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<sdk::Color4>& value) {
-    return detail::array_json(value, [](const sdk::Color4& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<HitObject>& value) {
-    return detail::array_json(value, [](const HitObject& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<ControlPointModel>& value) {
-    return detail::array_json(value, [](const ControlPointModel& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<BeatmapModel>& value) {
-    return detail::array_json(value, [](const BeatmapModel& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<EasingIntensity>& value) {
-    return detail::array_json(value, [](const EasingIntensity& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<CommandLoop>& value) {
-    return detail::array_json(value, [](const CommandLoop& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<CommandOffset>& value) {
-    return detail::array_json(value, [](const CommandOffset& item) {
-        return json(item);
-    });
-}
-
 inline std::string json(const std::vector<AeAdobeCacheFrame>& value) {
     return detail::array_json(value, [](const AeAdobeCacheFrame& item) {
         return json(item);
@@ -275,6 +185,12 @@ inline std::string json(const std::vector<std::vector<AeCurvePoint>>& value) {
 inline std::string json(const std::vector<AeHueSaturationRange>& value) {
     return detail::array_json(value, [](const AeHueSaturationRange& item) {
         return json(item);
+    });
+}
+
+inline std::string json(const std::vector<double>& value) {
+    return detail::array_json(value, [](const double& item) {
+        return sdk::detail::number(item);
     });
 }
 
@@ -317,6 +233,12 @@ inline std::string json(const std::vector<AeTextSelector>& value) {
 inline std::string json(const std::vector<AeTextAnimator>& value) {
     return detail::array_json(value, [](const AeTextAnimator& item) {
         return json(item);
+    });
+}
+
+inline std::string json(const std::vector<std::string>& value) {
+    return detail::array_json(value, [](const std::string& item) {
+        return sdk::detail::quote(item);
     });
 }
 
@@ -388,6 +310,84 @@ inline std::string json(const std::vector<AeDiagnostic>& value) {
 
 inline std::string json(const std::vector<AeItem>& value) {
     return detail::array_json(value, [](const AeItem& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeDocumentChunk>& value) {
+    return detail::array_json(value, [](const AeDocumentChunk& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<sdk::Vector2>& value) {
+    return detail::array_json(value, [](const sdk::Vector2& item) {
+        return detail::vec(item);
+    });
+}
+
+inline std::string json(const std::vector<SliderSegment>& value) {
+    return detail::array_json(value, [](const SliderSegment& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<HitSample>& value) {
+    return detail::array_json(value, [](const HitSample& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<ChannelKeyframe>& value) {
+    return detail::array_json(value, [](const ChannelKeyframe& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<BeatmapBreak>& value) {
+    return detail::array_json(value, [](const BeatmapBreak& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<sdk::Color4>& value) {
+    return detail::array_json(value, [](const sdk::Color4& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<HitObject>& value) {
+    return detail::array_json(value, [](const HitObject& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<ControlPointModel>& value) {
+    return detail::array_json(value, [](const ControlPointModel& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<BeatmapModel>& value) {
+    return detail::array_json(value, [](const BeatmapModel& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<EasingIntensity>& value) {
+    return detail::array_json(value, [](const EasingIntensity& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<CommandLoop>& value) {
+    return detail::array_json(value, [](const CommandLoop& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<CommandOffset>& value) {
+    return detail::array_json(value, [](const CommandOffset& item) {
         return json(item);
     });
 }

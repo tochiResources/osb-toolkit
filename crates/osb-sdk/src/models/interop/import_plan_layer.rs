@@ -29,6 +29,14 @@ pub struct ImportPlanLayer {
         skip_serializing_if = "Option::is_none"
     )]
     pub sample: Option<Option<Box<models::StoryboardSample>>>,
+    /// The layer's sampling mode; falls back to the composition's.
+    #[serde(
+        rename = "sampling",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sampling: Option<Option<models::SamplingMode>>,
     /// The sprite or animation with its cleaned commands (sprites and animations).
     #[serde(
         rename = "sprite",
@@ -55,6 +63,7 @@ impl ImportPlanLayer {
             name,
             osb_layer,
             sample: None,
+            sampling: None,
             sprite: None,
             visibility: Box::new(visibility),
         }

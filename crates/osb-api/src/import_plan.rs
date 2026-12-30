@@ -6,7 +6,7 @@ use utoipa::ToSchema;
 pub use osb_runtime::import::{
     AeBakeFilter, AeBakeReport, AeExpressionErrorMode, AeGeneratorEffectMode, AeStoryboardOptions,
     ImportAudio, ImportEstimate, ImportEstimateComposition, ImportLayerGroup, ImportLayerKind,
-    ImportPlanOptions, ImportStructure, VisibilityWindow,
+    ImportPlanOptions, ImportStructure, SamplingMode, VisibilityWindow,
 };
 
 use crate::after_effects::AeProject;
@@ -34,6 +34,9 @@ pub struct ImportPlanLayer {
     pub sample: Option<StoryboardSample>,
     /// When the layer is visible.
     pub visibility: VisibilityWindow,
+    /// The layer's sampling mode; falls back to the composition's.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<SamplingMode>,
 }
 
 /// A storyboard import plan: the layers a host materializes, in draw order,
@@ -58,6 +61,9 @@ pub struct ImportPlan {
     pub time_offset: f64,
     /// The composition structure.
     pub structure: ImportStructure,
+    /// The composition's sampling mode for rendered sprites (`draft` when planned with defaults).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<SamplingMode>,
 }
 
 impl From<&osb_runtime::import::ImportPlan> for ImportPlan {
@@ -81,12 +87,14 @@ impl From<&osb_runtime::import::ImportPlan> for ImportPlan {
                         exclude: sample.exclude,
                     }),
                     visibility: layer.visibility,
+                    sampling: layer.sampling,
                 })
                 .collect(),
             audio: plan.audio.clone(),
             duration: plan.duration,
             time_offset: plan.time_offset,
             structure: plan.structure.clone(),
+            sampling: plan.sampling,
         }
     }
 }

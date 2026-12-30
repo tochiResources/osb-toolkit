@@ -14,6 +14,7 @@ _EXPORTS = {
     "AeParseAepRequest": "ae_parse_aep_request",
     "AeParseAepxRequest": "ae_parse_aepx_request",
     "AeParseLiveRequest": "ae_parse_live_request",
+    "AeToLiveSnapshotRequest": "ae_to_live_snapshot_request",
     "AeWriteDocumentRequest": "ae_write_document_request",
     "AeWriteResult": "ae_write_result",
     "ImportPlanBaseNameRequest": "import_plan_base_name_request",

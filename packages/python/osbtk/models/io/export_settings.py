@@ -30,7 +30,7 @@ class ExportSettings(BaseModel):
     detect_loops: Optional[StrictBool] = Field(default=None, description="Detect consistently repeating commands and export them as loop groups (default `true`; `false` keeps the authored command layout).", alias="detectLoops")
     number_format: Optional[StrictStr] = Field(default=None, description="Optional number format pattern (`F2` or `0.###`-style).", alias="numberFormat")
     number_precision: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum decimal places for formatted numbers.", alias="numberPrecision")
-    optimise_sprites: Optional[StrictBool] = Field(default=None, description="Split sprites whose command count exceeds `commandSplitThreshold` (default `true`).", alias="optimiseSprites")
+    optimise_sprites: Optional[StrictBool] = Field(default=None, description="Split sprites whose command count exceeds `commandSplitThreshold` (default `false`).", alias="optimiseSprites")
     use_float_for_move: Optional[StrictBool] = Field(default=None, description="Emit move coordinates as floats (`false` rounds them to integers).", alias="useFloatForMove")
     use_float_for_time: Optional[StrictBool] = Field(default=None, description="Emit command/sample times as floats (`false` truncates to whole ms).", alias="useFloatForTime")
     __properties: ClassVar[List[str]] = ["detectLoops", "numberFormat", "numberPrecision", "optimiseSprites", "useFloatForMove", "useFloatForTime"]

@@ -648,56 +648,60 @@ A composition layer.
 
 A `layers` row of a live After Effects extraction.
 
-| Name                                                                                                                | Type                                                   | Required | Description                                           |
-| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ----------------------------------------------------- |
-| `additive` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Additive` (C#, Go)                                 | `boolean`                                              |          | Whether the layer blends additively.                  |
-| `adjustment_layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Adjustment_layer` (C#, Go)                 | `boolean`                                              |          | Whether this is an adjustment layer.                  |
-| `ae_layer_id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Ae_layer_id` (C#, Go)                           | `integer` \| `null`                                    |          | The After Effects layer id (`Layer.id`).              |
-| `audio_enabled` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Audio_enabled` (C#, Go)                       | `boolean`                                              |          | Whether the layer's audio is enabled.                 |
-| `audio_level_left` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Audio_level_left` (C#, Go)                 | `number` \| `null`                                     |          | The left audio level in decibels.                     |
-| `audio_level_right` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Audio_level_right` (C#, Go)               | `number` \| `null`                                     |          | The right audio level in decibels.                    |
-| `auto_gen` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Auto_gen` (C#, Go)                                 | `boolean`                                              |          | Whether the frames are auto-generated.                |
-| `collapse_transformations` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Collapse_transformations` (C#, Go) | `boolean`                                              |          | Whether transformations are collapsed.                |
-| `comment` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Comment` (C#, Go)                                   | `string` \| `null`                                     |          | The layer comment.                                    |
-| `comp_id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Comp_id` (C#, Go)                                   | `integer`                                              |          | The composition row id.                               |
-| `dimensions_separated` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Dimensions_separated` (C#, Go)         | `boolean`                                              |          | Whether the position dimensions are separated.        |
-| `duration_ms` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Duration_ms` (C#, Go)                           | `number`                                               |          | The duration in milliseconds.                         |
-| `effects_enabled` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Effects_enabled` (C#, Go)                   | `boolean`                                              |          | Whether effects are enabled.                          |
-| `end_ms` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End_ms` (C#, Go)                                     | `number`                                               |          | The out point in milliseconds.                        |
-| `frame_blending` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Frame_blending` (C#, Go)                     | `string` \| `null`                                     |          | The frame-blending mode (`frameMix`, `pixelMotion`).  |
-| `frame_rate` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Frame_rate` (C#, Go)                             | `number` \| `null`                                     |          | The source frame rate.                                |
-| `guide_layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Guide_layer` (C#, Go)                           | `boolean`                                              |          | Whether this is a guide layer.                        |
-| `has_key_at_end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_key_at_end` (C#, Go)                     | `boolean`                                              |          | Whether a transform property has a key at the end.    |
-| `has_key_at_start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_key_at_start` (C#, Go)                 | `boolean`                                              |          | Whether a transform property has a key at the start.  |
-| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go)                                             | `integer`                                              |          | The row id (referenced by `AeKeyframeRow.layer_id`).  |
-| `label` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Label` (C#, Go)                                       | `integer` \| `null`                                    |          | The layer label color index.                          |
-| `layer_bitmap_height` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_bitmap_height` (C#, Go)           | `integer` \| `null`                                    |          | The source bitmap height.                             |
-| `layer_bitmap_width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_bitmap_width` (C#, Go)             | `integer` \| `null`                                    |          | The source bitmap width.                              |
-| `layer_group` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_group` (C#, Go)                           | `string` \| `null`                                     |          | AeToOsb's `group;<name>;` marker comment.             |
-| `layer_index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_index` (C#, Go)                           | `number`                                               |          | The layer index.                                      |
-| `layer_kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_kind` (C#, Go)                             | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The assigned storyboard layer.                        |
-| `layer_name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_name` (C#, Go)                             | `string`                                               |          | The layer name.                                       |
-| `layer_type` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_type` (C#, Go)                             | [AeLayerType](/reference/sdk/models/a#AeLayerType)     |          | The layer type.                                       |
-| `locked` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Locked` (C#, Go)                                     | `boolean`                                              |          | Whether the layer is locked.                          |
-| `motion_blur` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Motion_blur` (C#, Go)                           | `boolean`                                              |          | Whether motion blur is enabled.                       |
-| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                         | `string`                                               |          | The source name.                                      |
-| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go)                                     | [OsbOrigin](/reference/sdk/models/o#OsbOrigin)         |          | The sprite origin.                                    |
-| `parent_index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Parent_index` (C#, Go)                         | `number` \| `null`                                     |          | The parent layer index.                               |
-| `parent_layer_id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Parent_layer_id` (C#, Go)                   | `integer` \| `null`                                    |          | The parent layer row id.                              |
-| `parent_name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Parent_name` (C#, Go)                           | `string` \| `null`                                     |          | The parent layer name.                                |
-| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                         | `string` \| `null`                                     |          | The stored asset path.                                |
-| `quality` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Quality` (C#, Go)                                   | `string` \| `null`                                     |          | The layer quality (`best`, `draft`, `wireframe`).     |
-| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                 | `string` \| `null`                                     |          | The layer sampling (`bilinear`, `bicubic`).           |
-| `shy` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Shy` (C#, Go)                                           | `boolean`                                              |          | Whether the layer is shy.                             |
-| `solo` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Solo` (C#, Go)                                         | `boolean`                                              |          | Whether the layer is soloed.                          |
-| `source_item_id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Source_item_id` (C#, Go)                     | `integer` \| `null`                                    |          | The After Effects source item id (`Layer.source.id`). |
-| `start_ms` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start_ms` (C#, Go)                                 | `number`                                               |          | The in point in milliseconds.                         |
-| `stretch` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stretch` (C#, Go)                                   | `number` \| `null`                                     |          | The layer stretch in percent.                         |
-| `three_d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Three_d` (C#, Go)                                   | `boolean`                                              |          | Whether the layer is 3D.                              |
-| `three_d_per_char` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Three_d_per_char` (C#, Go)                 | `boolean`                                              |          | Whether text is 3D per character.                     |
-| `time_remap_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time_remap_json` (C#, Go)                   | `string` \| `null`                                     |          | The time remap property as JSON.                      |
-| `visible` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Visible` (C#, Go)                                   | `boolean`                                              |          | Whether the layer is visible.                         |
-| `was_three_d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Was_three_d` (C#, Go)                           | `boolean`                                              |          | Whether the layer was 3D (before conversion).         |
+| Name                                                                                                                | Type                                                   | Required | Description                                              |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | -------------------------------------------------------- |
+| `additive` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Additive` (C#, Go)                                 | `boolean`                                              |          | Whether the layer blends additively.                     |
+| `adjustment_layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Adjustment_layer` (C#, Go)                 | `boolean`                                              |          | Whether this is an adjustment layer.                     |
+| `ae_layer_id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Ae_layer_id` (C#, Go)                           | `integer` \| `null`                                    |          | The After Effects layer id (`Layer.id`).                 |
+| `audio_enabled` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Audio_enabled` (C#, Go)                       | `boolean`                                              |          | Whether the layer's audio is enabled.                    |
+| `audio_level_left` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Audio_level_left` (C#, Go)                 | `number` \| `null`                                     |          | The left audio level in decibels.                        |
+| `audio_level_right` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Audio_level_right` (C#, Go)               | `number` \| `null`                                     |          | The right audio level in decibels.                       |
+| `auto_gen` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Auto_gen` (C#, Go)                                 | `boolean`                                              |          | Whether the frames are auto-generated.                   |
+| `blending_mode` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Blending_mode` (C#, Go)                       | `string` \| `null`                                     |          | The blending mode name (`Normal`, `Add`, `Screen`, ...). |
+| `collapse_transformations` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Collapse_transformations` (C#, Go) | `boolean`                                              |          | Whether transformations are collapsed.                   |
+| `comment` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Comment` (C#, Go)                                   | `string` \| `null`                                     |          | The layer comment.                                       |
+| `comp_id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Comp_id` (C#, Go)                                   | `integer`                                              |          | The composition row id.                                  |
+| `dimensions_separated` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Dimensions_separated` (C#, Go)         | `boolean`                                              |          | Whether the position dimensions are separated.           |
+| `duration_ms` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Duration_ms` (C#, Go)                           | `number`                                               |          | The duration in milliseconds.                            |
+| `effects_enabled` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Effects_enabled` (C#, Go)                   | `boolean`                                              |          | Whether effects are enabled.                             |
+| `end_ms` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End_ms` (C#, Go)                                     | `number`                                               |          | The out point in milliseconds.                           |
+| `frame_blending` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Frame_blending` (C#, Go)                     | `string` \| `null`                                     |          | The frame-blending mode (`frameMix`, `pixelMotion`).     |
+| `frame_rate` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Frame_rate` (C#, Go)                             | `number` \| `null`                                     |          | The source frame rate.                                   |
+| `guide_layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Guide_layer` (C#, Go)                           | `boolean`                                              |          | Whether this is a guide layer.                           |
+| `has_key_at_end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_key_at_end` (C#, Go)                     | `boolean`                                              |          | Whether a transform property has a key at the end.       |
+| `has_key_at_start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_key_at_start` (C#, Go)                 | `boolean`                                              |          | Whether a transform property has a key at the start.     |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go)                                             | `integer`                                              |          | The row id (referenced by `AeKeyframeRow.layer_id`).     |
+| `label` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Label` (C#, Go)                                       | `integer` \| `null`                                    |          | The layer label color index.                             |
+| `layer_bitmap_height` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_bitmap_height` (C#, Go)           | `integer` \| `null`                                    |          | The source bitmap height.                                |
+| `layer_bitmap_width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_bitmap_width` (C#, Go)             | `integer` \| `null`                                    |          | The source bitmap width.                                 |
+| `layer_group` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_group` (C#, Go)                           | `string` \| `null`                                     |          | AeToOsb's `group;<name>;` marker comment.                |
+| `layer_index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_index` (C#, Go)                           | `number`                                               |          | The layer index.                                         |
+| `layer_kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_kind` (C#, Go)                             | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The assigned storyboard layer.                           |
+| `layer_name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_name` (C#, Go)                             | `string`                                               |          | The layer name.                                          |
+| `layer_styles_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_styles_json` (C#, Go)               | `string` \| `null`                                     |          | The layer styles (drop shadow, stroke, ...) as JSON.     |
+| `layer_type` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_type` (C#, Go)                             | [AeLayerType](/reference/sdk/models/a#AeLayerType)     |          | The layer type.                                          |
+| `locked` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Locked` (C#, Go)                                     | `boolean`                                              |          | Whether the layer is locked.                             |
+| `motion_blur` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Motion_blur` (C#, Go)                           | `boolean`                                              |          | Whether motion blur is enabled.                          |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                         | `string`                                               |          | The source name.                                         |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go)                                     | [OsbOrigin](/reference/sdk/models/o#OsbOrigin)         |          | The sprite origin.                                       |
+| `parent_index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Parent_index` (C#, Go)                         | `number` \| `null`                                     |          | The parent layer index.                                  |
+| `parent_layer_id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Parent_layer_id` (C#, Go)                   | `integer` \| `null`                                    |          | The parent layer row id.                                 |
+| `parent_name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Parent_name` (C#, Go)                           | `string` \| `null`                                     |          | The parent layer name.                                   |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                         | `string` \| `null`                                     |          | The stored asset path.                                   |
+| `primitive_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Primitive_json` (C#, Go)                     | `string` \| `null`                                     |          | A 3D primitive (extruded text/shape or model) as JSON.   |
+| `puppet_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Puppet_json` (C#, Go)                           | `string` \| `null`                                     |          | The Puppet effect's mesh and pins as JSON.               |
+| `quality` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Quality` (C#, Go)                                   | `string` \| `null`                                     |          | The layer quality (`best`, `draft`, `wireframe`).        |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                 | `string` \| `null`                                     |          | The layer sampling (`bilinear`, `bicubic`).              |
+| `shy` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Shy` (C#, Go)                                           | `boolean`                                              |          | Whether the layer is shy.                                |
+| `solo` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Solo` (C#, Go)                                         | `boolean`                                              |          | Whether the layer is soloed.                             |
+| `source_item_id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Source_item_id` (C#, Go)                     | `integer` \| `null`                                    |          | The After Effects source item id (`Layer.source.id`).    |
+| `start_ms` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start_ms` (C#, Go)                                 | `number`                                               |          | The in point in milliseconds.                            |
+| `stretch` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stretch` (C#, Go)                                   | `number` \| `null`                                     |          | The layer stretch in percent.                            |
+| `three_d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Three_d` (C#, Go)                                   | `boolean`                                              |          | Whether the layer is 3D.                                 |
+| `three_d_per_char` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Three_d_per_char` (C#, Go)                 | `boolean`                                              |          | Whether text is 3D per character.                        |
+| `time_remap_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time_remap_json` (C#, Go)                   | `string` \| `null`                                     |          | The time remap property as JSON.                         |
+| `visible` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Visible` (C#, Go)                                   | `boolean`                                              |          | Whether the layer is visible.                            |
+| `was_three_d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Was_three_d` (C#, Go)                           | `boolean`                                              |          | Whether the layer was 3D (before conversion).            |
 
 ## AeLayerStyle {#AeLayerStyle}
 
@@ -793,6 +797,37 @@ The rows of a live After Effects extraction (a project database).
 | `sourceMtimeMs` (TypeScript, WebAssembly, Java, Python) · `SourceMtimeMs` (C#, Go) · `source_mtime_ms` (Rust, C++)   | `number` \| `null`                                             |          | The static project's modification time in milliseconds, for the stale guard. |
 | `sourceVersion` (TypeScript, WebAssembly, Java, Python) · `SourceVersion` (C#, Go) · `source_version` (Rust, C++)    | `string` \| `null`                                             |          | The static project's version/save stamp, for the stale guard.                |
 | `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)                                          | [AeTextRow](/reference/sdk/models/a#AeTextRow)[]               |          | The `text` rows.                                                             |
+
+## AeLiveSnapshotComposition {#AeLiveSnapshotComposition}
+
+One written composition, in row order.
+
+| Name                                                                                         | Type      | Required | Description                              |
+| -------------------------------------------------------------------------------------------- | --------- | -------- | ---------------------------------------- |
+| `compId` (TypeScript, WebAssembly, Java, Python) · `CompId` (C#, Go) · `comp_id` (Rust, C++) | `integer` | yes      | The After Effects composition item id.   |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go)                      | `integer` | yes      | The composition row id.                  |
+| `layers` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layers` (C#, Go)              | `integer` | yes      | How many layer rows the composition has. |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                  | `string`  | yes      | The composition name.                    |
+
+## AeLiveSnapshotExport {#AeLiveSnapshotExport}
+
+The rows of a project, ready for the live-extraction database.
+
+| Name                                                                                        | Type                                                                             | Required | Description                                    |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ---------------------------------------------- |
+| `compositions` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Compositions` (C#, Go) | [AeLiveSnapshotComposition](/reference/sdk/models/a#AeLiveSnapshotComposition)[] | yes      | The written compositions, in row order.        |
+| `skipped` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Skipped` (C#, Go)           | `string`[]                                                                       | yes      | The layers left out, as `comp/layer (reason)`. |
+| `snapshot` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Snapshot` (C#, Go)         | [AeLiveSnapshot](/reference/sdk/models/a#AeLiveSnapshot)                         | yes      | The database rows.                             |
+
+## AeLiveSnapshotOptions {#AeLiveSnapshotOptions}
+
+Which compositions and layers `AeProject::to_live` writes.
+
+| Name                                                                                                                     | Type               | Required | Description                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------ | -------- | ----------------------------------------------------------------------------------------------------------------- |
+| `compIds` (TypeScript, WebAssembly, Java, Python) · `CompIds` (C#, Go) · `comp_ids` (Rust, C++)                          | `integer`[]        |          | After Effects composition item ids to write, with every composition nested in them (all compositions when empty). |
+| `projectName` (TypeScript, WebAssembly, Java, Python) · `ProjectName` (C#, Go) · `project_name` (Rust, C++)              | `string` \| `null` |          | The project name stored on every composition row.                                                                 |
+| `skippedLayerIds` (TypeScript, WebAssembly, Java, Python) · `SkippedLayerIds` (C#, Go) · `skipped_layer_ids` (Rust, C++) | `integer`[]        |          | Layer ids (`AeLayer.id`) to leave out.                                                                            |
 
 ## AeMarker {#AeMarker}
 
@@ -1099,61 +1134,71 @@ A shape geometry item with its paint details.
 
 A `shape` row of a live After Effects extraction.
 
-| Name                                                                                                  | Type                | Required | Description                                |
-| ----------------------------------------------------------------------------------------------------- | ------------------- | -------- | ------------------------------------------ |
-| `dash_gap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Dash_gap` (C#, Go)                   | `number` \| `null`  |          | The dash_gap field of AeShapeRow.          |
-| `dash_offset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Dash_offset` (C#, Go)             | `number` \| `null`  |          | The dash_offset field of AeShapeRow.       |
-| `dash_spacing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Dash_spacing` (C#, Go)           | `number` \| `null`  |          | The dash_spacing field of AeShapeRow.      |
-| `fill_composite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Fill_composite` (C#, Go)       | `string` \| `null`  |          | The fill_composite field of AeShapeRow.    |
-| `fill_opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Fill_opacity` (C#, Go)           | `number` \| `null`  |          | The fill_opacity field of AeShapeRow.      |
-| `gradient_end_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gradient_end_x` (C#, Go)       | `number` \| `null`  |          | The gradient_end_x field of AeShapeRow.    |
-| `gradient_end_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gradient_end_y` (C#, Go)       | `number` \| `null`  |          | The gradient_end_y field of AeShapeRow.    |
-| `gradient_start_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gradient_start_x` (C#, Go)   | `number` \| `null`  |          | The gradient_start_x field of AeShapeRow.  |
-| `gradient_start_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gradient_start_y` (C#, Go)   | `number` \| `null`  |          | The gradient_start_y field of AeShapeRow.  |
-| `gradient_type` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gradient_type` (C#, Go)         | `string` \| `null`  |          | The gradient_type field of AeShapeRow.     |
-| `group_path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Group_path` (C#, Go)               | `string` \| `null`  |          | The group_path field of AeShapeRow.        |
-| `has_dash` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_dash` (C#, Go)                   | `boolean`           |          | The has_dash field of AeShapeRow.          |
-| `has_fill` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_fill` (C#, Go)                   | `boolean`           |          | The has_fill field of AeShapeRow.          |
-| `has_stroke` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_stroke` (C#, Go)               | `boolean`           |          | The has_stroke field of AeShapeRow.        |
-| `inner_radius` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Inner_radius` (C#, Go)           | `number` \| `null`  |          | The inner_radius field of AeShapeRow.      |
-| `inner_roundness` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Inner_roundness` (C#, Go)     | `number` \| `null`  |          | The inner_roundness field of AeShapeRow.   |
-| `layer_id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_id` (C#, Go)                   | `integer`           |          | The layer_id field of AeShapeRow.          |
-| `line_cap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Line_cap` (C#, Go)                   | `string` \| `null`  |          | The line_cap field of AeShapeRow.          |
-| `line_join` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Line_join` (C#, Go)                 | `string` \| `null`  |          | The line_join field of AeShapeRow.         |
-| `line_miter_limit` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Line_miter_limit` (C#, Go)   | `number` \| `null`  |          | The line_miter_limit field of AeShapeRow.  |
-| `merge_mode` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Merge_mode` (C#, Go)               | `integer` \| `null` |          | The merge_mode field of AeShapeRow.        |
-| `offset_amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Offset_amount` (C#, Go)         | `number` \| `null`  |          | The offset_amount field of AeShapeRow.     |
-| `operators_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Operators_json` (C#, Go)       | `string` \| `null`  |          | The operators_json field of AeShapeRow.    |
-| `outer_radius` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Outer_radius` (C#, Go)           | `number` \| `null`  |          | The outer_radius field of AeShapeRow.      |
-| `outer_roundness` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Outer_roundness` (C#, Go)     | `number` \| `null`  |          | The outer_roundness field of AeShapeRow.   |
-| `poly_points` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Poly_points` (C#, Go)             | `number` \| `null`  |          | The poly_points field of AeShapeRow.       |
-| `pos_offset_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pos_offset_x` (C#, Go)           | `number` \| `null`  |          | The pos_offset_x field of AeShapeRow.      |
-| `pos_offset_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pos_offset_y` (C#, Go)           | `number` \| `null`  |          | The pos_offset_y field of AeShapeRow.      |
-| `pucker_amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pucker_amount` (C#, Go)         | `number` \| `null`  |          | The pucker_amount field of AeShapeRow.     |
-| `rect_roundness` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rect_roundness` (C#, Go)       | `number` \| `null`  |          | The rect_roundness field of AeShapeRow.    |
-| `repeater_copies` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Repeater_copies` (C#, Go)     | `number` \| `null`  |          | The repeater_copies field of AeShapeRow.   |
-| `repeater_offset_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Repeater_offset_x` (C#, Go) | `number` \| `null`  |          | The repeater_offset_x field of AeShapeRow. |
-| `repeater_offset_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Repeater_offset_y` (C#, Go) | `number` \| `null`  |          | The repeater_offset_y field of AeShapeRow. |
-| `repeater_rotation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Repeater_rotation` (C#, Go) | `number` \| `null`  |          | The repeater_rotation field of AeShapeRow. |
-| `repeater_scale` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Repeater_scale` (C#, Go)       | `number` \| `null`  |          | The repeater_scale field of AeShapeRow.    |
-| `rotation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rotation` (C#, Go)                   | `number` \| `null`  |          | The rotation field of AeShapeRow.          |
-| `round_radius` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Round_radius` (C#, Go)           | `number` \| `null`  |          | The round_radius field of AeShapeRow.      |
-| `shape_size_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Shape_size_x` (C#, Go)           | `number` \| `null`  |          | The shape_size_x field of AeShapeRow.      |
-| `shape_size_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Shape_size_y` (C#, Go)           | `number` \| `null`  |          | The shape_size_y field of AeShapeRow.      |
-| `shape_type` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Shape_type` (C#, Go)               | `string`            |          | The shape_type field of AeShapeRow.        |
-| `skew` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Skew` (C#, Go)                           | `number` \| `null`  |          | The skew field of AeShapeRow.              |
-| `skew_axis` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Skew_axis` (C#, Go)                 | `number` \| `null`  |          | The skew_axis field of AeShapeRow.         |
-| `stroke_opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stroke_opacity` (C#, Go)       | `number` \| `null`  |          | The stroke_opacity field of AeShapeRow.    |
-| `stroke_width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stroke_width` (C#, Go)           | `number` \| `null`  |          | The stroke_width field of AeShapeRow.      |
-| `trim_end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Trim_end` (C#, Go)                   | `number` \| `null`  |          | The trim_end field of AeShapeRow.          |
-| `trim_offset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Trim_offset` (C#, Go)             | `number` \| `null`  |          | The trim_offset field of AeShapeRow.       |
-| `trim_start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Trim_start` (C#, Go)               | `number` \| `null`  |          | The trim_start field of AeShapeRow.        |
-| `twist_angle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Twist_angle` (C#, Go)             | `number` \| `null`  |          | The twist_angle field of AeShapeRow.       |
-| `vertices_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Vertices_json` (C#, Go)         | `string` \| `null`  |          | The vertices_json field of AeShapeRow.     |
-| `wiggle_amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Wiggle_amount` (C#, Go)         | `number` \| `null`  |          | The wiggle_amount field of AeShapeRow.     |
-| `wiggle_frequency` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Wiggle_frequency` (C#, Go)   | `number` \| `null`  |          | The wiggle_frequency field of AeShapeRow.  |
-| `zigzag_ridges` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Zigzag_ridges` (C#, Go)         | `number` \| `null`  |          | The zigzag_ridges field of AeShapeRow.     |
-| `zigzag_size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Zigzag_size` (C#, Go)             | `number` \| `null`  |          | The zigzag_size field of AeShapeRow.       |
+| Name                                                                                                  | Type                | Required | Description                                     |
+| ----------------------------------------------------------------------------------------------------- | ------------------- | -------- | ----------------------------------------------- |
+| `dash_gap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Dash_gap` (C#, Go)                   | `number` \| `null`  |          | The dash_gap field of AeShapeRow.               |
+| `dash_offset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Dash_offset` (C#, Go)             | `number` \| `null`  |          | The dash_offset field of AeShapeRow.            |
+| `dash_spacing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Dash_spacing` (C#, Go)           | `number` \| `null`  |          | The dash_spacing field of AeShapeRow.           |
+| `fill_color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Fill_color` (C#, Go)               | `string` \| `null`  |          | The fill color (`#rrggbb`).                     |
+| `fill_composite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Fill_composite` (C#, Go)       | `string` \| `null`  |          | The fill_composite field of AeShapeRow.         |
+| `fill_opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Fill_opacity` (C#, Go)           | `number` \| `null`  |          | The fill_opacity field of AeShapeRow.           |
+| `gradient_end_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gradient_end_x` (C#, Go)       | `number` \| `null`  |          | The gradient_end_x field of AeShapeRow.         |
+| `gradient_end_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gradient_end_y` (C#, Go)       | `number` \| `null`  |          | The gradient_end_y field of AeShapeRow.         |
+| `gradient_start_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gradient_start_x` (C#, Go)   | `number` \| `null`  |          | The gradient_start_x field of AeShapeRow.       |
+| `gradient_start_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gradient_start_y` (C#, Go)   | `number` \| `null`  |          | The gradient_start_y field of AeShapeRow.       |
+| `gradient_type` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gradient_type` (C#, Go)         | `string` \| `null`  |          | The gradient_type field of AeShapeRow.          |
+| `group_anchor_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Group_anchor_x` (C#, Go)       | `number` \| `null`  |          | The enclosing group transform's x anchor point. |
+| `group_anchor_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Group_anchor_y` (C#, Go)       | `number` \| `null`  |          | The enclosing group transform's y anchor point. |
+| `group_opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Group_opacity` (C#, Go)         | `number` \| `null`  |          | The enclosing group transform's opacity.        |
+| `group_path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Group_path` (C#, Go)               | `string` \| `null`  |          | The group_path field of AeShapeRow.             |
+| `group_position_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Group_position_x` (C#, Go)   | `number` \| `null`  |          | The enclosing group transform's x position.     |
+| `group_position_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Group_position_y` (C#, Go)   | `number` \| `null`  |          | The enclosing group transform's y position.     |
+| `group_rotation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Group_rotation` (C#, Go)       | `number` \| `null`  |          | The enclosing group transform's rotation.       |
+| `group_scale_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Group_scale_x` (C#, Go)         | `number` \| `null`  |          | The enclosing group transform's x scale.        |
+| `group_scale_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Group_scale_y` (C#, Go)         | `number` \| `null`  |          | The enclosing group transform's y scale.        |
+| `has_dash` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_dash` (C#, Go)                   | `boolean`           |          | The has_dash field of AeShapeRow.               |
+| `has_fill` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_fill` (C#, Go)                   | `boolean`           |          | The has_fill field of AeShapeRow.               |
+| `has_stroke` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_stroke` (C#, Go)               | `boolean`           |          | The has_stroke field of AeShapeRow.             |
+| `inner_radius` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Inner_radius` (C#, Go)           | `number` \| `null`  |          | The inner_radius field of AeShapeRow.           |
+| `inner_roundness` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Inner_roundness` (C#, Go)     | `number` \| `null`  |          | The inner_roundness field of AeShapeRow.        |
+| `layer_id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_id` (C#, Go)                   | `integer`           |          | The layer_id field of AeShapeRow.               |
+| `line_cap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Line_cap` (C#, Go)                   | `string` \| `null`  |          | The line_cap field of AeShapeRow.               |
+| `line_join` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Line_join` (C#, Go)                 | `string` \| `null`  |          | The line_join field of AeShapeRow.              |
+| `line_miter_limit` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Line_miter_limit` (C#, Go)   | `number` \| `null`  |          | The line_miter_limit field of AeShapeRow.       |
+| `merge_mode` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Merge_mode` (C#, Go)               | `integer` \| `null` |          | The merge_mode field of AeShapeRow.             |
+| `offset_amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Offset_amount` (C#, Go)         | `number` \| `null`  |          | The offset_amount field of AeShapeRow.          |
+| `operators_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Operators_json` (C#, Go)       | `string` \| `null`  |          | The operators_json field of AeShapeRow.         |
+| `outer_radius` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Outer_radius` (C#, Go)           | `number` \| `null`  |          | The outer_radius field of AeShapeRow.           |
+| `outer_roundness` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Outer_roundness` (C#, Go)     | `number` \| `null`  |          | The outer_roundness field of AeShapeRow.        |
+| `poly_points` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Poly_points` (C#, Go)             | `number` \| `null`  |          | The poly_points field of AeShapeRow.            |
+| `pos_offset_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pos_offset_x` (C#, Go)           | `number` \| `null`  |          | The pos_offset_x field of AeShapeRow.           |
+| `pos_offset_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pos_offset_y` (C#, Go)           | `number` \| `null`  |          | The pos_offset_y field of AeShapeRow.           |
+| `pucker_amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pucker_amount` (C#, Go)         | `number` \| `null`  |          | The pucker_amount field of AeShapeRow.          |
+| `rect_roundness` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rect_roundness` (C#, Go)       | `number` \| `null`  |          | The rect_roundness field of AeShapeRow.         |
+| `repeater_copies` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Repeater_copies` (C#, Go)     | `number` \| `null`  |          | The repeater_copies field of AeShapeRow.        |
+| `repeater_offset_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Repeater_offset_x` (C#, Go) | `number` \| `null`  |          | The repeater_offset_x field of AeShapeRow.      |
+| `repeater_offset_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Repeater_offset_y` (C#, Go) | `number` \| `null`  |          | The repeater_offset_y field of AeShapeRow.      |
+| `repeater_rotation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Repeater_rotation` (C#, Go) | `number` \| `null`  |          | The repeater_rotation field of AeShapeRow.      |
+| `repeater_scale` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Repeater_scale` (C#, Go)       | `number` \| `null`  |          | The repeater_scale field of AeShapeRow.         |
+| `rotation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rotation` (C#, Go)                   | `number` \| `null`  |          | The rotation field of AeShapeRow.               |
+| `round_radius` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Round_radius` (C#, Go)           | `number` \| `null`  |          | The round_radius field of AeShapeRow.           |
+| `shape_size_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Shape_size_x` (C#, Go)           | `number` \| `null`  |          | The shape_size_x field of AeShapeRow.           |
+| `shape_size_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Shape_size_y` (C#, Go)           | `number` \| `null`  |          | The shape_size_y field of AeShapeRow.           |
+| `shape_type` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Shape_type` (C#, Go)               | `string`            |          | The shape_type field of AeShapeRow.             |
+| `skew` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Skew` (C#, Go)                           | `number` \| `null`  |          | The skew field of AeShapeRow.                   |
+| `skew_axis` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Skew_axis` (C#, Go)                 | `number` \| `null`  |          | The skew_axis field of AeShapeRow.              |
+| `stroke_color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stroke_color` (C#, Go)           | `string` \| `null`  |          | The stroke color (`#rrggbb`).                   |
+| `stroke_opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stroke_opacity` (C#, Go)       | `number` \| `null`  |          | The stroke_opacity field of AeShapeRow.         |
+| `stroke_width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stroke_width` (C#, Go)           | `number` \| `null`  |          | The stroke_width field of AeShapeRow.           |
+| `trim_end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Trim_end` (C#, Go)                   | `number` \| `null`  |          | The trim_end field of AeShapeRow.               |
+| `trim_offset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Trim_offset` (C#, Go)             | `number` \| `null`  |          | The trim_offset field of AeShapeRow.            |
+| `trim_start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Trim_start` (C#, Go)               | `number` \| `null`  |          | The trim_start field of AeShapeRow.             |
+| `twist_angle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Twist_angle` (C#, Go)             | `number` \| `null`  |          | The twist_angle field of AeShapeRow.            |
+| `vertices_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Vertices_json` (C#, Go)         | `string` \| `null`  |          | The vertices_json field of AeShapeRow.          |
+| `wiggle_amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Wiggle_amount` (C#, Go)         | `number` \| `null`  |          | The wiggle_amount field of AeShapeRow.          |
+| `wiggle_frequency` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Wiggle_frequency` (C#, Go)   | `number` \| `null`  |          | The wiggle_frequency field of AeShapeRow.       |
+| `zigzag_ridges` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Zigzag_ridges` (C#, Go)         | `number` \| `null`  |          | The zigzag_ridges field of AeShapeRow.          |
+| `zigzag_size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Zigzag_size` (C#, Go)             | `number` \| `null`  |          | The zigzag_size field of AeShapeRow.            |
 
 ## AeSolid {#AeSolid}
 
@@ -1324,43 +1369,44 @@ One paragraph run of a text document.
 
 A `text` row of a live After Effects extraction.
 
-| Name                                                                                                      | Type                | Required | Description                                 |
-| --------------------------------------------------------------------------------------------------------- | ------------------- | -------- | ------------------------------------------- |
-| `all_caps` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `All_caps` (C#, Go)                       | `boolean`           |          | The all_caps field of AeTextRow.            |
-| `apply_fill` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Apply_fill` (C#, Go)                   | `boolean`           |          | The apply_fill field of AeTextRow.          |
-| `apply_stroke` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Apply_stroke` (C#, Go)               | `boolean`           |          | The apply_stroke field of AeTextRow.        |
-| `baseline_locs` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Baseline_locs` (C#, Go)             | `string` \| `null`  |          | The baseline_locs field of AeTextRow.       |
-| `baseline_shift` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Baseline_shift` (C#, Go)           | `number` \| `null`  |          | The baseline_shift field of AeTextRow.      |
-| `box_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Box_json` (C#, Go)                       | `string` \| `null`  |          | The box_json field of AeTextRow.            |
-| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                             | `string` \| `null`  |          | The color field of AeTextRow.               |
-| `faux_bold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Faux_bold` (C#, Go)                     | `boolean`           |          | The faux_bold field of AeTextRow.           |
-| `faux_italic` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Faux_italic` (C#, Go)                 | `boolean`           |          | The faux_italic field of AeTextRow.         |
-| `font_family` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Font_family` (C#, Go)                 | `string` \| `null`  |          | The font_family field of AeTextRow.         |
-| `font_index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Font_index` (C#, Go)                   | `integer` \| `null` |          | The font_index field of AeTextRow.          |
-| `font_location` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Font_location` (C#, Go)             | `string` \| `null`  |          | The font_location field of AeTextRow.       |
-| `font_name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Font_name` (C#, Go)                     | `string` \| `null`  |          | The font_name field of AeTextRow.           |
-| `font_size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Font_size` (C#, Go)                     | `number` \| `null`  |          | The font_size field of AeTextRow.           |
-| `font_style` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Font_style` (C#, Go)                   | `string` \| `null`  |          | The font_style field of AeTextRow.          |
-| `fonts_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Fonts_json` (C#, Go)                   | `string` \| `null`  |          | The fonts_json field of AeTextRow.          |
-| `has_color_fill` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_color_fill` (C#, Go)           | `boolean`           |          | The has_color_fill field of AeTextRow.      |
-| `has_stroke` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_stroke` (C#, Go)                   | `boolean`           |          | The has_stroke field of AeTextRow.          |
-| `horizontal` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Horizontal` (C#, Go)                   | `boolean`           |          | The horizontal field of AeTextRow.          |
-| `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go)                             | `string`            |          | The input field of AeTextRow.               |
-| `justification` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Justification` (C#, Go)             | `string` \| `null`  |          | The justification field of AeTextRow.       |
-| `kerning_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kerning_json` (C#, Go)               | `string` \| `null`  |          | The kerning_json field of AeTextRow.        |
-| `layer_id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_id` (C#, Go)                       | `integer`           |          | The layer_id field of AeTextRow.            |
-| `line_height` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Line_height` (C#, Go)                 | `number` \| `null`  |          | The line_height field of AeTextRow.         |
-| `line_orientation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Line_orientation` (C#, Go)       | `string` \| `null`  |          | The line_orientation field of AeTextRow.    |
-| `paragraph_runs_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Paragraph_runs_json` (C#, Go) | `string` \| `null`  |          | The paragraph_runs_json field of AeTextRow. |
-| `scale_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scale_x` (C#, Go)                         | `number` \| `null`  |          | The scale_x field of AeTextRow.             |
-| `scale_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scale_y` (C#, Go)                         | `number` \| `null`  |          | The scale_y field of AeTextRow.             |
-| `stroke_color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stroke_color` (C#, Go)               | `string` \| `null`  |          | The stroke_color field of AeTextRow.        |
-| `stroke_over_fill` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stroke_over_fill` (C#, Go)       | `boolean`           |          | The stroke_over_fill field of AeTextRow.    |
-| `stroke_thickness` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stroke_thickness` (C#, Go)       | `number` \| `null`  |          | The stroke_thickness field of AeTextRow.    |
-| `style_runs_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Style_runs_json` (C#, Go)         | `string` \| `null`  |          | The style_runs_json field of AeTextRow.     |
-| `text_composer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text_composer` (C#, Go)             | `string` \| `null`  |          | The text_composer field of AeTextRow.       |
-| `tracking` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tracking` (C#, Go)                       | `number` \| `null`  |          | The tracking field of AeTextRow.            |
-| `tsume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tsume` (C#, Go)                             | `number` \| `null`  |          | The tsume field of AeTextRow.               |
+| Name                                                                                                      | Type                | Required | Description                                                           |
+| --------------------------------------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------------- |
+| `all_caps` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `All_caps` (C#, Go)                       | `boolean`           |          | The all_caps field of AeTextRow.                                      |
+| `animators_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Animators_json` (C#, Go)           | `string` \| `null`  |          | The text animators (range selectors and animated properties) as JSON. |
+| `apply_fill` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Apply_fill` (C#, Go)                   | `boolean`           |          | The apply_fill field of AeTextRow.                                    |
+| `apply_stroke` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Apply_stroke` (C#, Go)               | `boolean`           |          | The apply_stroke field of AeTextRow.                                  |
+| `baseline_locs` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Baseline_locs` (C#, Go)             | `string` \| `null`  |          | The baseline_locs field of AeTextRow.                                 |
+| `baseline_shift` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Baseline_shift` (C#, Go)           | `number` \| `null`  |          | The baseline_shift field of AeTextRow.                                |
+| `box_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Box_json` (C#, Go)                       | `string` \| `null`  |          | The box_json field of AeTextRow.                                      |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                             | `string` \| `null`  |          | The color field of AeTextRow.                                         |
+| `faux_bold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Faux_bold` (C#, Go)                     | `boolean`           |          | The faux_bold field of AeTextRow.                                     |
+| `faux_italic` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Faux_italic` (C#, Go)                 | `boolean`           |          | The faux_italic field of AeTextRow.                                   |
+| `font_family` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Font_family` (C#, Go)                 | `string` \| `null`  |          | The font_family field of AeTextRow.                                   |
+| `font_index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Font_index` (C#, Go)                   | `integer` \| `null` |          | The font_index field of AeTextRow.                                    |
+| `font_location` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Font_location` (C#, Go)             | `string` \| `null`  |          | The font_location field of AeTextRow.                                 |
+| `font_name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Font_name` (C#, Go)                     | `string` \| `null`  |          | The font_name field of AeTextRow.                                     |
+| `font_size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Font_size` (C#, Go)                     | `number` \| `null`  |          | The font_size field of AeTextRow.                                     |
+| `font_style` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Font_style` (C#, Go)                   | `string` \| `null`  |          | The font_style field of AeTextRow.                                    |
+| `fonts_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Fonts_json` (C#, Go)                   | `string` \| `null`  |          | The fonts_json field of AeTextRow.                                    |
+| `has_color_fill` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_color_fill` (C#, Go)           | `boolean`           |          | The has_color_fill field of AeTextRow.                                |
+| `has_stroke` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Has_stroke` (C#, Go)                   | `boolean`           |          | The has_stroke field of AeTextRow.                                    |
+| `horizontal` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Horizontal` (C#, Go)                   | `boolean`           |          | The horizontal field of AeTextRow.                                    |
+| `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go)                             | `string`            |          | The input field of AeTextRow.                                         |
+| `justification` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Justification` (C#, Go)             | `string` \| `null`  |          | The justification field of AeTextRow.                                 |
+| `kerning_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kerning_json` (C#, Go)               | `string` \| `null`  |          | The kerning_json field of AeTextRow.                                  |
+| `layer_id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer_id` (C#, Go)                       | `integer`           |          | The layer_id field of AeTextRow.                                      |
+| `line_height` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Line_height` (C#, Go)                 | `number` \| `null`  |          | The line_height field of AeTextRow.                                   |
+| `line_orientation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Line_orientation` (C#, Go)       | `string` \| `null`  |          | The line_orientation field of AeTextRow.                              |
+| `paragraph_runs_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Paragraph_runs_json` (C#, Go) | `string` \| `null`  |          | The paragraph_runs_json field of AeTextRow.                           |
+| `scale_x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scale_x` (C#, Go)                         | `number` \| `null`  |          | The scale_x field of AeTextRow.                                       |
+| `scale_y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scale_y` (C#, Go)                         | `number` \| `null`  |          | The scale_y field of AeTextRow.                                       |
+| `stroke_color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stroke_color` (C#, Go)               | `string` \| `null`  |          | The stroke_color field of AeTextRow.                                  |
+| `stroke_over_fill` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stroke_over_fill` (C#, Go)       | `boolean`           |          | The stroke_over_fill field of AeTextRow.                              |
+| `stroke_thickness` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stroke_thickness` (C#, Go)       | `number` \| `null`  |          | The stroke_thickness field of AeTextRow.                              |
+| `style_runs_json` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Style_runs_json` (C#, Go)         | `string` \| `null`  |          | The style_runs_json field of AeTextRow.                               |
+| `text_composer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text_composer` (C#, Go)             | `string` \| `null`  |          | The text_composer field of AeTextRow.                                 |
+| `tracking` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tracking` (C#, Go)                       | `number` \| `null`  |          | The tracking field of AeTextRow.                                      |
+| `tsume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tsume` (C#, Go)                             | `number` \| `null`  |          | The tsume field of AeTextRow.                                         |
 
 ## AeTextSelector {#AeTextSelector}
 
@@ -1416,6 +1462,18 @@ One style run of a text document.
 | `tracking` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tracking` (C#, Go)                                           | `number` \| `null`  |          | The tracking amount.                                      |
 | `tsume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tsume` (C#, Go)                                                 | `number` \| `null`  |          | The tsume setting.                                        |
 | `verticalScale` (TypeScript, WebAssembly, Java, Python) · `VerticalScale` (C#, Go) · `vertical_scale` (Rust, C++)             | `number` \| `null`  |          | The vertical scale multiplier.                            |
+
+## AeToLiveSnapshotRequest {#AeToLiveSnapshotRequest}
+
+`AfterEffects.toLiveSnapshot`: a project as live-extraction database rows.
+
+| Name                                                                                | Type                                                                             | Required | Description                                                                                                                                                                           |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bytes` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bytes` (C#, Go)       | `integer`[]                                                                      |          | The `.aep` file bytes (used when `project` is absent).                                                                                                                                |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go)   | [AeParseOptions](/reference/sdk/models/a#AeParseOptions) \| `null`               |          | How the `.aep` is parsed (custom easing intensity, project root, ...).                                                                                                                |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)         | `string` \| `null`                                                               |          | The `.aep` file path (used when `project` is absent and `bytes` is empty).                                                                                                            |
+| `project` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Project` (C#, Go)   | [AeProject](/reference/sdk/models/a#AeProject) \| `null`                         |          | A parsed project (from `parseAep`, `parseAepx` or `parseLive`). Give `path` or `bytes` instead to parse a `.aep` and convert it in one call, without the project leaving the toolkit. |
+| `snapshot` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Snapshot` (C#, Go) | [AeLiveSnapshotOptions](/reference/sdk/models/a#AeLiveSnapshotOptions) \| `null` |          | Which compositions and layers are written.                                                                                                                                            |
 
 ## AeTrackMatte {#AeTrackMatte}
 

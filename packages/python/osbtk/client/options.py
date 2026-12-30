@@ -12,6 +12,7 @@ from osbtk.models.interop.ae_document import AeDocument
 from osbtk.models.interop.ae_document_format import AeDocumentFormat
 from osbtk.models.interop.ae_live_enrichment import AeLiveEnrichment
 from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
+from osbtk.models.interop.ae_live_snapshot_options import AeLiveSnapshotOptions
 from osbtk.models.interop.ae_parse_options import AeParseOptions
 from osbtk.models.interop.ae_project import AeProject
 from osbtk.models.interop.ae_projection_mode import AeProjectionMode
@@ -233,6 +234,22 @@ class AeParseLiveOptions:
     enrichment: Optional[AeLiveEnrichment] = None
     # How keyframes are parsed (custom easing intensity, ...).
     options: Optional[AeParseOptions] = None
+
+@dataclass
+class AeToLiveSnapshotOptions:
+    """`AfterEffects.toLiveSnapshot`: a project as live-extraction database rows."""
+    # The `.aep` file bytes (used when `project` is absent).
+    bytes: Optional[List[int]] = None
+    # How the `.aep` is parsed (custom easing intensity, project root, ...).
+    options: Optional[AeParseOptions] = None
+    # The `.aep` file path (used when `project` is absent and `bytes` is empty).
+    path: Optional[str] = None
+    # A parsed project (from `parseAep`, `parseAepx` or `parseLive`). Give `path` or `bytes`
+    # instead to parse a `.aep` and convert it in one call, without the project leaving the
+    # toolkit.
+    project: Optional[AeProject] = None
+    # Which compositions and layers are written.
+    snapshot: Optional[AeLiveSnapshotOptions] = None
 
 @dataclass
 class AeWriteDocumentOptions:

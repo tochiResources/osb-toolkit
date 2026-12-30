@@ -48,6 +48,14 @@ pub struct AeLayerRow {
     /// Whether the frames are auto-generated.
     #[serde(rename = "auto_gen", skip_serializing_if = "Option::is_none")]
     pub auto_gen: Option<bool>,
+    /// The blending mode name (`Normal`, `Add`, `Screen`, ...).
+    #[serde(
+        rename = "blending_mode",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub blending_mode: Option<Option<String>>,
     /// Whether transformations are collapsed.
     #[serde(
         rename = "collapse_transformations",
@@ -154,6 +162,14 @@ pub struct AeLayerRow {
     /// The layer name.
     #[serde(rename = "layer_name", skip_serializing_if = "Option::is_none")]
     pub layer_name: Option<String>,
+    /// The layer styles (drop shadow, stroke, ...) as JSON.
+    #[serde(
+        rename = "layer_styles_json",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub layer_styles_json: Option<Option<String>>,
     /// The layer type.
     #[serde(rename = "layer_type", skip_serializing_if = "Option::is_none")]
     pub layer_type: Option<models::AeLayerType>,
@@ -201,6 +217,22 @@ pub struct AeLayerRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub path: Option<Option<String>>,
+    /// A 3D primitive (extruded text/shape or model) as JSON.
+    #[serde(
+        rename = "primitive_json",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primitive_json: Option<Option<String>>,
+    /// The Puppet effect's mesh and pins as JSON.
+    #[serde(
+        rename = "puppet_json",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub puppet_json: Option<Option<String>>,
     /// The layer quality (`best`, `draft`, `wireframe`).
     #[serde(
         rename = "quality",
@@ -275,6 +307,7 @@ impl AeLayerRow {
             audio_level_left: None,
             audio_level_right: None,
             auto_gen: None,
+            blending_mode: None,
             collapse_transformations: None,
             comment: None,
             comp_id: None,
@@ -295,6 +328,7 @@ impl AeLayerRow {
             layer_index: None,
             layer_kind: None,
             layer_name: None,
+            layer_styles_json: None,
             layer_type: None,
             locked: None,
             motion_blur: None,
@@ -304,6 +338,8 @@ impl AeLayerRow {
             parent_layer_id: None,
             parent_name: None,
             path: None,
+            primitive_json: None,
+            puppet_json: None,
             quality: None,
             sampling: None,
             shy: None,

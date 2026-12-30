@@ -37,6 +37,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="AeTextRow" /> class.
         /// </summary>
         /// <param name="allCaps">The all_caps field of AeTextRow. (default to false).</param>
+        /// <param name="animatorsJson">The text animators (range selectors and animated properties) as JSON..</param>
         /// <param name="applyFill">The apply_fill field of AeTextRow. (default to false).</param>
         /// <param name="applyStroke">The apply_stroke field of AeTextRow. (default to false).</param>
         /// <param name="baselineLocs">The baseline_locs field of AeTextRow..</param>
@@ -71,9 +72,10 @@ namespace tochiRes.osbTK.Model
         /// <param name="textComposer">The text_composer field of AeTextRow..</param>
         /// <param name="tracking">The tracking field of AeTextRow..</param>
         /// <param name="tsume">The tsume field of AeTextRow..</param>
-        public AeTextRow(bool allCaps = false, bool applyFill = false, bool applyStroke = false, string baselineLocs = default, double? baselineShift = default, string boxJson = default, string color = default, bool fauxBold = false, bool fauxItalic = false, string fontFamily = default, int? fontIndex = default, string fontLocation = default, string fontName = default, double? fontSize = default, string fontStyle = default, string fontsJson = default, bool hasColorFill = false, bool hasStroke = false, bool horizontal = false, string input = @"", string justification = default, string kerningJson = default, int layerId = 0, double? lineHeight = default, string lineOrientation = default, string paragraphRunsJson = default, double? scaleX = default, double? scaleY = default, string strokeColor = default, bool strokeOverFill = false, double? strokeThickness = default, string styleRunsJson = default, string textComposer = default, double? tracking = default, double? tsume = default)
+        public AeTextRow(bool allCaps = false, string animatorsJson = default, bool applyFill = false, bool applyStroke = false, string baselineLocs = default, double? baselineShift = default, string boxJson = default, string color = default, bool fauxBold = false, bool fauxItalic = false, string fontFamily = default, int? fontIndex = default, string fontLocation = default, string fontName = default, double? fontSize = default, string fontStyle = default, string fontsJson = default, bool hasColorFill = false, bool hasStroke = false, bool horizontal = false, string input = @"", string justification = default, string kerningJson = default, int layerId = 0, double? lineHeight = default, string lineOrientation = default, string paragraphRunsJson = default, double? scaleX = default, double? scaleY = default, string strokeColor = default, bool strokeOverFill = false, double? strokeThickness = default, string styleRunsJson = default, string textComposer = default, double? tracking = default, double? tsume = default)
         {
             this.AllCaps = allCaps;
+            this.AnimatorsJson = animatorsJson;
             this.ApplyFill = applyFill;
             this.ApplyStroke = applyStroke;
             this.BaselineLocs = baselineLocs;
@@ -117,6 +119,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The all_caps field of AeTextRow.</value>
         [DataMember(Name = "all_caps", EmitDefaultValue = true)]
         public bool AllCaps { get; set; }
+
+        /// <summary>
+        /// The text animators (range selectors and animated properties) as JSON.
+        /// </summary>
+        /// <value>The text animators (range selectors and animated properties) as JSON.</value>
+        [DataMember(Name = "animators_json", EmitDefaultValue = true)]
+        public string AnimatorsJson { get; set; }
 
         /// <summary>
         /// The apply_fill field of AeTextRow.
@@ -365,6 +374,7 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeTextRow {\n");
             sb.Append("  AllCaps: ").Append(AllCaps).Append("\n");
+            sb.Append("  AnimatorsJson: ").Append(AnimatorsJson).Append("\n");
             sb.Append("  ApplyFill: ").Append(ApplyFill).Append("\n");
             sb.Append("  ApplyStroke: ").Append(ApplyStroke).Append("\n");
             sb.Append("  BaselineLocs: ").Append(BaselineLocs).Append("\n");

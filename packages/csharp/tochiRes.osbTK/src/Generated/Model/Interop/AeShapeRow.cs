@@ -39,6 +39,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="dashGap">The dash_gap field of AeShapeRow..</param>
         /// <param name="dashOffset">The dash_offset field of AeShapeRow..</param>
         /// <param name="dashSpacing">The dash_spacing field of AeShapeRow..</param>
+        /// <param name="fillColor">The fill color (&#x60;#rrggbb&#x60;)..</param>
         /// <param name="fillComposite">The fill_composite field of AeShapeRow..</param>
         /// <param name="fillOpacity">The fill_opacity field of AeShapeRow..</param>
         /// <param name="gradientEndX">The gradient_end_x field of AeShapeRow..</param>
@@ -46,7 +47,15 @@ namespace tochiRes.osbTK.Model
         /// <param name="gradientStartX">The gradient_start_x field of AeShapeRow..</param>
         /// <param name="gradientStartY">The gradient_start_y field of AeShapeRow..</param>
         /// <param name="gradientType">The gradient_type field of AeShapeRow..</param>
+        /// <param name="groupAnchorX">The enclosing group transform&#39;s x anchor point..</param>
+        /// <param name="groupAnchorY">The enclosing group transform&#39;s y anchor point..</param>
+        /// <param name="groupOpacity">The enclosing group transform&#39;s opacity..</param>
         /// <param name="groupPath">The group_path field of AeShapeRow..</param>
+        /// <param name="groupPositionX">The enclosing group transform&#39;s x position..</param>
+        /// <param name="groupPositionY">The enclosing group transform&#39;s y position..</param>
+        /// <param name="groupRotation">The enclosing group transform&#39;s rotation..</param>
+        /// <param name="groupScaleX">The enclosing group transform&#39;s x scale..</param>
+        /// <param name="groupScaleY">The enclosing group transform&#39;s y scale..</param>
         /// <param name="hasDash">The has_dash field of AeShapeRow. (default to false).</param>
         /// <param name="hasFill">The has_fill field of AeShapeRow. (default to false).</param>
         /// <param name="hasStroke">The has_stroke field of AeShapeRow. (default to false).</param>
@@ -78,6 +87,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="shapeType">The shape_type field of AeShapeRow. (default to &quot;&quot;).</param>
         /// <param name="skew">The skew field of AeShapeRow..</param>
         /// <param name="skewAxis">The skew_axis field of AeShapeRow..</param>
+        /// <param name="strokeColor">The stroke color (&#x60;#rrggbb&#x60;)..</param>
         /// <param name="strokeOpacity">The stroke_opacity field of AeShapeRow..</param>
         /// <param name="strokeWidth">The stroke_width field of AeShapeRow..</param>
         /// <param name="trimEnd">The trim_end field of AeShapeRow..</param>
@@ -89,11 +99,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="wiggleFrequency">The wiggle_frequency field of AeShapeRow..</param>
         /// <param name="zigzagRidges">The zigzag_ridges field of AeShapeRow..</param>
         /// <param name="zigzagSize">The zigzag_size field of AeShapeRow..</param>
-        public AeShapeRow(double? dashGap = default, double? dashOffset = default, double? dashSpacing = default, string fillComposite = default, double? fillOpacity = default, double? gradientEndX = default, double? gradientEndY = default, double? gradientStartX = default, double? gradientStartY = default, string gradientType = default, string groupPath = default, bool hasDash = false, bool hasFill = false, bool hasStroke = false, double? innerRadius = default, double? innerRoundness = default, int layerId = 0, string lineCap = default, string lineJoin = default, double? lineMiterLimit = default, long? mergeMode = default, double? offsetAmount = default, string operatorsJson = default, double? outerRadius = default, double? outerRoundness = default, double? polyPoints = default, double? posOffsetX = default, double? posOffsetY = default, double? puckerAmount = default, double? rectRoundness = default, double? repeaterCopies = default, double? repeaterOffsetX = default, double? repeaterOffsetY = default, double? repeaterRotation = default, double? repeaterScale = default, double? rotation = default, double? roundRadius = default, double? shapeSizeX = default, double? shapeSizeY = default, string shapeType = @"", double? skew = default, double? skewAxis = default, double? strokeOpacity = default, double? strokeWidth = default, double? trimEnd = default, double? trimOffset = default, double? trimStart = default, double? twistAngle = default, string verticesJson = default, double? wiggleAmount = default, double? wiggleFrequency = default, double? zigzagRidges = default, double? zigzagSize = default)
+        public AeShapeRow(double? dashGap = default, double? dashOffset = default, double? dashSpacing = default, string fillColor = default, string fillComposite = default, double? fillOpacity = default, double? gradientEndX = default, double? gradientEndY = default, double? gradientStartX = default, double? gradientStartY = default, string gradientType = default, double? groupAnchorX = default, double? groupAnchorY = default, double? groupOpacity = default, string groupPath = default, double? groupPositionX = default, double? groupPositionY = default, double? groupRotation = default, double? groupScaleX = default, double? groupScaleY = default, bool hasDash = false, bool hasFill = false, bool hasStroke = false, double? innerRadius = default, double? innerRoundness = default, int layerId = 0, string lineCap = default, string lineJoin = default, double? lineMiterLimit = default, long? mergeMode = default, double? offsetAmount = default, string operatorsJson = default, double? outerRadius = default, double? outerRoundness = default, double? polyPoints = default, double? posOffsetX = default, double? posOffsetY = default, double? puckerAmount = default, double? rectRoundness = default, double? repeaterCopies = default, double? repeaterOffsetX = default, double? repeaterOffsetY = default, double? repeaterRotation = default, double? repeaterScale = default, double? rotation = default, double? roundRadius = default, double? shapeSizeX = default, double? shapeSizeY = default, string shapeType = @"", double? skew = default, double? skewAxis = default, string strokeColor = default, double? strokeOpacity = default, double? strokeWidth = default, double? trimEnd = default, double? trimOffset = default, double? trimStart = default, double? twistAngle = default, string verticesJson = default, double? wiggleAmount = default, double? wiggleFrequency = default, double? zigzagRidges = default, double? zigzagSize = default)
         {
             this.DashGap = dashGap;
             this.DashOffset = dashOffset;
             this.DashSpacing = dashSpacing;
+            this.FillColor = fillColor;
             this.FillComposite = fillComposite;
             this.FillOpacity = fillOpacity;
             this.GradientEndX = gradientEndX;
@@ -101,7 +112,15 @@ namespace tochiRes.osbTK.Model
             this.GradientStartX = gradientStartX;
             this.GradientStartY = gradientStartY;
             this.GradientType = gradientType;
+            this.GroupAnchorX = groupAnchorX;
+            this.GroupAnchorY = groupAnchorY;
+            this.GroupOpacity = groupOpacity;
             this.GroupPath = groupPath;
+            this.GroupPositionX = groupPositionX;
+            this.GroupPositionY = groupPositionY;
+            this.GroupRotation = groupRotation;
+            this.GroupScaleX = groupScaleX;
+            this.GroupScaleY = groupScaleY;
             this.HasDash = hasDash;
             this.HasFill = hasFill;
             this.HasStroke = hasStroke;
@@ -134,6 +153,7 @@ namespace tochiRes.osbTK.Model
             this.ShapeType = shapeType ?? @"";
             this.Skew = skew;
             this.SkewAxis = skewAxis;
+            this.StrokeColor = strokeColor;
             this.StrokeOpacity = strokeOpacity;
             this.StrokeWidth = strokeWidth;
             this.TrimEnd = trimEnd;
@@ -167,6 +187,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The dash_spacing field of AeShapeRow.</value>
         [DataMember(Name = "dash_spacing", EmitDefaultValue = true)]
         public double? DashSpacing { get; set; }
+
+        /// <summary>
+        /// The fill color (&#x60;#rrggbb&#x60;).
+        /// </summary>
+        /// <value>The fill color (&#x60;#rrggbb&#x60;).</value>
+        [DataMember(Name = "fill_color", EmitDefaultValue = true)]
+        public string FillColor { get; set; }
 
         /// <summary>
         /// The fill_composite field of AeShapeRow.
@@ -218,11 +245,67 @@ namespace tochiRes.osbTK.Model
         public string GradientType { get; set; }
 
         /// <summary>
+        /// The enclosing group transform&#39;s x anchor point.
+        /// </summary>
+        /// <value>The enclosing group transform&#39;s x anchor point.</value>
+        [DataMember(Name = "group_anchor_x", EmitDefaultValue = true)]
+        public double? GroupAnchorX { get; set; }
+
+        /// <summary>
+        /// The enclosing group transform&#39;s y anchor point.
+        /// </summary>
+        /// <value>The enclosing group transform&#39;s y anchor point.</value>
+        [DataMember(Name = "group_anchor_y", EmitDefaultValue = true)]
+        public double? GroupAnchorY { get; set; }
+
+        /// <summary>
+        /// The enclosing group transform&#39;s opacity.
+        /// </summary>
+        /// <value>The enclosing group transform&#39;s opacity.</value>
+        [DataMember(Name = "group_opacity", EmitDefaultValue = true)]
+        public double? GroupOpacity { get; set; }
+
+        /// <summary>
         /// The group_path field of AeShapeRow.
         /// </summary>
         /// <value>The group_path field of AeShapeRow.</value>
         [DataMember(Name = "group_path", EmitDefaultValue = true)]
         public string GroupPath { get; set; }
+
+        /// <summary>
+        /// The enclosing group transform&#39;s x position.
+        /// </summary>
+        /// <value>The enclosing group transform&#39;s x position.</value>
+        [DataMember(Name = "group_position_x", EmitDefaultValue = true)]
+        public double? GroupPositionX { get; set; }
+
+        /// <summary>
+        /// The enclosing group transform&#39;s y position.
+        /// </summary>
+        /// <value>The enclosing group transform&#39;s y position.</value>
+        [DataMember(Name = "group_position_y", EmitDefaultValue = true)]
+        public double? GroupPositionY { get; set; }
+
+        /// <summary>
+        /// The enclosing group transform&#39;s rotation.
+        /// </summary>
+        /// <value>The enclosing group transform&#39;s rotation.</value>
+        [DataMember(Name = "group_rotation", EmitDefaultValue = true)]
+        public double? GroupRotation { get; set; }
+
+        /// <summary>
+        /// The enclosing group transform&#39;s x scale.
+        /// </summary>
+        /// <value>The enclosing group transform&#39;s x scale.</value>
+        [DataMember(Name = "group_scale_x", EmitDefaultValue = true)]
+        public double? GroupScaleX { get; set; }
+
+        /// <summary>
+        /// The enclosing group transform&#39;s y scale.
+        /// </summary>
+        /// <value>The enclosing group transform&#39;s y scale.</value>
+        [DataMember(Name = "group_scale_y", EmitDefaultValue = true)]
+        public double? GroupScaleY { get; set; }
 
         /// <summary>
         /// The has_dash field of AeShapeRow.
@@ -442,6 +525,13 @@ namespace tochiRes.osbTK.Model
         public double? SkewAxis { get; set; }
 
         /// <summary>
+        /// The stroke color (&#x60;#rrggbb&#x60;).
+        /// </summary>
+        /// <value>The stroke color (&#x60;#rrggbb&#x60;).</value>
+        [DataMember(Name = "stroke_color", EmitDefaultValue = true)]
+        public string StrokeColor { get; set; }
+
+        /// <summary>
         /// The stroke_opacity field of AeShapeRow.
         /// </summary>
         /// <value>The stroke_opacity field of AeShapeRow.</value>
@@ -529,6 +619,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  DashGap: ").Append(DashGap).Append("\n");
             sb.Append("  DashOffset: ").Append(DashOffset).Append("\n");
             sb.Append("  DashSpacing: ").Append(DashSpacing).Append("\n");
+            sb.Append("  FillColor: ").Append(FillColor).Append("\n");
             sb.Append("  FillComposite: ").Append(FillComposite).Append("\n");
             sb.Append("  FillOpacity: ").Append(FillOpacity).Append("\n");
             sb.Append("  GradientEndX: ").Append(GradientEndX).Append("\n");
@@ -536,7 +627,15 @@ namespace tochiRes.osbTK.Model
             sb.Append("  GradientStartX: ").Append(GradientStartX).Append("\n");
             sb.Append("  GradientStartY: ").Append(GradientStartY).Append("\n");
             sb.Append("  GradientType: ").Append(GradientType).Append("\n");
+            sb.Append("  GroupAnchorX: ").Append(GroupAnchorX).Append("\n");
+            sb.Append("  GroupAnchorY: ").Append(GroupAnchorY).Append("\n");
+            sb.Append("  GroupOpacity: ").Append(GroupOpacity).Append("\n");
             sb.Append("  GroupPath: ").Append(GroupPath).Append("\n");
+            sb.Append("  GroupPositionX: ").Append(GroupPositionX).Append("\n");
+            sb.Append("  GroupPositionY: ").Append(GroupPositionY).Append("\n");
+            sb.Append("  GroupRotation: ").Append(GroupRotation).Append("\n");
+            sb.Append("  GroupScaleX: ").Append(GroupScaleX).Append("\n");
+            sb.Append("  GroupScaleY: ").Append(GroupScaleY).Append("\n");
             sb.Append("  HasDash: ").Append(HasDash).Append("\n");
             sb.Append("  HasFill: ").Append(HasFill).Append("\n");
             sb.Append("  HasStroke: ").Append(HasStroke).Append("\n");
@@ -568,6 +667,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  ShapeType: ").Append(ShapeType).Append("\n");
             sb.Append("  Skew: ").Append(Skew).Append("\n");
             sb.Append("  SkewAxis: ").Append(SkewAxis).Append("\n");
+            sb.Append("  StrokeColor: ").Append(StrokeColor).Append("\n");
             sb.Append("  StrokeOpacity: ").Append(StrokeOpacity).Append("\n");
             sb.Append("  StrokeWidth: ").Append(StrokeWidth).Append("\n");
             sb.Append("  TrimEnd: ").Append(TrimEnd).Append("\n");

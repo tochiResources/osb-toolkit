@@ -786,6 +786,117 @@ func (a *AfterEffectsService) parseLiveExecute(r AfterEffectsAPIParseLiveRequest
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type AfterEffectsAPIToLiveSnapshotRequest struct {
+	ctx                     context.Context
+	ApiService              *AfterEffectsService
+	aeToLiveSnapshotRequest *AeToLiveSnapshotRequest
+}
+
+func (r AfterEffectsAPIToLiveSnapshotRequest) AeToLiveSnapshotRequest(aeToLiveSnapshotRequest AeToLiveSnapshotRequest) AfterEffectsAPIToLiveSnapshotRequest {
+	r.aeToLiveSnapshotRequest = &aeToLiveSnapshotRequest
+	return r
+}
+
+func (r AfterEffectsAPIToLiveSnapshotRequest) Execute() (*AeLiveSnapshotExport, *http.Response, error) {
+	return r.ApiService.toLiveSnapshotExecute(r)
+}
+
+/*
+ToLiveSnapshot Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+
+Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return AfterEffectsAPIToLiveSnapshotRequest
+*/
+func (a *AfterEffectsService) ToLiveSnapshot(ctx context.Context) AfterEffectsAPIToLiveSnapshotRequest {
+	return AfterEffectsAPIToLiveSnapshotRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return AeLiveSnapshotExport
+func (a *AfterEffectsService) toLiveSnapshotExecute(r AfterEffectsAPIToLiveSnapshotRequest) (*AeLiveSnapshotExport, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *AeLiveSnapshotExport
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AfterEffectsService.ToLiveSnapshot")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bridge/AfterEffects.toLiveSnapshot"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.aeToLiveSnapshotRequest == nil {
+		return localVarReturnValue, nil, reportError("aeToLiveSnapshotRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.aeToLiveSnapshotRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type AfterEffectsAPIWriteAepRequest struct {
 	ctx                    context.Context
 	ApiService             *AfterEffectsService

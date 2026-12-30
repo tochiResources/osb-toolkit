@@ -31,6 +31,10 @@ export interface AeShapeRow {
      */
     dashSpacing?: number | null;
     /**
+     * The fill color (`#rrggbb`).
+     */
+    fillColor?: string | null;
+    /**
      * The fill_composite field of AeShapeRow.
      */
     fillComposite?: string | null;
@@ -59,9 +63,41 @@ export interface AeShapeRow {
      */
     gradientType?: string | null;
     /**
+     * The enclosing group transform's x anchor point.
+     */
+    groupAnchorX?: number | null;
+    /**
+     * The enclosing group transform's y anchor point.
+     */
+    groupAnchorY?: number | null;
+    /**
+     * The enclosing group transform's opacity.
+     */
+    groupOpacity?: number | null;
+    /**
      * The group_path field of AeShapeRow.
      */
     groupPath?: string | null;
+    /**
+     * The enclosing group transform's x position.
+     */
+    groupPositionX?: number | null;
+    /**
+     * The enclosing group transform's y position.
+     */
+    groupPositionY?: number | null;
+    /**
+     * The enclosing group transform's rotation.
+     */
+    groupRotation?: number | null;
+    /**
+     * The enclosing group transform's x scale.
+     */
+    groupScaleX?: number | null;
+    /**
+     * The enclosing group transform's y scale.
+     */
+    groupScaleY?: number | null;
     /**
      * The has_dash field of AeShapeRow.
      */
@@ -187,6 +223,10 @@ export interface AeShapeRow {
      */
     skewAxis?: number | null;
     /**
+     * The stroke color (`#rrggbb`).
+     */
+    strokeColor?: string | null;
+    /**
      * The stroke_opacity field of AeShapeRow.
      */
     strokeOpacity?: number | null;
@@ -259,6 +299,7 @@ export function AeShapeRowFromWireTyped(json: any, ignoreDiscriminator: boolean)
         'dashGap': json['dash_gap'] === undefined ? undefined : json['dash_gap'] === null ? null : json['dash_gap'],
         'dashOffset': json['dash_offset'] === undefined ? undefined : json['dash_offset'] === null ? null : json['dash_offset'],
         'dashSpacing': json['dash_spacing'] === undefined ? undefined : json['dash_spacing'] === null ? null : json['dash_spacing'],
+        'fillColor': json['fill_color'] === undefined ? undefined : json['fill_color'] === null ? null : json['fill_color'],
         'fillComposite': json['fill_composite'] === undefined ? undefined : json['fill_composite'] === null ? null : json['fill_composite'],
         'fillOpacity': json['fill_opacity'] === undefined ? undefined : json['fill_opacity'] === null ? null : json['fill_opacity'],
         'gradientEndX': json['gradient_end_x'] === undefined ? undefined : json['gradient_end_x'] === null ? null : json['gradient_end_x'],
@@ -266,7 +307,15 @@ export function AeShapeRowFromWireTyped(json: any, ignoreDiscriminator: boolean)
         'gradientStartX': json['gradient_start_x'] === undefined ? undefined : json['gradient_start_x'] === null ? null : json['gradient_start_x'],
         'gradientStartY': json['gradient_start_y'] === undefined ? undefined : json['gradient_start_y'] === null ? null : json['gradient_start_y'],
         'gradientType': json['gradient_type'] === undefined ? undefined : json['gradient_type'] === null ? null : json['gradient_type'],
+        'groupAnchorX': json['group_anchor_x'] === undefined ? undefined : json['group_anchor_x'] === null ? null : json['group_anchor_x'],
+        'groupAnchorY': json['group_anchor_y'] === undefined ? undefined : json['group_anchor_y'] === null ? null : json['group_anchor_y'],
+        'groupOpacity': json['group_opacity'] === undefined ? undefined : json['group_opacity'] === null ? null : json['group_opacity'],
         'groupPath': json['group_path'] === undefined ? undefined : json['group_path'] === null ? null : json['group_path'],
+        'groupPositionX': json['group_position_x'] === undefined ? undefined : json['group_position_x'] === null ? null : json['group_position_x'],
+        'groupPositionY': json['group_position_y'] === undefined ? undefined : json['group_position_y'] === null ? null : json['group_position_y'],
+        'groupRotation': json['group_rotation'] === undefined ? undefined : json['group_rotation'] === null ? null : json['group_rotation'],
+        'groupScaleX': json['group_scale_x'] === undefined ? undefined : json['group_scale_x'] === null ? null : json['group_scale_x'],
+        'groupScaleY': json['group_scale_y'] === undefined ? undefined : json['group_scale_y'] === null ? null : json['group_scale_y'],
         'hasDash': json['has_dash'] == null ? undefined : json['has_dash'],
         'hasFill': json['has_fill'] == null ? undefined : json['has_fill'],
         'hasStroke': json['has_stroke'] == null ? undefined : json['has_stroke'],
@@ -298,6 +347,7 @@ export function AeShapeRowFromWireTyped(json: any, ignoreDiscriminator: boolean)
         'shapeType': json['shape_type'] == null ? undefined : json['shape_type'],
         'skew': json['skew'] === undefined ? undefined : json['skew'] === null ? null : json['skew'],
         'skewAxis': json['skew_axis'] === undefined ? undefined : json['skew_axis'] === null ? null : json['skew_axis'],
+        'strokeColor': json['stroke_color'] === undefined ? undefined : json['stroke_color'] === null ? null : json['stroke_color'],
         'strokeOpacity': json['stroke_opacity'] === undefined ? undefined : json['stroke_opacity'] === null ? null : json['stroke_opacity'],
         'strokeWidth': json['stroke_width'] === undefined ? undefined : json['stroke_width'] === null ? null : json['stroke_width'],
         'trimEnd': json['trim_end'] === undefined ? undefined : json['trim_end'] === null ? null : json['trim_end'],
@@ -332,6 +382,7 @@ export function AeShapeRowToWireTyped(value?: AeShapeRow | null, ignoreDiscrimin
         'dash_gap': value['dashGap'],
         'dash_offset': value['dashOffset'],
         'dash_spacing': value['dashSpacing'],
+        'fill_color': value['fillColor'],
         'fill_composite': value['fillComposite'],
         'fill_opacity': value['fillOpacity'],
         'gradient_end_x': value['gradientEndX'],
@@ -339,7 +390,15 @@ export function AeShapeRowToWireTyped(value?: AeShapeRow | null, ignoreDiscrimin
         'gradient_start_x': value['gradientStartX'],
         'gradient_start_y': value['gradientStartY'],
         'gradient_type': value['gradientType'],
+        'group_anchor_x': value['groupAnchorX'],
+        'group_anchor_y': value['groupAnchorY'],
+        'group_opacity': value['groupOpacity'],
         'group_path': value['groupPath'],
+        'group_position_x': value['groupPositionX'],
+        'group_position_y': value['groupPositionY'],
+        'group_rotation': value['groupRotation'],
+        'group_scale_x': value['groupScaleX'],
+        'group_scale_y': value['groupScaleY'],
         'has_dash': value['hasDash'],
         'has_fill': value['hasFill'],
         'has_stroke': value['hasStroke'],
@@ -371,6 +430,7 @@ export function AeShapeRowToWireTyped(value?: AeShapeRow | null, ignoreDiscrimin
         'shape_type': value['shapeType'],
         'skew': value['skew'],
         'skew_axis': value['skewAxis'],
+        'stroke_color': value['strokeColor'],
         'stroke_opacity': value['strokeOpacity'],
         'stroke_width': value['strokeWidth'],
         'trim_end': value['trimEnd'],

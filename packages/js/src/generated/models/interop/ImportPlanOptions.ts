@@ -11,6 +11,13 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { SamplingMode } from '../storyboard/SamplingMode';
+import {
+    SamplingModeFromWire,
+    SamplingModeFromWireTyped,
+    SamplingModeToWire,
+    SamplingModeToWireTyped,
+} from '../storyboard/SamplingMode';
 
 /**
  * Options for [`plan`].
@@ -48,10 +55,16 @@ export interface ImportPlanOptions {
      */
     reuseSprites?: boolean;
     /**
+     * The composition's sampling mode for rendered sprites (default `draft`).
+     */
+    sampling?: SamplingMode | null;
+    /**
      * The composition width; 854 by default.
      */
     width?: number | null;
 }
+
+
 
 
 /**
@@ -84,6 +97,7 @@ export function ImportPlanOptionsFromWireTyped(json: any, ignoreDiscriminator: b
         'includeAudio': json['includeAudio'] == null ? undefined : json['includeAudio'],
         'prefixLayer': json['prefixLayer'] == null ? undefined : json['prefixLayer'],
         'reuseSprites': json['reuseSprites'] == null ? undefined : json['reuseSprites'],
+        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : SamplingModeFromWire(json['sampling']),
         'width': json['width'] === undefined ? undefined : json['width'] === null ? null : json['width'],
     };
 }
@@ -112,6 +126,7 @@ export function ImportPlanOptionsToWireTyped(value?: ImportPlanOptions | null, i
         'includeAudio': value['includeAudio'],
         'prefixLayer': value['prefixLayer'],
         'reuseSprites': value['reuseSprites'],
+        'sampling': SamplingModeToWire(value['sampling']),
         'width': value['width'],
     };
 }

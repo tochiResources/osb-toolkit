@@ -20,6 +20,8 @@ var _ MappedNullable = &AeTextRow{}
 type AeTextRow struct {
 	// The all_caps field of AeTextRow.
 	AllCaps *bool `json:"all_caps,omitempty"`
+	// The text animators (range selectors and animated properties) as JSON.
+	AnimatorsJson NullableString `json:"animators_json,omitempty"`
 	// The apply_fill field of AeTextRow.
 	ApplyFill *bool `json:"apply_fill,omitempty"`
 	// The apply_stroke field of AeTextRow.
@@ -181,6 +183,49 @@ func (o *AeTextRow) HasAllCaps() bool {
 // SetAllCaps gets a reference to the given bool and assigns it to the AllCaps field.
 func (o *AeTextRow) SetAllCaps(v bool) {
 	o.AllCaps = &v
+}
+
+// GetAnimatorsJson returns the AnimatorsJson field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeTextRow) GetAnimatorsJson() string {
+	if o == nil || IsNil(o.AnimatorsJson.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AnimatorsJson.Get()
+}
+
+// GetAnimatorsJsonOk returns a tuple with the AnimatorsJson field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeTextRow) GetAnimatorsJsonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AnimatorsJson.Get(), o.AnimatorsJson.IsSet()
+}
+
+// HasAnimatorsJson returns a boolean if a field has been set.
+func (o *AeTextRow) HasAnimatorsJson() bool {
+	if o != nil && o.AnimatorsJson.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAnimatorsJson gets a reference to the given NullableString and assigns it to the AnimatorsJson field.
+func (o *AeTextRow) SetAnimatorsJson(v string) {
+	o.AnimatorsJson.Set(&v)
+}
+
+// SetAnimatorsJsonNil sets the value for AnimatorsJson to be an explicit nil
+func (o *AeTextRow) SetAnimatorsJsonNil() {
+	o.AnimatorsJson.Set(nil)
+}
+
+// UnsetAnimatorsJson ensures that no value is present for AnimatorsJson, not even an explicit nil
+func (o *AeTextRow) UnsetAnimatorsJson() {
+	o.AnimatorsJson.Unset()
 }
 
 // GetApplyFill returns the ApplyFill field value if set, zero value otherwise.
@@ -1547,6 +1592,9 @@ func (o AeTextRow) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.AllCaps) {
 		toSerialize["all_caps"] = o.AllCaps
+	}
+	if o.AnimatorsJson.IsSet() {
+		toSerialize["animators_json"] = o.AnimatorsJson.Get()
 	}
 	if !IsNil(o.ApplyFill) {
 		toSerialize["apply_fill"] = o.ApplyFill

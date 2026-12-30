@@ -100,6 +100,21 @@ inline Json AfterEffectsBase::parse_live(AeLiveSnapshot snapshot, AeParseLiveOpt
     return AfterEffectsBase::parse_live(positional_options);
 }
 
+inline Json AfterEffectsBase::to_live_snapshot(const AeToLiveSnapshotOptions& options) {
+    return detail::call(configuration(), "AfterEffects.toLiveSnapshot", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<int>>, T>, int>> inline Json AfterEffectsBase::to_live_snapshot(T&& value) {
+    AeToLiveSnapshotOptions positional_options;
+    positional_options.bytes = std::forward<T>(value);
+    return AfterEffectsBase::to_live_snapshot(positional_options);
+}
+
+inline Json AfterEffectsBase::to_live_snapshot(std::optional<std::vector<int>> bytes, AeToLiveSnapshotOptions positional_options) {
+    positional_options.bytes = bytes;
+    return AfterEffectsBase::to_live_snapshot(positional_options);
+}
+
 inline Json AfterEffectsBase::write_aep(const AeWriteDocumentOptions& options) {
     return detail::call(configuration(), "AfterEffects.writeAep", request_json(options));
 }

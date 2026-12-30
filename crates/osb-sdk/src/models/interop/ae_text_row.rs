@@ -15,6 +15,14 @@ pub struct AeTextRow {
     /// The all_caps field of AeTextRow.
     #[serde(rename = "all_caps", skip_serializing_if = "Option::is_none")]
     pub all_caps: Option<bool>,
+    /// The text animators (range selectors and animated properties) as JSON.
+    #[serde(
+        rename = "animators_json",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub animators_json: Option<Option<String>>,
     /// The apply_fill field of AeTextRow.
     #[serde(rename = "apply_fill", skip_serializing_if = "Option::is_none")]
     pub apply_fill: Option<bool>,
@@ -244,6 +252,7 @@ impl AeTextRow {
     pub fn new() -> AeTextRow {
         AeTextRow {
             all_caps: None,
+            animators_json: None,
             apply_fill: None,
             apply_stroke: None,
             baseline_locs: None,

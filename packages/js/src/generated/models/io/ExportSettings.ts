@@ -33,7 +33,7 @@ export interface ExportSettings {
     numberPrecision?: number | null;
     /**
      * Split sprites whose command count exceeds `commandSplitThreshold`
-     * (default `true`).
+     * (default `false`).
      */
     optimiseSprites?: boolean | null;
     /**

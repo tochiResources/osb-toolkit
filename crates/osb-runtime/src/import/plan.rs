@@ -301,6 +301,7 @@ fn plan_items(items: Vec<ExportItemOwned>, options: &ImportPlanOptions) -> Impor
             sprite,
             sample,
             visibility,
+            sampling: None,
         });
     }
 
@@ -431,5 +432,6 @@ fn plan_items(items: Vec<ExportItemOwned>, options: &ImportPlanOptions) -> Impor
         audio,
         duration,
         time_offset,
+        sampling: options.sampling,
     }
 }

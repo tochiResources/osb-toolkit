@@ -55,6 +55,11 @@ public class AeTextRow {
   @javax.annotation.Nullable
   private Boolean allCaps = false;
 
+  public static final String SERIALIZED_NAME_ANIMATORS_JSON = "animators_json";
+  @SerializedName(SERIALIZED_NAME_ANIMATORS_JSON)
+  @javax.annotation.Nullable
+  private String animatorsJson;
+
   public static final String SERIALIZED_NAME_APPLY_FILL = "apply_fill";
   @SerializedName(SERIALIZED_NAME_APPLY_FILL)
   @javax.annotation.Nullable
@@ -244,6 +249,25 @@ public class AeTextRow {
 
   public void setAllCaps(@javax.annotation.Nullable Boolean allCaps) {
     this.allCaps = allCaps;
+  }
+
+
+  public AeTextRow animatorsJson(@javax.annotation.Nullable String animatorsJson) {
+    this.animatorsJson = animatorsJson;
+    return this;
+  }
+
+  /**
+   * The text animators (range selectors and animated properties) as JSON.
+   * @return animatorsJson
+   */
+  @javax.annotation.Nullable
+  public String getAnimatorsJson() {
+    return animatorsJson;
+  }
+
+  public void setAnimatorsJson(@javax.annotation.Nullable String animatorsJson) {
+    this.animatorsJson = animatorsJson;
   }
 
 
@@ -906,6 +930,7 @@ public class AeTextRow {
     }
     AeTextRow aeTextRow = (AeTextRow) o;
     return Objects.equals(this.allCaps, aeTextRow.allCaps) &&
+        Objects.equals(this.animatorsJson, aeTextRow.animatorsJson) &&
         Objects.equals(this.applyFill, aeTextRow.applyFill) &&
         Objects.equals(this.applyStroke, aeTextRow.applyStroke) &&
         Objects.equals(this.baselineLocs, aeTextRow.baselineLocs) &&
@@ -948,7 +973,7 @@ public class AeTextRow {
 
   @Override
   public int hashCode() {
-    return Objects.hash(allCaps, applyFill, applyStroke, baselineLocs, baselineShift, boxJson, color, fauxBold, fauxItalic, fontFamily, fontIndex, fontLocation, fontName, fontSize, fontStyle, fontsJson, hasColorFill, hasStroke, horizontal, input, justification, kerningJson, layerId, lineHeight, lineOrientation, paragraphRunsJson, scaleX, scaleY, strokeColor, strokeOverFill, strokeThickness, styleRunsJson, textComposer, tracking, tsume);
+    return Objects.hash(allCaps, animatorsJson, applyFill, applyStroke, baselineLocs, baselineShift, boxJson, color, fauxBold, fauxItalic, fontFamily, fontIndex, fontLocation, fontName, fontSize, fontStyle, fontsJson, hasColorFill, hasStroke, horizontal, input, justification, kerningJson, layerId, lineHeight, lineOrientation, paragraphRunsJson, scaleX, scaleY, strokeColor, strokeOverFill, strokeThickness, styleRunsJson, textComposer, tracking, tsume);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -963,6 +988,7 @@ public class AeTextRow {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeTextRow {\n");
     sb.append("    allCaps: ").append(toIndentedString(allCaps)).append("\n");
+    sb.append("    animatorsJson: ").append(toIndentedString(animatorsJson)).append("\n");
     sb.append("    applyFill: ").append(toIndentedString(applyFill)).append("\n");
     sb.append("    applyStroke: ").append(toIndentedString(applyStroke)).append("\n");
     sb.append("    baselineLocs: ").append(toIndentedString(baselineLocs)).append("\n");
@@ -1015,7 +1041,7 @@ public class AeTextRow {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("all_caps", "apply_fill", "apply_stroke", "baseline_locs", "baseline_shift", "box_json", "color", "faux_bold", "faux_italic", "font_family", "font_index", "font_location", "font_name", "font_size", "font_style", "fonts_json", "has_color_fill", "has_stroke", "horizontal", "input", "justification", "kerning_json", "layer_id", "line_height", "line_orientation", "paragraph_runs_json", "scale_x", "scale_y", "stroke_color", "stroke_over_fill", "stroke_thickness", "style_runs_json", "text_composer", "tracking", "tsume"));
+    openapiFields = new HashSet<String>(Arrays.asList("all_caps", "animators_json", "apply_fill", "apply_stroke", "baseline_locs", "baseline_shift", "box_json", "color", "faux_bold", "faux_italic", "font_family", "font_index", "font_location", "font_name", "font_size", "font_style", "fonts_json", "has_color_fill", "has_stroke", "horizontal", "input", "justification", "kerning_json", "layer_id", "line_height", "line_orientation", "paragraph_runs_json", "scale_x", "scale_y", "stroke_color", "stroke_over_fill", "stroke_thickness", "style_runs_json", "text_composer", "tracking", "tsume"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1042,6 +1068,9 @@ public class AeTextRow {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("animators_json") != null && !jsonObj.get("animators_json").isJsonNull()) && !jsonObj.get("animators_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `animators_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("animators_json").toString()));
+      }
       if ((jsonObj.get("baseline_locs") != null && !jsonObj.get("baseline_locs").isJsonNull()) && !jsonObj.get("baseline_locs").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `baseline_locs` to be a primitive type in the JSON string but got `%s`", jsonObj.get("baseline_locs").toString()));
       }

@@ -14,11 +14,14 @@ import moe.tochi.osbtk.model.AeDocumentFormat;
 import moe.tochi.osbtk.model.AeDocumentParseRequest;
 import moe.tochi.osbtk.model.AeLiveEnrichment;
 import moe.tochi.osbtk.model.AeLiveSnapshot;
+import moe.tochi.osbtk.model.AeLiveSnapshotExport;
+import moe.tochi.osbtk.model.AeLiveSnapshotOptions;
 import moe.tochi.osbtk.model.AeParseAepRequest;
 import moe.tochi.osbtk.model.AeParseAepxRequest;
 import moe.tochi.osbtk.model.AeParseLiveRequest;
 import moe.tochi.osbtk.model.AeParseOptions;
 import moe.tochi.osbtk.model.AeProject;
+import moe.tochi.osbtk.model.AeToLiveSnapshotRequest;
 import moe.tochi.osbtk.model.AeWriteDocumentRequest;
 import moe.tochi.osbtk.model.AeWriteResult;
 import moe.tochi.osbtk.model.ImportPlan;
@@ -29,6 +32,7 @@ import moe.tochi.osbtk.client.AeDocumentParseOptions;
 import moe.tochi.osbtk.client.AeParseAepOptions;
 import moe.tochi.osbtk.client.AeParseAepxOptions;
 import moe.tochi.osbtk.client.AeParseLiveOptions;
+import moe.tochi.osbtk.client.AeToLiveSnapshotOptions;
 import moe.tochi.osbtk.client.AeWriteDocumentOptions;
 import java.util.List;
 import java.util.Map;
@@ -309,6 +313,54 @@ public abstract class AfterEffects {
         return new AfterEffectsAPI(configuration()).parseLive(new AeParseLiveRequest()
             .enrichment(options.enrichment)
             .options(options.options)
+            .snapshot(options.snapshot));
+    }
+
+    /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+     *
+     * @return The rows, the written compositions and the left-out layers
+     */
+    public static moe.tochi.osbtk.model.AeLiveSnapshotExport toLiveSnapshot() throws ApiException {
+        return toLiveSnapshot(AeToLiveSnapshotOptions.builder().build());
+    }
+
+    /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+     *
+     * @param bytes The `.aep` file bytes (used when `project` is absent).
+     *
+     * @return The rows, the written compositions and the left-out layers
+     */
+    public static moe.tochi.osbtk.model.AeLiveSnapshotExport toLiveSnapshot(List<Integer> bytes) throws ApiException {
+        return toLiveSnapshot(AeToLiveSnapshotOptions.builder().bytes(bytes).build());
+    }
+
+    /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+     *
+     * @param bytes The `.aep` file bytes (used when `project` is absent).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The rows, the written compositions and the left-out layers
+     */
+    public static moe.tochi.osbtk.model.AeLiveSnapshotExport toLiveSnapshot(List<Integer> bytes, AeToLiveSnapshotOptions.Builder options) throws ApiException {
+        return toLiveSnapshot(options.bytes(bytes).build());
+    }
+
+    /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+     *
+     * @param options `AfterEffects.toLiveSnapshot`: a project as live-extraction database rows.
+     *
+     * @return The rows, the written compositions and the left-out layers
+     */
+    public static moe.tochi.osbtk.model.AeLiveSnapshotExport toLiveSnapshot(AeToLiveSnapshotOptions options) throws ApiException {
+        return new AfterEffectsAPI(configuration()).toLiveSnapshot(new AeToLiveSnapshotRequest()
+            .bytes(options.bytes)
+            .options(options.options)
+            .path(options.path)
+            .project(options.project)
             .snapshot(options.snapshot));
     }
 

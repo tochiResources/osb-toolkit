@@ -36,6 +36,14 @@ pub struct AeShapeRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub dash_spacing: Option<Option<f64>>,
+    /// The fill color (`#rrggbb`).
+    #[serde(
+        rename = "fill_color",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fill_color: Option<Option<String>>,
     /// The fill_composite field of AeShapeRow.
     #[serde(
         rename = "fill_composite",
@@ -92,6 +100,30 @@ pub struct AeShapeRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub gradient_type: Option<Option<String>>,
+    /// The enclosing group transform's x anchor point.
+    #[serde(
+        rename = "group_anchor_x",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_anchor_x: Option<Option<f64>>,
+    /// The enclosing group transform's y anchor point.
+    #[serde(
+        rename = "group_anchor_y",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_anchor_y: Option<Option<f64>>,
+    /// The enclosing group transform's opacity.
+    #[serde(
+        rename = "group_opacity",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_opacity: Option<Option<f64>>,
     /// The group_path field of AeShapeRow.
     #[serde(
         rename = "group_path",
@@ -100,6 +132,46 @@ pub struct AeShapeRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub group_path: Option<Option<String>>,
+    /// The enclosing group transform's x position.
+    #[serde(
+        rename = "group_position_x",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_position_x: Option<Option<f64>>,
+    /// The enclosing group transform's y position.
+    #[serde(
+        rename = "group_position_y",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_position_y: Option<Option<f64>>,
+    /// The enclosing group transform's rotation.
+    #[serde(
+        rename = "group_rotation",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_rotation: Option<Option<f64>>,
+    /// The enclosing group transform's x scale.
+    #[serde(
+        rename = "group_scale_x",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_scale_x: Option<Option<f64>>,
+    /// The enclosing group transform's y scale.
+    #[serde(
+        rename = "group_scale_y",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_scale_y: Option<Option<f64>>,
     /// The has_dash field of AeShapeRow.
     #[serde(rename = "has_dash", skip_serializing_if = "Option::is_none")]
     pub has_dash: Option<bool>,
@@ -323,6 +395,14 @@ pub struct AeShapeRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub skew_axis: Option<Option<f64>>,
+    /// The stroke color (`#rrggbb`).
+    #[serde(
+        rename = "stroke_color",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stroke_color: Option<Option<String>>,
     /// The stroke_opacity field of AeShapeRow.
     #[serde(
         rename = "stroke_opacity",
@@ -420,6 +500,7 @@ impl AeShapeRow {
             dash_gap: None,
             dash_offset: None,
             dash_spacing: None,
+            fill_color: None,
             fill_composite: None,
             fill_opacity: None,
             gradient_end_x: None,
@@ -427,7 +508,15 @@ impl AeShapeRow {
             gradient_start_x: None,
             gradient_start_y: None,
             gradient_type: None,
+            group_anchor_x: None,
+            group_anchor_y: None,
+            group_opacity: None,
             group_path: None,
+            group_position_x: None,
+            group_position_y: None,
+            group_rotation: None,
+            group_scale_x: None,
+            group_scale_y: None,
             has_dash: None,
             has_fill: None,
             has_stroke: None,
@@ -459,6 +548,7 @@ impl AeShapeRow {
             shape_type: None,
             skew: None,
             skew_axis: None,
+            stroke_color: None,
             stroke_opacity: None,
             stroke_width: None,
             trim_end: None,

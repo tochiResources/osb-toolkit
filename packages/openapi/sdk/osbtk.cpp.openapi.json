@@ -2773,6 +2773,14 @@
             "description": "Whether the frames are auto-generated.",
             "type": "boolean"
           },
+          "blending_mode": {
+            "default": null,
+            "description": "The blending mode name (`Normal`, `Add`, `Screen`, ...).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "collapse_transformations": {
             "default": false,
             "description": "Whether transformations are collapsed.",
@@ -2916,6 +2924,14 @@
             "description": "The layer name.",
             "type": "string"
           },
+          "layer_styles_json": {
+            "default": null,
+            "description": "The layer styles (drop shadow, stroke, ...) as JSON.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "layer_type": {
             "$ref": "#/components/schemas/AeLayerType",
             "default": "Image",
@@ -2971,6 +2987,22 @@
           "path": {
             "default": null,
             "description": "The stored asset path.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "primitive_json": {
+            "default": null,
+            "description": "A 3D primitive (extruded text/shape or model) as JSON.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "puppet_json": {
+            "default": null,
+            "description": "The Puppet effect's mesh and pins as JSON.",
             "type": [
               "string",
               "null"
@@ -3488,6 +3520,105 @@
               "$ref": "#/components/schemas/AeTextRow"
             },
             "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "AeLiveSnapshotComposition": {
+        "description": "One written composition, in row order.",
+        "properties": {
+          "compId": {
+            "description": "The After Effects composition item id.",
+            "format": "int64",
+            "type": "integer",
+            "x-osbtk-sdk-name": "comp_id"
+          },
+          "id": {
+            "description": "The composition row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "layers": {
+            "description": "How many layer rows the composition has.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "description": "The composition name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "compId",
+          "layers"
+        ],
+        "type": "object"
+      },
+      "AeLiveSnapshotExport": {
+        "description": "The rows of a project, ready for the live-extraction database.",
+        "properties": {
+          "compositions": {
+            "description": "The written compositions, in row order.",
+            "items": {
+              "$ref": "#/components/schemas/AeLiveSnapshotComposition"
+            },
+            "type": "array"
+          },
+          "skipped": {
+            "description": "The layers left out, as `comp/layer (reason)`.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/AeLiveSnapshot",
+            "description": "The database rows."
+          }
+        },
+        "required": [
+          "snapshot",
+          "compositions",
+          "skipped"
+        ],
+        "type": "object"
+      },
+      "AeLiveSnapshotOptions": {
+        "description": "Which compositions and layers `AeProject::to_live` writes.",
+        "properties": {
+          "compIds": {
+            "default": [],
+            "description": "After Effects composition item ids to write, with every composition nested in them (all\ncompositions when empty).",
+            "items": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "comp_ids"
+          },
+          "projectName": {
+            "default": null,
+            "description": "The project name stored on every composition row.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "project_name"
+          },
+          "skippedLayerIds": {
+            "default": [],
+            "description": "Layer ids (`AeLayer.id`) to leave out.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "skipped_layer_ids"
           }
         },
         "type": "object"
@@ -4980,6 +5111,14 @@
             ],
             "description": "The dash_spacing field of AeShapeRow."
           },
+          "fill_color": {
+            "default": null,
+            "description": "The fill color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "fill_composite": {
             "default": null,
             "type": [
@@ -5041,6 +5180,33 @@
             ],
             "description": "The gradient_type field of AeShapeRow."
           },
+          "group_anchor_x": {
+            "default": null,
+            "description": "The enclosing group transform's x anchor point.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "group_anchor_y": {
+            "default": null,
+            "description": "The enclosing group transform's y anchor point.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "group_opacity": {
+            "default": null,
+            "description": "The enclosing group transform's opacity.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "group_path": {
             "default": null,
             "type": [
@@ -5048,6 +5214,51 @@
               "null"
             ],
             "description": "The group_path field of AeShapeRow."
+          },
+          "group_position_x": {
+            "default": null,
+            "description": "The enclosing group transform's x position.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "group_position_y": {
+            "default": null,
+            "description": "The enclosing group transform's y position.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "group_rotation": {
+            "default": null,
+            "description": "The enclosing group transform's rotation.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "group_scale_x": {
+            "default": null,
+            "description": "The enclosing group transform's x scale.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "group_scale_y": {
+            "default": null,
+            "description": "The enclosing group transform's y scale.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "has_dash": {
             "default": false,
@@ -5306,6 +5517,14 @@
               "null"
             ],
             "description": "The skew_axis field of AeShapeRow."
+          },
+          "stroke_color": {
+            "default": null,
+            "description": "The stroke color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "stroke_opacity": {
             "default": null,
@@ -6343,6 +6562,14 @@
             "type": "boolean",
             "description": "The all_caps field of AeTextRow."
           },
+          "animators_json": {
+            "default": null,
+            "description": "The text animators (range selectors and animated properties) as JSON.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "apply_fill": {
             "default": false,
             "type": "boolean",
@@ -6915,6 +7142,64 @@
               "null"
             ],
             "x-osbtk-sdk-name": "vertical_scale"
+          }
+        },
+        "type": "object"
+      },
+      "AeToLiveSnapshotRequest": {
+        "description": "`AfterEffects.toLiveSnapshot`: a project as live-extraction database rows.",
+        "properties": {
+          "bytes": {
+            "description": "The `.aep` file bytes (used when `project` is absent).",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeParseOptions",
+                "description": "How the `.aep` is parsed (custom easing intensity, project root, ...)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How the `.aep` is parsed (custom easing intensity, project root, ...)."
+          },
+          "path": {
+            "description": "The `.aep` file path (used when `project` is absent and `bytes` is empty).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "project": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeProject",
+                "description": "A parsed project (from `parseAep`, `parseAepx` or `parseLive`). Give `path` or `bytes`\ninstead to parse a `.aep` and convert it in one call, without the project leaving the\ntoolkit."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A parsed project (from `parseAep`, `parseAepx` or `parseLive`). Give `path` or `bytes`\ninstead to parse a `.aep` and convert it in one call, without the project leaving the\ntoolkit."
+          },
+          "snapshot": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeLiveSnapshotOptions",
+                "description": "Which compositions and layers are written."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Which compositions and layers are written."
           }
         },
         "type": "object"
@@ -49776,7 +50061,7 @@
             "x-osbtk-sdk-name": "number_precision"
           },
           "optimiseSprites": {
-            "description": "Split sprites whose command count exceeds `commandSplitThreshold`\n(default `true`).",
+            "description": "Split sprites whose command count exceeds `commandSplitThreshold`\n(default `false`).",
             "type": [
               "boolean",
               "null"
@@ -54253,6 +54538,18 @@
             },
             "type": "array"
           },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingMode",
+                "description": "The composition's sampling mode for rendered sprites (`draft` when planned with defaults)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The composition's sampling mode for rendered sprites (`draft` when planned with defaults)."
+          },
           "structure": {
             "$ref": "#/components/schemas/ImportStructure",
             "description": "The composition structure."
@@ -54461,6 +54758,18 @@
             ],
             "description": "The sample (samples)."
           },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingMode",
+                "description": "The layer's sampling mode; falls back to the composition's."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The layer's sampling mode; falls back to the composition's."
+          },
           "sprite": {
             "oneOf": [
               {
@@ -54538,6 +54847,19 @@
             "description": "Merge layers that share a sprite when their active intervals do not overlap.",
             "type": "boolean",
             "x-osbtk-sdk-name": "reuse_sprites"
+          },
+          "sampling": {
+            "default": "draft",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingMode",
+                "description": "The composition's sampling mode for rendered sprites (default `draft`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The composition's sampling mode for rendered sprites (default `draft`)."
           },
           "width": {
             "default": null,
@@ -67376,6 +67698,15 @@
         },
         "type": "object"
       },
+      "SamplingMode": {
+        "description": "Sampling mode for a rendered sprite in After Effects.",
+        "enum": [
+          "draft",
+          "bilinear",
+          "bicubic"
+        ],
+        "type": "string"
+      },
       "SamplingMoveRequest": {
         "description": "Create or configure the sampling of generated `move` commands.",
         "properties": {
@@ -76473,13 +76804,13 @@
     "contact": {
       "name": "T0chi"
     },
-    "description": "The osbTK contract as exposed by the C++ SDK (`osbtk` 0.20.1). Operations and schemas carry `x-osbtk-sdk*` extensions with the SDK's own class, method, overload and member names.",
+    "description": "The osbTK contract as exposed by the C++ SDK (`osbtk` 0.21.4). Operations and schemas carry `x-osbtk-sdk*` extensions with the SDK's own class, method, overload and member names.",
     "license": {
       "identifier": "MIT",
       "name": "MIT"
     },
     "title": "osbTK C++ SDK",
-    "version": "0.20.1"
+    "version": "0.21.4"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -77112,6 +77443,80 @@
                 "fields": [
                   "enrichment",
                   "options"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/AfterEffects.toLiveSnapshot": {
+      "post": {
+        "description": "Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.",
+        "operationId": "AfterEffects.toLiveSnapshot",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AeToLiveSnapshotRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AeLiveSnapshotExport"
+                }
+              }
+            },
+            "description": "The rows, the written compositions and the left-out layers"
+          }
+        },
+        "tags": [
+          "AfterEffects"
+        ],
+        "summary": "Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.",
+        "x-osbtk-sdk-method": {
+          "class": "AfterEffects",
+          "method": "to_live_snapshot",
+          "static": true,
+          "runtime": false,
+          "options": "AeToLiveSnapshotOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "bytes",
+                  "fields": [
+                    "bytes"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "bytes",
+                  "fields": [
+                    "bytes"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Options (positional values take precedence)",
+                "fields": [
+                  "options",
+                  "path",
+                  "project",
+                  "snapshot"
                 ]
               }
             }
@@ -188038,9 +188443,9 @@
     "id": "cpp",
     "language": "C++",
     "package": "osbtk",
-    "version": "0.20.1",
+    "version": "0.21.4",
     "manifest": "packages/cpp/CMakeLists.txt",
-    "contractVersion": "0.20.1",
+    "contractVersion": "0.21.1",
     "source": "packages/openapi/osbtk.openapi.json",
     "methodCasing": "snake",
     "parameterCasing": "snake",

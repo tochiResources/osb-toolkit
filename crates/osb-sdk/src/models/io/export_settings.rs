@@ -36,7 +36,7 @@ pub struct ExportSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub number_precision: Option<Option<i32>>,
-    /// Split sprites whose command count exceeds `commandSplitThreshold` (default `true`).
+    /// Split sprites whose command count exceeds `commandSplitThreshold` (default `false`).
     #[serde(
         rename = "optimiseSprites",
         default,

@@ -605,6 +605,7 @@ from osbtk.models.api.interop.ae_document_parse_request import AeDocumentParseRe
 from osbtk.models.api.interop.ae_parse_aep_request import AeParseAepRequest
 from osbtk.models.api.interop.ae_parse_aepx_request import AeParseAepxRequest
 from osbtk.models.api.interop.ae_parse_live_request import AeParseLiveRequest
+from osbtk.models.api.interop.ae_to_live_snapshot_request import AeToLiveSnapshotRequest
 from osbtk.models.api.interop.ae_write_document_request import AeWriteDocumentRequest
 from osbtk.models.api.interop.ae_write_result import AeWriteResult
 from osbtk.models.api.interop.import_plan_base_name_request import ImportPlanBaseNameRequest
@@ -1133,6 +1134,9 @@ from osbtk.models.interop.ae_light import AeLight
 from osbtk.models.interop.ae_light_row import AeLightRow
 from osbtk.models.interop.ae_live_enrichment import AeLiveEnrichment
 from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
+from osbtk.models.interop.ae_live_snapshot_composition import AeLiveSnapshotComposition
+from osbtk.models.interop.ae_live_snapshot_export import AeLiveSnapshotExport
+from osbtk.models.interop.ae_live_snapshot_options import AeLiveSnapshotOptions
 from osbtk.models.interop.ae_marker import AeMarker
 from osbtk.models.interop.ae_marker_row import AeMarkerRow
 from osbtk.models.interop.ae_mask import AeMask
@@ -1359,6 +1363,7 @@ from osbtk.models.storyboard.rotate_sampling import RotateSampling
 from osbtk.models.storyboard.sample_handle import SampleHandle
 from osbtk.models.storyboard.sample_info import SampleInfo
 from osbtk.models.storyboard.sampling_algorithm import SamplingAlgorithm
+from osbtk.models.storyboard.sampling_mode import SamplingMode
 from osbtk.models.storyboard.scale_sampling import ScaleSampling
 from osbtk.models.storyboard.scale_vec_sampling import ScaleVecSampling
 from osbtk.models.storyboard.sorter_type import SorterType

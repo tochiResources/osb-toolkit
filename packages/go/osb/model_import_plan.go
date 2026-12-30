@@ -30,6 +30,8 @@ type ImportPlan struct {
 	Height float64 `json:"height"`
 	// The planned layers.
 	Layers []ImportPlanLayer `json:"layers"`
+	// The composition's sampling mode for rendered sprites (`draft` when planned with defaults).
+	Sampling NullableSamplingMode `json:"sampling,omitempty"`
 	// The composition structure.
 	Structure ImportStructure `json:"structure"`
 	// The shift (ms) applied so no command is before 0; the audio starts here.
@@ -203,6 +205,49 @@ func (o *ImportPlan) SetLayers(v []ImportPlanLayer) {
 	o.Layers = v
 }
 
+// GetSampling returns the Sampling field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImportPlan) GetSampling() SamplingMode {
+	if o == nil || IsNil(o.Sampling.Get()) {
+		var ret SamplingMode
+		return ret
+	}
+	return *o.Sampling.Get()
+}
+
+// GetSamplingOk returns a tuple with the Sampling field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImportPlan) GetSamplingOk() (*SamplingMode, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Sampling.Get(), o.Sampling.IsSet()
+}
+
+// HasSampling returns a boolean if a field has been set.
+func (o *ImportPlan) HasSampling() bool {
+	if o != nil && o.Sampling.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSampling gets a reference to the given NullableSamplingMode and assigns it to the Sampling field.
+func (o *ImportPlan) SetSampling(v SamplingMode) {
+	o.Sampling.Set(&v)
+}
+
+// SetSamplingNil sets the value for Sampling to be an explicit nil
+func (o *ImportPlan) SetSamplingNil() {
+	o.Sampling.Set(nil)
+}
+
+// UnsetSampling ensures that no value is present for Sampling, not even an explicit nil
+func (o *ImportPlan) UnsetSampling() {
+	o.Sampling.Unset()
+}
+
 // GetStructure returns the Structure field value
 func (o *ImportPlan) GetStructure() ImportStructure {
 	if o == nil {
@@ -292,6 +337,9 @@ func (o ImportPlan) ToMap() (map[string]interface{}, error) {
 	toSerialize["duration"] = o.Duration
 	toSerialize["height"] = o.Height
 	toSerialize["layers"] = o.Layers
+	if o.Sampling.IsSet() {
+		toSerialize["sampling"] = o.Sampling.Get()
+	}
 	toSerialize["structure"] = o.Structure
 	toSerialize["timeOffset"] = o.TimeOffset
 	toSerialize["width"] = o.Width

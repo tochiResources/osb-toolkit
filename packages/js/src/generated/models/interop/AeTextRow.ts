@@ -23,6 +23,10 @@ export interface AeTextRow {
      */
     allCaps?: boolean;
     /**
+     * The text animators (range selectors and animated properties) as JSON.
+     */
+    animatorsJson?: string | null;
+    /**
      * The apply_fill field of AeTextRow.
      */
     applyFill?: boolean;
@@ -185,6 +189,7 @@ export function AeTextRowFromWireTyped(json: any, ignoreDiscriminator: boolean):
     return {
         
         'allCaps': json['all_caps'] == null ? undefined : json['all_caps'],
+        'animatorsJson': json['animators_json'] === undefined ? undefined : json['animators_json'] === null ? null : json['animators_json'],
         'applyFill': json['apply_fill'] == null ? undefined : json['apply_fill'],
         'applyStroke': json['apply_stroke'] == null ? undefined : json['apply_stroke'],
         'baselineLocs': json['baseline_locs'] === undefined ? undefined : json['baseline_locs'] === null ? null : json['baseline_locs'],
@@ -240,6 +245,7 @@ export function AeTextRowToWireTyped(value?: AeTextRow | null, ignoreDiscriminat
     return {
         
         'all_caps': value['allCaps'],
+        'animators_json': value['animatorsJson'],
         'apply_fill': value['applyFill'],
         'apply_stroke': value['applyStroke'],
         'baseline_locs': value['baselineLocs'],

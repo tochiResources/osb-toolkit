@@ -147,7 +147,7 @@ public class ExportSettings {
   }
 
   /**
-   * Split sprites whose command count exceeds &#x60;commandSplitThreshold&#x60; (default &#x60;true&#x60;).
+   * Split sprites whose command count exceeds &#x60;commandSplitThreshold&#x60; (default &#x60;false&#x60;).
    * @return optimiseSprites
    */
   @javax.annotation.Nullable

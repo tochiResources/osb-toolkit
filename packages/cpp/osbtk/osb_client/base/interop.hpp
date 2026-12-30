@@ -77,6 +77,15 @@ public:
     /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
     static Json parse_live(AeLiveSnapshot snapshot, AeParseLiveOptions positional_options);
 
+    /// Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+    static Json to_live_snapshot(const AeToLiveSnapshotOptions& options);
+
+    /// Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<int>>, T>, int> = 0> static Json to_live_snapshot(T&& value);
+
+    /// Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+    static Json to_live_snapshot(std::optional<std::vector<int>> bytes, AeToLiveSnapshotOptions positional_options);
+
     /// Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
     static Json write_aep(const AeWriteDocumentOptions& options);
 

@@ -15,6 +15,7 @@ _EXPORTS = {
     "AeParseAepRequest": "interop.ae_parse_aep_request",
     "AeParseAepxRequest": "interop.ae_parse_aepx_request",
     "AeParseLiveRequest": "interop.ae_parse_live_request",
+    "AeToLiveSnapshotRequest": "interop.ae_to_live_snapshot_request",
     "AeWriteDocumentRequest": "interop.ae_write_document_request",
     "AeWriteResult": "interop.ae_write_result",
     "Animation2dConfigureRequest": "storyboard.animation2d_configure_request",

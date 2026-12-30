@@ -240,6 +240,34 @@ impl From<(models::AeLiveSnapshot,)> for AeParseLiveOptions {
     }
 }
 
+/// `AfterEffects.toLiveSnapshot`: a project as live-extraction database rows.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AeToLiveSnapshotOptions {
+    /// The `.aep` file bytes (used when `project` is absent).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bytes: Option<Vec<i32>>,
+    /// How the `.aep` is parsed (custom easing intensity, project root, ...).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::AeParseOptions>,
+    /// The `.aep` file path (used when `project` is absent and `bytes` is empty).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    /// A parsed project (from `parseAep`, `parseAepx` or `parseLive`). Give `path` or `bytes` instead to parse a `.aep` and convert it in one call, without the project leaving the toolkit.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub project: Option<models::AeProject>,
+    /// Which compositions and layers are written.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub snapshot: Option<models::AeLiveSnapshotOptions>,
+}
+
+impl AeToLiveSnapshotOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -51939,6 +51967,18 @@ impl AfterEffects {
             map.insert("op".to_string(), json!("AfterEffects.parseLive"));
         }
         crate::client::call::<models::AeProject>(request)
+    }
+
+    /// Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+    pub fn to_live_snapshot(
+        options: impl Into<AeToLiveSnapshotOptions>,
+    ) -> Result<models::AeLiveSnapshotExport, Error> {
+        let options: AeToLiveSnapshotOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AfterEffects.toLiveSnapshot"));
+        }
+        crate::client::call::<models::AeLiveSnapshotExport>(request)
     }
 
     /// Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.

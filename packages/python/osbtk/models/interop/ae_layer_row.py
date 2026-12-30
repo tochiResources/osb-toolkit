@@ -37,6 +37,7 @@ class AeLayerRow(BaseModel):
     audio_level_left: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The left audio level in decibels.")
     audio_level_right: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The right audio level in decibels.")
     auto_gen: Optional[StrictBool] = Field(default=False, description="Whether the frames are auto-generated.")
+    blending_mode: Optional[StrictStr] = Field(default=None, description="The blending mode name (`Normal`, `Add`, `Screen`, ...).")
     collapse_transformations: Optional[StrictBool] = Field(default=False, description="Whether transformations are collapsed.")
     comment: Optional[StrictStr] = Field(default=None, description="The layer comment.")
     comp_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The composition row id.")
@@ -57,6 +58,7 @@ class AeLayerRow(BaseModel):
     layer_index: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The layer index.")
     layer_kind: Optional[OsbLayer] = Field(default=None, description="The assigned storyboard layer.")
     layer_name: Optional[StrictStr] = Field(default='', description="The layer name.")
+    layer_styles_json: Optional[StrictStr] = Field(default=None, description="The layer styles (drop shadow, stroke, ...) as JSON.")
     layer_type: Optional[AeLayerType] = Field(default=None, description="The layer type.")
     locked: Optional[StrictBool] = Field(default=False, description="Whether the layer is locked.")
     motion_blur: Optional[StrictBool] = Field(default=False, description="Whether motion blur is enabled.")
@@ -66,6 +68,8 @@ class AeLayerRow(BaseModel):
     parent_layer_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The parent layer row id.")
     parent_name: Optional[StrictStr] = Field(default=None, description="The parent layer name.")
     path: Optional[StrictStr] = Field(default=None, description="The stored asset path.")
+    primitive_json: Optional[StrictStr] = Field(default=None, description="A 3D primitive (extruded text/shape or model) as JSON.")
+    puppet_json: Optional[StrictStr] = Field(default=None, description="The Puppet effect's mesh and pins as JSON.")
     quality: Optional[StrictStr] = Field(default=None, description="The layer quality (`best`, `draft`, `wireframe`).")
     sampling: Optional[StrictStr] = Field(default=None, description="The layer sampling (`bilinear`, `bicubic`).")
     shy: Optional[StrictBool] = Field(default=False, description="Whether the layer is shy.")
@@ -78,7 +82,7 @@ class AeLayerRow(BaseModel):
     time_remap_json: Optional[StrictStr] = Field(default=None, description="The time remap property as JSON.")
     visible: Optional[StrictBool] = Field(default=True, description="Whether the layer is visible.")
     was_three_d: Optional[StrictBool] = Field(default=False, description="Whether the layer was 3D (before conversion).")
-    __properties: ClassVar[List[str]] = ["additive", "adjustment_layer", "ae_layer_id", "audio_enabled", "audio_level_left", "audio_level_right", "auto_gen", "collapse_transformations", "comment", "comp_id", "dimensions_separated", "duration_ms", "effects_enabled", "end_ms", "frame_blending", "frame_rate", "guide_layer", "has_key_at_end", "has_key_at_start", "id", "label", "layer_bitmap_height", "layer_bitmap_width", "layer_group", "layer_index", "layer_kind", "layer_name", "layer_type", "locked", "motion_blur", "name", "origin", "parent_index", "parent_layer_id", "parent_name", "path", "quality", "sampling", "shy", "solo", "source_item_id", "start_ms", "stretch", "three_d", "three_d_per_char", "time_remap_json", "visible", "was_three_d"]
+    __properties: ClassVar[List[str]] = ["additive", "adjustment_layer", "ae_layer_id", "audio_enabled", "audio_level_left", "audio_level_right", "auto_gen", "blending_mode", "collapse_transformations", "comment", "comp_id", "dimensions_separated", "duration_ms", "effects_enabled", "end_ms", "frame_blending", "frame_rate", "guide_layer", "has_key_at_end", "has_key_at_start", "id", "label", "layer_bitmap_height", "layer_bitmap_width", "layer_group", "layer_index", "layer_kind", "layer_name", "layer_styles_json", "layer_type", "locked", "motion_blur", "name", "origin", "parent_index", "parent_layer_id", "parent_name", "path", "primitive_json", "puppet_json", "quality", "sampling", "shy", "solo", "source_item_id", "start_ms", "stretch", "three_d", "three_d_per_char", "time_remap_json", "visible", "was_three_d"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -149,6 +153,11 @@ class AeLayerRow(BaseModel):
         if self.audio_level_right is None and "audio_level_right" in self.model_fields_set:
             _dict['audio_level_right'] = None
 
+        # set to None if blending_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.blending_mode is None and "blending_mode" in self.model_fields_set:
+            _dict['blending_mode'] = None
+
         # set to None if comment (nullable) is None
         # and model_fields_set contains the field
         if self.comment is None and "comment" in self.model_fields_set:
@@ -189,6 +198,11 @@ class AeLayerRow(BaseModel):
         if self.layer_kind is None and "layer_kind" in self.model_fields_set:
             _dict['layer_kind'] = None
 
+        # set to None if layer_styles_json (nullable) is None
+        # and model_fields_set contains the field
+        if self.layer_styles_json is None and "layer_styles_json" in self.model_fields_set:
+            _dict['layer_styles_json'] = None
+
         # set to None if parent_index (nullable) is None
         # and model_fields_set contains the field
         if self.parent_index is None and "parent_index" in self.model_fields_set:
@@ -208,6 +222,16 @@ class AeLayerRow(BaseModel):
         # and model_fields_set contains the field
         if self.path is None and "path" in self.model_fields_set:
             _dict['path'] = None
+
+        # set to None if primitive_json (nullable) is None
+        # and model_fields_set contains the field
+        if self.primitive_json is None and "primitive_json" in self.model_fields_set:
+            _dict['primitive_json'] = None
+
+        # set to None if puppet_json (nullable) is None
+        # and model_fields_set contains the field
+        if self.puppet_json is None and "puppet_json" in self.model_fields_set:
+            _dict['puppet_json'] = None
 
         # set to None if quality (nullable) is None
         # and model_fields_set contains the field
@@ -253,6 +277,7 @@ class AeLayerRow(BaseModel):
             "audio_level_left": obj.get("audio_level_left"),
             "audio_level_right": obj.get("audio_level_right"),
             "auto_gen": obj.get("auto_gen") if obj.get("auto_gen") is not None else False,
+            "blending_mode": obj.get("blending_mode"),
             "collapse_transformations": obj.get("collapse_transformations") if obj.get("collapse_transformations") is not None else False,
             "comment": obj.get("comment"),
             "comp_id": obj.get("comp_id") if obj.get("comp_id") is not None else 0,
@@ -273,6 +298,7 @@ class AeLayerRow(BaseModel):
             "layer_index": obj.get("layer_index") if obj.get("layer_index") is not None else 0,
             "layer_kind": obj.get("layer_kind"),
             "layer_name": obj.get("layer_name") if obj.get("layer_name") is not None else '',
+            "layer_styles_json": obj.get("layer_styles_json"),
             "layer_type": obj.get("layer_type"),
             "locked": obj.get("locked") if obj.get("locked") is not None else False,
             "motion_blur": obj.get("motion_blur") if obj.get("motion_blur") is not None else False,
@@ -282,6 +308,8 @@ class AeLayerRow(BaseModel):
             "parent_layer_id": obj.get("parent_layer_id"),
             "parent_name": obj.get("parent_name"),
             "path": obj.get("path"),
+            "primitive_json": obj.get("primitive_json"),
+            "puppet_json": obj.get("puppet_json"),
             "quality": obj.get("quality"),
             "sampling": obj.get("sampling"),
             "shy": obj.get("shy") if obj.get("shy") is not None else False,

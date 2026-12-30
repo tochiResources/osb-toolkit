@@ -9,7 +9,7 @@ use osb_ae::{
     TransformSpec,
 };
 use osb_api::after_effects::{AeBuildAepFileRequest, AeBuildAepRequest, AeBuildOptions};
-use osb_api::import_plan::{ImportPlan, ImportPlanLayer};
+use osb_api::import_plan::{ImportPlan, ImportPlanLayer, SamplingMode};
 use osb_runtime::storyboarding::{CommandType, OsbSprite};
 
 struct Assembler<'a> {
@@ -22,6 +22,7 @@ struct Assembler<'a> {
     footage_ids: HashMap<String, u32>,
     comp_width: u32,
     comp_height: u32,
+    sampling: Option<SamplingMode>,
 }
 
 impl<'a> Assembler<'a> {
@@ -54,6 +55,7 @@ impl<'a> Assembler<'a> {
             footage_ids: HashMap::new(),
             comp_width: u32::from(width),
             comp_height: u32::from(height),
+            sampling: plan.sampling,
         }
     }
 
@@ -363,7 +365,9 @@ impl<'a> Assembler<'a> {
         layer.source_id = Some(source_id);
         layer.kind = LayerKind::Av;
         layer.blend_mode = 2;
-        layer.quality = DRAFT_QUALITY;
+        let mode = self.sampling.unwrap_or(SamplingMode::Bilinear);
+        layer.quality = ae_quality(mode);
+        layer.sampling = ae_sampling(mode);
         layer.video_enabled = true;
         layer.audio_enabled = false;
         // Collapse transformations so the nested sprites' blend modes (osu!'s
@@ -410,7 +414,12 @@ impl<'a> Assembler<'a> {
         output.source_id = Some(source_id);
         output.kind = LayerKind::Av;
         output.blend_mode = super::aep_blend::BLEND_NORMAL;
-        output.quality = DRAFT_QUALITY;
+        let mode = layer
+            .sampling
+            .or(self.sampling)
+            .unwrap_or(SamplingMode::Bilinear);
+        output.quality = ae_quality(mode);
+        output.sampling = ae_sampling(mode);
         // `V` scales each axis on its own: unlink After Effects' Scale.
         output.transform.scale_unconstrained = scale_unconstrained;
         output.video_enabled = layer.visibility.visible;
@@ -1144,10 +1153,28 @@ fn uses_vector_scale(sprite: &OsbSprite) -> bool {
         })
 }
 
-/// After Effects' Draft layer quality (`ldta` quality `1`): nearest-neighbour
-/// sampling, as osu! draws sprites, so scaled-up 1-pixel sprites keep hard
-/// edges instead of fading out under Best quality's bilinear/bicubic filter.
+/// After Effects' Draft layer quality (`ldta` quality `1`): nearest-neighbour.
 const DRAFT_QUALITY: u8 = 1;
+/// After Effects' Best layer quality (`ldta` quality `2`): bilinear/bicubic.
+const BEST_QUALITY: u8 = 2;
+
+/// The layer quality a plan sampling mode writes: Draft for `draft`, Best for
+/// the smooth filters.
+fn ae_quality(mode: SamplingMode) -> u8 {
+    match mode {
+        SamplingMode::Draft => DRAFT_QUALITY,
+        SamplingMode::Bilinear | SamplingMode::Bicubic => BEST_QUALITY,
+    }
+}
+
+/// Maps the export plan's sampling mode to the `.aep` layer sampling flag
+/// (`draft` uses the default bilinear flag; Draft quality ignores it).
+fn ae_sampling(mode: SamplingMode) -> osb_ae::LayerSamplingMode {
+    match mode {
+        SamplingMode::Draft | SamplingMode::Bilinear => osb_ae::LayerSamplingMode::Bilinear,
+        SamplingMode::Bicubic => osb_ae::LayerSamplingMode::Bicubic,
+    }
+}
 
 fn media_file_type(path: &str, image: bool) -> String {
     let extension = path
@@ -1921,6 +1948,52 @@ mod keyframe_tests {
         let mut assembler = Assembler::new(&plan, &options);
         let reference = assembler.layer_reference("(Background) sb", 7);
         assert!(reference.collapse_transformations);
+    }
+
+    #[test]
+    fn plan_sampling_mode_sets_sprite_and_reference_layers() {
+        let default_response = crate::exec(
+            &serde_json::json!({
+                "op": "ImportPlan.create",
+                "text": "[Events]\nSprite,Background,Centre,\"p.png\",0,0\n F,0,0,1000,1\n"
+            })
+            .to_string(),
+        );
+        let default_plan: ImportPlan = serde_json::from_str(&default_response).unwrap();
+        assert_eq!(default_plan.sampling, Some(SamplingMode::Draft));
+        let options = AeBuildOptions::default();
+        let mut default_assembler = Assembler::new(&default_plan, &options);
+        let default_reference = default_assembler.layer_reference("(Background) sb", 7);
+        assert_eq!(default_reference.quality, DRAFT_QUALITY);
+        let default_layer = default_plan.layers[0].clone();
+        let default_sprite = default_layer.sprite.as_ref().unwrap().to_runtime();
+        let default_visual =
+            default_assembler.visual_layer(&default_layer, &default_sprite, 1, 1, 1);
+        assert_eq!(default_visual.quality, DRAFT_QUALITY);
+        let response = crate::exec(
+            &serde_json::json!({
+                "op": "ImportPlan.create",
+                "text": "[Events]\nSprite,Background,Centre,\"p.png\",0,0\n F,0,0,1000,1\n",
+                "options": { "sampling": "bicubic" }
+            })
+            .to_string(),
+        );
+        let mut plan: ImportPlan = serde_json::from_str(&response).unwrap();
+        assert_eq!(plan.sampling, Some(SamplingMode::Bicubic));
+        let options = AeBuildOptions::default();
+        let mut assembler = Assembler::new(&plan, &options);
+        let reference = assembler.layer_reference("(Background) sb", 7);
+        assert_eq!(reference.quality, BEST_QUALITY);
+        assert_eq!(reference.sampling, osb_ae::LayerSamplingMode::Bicubic);
+        let layer = plan.layers[0].clone();
+        let sprite = layer.sprite.as_ref().unwrap().to_runtime();
+        let visual = assembler.visual_layer(&layer, &sprite, 1, 1, 1);
+        assert_eq!(visual.quality, BEST_QUALITY);
+        assert_eq!(visual.sampling, osb_ae::LayerSamplingMode::Bicubic);
+        // A layer's own sampling mode overrides the composition's.
+        plan.layers[0].sampling = Some(SamplingMode::Bilinear);
+        let visual = assembler.visual_layer(&plan.layers[0], &sprite, 1, 1, 1);
+        assert_eq!(visual.sampling, osb_ae::LayerSamplingMode::Bilinear);
     }
 
     #[test]

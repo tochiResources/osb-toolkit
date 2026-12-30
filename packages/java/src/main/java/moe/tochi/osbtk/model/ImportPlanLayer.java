@@ -21,6 +21,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.ImportLayerKind;
 import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.SamplingMode;
 import moe.tochi.osbtk.model.StoryboardSample;
 import moe.tochi.osbtk.model.StoryboardSprite;
 import moe.tochi.osbtk.model.VisibilityWindow;
@@ -74,6 +75,11 @@ public class ImportPlanLayer {
   @SerializedName(SERIALIZED_NAME_SAMPLE)
   @javax.annotation.Nullable
   private StoryboardSample sample;
+
+  public static final String SERIALIZED_NAME_SAMPLING = "sampling";
+  @SerializedName(SERIALIZED_NAME_SAMPLING)
+  @javax.annotation.Nullable
+  private SamplingMode sampling;
 
   public static final String SERIALIZED_NAME_SPRITE = "sprite";
   @SerializedName(SERIALIZED_NAME_SPRITE)
@@ -178,6 +184,25 @@ public class ImportPlanLayer {
   }
 
 
+  public ImportPlanLayer sampling(@javax.annotation.Nullable SamplingMode sampling) {
+    this.sampling = sampling;
+    return this;
+  }
+
+  /**
+   * The layer&#39;s sampling mode; falls back to the composition&#39;s.
+   * @return sampling
+   */
+  @javax.annotation.Nullable
+  public SamplingMode getSampling() {
+    return sampling;
+  }
+
+  public void setSampling(@javax.annotation.Nullable SamplingMode sampling) {
+    this.sampling = sampling;
+  }
+
+
   public ImportPlanLayer sprite(@javax.annotation.Nullable StoryboardSprite sprite) {
     this.sprite = sprite;
     return this;
@@ -230,6 +255,7 @@ public class ImportPlanLayer {
         Objects.equals(this.name, importPlanLayer.name) &&
         Objects.equals(this.osbLayer, importPlanLayer.osbLayer) &&
         Objects.equals(this.sample, importPlanLayer.sample) &&
+        Objects.equals(this.sampling, importPlanLayer.sampling) &&
         Objects.equals(this.sprite, importPlanLayer.sprite) &&
         Objects.equals(this.visibility, importPlanLayer.visibility);
   }
@@ -240,7 +266,7 @@ public class ImportPlanLayer {
 
   @Override
   public int hashCode() {
-    return Objects.hash(kind, name, osbLayer, sample, sprite, visibility);
+    return Objects.hash(kind, name, osbLayer, sample, sampling, sprite, visibility);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -258,6 +284,7 @@ public class ImportPlanLayer {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    osbLayer: ").append(toIndentedString(osbLayer)).append("\n");
     sb.append("    sample: ").append(toIndentedString(sample)).append("\n");
+    sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
     sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
     sb.append("    visibility: ").append(toIndentedString(visibility)).append("\n");
     sb.append("}");
@@ -278,7 +305,7 @@ public class ImportPlanLayer {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("kind", "name", "osbLayer", "sample", "sprite", "visibility"));
+    openapiFields = new HashSet<String>(Arrays.asList("kind", "name", "osbLayer", "sample", "sampling", "sprite", "visibility"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("kind", "name", "osbLayer", "visibility"));
@@ -322,6 +349,10 @@ public class ImportPlanLayer {
       // validate the optional field `sample`
       if (jsonObj.get("sample") != null && !jsonObj.get("sample").isJsonNull()) {
         StoryboardSample.validateJsonElement(jsonObj.get("sample"));
+      }
+      // validate the optional field `sampling`
+      if (jsonObj.get("sampling") != null && !jsonObj.get("sampling").isJsonNull()) {
+        SamplingMode.validateJsonElement(jsonObj.get("sampling"));
       }
       // validate the optional field `sprite`
       if (jsonObj.get("sprite") != null && !jsonObj.get("sprite").isJsonNull()) {

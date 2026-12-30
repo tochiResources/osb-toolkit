@@ -30,6 +30,7 @@ class AeShapeRow(BaseModel):
     dash_gap: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The dash_gap field of AeShapeRow.")
     dash_offset: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The dash_offset field of AeShapeRow.")
     dash_spacing: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The dash_spacing field of AeShapeRow.")
+    fill_color: Optional[StrictStr] = Field(default=None, description="The fill color (`#rrggbb`).")
     fill_composite: Optional[StrictStr] = Field(default=None, description="The fill_composite field of AeShapeRow.")
     fill_opacity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The fill_opacity field of AeShapeRow.")
     gradient_end_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The gradient_end_x field of AeShapeRow.")
@@ -37,7 +38,15 @@ class AeShapeRow(BaseModel):
     gradient_start_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The gradient_start_x field of AeShapeRow.")
     gradient_start_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The gradient_start_y field of AeShapeRow.")
     gradient_type: Optional[StrictStr] = Field(default=None, description="The gradient_type field of AeShapeRow.")
+    group_anchor_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The enclosing group transform's x anchor point.")
+    group_anchor_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The enclosing group transform's y anchor point.")
+    group_opacity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The enclosing group transform's opacity.")
     group_path: Optional[StrictStr] = Field(default=None, description="The group_path field of AeShapeRow.")
+    group_position_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The enclosing group transform's x position.")
+    group_position_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The enclosing group transform's y position.")
+    group_rotation: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The enclosing group transform's rotation.")
+    group_scale_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The enclosing group transform's x scale.")
+    group_scale_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The enclosing group transform's y scale.")
     has_dash: Optional[StrictBool] = Field(default=False, description="The has_dash field of AeShapeRow.")
     has_fill: Optional[StrictBool] = Field(default=False, description="The has_fill field of AeShapeRow.")
     has_stroke: Optional[StrictBool] = Field(default=False, description="The has_stroke field of AeShapeRow.")
@@ -69,6 +78,7 @@ class AeShapeRow(BaseModel):
     shape_type: Optional[StrictStr] = Field(default='', description="The shape_type field of AeShapeRow.")
     skew: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The skew field of AeShapeRow.")
     skew_axis: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The skew_axis field of AeShapeRow.")
+    stroke_color: Optional[StrictStr] = Field(default=None, description="The stroke color (`#rrggbb`).")
     stroke_opacity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The stroke_opacity field of AeShapeRow.")
     stroke_width: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The stroke_width field of AeShapeRow.")
     trim_end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The trim_end field of AeShapeRow.")
@@ -80,7 +90,7 @@ class AeShapeRow(BaseModel):
     wiggle_frequency: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The wiggle_frequency field of AeShapeRow.")
     zigzag_ridges: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The zigzag_ridges field of AeShapeRow.")
     zigzag_size: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The zigzag_size field of AeShapeRow.")
-    __properties: ClassVar[List[str]] = ["dash_gap", "dash_offset", "dash_spacing", "fill_composite", "fill_opacity", "gradient_end_x", "gradient_end_y", "gradient_start_x", "gradient_start_y", "gradient_type", "group_path", "has_dash", "has_fill", "has_stroke", "inner_radius", "inner_roundness", "layer_id", "line_cap", "line_join", "line_miter_limit", "merge_mode", "offset_amount", "operators_json", "outer_radius", "outer_roundness", "poly_points", "pos_offset_x", "pos_offset_y", "pucker_amount", "rect_roundness", "repeater_copies", "repeater_offset_x", "repeater_offset_y", "repeater_rotation", "repeater_scale", "rotation", "round_radius", "shape_size_x", "shape_size_y", "shape_type", "skew", "skew_axis", "stroke_opacity", "stroke_width", "trim_end", "trim_offset", "trim_start", "twist_angle", "vertices_json", "wiggle_amount", "wiggle_frequency", "zigzag_ridges", "zigzag_size"]
+    __properties: ClassVar[List[str]] = ["dash_gap", "dash_offset", "dash_spacing", "fill_color", "fill_composite", "fill_opacity", "gradient_end_x", "gradient_end_y", "gradient_start_x", "gradient_start_y", "gradient_type", "group_anchor_x", "group_anchor_y", "group_opacity", "group_path", "group_position_x", "group_position_y", "group_rotation", "group_scale_x", "group_scale_y", "has_dash", "has_fill", "has_stroke", "inner_radius", "inner_roundness", "layer_id", "line_cap", "line_join", "line_miter_limit", "merge_mode", "offset_amount", "operators_json", "outer_radius", "outer_roundness", "poly_points", "pos_offset_x", "pos_offset_y", "pucker_amount", "rect_roundness", "repeater_copies", "repeater_offset_x", "repeater_offset_y", "repeater_rotation", "repeater_scale", "rotation", "round_radius", "shape_size_x", "shape_size_y", "shape_type", "skew", "skew_axis", "stroke_color", "stroke_opacity", "stroke_width", "trim_end", "trim_offset", "trim_start", "twist_angle", "vertices_json", "wiggle_amount", "wiggle_frequency", "zigzag_ridges", "zigzag_size"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -151,6 +161,11 @@ class AeShapeRow(BaseModel):
         if self.dash_spacing is None and "dash_spacing" in self.model_fields_set:
             _dict['dash_spacing'] = None
 
+        # set to None if fill_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.fill_color is None and "fill_color" in self.model_fields_set:
+            _dict['fill_color'] = None
+
         # set to None if fill_composite (nullable) is None
         # and model_fields_set contains the field
         if self.fill_composite is None and "fill_composite" in self.model_fields_set:
@@ -186,10 +201,50 @@ class AeShapeRow(BaseModel):
         if self.gradient_type is None and "gradient_type" in self.model_fields_set:
             _dict['gradient_type'] = None
 
+        # set to None if group_anchor_x (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_anchor_x is None and "group_anchor_x" in self.model_fields_set:
+            _dict['group_anchor_x'] = None
+
+        # set to None if group_anchor_y (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_anchor_y is None and "group_anchor_y" in self.model_fields_set:
+            _dict['group_anchor_y'] = None
+
+        # set to None if group_opacity (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_opacity is None and "group_opacity" in self.model_fields_set:
+            _dict['group_opacity'] = None
+
         # set to None if group_path (nullable) is None
         # and model_fields_set contains the field
         if self.group_path is None and "group_path" in self.model_fields_set:
             _dict['group_path'] = None
+
+        # set to None if group_position_x (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_position_x is None and "group_position_x" in self.model_fields_set:
+            _dict['group_position_x'] = None
+
+        # set to None if group_position_y (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_position_y is None and "group_position_y" in self.model_fields_set:
+            _dict['group_position_y'] = None
+
+        # set to None if group_rotation (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_rotation is None and "group_rotation" in self.model_fields_set:
+            _dict['group_rotation'] = None
+
+        # set to None if group_scale_x (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_scale_x is None and "group_scale_x" in self.model_fields_set:
+            _dict['group_scale_x'] = None
+
+        # set to None if group_scale_y (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_scale_y is None and "group_scale_y" in self.model_fields_set:
+            _dict['group_scale_y'] = None
 
         # set to None if inner_radius (nullable) is None
         # and model_fields_set contains the field
@@ -321,6 +376,11 @@ class AeShapeRow(BaseModel):
         if self.skew_axis is None and "skew_axis" in self.model_fields_set:
             _dict['skew_axis'] = None
 
+        # set to None if stroke_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.stroke_color is None and "stroke_color" in self.model_fields_set:
+            _dict['stroke_color'] = None
+
         # set to None if stroke_opacity (nullable) is None
         # and model_fields_set contains the field
         if self.stroke_opacity is None and "stroke_opacity" in self.model_fields_set:
@@ -391,6 +451,7 @@ class AeShapeRow(BaseModel):
             "dash_gap": obj.get("dash_gap"),
             "dash_offset": obj.get("dash_offset"),
             "dash_spacing": obj.get("dash_spacing"),
+            "fill_color": obj.get("fill_color"),
             "fill_composite": obj.get("fill_composite"),
             "fill_opacity": obj.get("fill_opacity"),
             "gradient_end_x": obj.get("gradient_end_x"),
@@ -398,7 +459,15 @@ class AeShapeRow(BaseModel):
             "gradient_start_x": obj.get("gradient_start_x"),
             "gradient_start_y": obj.get("gradient_start_y"),
             "gradient_type": obj.get("gradient_type"),
+            "group_anchor_x": obj.get("group_anchor_x"),
+            "group_anchor_y": obj.get("group_anchor_y"),
+            "group_opacity": obj.get("group_opacity"),
             "group_path": obj.get("group_path"),
+            "group_position_x": obj.get("group_position_x"),
+            "group_position_y": obj.get("group_position_y"),
+            "group_rotation": obj.get("group_rotation"),
+            "group_scale_x": obj.get("group_scale_x"),
+            "group_scale_y": obj.get("group_scale_y"),
             "has_dash": obj.get("has_dash") if obj.get("has_dash") is not None else False,
             "has_fill": obj.get("has_fill") if obj.get("has_fill") is not None else False,
             "has_stroke": obj.get("has_stroke") if obj.get("has_stroke") is not None else False,
@@ -430,6 +499,7 @@ class AeShapeRow(BaseModel):
             "shape_type": obj.get("shape_type") if obj.get("shape_type") is not None else '',
             "skew": obj.get("skew"),
             "skew_axis": obj.get("skew_axis"),
+            "stroke_color": obj.get("stroke_color"),
             "stroke_opacity": obj.get("stroke_opacity"),
             "stroke_width": obj.get("stroke_width"),
             "trim_end": obj.get("trim_end"),

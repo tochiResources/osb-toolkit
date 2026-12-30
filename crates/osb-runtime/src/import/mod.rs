@@ -62,6 +62,22 @@ pub struct ImportPlanOptions {
     /// Detect consistently repeating commands and turn them into loop groups
     /// before materializing the plan (default `true`).
     pub detect_loops: bool,
+    /// The composition's sampling mode for rendered sprites (default `draft`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<SamplingMode>,
+}
+
+/// Sampling mode for a rendered sprite in After Effects.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub enum SamplingMode {
+    /// Draft quality (nearest-neighbour sampling).
+    #[default]
+    Draft,
+    /// Bilinear filtering (After Effects Best quality).
+    Bilinear,
+    /// Bicubic filtering (After Effects Best quality).
+    Bicubic,
 }
 
 impl Default for ImportPlanOptions {
@@ -75,6 +91,7 @@ impl Default for ImportPlanOptions {
             audio_path: None,
             reuse_sprites: false,
             detect_loops: true,
+            sampling: Some(SamplingMode::Draft),
         }
     }
 }
@@ -163,6 +180,8 @@ pub struct ImportLayer {
     pub sample: Option<OsbSample>,
     /// The layer's visibility window.
     pub visibility: VisibilityWindow,
+    /// The layer's sampling mode; falls back to the composition's.
+    pub sampling: Option<SamplingMode>,
 }
 
 /// A storyboard import plan.
@@ -184,6 +203,8 @@ pub struct ImportPlan {
     pub time_offset: f64,
     /// One composition per osu! layer.
     pub structure: ImportStructure,
+    /// The composition's sampling mode for rendered sprites (`draft` when planned with defaults).
+    pub sampling: Option<SamplingMode>,
 }
 
 #[cfg(test)]

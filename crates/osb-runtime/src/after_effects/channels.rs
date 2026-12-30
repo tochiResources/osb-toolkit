@@ -182,6 +182,13 @@ pub(super) fn static_layer(
             }
             .to_string(),
         ),
+        sampling: Some(
+            match layer.sampling_mode {
+                osb_ae::LayerSamplingMode::Bilinear => "bilinear",
+                osb_ae::LayerSamplingMode::Bicubic => "bicubic",
+            }
+            .to_string(),
+        ),
         motion_blur: layer.motion_blur_enabled,
         adjustment: layer.adjustment_layer_enabled,
         guide: layer.guide_enabled,

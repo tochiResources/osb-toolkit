@@ -167,6 +167,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="aeParseLiveRequest"></param>
         /// <returns>ApiResponse of AeProject</returns>
         /// <summary>
+        /// Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+        /// </summary>
+        /// <remarks>
+        /// Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeToLiveSnapshotRequest"></param>
+        /// <returns>AeLiveSnapshotExport</returns>
+        AeLiveSnapshotExport ToLiveSnapshot(AeToLiveSnapshotRequest aeToLiveSnapshotRequest);
+
+        /// <summary>
+        /// Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+        /// </summary>
+        /// <remarks>
+        /// Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeToLiveSnapshotRequest"></param>
+        /// <returns>ApiResponse of AeLiveSnapshotExport</returns>
+        /// <summary>
         /// Write an After Effects document chunk tree as a binary &#x60;.aep&#x60; RIFX container, optionally to a file path.
         /// </summary>
         /// <remarks>
@@ -367,6 +387,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="aeParseLiveRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AeProject)</returns>
+        /// <summary>
+        /// Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+        /// </summary>
+        /// <remarks>
+        /// Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeToLiveSnapshotRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AeLiveSnapshotExport</returns>
+        System.Threading.Tasks.Task<AeLiveSnapshotExport> ToLiveSnapshotAsync(AeToLiveSnapshotRequest aeToLiveSnapshotRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+        /// </summary>
+        /// <remarks>
+        /// Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeToLiveSnapshotRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AeLiveSnapshotExport)</returns>
         /// <summary>
         /// Write an After Effects document chunk tree as a binary &#x60;.aep&#x60; RIFX container, optionally to a file path.
         /// </summary>
@@ -1421,6 +1463,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ParseLive", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call. Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeToLiveSnapshotRequest"></param>
+        /// <returns>AeLiveSnapshotExport</returns>
+        public AeLiveSnapshotExport ToLiveSnapshot(AeToLiveSnapshotRequest aeToLiveSnapshotRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<AeLiveSnapshotExport> localVarResponse = _ToLiveSnapshotWithHttpInfo(aeToLiveSnapshotRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call. Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeToLiveSnapshotRequest"></param>
+        /// <returns>ApiResponse of AeLiveSnapshotExport</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<AeLiveSnapshotExport> _ToLiveSnapshotWithHttpInfo(AeToLiveSnapshotRequest aeToLiveSnapshotRequest)
+        {
+            // verify the required parameter 'aeToLiveSnapshotRequest' is set
+            if (aeToLiveSnapshotRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'aeToLiveSnapshotRequest' when calling AfterEffectsAPI->ToLiveSnapshot");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = aeToLiveSnapshotRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<AeLiveSnapshotExport>("/bridge/AfterEffects.toLiveSnapshot", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ToLiveSnapshot", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call. Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeToLiveSnapshotRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AeLiveSnapshotExport</returns>
+        public async System.Threading.Tasks.Task<AeLiveSnapshotExport> ToLiveSnapshotAsync(AeToLiveSnapshotRequest aeToLiveSnapshotRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<AeLiveSnapshotExport> localVarResponse = await _ToLiveSnapshotWithHttpInfoAsync(aeToLiveSnapshotRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call. Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeToLiveSnapshotRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AeLiveSnapshotExport)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<AeLiveSnapshotExport>> _ToLiveSnapshotWithHttpInfoAsync(AeToLiveSnapshotRequest aeToLiveSnapshotRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'aeToLiveSnapshotRequest' is set
+            if (aeToLiveSnapshotRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'aeToLiveSnapshotRequest' when calling AfterEffectsAPI->ToLiveSnapshot");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = aeToLiveSnapshotRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AeLiveSnapshotExport>("/bridge/AfterEffects.toLiveSnapshot", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ToLiveSnapshot", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

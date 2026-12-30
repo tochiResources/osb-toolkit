@@ -28,6 +28,7 @@ class AeTextRow(BaseModel):
     A `text` row of a live After Effects extraction.
     """ # noqa: E501
     all_caps: Optional[StrictBool] = Field(default=False, description="The all_caps field of AeTextRow.")
+    animators_json: Optional[StrictStr] = Field(default=None, description="The text animators (range selectors and animated properties) as JSON.")
     apply_fill: Optional[StrictBool] = Field(default=False, description="The apply_fill field of AeTextRow.")
     apply_stroke: Optional[StrictBool] = Field(default=False, description="The apply_stroke field of AeTextRow.")
     baseline_locs: Optional[StrictStr] = Field(default=None, description="The baseline_locs field of AeTextRow.")
@@ -62,7 +63,7 @@ class AeTextRow(BaseModel):
     text_composer: Optional[StrictStr] = Field(default=None, description="The text_composer field of AeTextRow.")
     tracking: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The tracking field of AeTextRow.")
     tsume: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The tsume field of AeTextRow.")
-    __properties: ClassVar[List[str]] = ["all_caps", "apply_fill", "apply_stroke", "baseline_locs", "baseline_shift", "box_json", "color", "faux_bold", "faux_italic", "font_family", "font_index", "font_location", "font_name", "font_size", "font_style", "fonts_json", "has_color_fill", "has_stroke", "horizontal", "input", "justification", "kerning_json", "layer_id", "line_height", "line_orientation", "paragraph_runs_json", "scale_x", "scale_y", "stroke_color", "stroke_over_fill", "stroke_thickness", "style_runs_json", "text_composer", "tracking", "tsume"]
+    __properties: ClassVar[List[str]] = ["all_caps", "animators_json", "apply_fill", "apply_stroke", "baseline_locs", "baseline_shift", "box_json", "color", "faux_bold", "faux_italic", "font_family", "font_index", "font_location", "font_name", "font_size", "font_style", "fonts_json", "has_color_fill", "has_stroke", "horizontal", "input", "justification", "kerning_json", "layer_id", "line_height", "line_orientation", "paragraph_runs_json", "scale_x", "scale_y", "stroke_color", "stroke_over_fill", "stroke_thickness", "style_runs_json", "text_composer", "tracking", "tsume"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -118,6 +119,11 @@ class AeTextRow(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if animators_json (nullable) is None
+        # and model_fields_set contains the field
+        if self.animators_json is None and "animators_json" in self.model_fields_set:
+            _dict['animators_json'] = None
+
         # set to None if baseline_locs (nullable) is None
         # and model_fields_set contains the field
         if self.baseline_locs is None and "baseline_locs" in self.model_fields_set:
@@ -251,6 +257,7 @@ class AeTextRow(BaseModel):
 
         _obj = cls.model_validate({
             "all_caps": obj.get("all_caps") if obj.get("all_caps") is not None else False,
+            "animators_json": obj.get("animators_json"),
             "apply_fill": obj.get("apply_fill") if obj.get("apply_fill") is not None else False,
             "apply_stroke": obj.get("apply_stroke") if obj.get("apply_stroke") is not None else False,
             "baseline_locs": obj.get("baseline_locs"),

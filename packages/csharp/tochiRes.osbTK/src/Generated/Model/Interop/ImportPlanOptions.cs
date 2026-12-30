@@ -33,6 +33,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ImportPlanOptions")]
     public partial class ImportPlanOptions : IValidatableObject
     {
+
+        /// <summary>
+        /// The composition&#39;s sampling mode for rendered sprites (default &#x60;draft&#x60;).
+        /// </summary>
+        /// <value>The composition&#39;s sampling mode for rendered sprites (default &#x60;draft&#x60;).</value>
+        [DataMember(Name = "sampling", EmitDefaultValue = true)]
+        public SamplingMode? Sampling { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ImportPlanOptions" /> class.
         /// </summary>
@@ -43,8 +50,9 @@ namespace tochiRes.osbTK.Model
         /// <param name="includeAudio">Place the mapset audio so the storyboard can be synced. (default to false).</param>
         /// <param name="prefixLayer">Prefix each layer name with its storyboard layer (&#x60;[Background] bg&#x60;). (default to false).</param>
         /// <param name="reuseSprites">Merge layers that share a sprite when their active intervals do not overlap. (default to false).</param>
+        /// <param name="sampling">The composition&#39;s sampling mode for rendered sprites (default &#x60;draft&#x60;)..</param>
         /// <param name="width">The composition width; 854 by default..</param>
-        public ImportPlanOptions(string audioPath = default, string composition = default, bool detectLoops = true, double? height = default, bool includeAudio = false, bool prefixLayer = false, bool reuseSprites = false, double? width = default)
+        public ImportPlanOptions(string audioPath = default, string composition = default, bool detectLoops = true, double? height = default, bool includeAudio = false, bool prefixLayer = false, bool reuseSprites = false, SamplingMode? sampling = default, double? width = default)
         {
             this.AudioPath = audioPath;
             this.Composition = composition;
@@ -53,6 +61,7 @@ namespace tochiRes.osbTK.Model
             this.IncludeAudio = includeAudio;
             this.PrefixLayer = prefixLayer;
             this.ReuseSprites = reuseSprites;
+            this.Sampling = sampling;
             this.Width = width;
         }
 
@@ -127,6 +136,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  IncludeAudio: ").Append(IncludeAudio).Append("\n");
             sb.Append("  PrefixLayer: ").Append(PrefixLayer).Append("\n");
             sb.Append("  ReuseSprites: ").Append(ReuseSprites).Append("\n");
+            sb.Append("  Sampling: ").Append(Sampling).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

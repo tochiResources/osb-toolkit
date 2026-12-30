@@ -64,6 +64,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="audioLevelLeft">The left audio level in decibels..</param>
         /// <param name="audioLevelRight">The right audio level in decibels..</param>
         /// <param name="autoGen">Whether the frames are auto-generated. (default to false).</param>
+        /// <param name="blendingMode">The blending mode name (&#x60;Normal&#x60;, &#x60;Add&#x60;, &#x60;Screen&#x60;, ...)..</param>
         /// <param name="collapseTransformations">Whether transformations are collapsed. (default to false).</param>
         /// <param name="comment">The layer comment..</param>
         /// <param name="compId">The composition row id. (default to 0).</param>
@@ -84,6 +85,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="layerIndex">The layer index. (default to 0D).</param>
         /// <param name="layerKind">The assigned storyboard layer..</param>
         /// <param name="layerName">The layer name. (default to &quot;&quot;).</param>
+        /// <param name="layerStylesJson">The layer styles (drop shadow, stroke, ...) as JSON..</param>
         /// <param name="layerType">The layer type..</param>
         /// <param name="locked">Whether the layer is locked. (default to false).</param>
         /// <param name="motionBlur">Whether motion blur is enabled. (default to false).</param>
@@ -93,6 +95,8 @@ namespace tochiRes.osbTK.Model
         /// <param name="parentLayerId">The parent layer row id..</param>
         /// <param name="parentName">The parent layer name..</param>
         /// <param name="path">The stored asset path..</param>
+        /// <param name="primitiveJson">A 3D primitive (extruded text/shape or model) as JSON..</param>
+        /// <param name="puppetJson">The Puppet effect&#39;s mesh and pins as JSON..</param>
         /// <param name="quality">The layer quality (&#x60;best&#x60;, &#x60;draft&#x60;, &#x60;wireframe&#x60;)..</param>
         /// <param name="sampling">The layer sampling (&#x60;bilinear&#x60;, &#x60;bicubic&#x60;)..</param>
         /// <param name="shy">Whether the layer is shy. (default to false).</param>
@@ -105,7 +109,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="timeRemapJson">The time remap property as JSON..</param>
         /// <param name="visible">Whether the layer is visible. (default to true).</param>
         /// <param name="wasThreeD">Whether the layer was 3D (before conversion). (default to false).</param>
-        public AeLayerRow(bool additive = false, bool adjustmentLayer = false, long? aeLayerId = default, bool audioEnabled = false, double? audioLevelLeft = default, double? audioLevelRight = default, bool autoGen = false, bool collapseTransformations = false, string comment = default, int compId = 0, bool dimensionsSeparated = false, double durationMs = 0D, bool effectsEnabled = true, double endMs = 0D, string frameBlending = default, double? frameRate = default, bool guideLayer = false, bool hasKeyAtEnd = false, bool hasKeyAtStart = false, int id = 0, int? label = default, int? layerBitmapHeight = default, int? layerBitmapWidth = default, string layerGroup = default, double layerIndex = 0D, OsbLayer? layerKind = default, string layerName = @"", AeLayerType? layerType = default, bool locked = false, bool motionBlur = false, string name = @"", OsbOrigin? origin = default, double? parentIndex = default, int? parentLayerId = default, string parentName = default, string path = default, string quality = default, string sampling = default, bool shy = false, bool solo = false, long? sourceItemId = default, double startMs = 0D, double? stretch = default, bool threeD = false, bool threeDPerChar = false, string timeRemapJson = default, bool visible = true, bool wasThreeD = false)
+        public AeLayerRow(bool additive = false, bool adjustmentLayer = false, long? aeLayerId = default, bool audioEnabled = false, double? audioLevelLeft = default, double? audioLevelRight = default, bool autoGen = false, string blendingMode = default, bool collapseTransformations = false, string comment = default, int compId = 0, bool dimensionsSeparated = false, double durationMs = 0D, bool effectsEnabled = true, double endMs = 0D, string frameBlending = default, double? frameRate = default, bool guideLayer = false, bool hasKeyAtEnd = false, bool hasKeyAtStart = false, int id = 0, int? label = default, int? layerBitmapHeight = default, int? layerBitmapWidth = default, string layerGroup = default, double layerIndex = 0D, OsbLayer? layerKind = default, string layerName = @"", string layerStylesJson = default, AeLayerType? layerType = default, bool locked = false, bool motionBlur = false, string name = @"", OsbOrigin? origin = default, double? parentIndex = default, int? parentLayerId = default, string parentName = default, string path = default, string primitiveJson = default, string puppetJson = default, string quality = default, string sampling = default, bool shy = false, bool solo = false, long? sourceItemId = default, double startMs = 0D, double? stretch = default, bool threeD = false, bool threeDPerChar = false, string timeRemapJson = default, bool visible = true, bool wasThreeD = false)
         {
             this.Additive = additive;
             this.AdjustmentLayer = adjustmentLayer;
@@ -114,6 +118,7 @@ namespace tochiRes.osbTK.Model
             this.AudioLevelLeft = audioLevelLeft;
             this.AudioLevelRight = audioLevelRight;
             this.AutoGen = autoGen;
+            this.BlendingMode = blendingMode;
             this.CollapseTransformations = collapseTransformations;
             this.Comment = comment;
             this.CompId = compId;
@@ -135,6 +140,7 @@ namespace tochiRes.osbTK.Model
             this.LayerKind = layerKind;
             // use default value if no "layerName" provided
             this.LayerName = layerName ?? @"";
+            this.LayerStylesJson = layerStylesJson;
             this.LayerType = layerType;
             this.Locked = locked;
             this.MotionBlur = motionBlur;
@@ -145,6 +151,8 @@ namespace tochiRes.osbTK.Model
             this.ParentLayerId = parentLayerId;
             this.ParentName = parentName;
             this.Path = path;
+            this.PrimitiveJson = primitiveJson;
+            this.PuppetJson = puppetJson;
             this.Quality = quality;
             this.Sampling = sampling;
             this.Shy = shy;
@@ -207,6 +215,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Whether the frames are auto-generated.</value>
         [DataMember(Name = "auto_gen", EmitDefaultValue = true)]
         public bool AutoGen { get; set; }
+
+        /// <summary>
+        /// The blending mode name (&#x60;Normal&#x60;, &#x60;Add&#x60;, &#x60;Screen&#x60;, ...).
+        /// </summary>
+        /// <value>The blending mode name (&#x60;Normal&#x60;, &#x60;Add&#x60;, &#x60;Screen&#x60;, ...).</value>
+        [DataMember(Name = "blending_mode", EmitDefaultValue = true)]
+        public string BlendingMode { get; set; }
 
         /// <summary>
         /// Whether transformations are collapsed.
@@ -342,6 +357,13 @@ namespace tochiRes.osbTK.Model
         public string LayerName { get; set; }
 
         /// <summary>
+        /// The layer styles (drop shadow, stroke, ...) as JSON.
+        /// </summary>
+        /// <value>The layer styles (drop shadow, stroke, ...) as JSON.</value>
+        [DataMember(Name = "layer_styles_json", EmitDefaultValue = true)]
+        public string LayerStylesJson { get; set; }
+
+        /// <summary>
         /// Whether the layer is locked.
         /// </summary>
         /// <value>Whether the layer is locked.</value>
@@ -389,6 +411,20 @@ namespace tochiRes.osbTK.Model
         /// <value>The stored asset path.</value>
         [DataMember(Name = "path", EmitDefaultValue = true)]
         public string Path { get; set; }
+
+        /// <summary>
+        /// A 3D primitive (extruded text/shape or model) as JSON.
+        /// </summary>
+        /// <value>A 3D primitive (extruded text/shape or model) as JSON.</value>
+        [DataMember(Name = "primitive_json", EmitDefaultValue = true)]
+        public string PrimitiveJson { get; set; }
+
+        /// <summary>
+        /// The Puppet effect&#39;s mesh and pins as JSON.
+        /// </summary>
+        /// <value>The Puppet effect&#39;s mesh and pins as JSON.</value>
+        [DataMember(Name = "puppet_json", EmitDefaultValue = true)]
+        public string PuppetJson { get; set; }
 
         /// <summary>
         /// The layer quality (&#x60;best&#x60;, &#x60;draft&#x60;, &#x60;wireframe&#x60;).
@@ -489,6 +525,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  AudioLevelLeft: ").Append(AudioLevelLeft).Append("\n");
             sb.Append("  AudioLevelRight: ").Append(AudioLevelRight).Append("\n");
             sb.Append("  AutoGen: ").Append(AutoGen).Append("\n");
+            sb.Append("  BlendingMode: ").Append(BlendingMode).Append("\n");
             sb.Append("  CollapseTransformations: ").Append(CollapseTransformations).Append("\n");
             sb.Append("  Comment: ").Append(Comment).Append("\n");
             sb.Append("  CompId: ").Append(CompId).Append("\n");
@@ -509,6 +546,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  LayerIndex: ").Append(LayerIndex).Append("\n");
             sb.Append("  LayerKind: ").Append(LayerKind).Append("\n");
             sb.Append("  LayerName: ").Append(LayerName).Append("\n");
+            sb.Append("  LayerStylesJson: ").Append(LayerStylesJson).Append("\n");
             sb.Append("  LayerType: ").Append(LayerType).Append("\n");
             sb.Append("  Locked: ").Append(Locked).Append("\n");
             sb.Append("  MotionBlur: ").Append(MotionBlur).Append("\n");
@@ -518,6 +556,8 @@ namespace tochiRes.osbTK.Model
             sb.Append("  ParentLayerId: ").Append(ParentLayerId).Append("\n");
             sb.Append("  ParentName: ").Append(ParentName).Append("\n");
             sb.Append("  Path: ").Append(Path).Append("\n");
+            sb.Append("  PrimitiveJson: ").Append(PrimitiveJson).Append("\n");
+            sb.Append("  PuppetJson: ").Append(PuppetJson).Append("\n");
             sb.Append("  Quality: ").Append(Quality).Append("\n");
             sb.Append("  Sampling: ").Append(Sampling).Append("\n");
             sb.Append("  Shy: ").Append(Shy).Append("\n");

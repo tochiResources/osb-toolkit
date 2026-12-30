@@ -19,6 +19,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.SamplingMode;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -84,6 +85,11 @@ public class ImportPlanOptions {
   @SerializedName(SERIALIZED_NAME_REUSE_SPRITES)
   @javax.annotation.Nullable
   private Boolean reuseSprites = false;
+
+  public static final String SERIALIZED_NAME_SAMPLING = "sampling";
+  @SerializedName(SERIALIZED_NAME_SAMPLING)
+  @javax.annotation.Nullable
+  private SamplingMode sampling;
 
   public static final String SERIALIZED_NAME_WIDTH = "width";
   @SerializedName(SERIALIZED_NAME_WIDTH)
@@ -226,6 +232,25 @@ public class ImportPlanOptions {
   }
 
 
+  public ImportPlanOptions sampling(@javax.annotation.Nullable SamplingMode sampling) {
+    this.sampling = sampling;
+    return this;
+  }
+
+  /**
+   * The composition&#39;s sampling mode for rendered sprites (default &#x60;draft&#x60;).
+   * @return sampling
+   */
+  @javax.annotation.Nullable
+  public SamplingMode getSampling() {
+    return sampling;
+  }
+
+  public void setSampling(@javax.annotation.Nullable SamplingMode sampling) {
+    this.sampling = sampling;
+  }
+
+
   public ImportPlanOptions width(@javax.annotation.Nullable Double width) {
     this.width = width;
     return this;
@@ -262,6 +287,7 @@ public class ImportPlanOptions {
         Objects.equals(this.includeAudio, importPlanOptions.includeAudio) &&
         Objects.equals(this.prefixLayer, importPlanOptions.prefixLayer) &&
         Objects.equals(this.reuseSprites, importPlanOptions.reuseSprites) &&
+        Objects.equals(this.sampling, importPlanOptions.sampling) &&
         Objects.equals(this.width, importPlanOptions.width);
   }
 
@@ -271,7 +297,7 @@ public class ImportPlanOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(audioPath, composition, detectLoops, height, includeAudio, prefixLayer, reuseSprites, width);
+    return Objects.hash(audioPath, composition, detectLoops, height, includeAudio, prefixLayer, reuseSprites, sampling, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -292,6 +318,7 @@ public class ImportPlanOptions {
     sb.append("    includeAudio: ").append(toIndentedString(includeAudio)).append("\n");
     sb.append("    prefixLayer: ").append(toIndentedString(prefixLayer)).append("\n");
     sb.append("    reuseSprites: ").append(toIndentedString(reuseSprites)).append("\n");
+    sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
     sb.append("    width: ").append(toIndentedString(width)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -311,7 +338,7 @@ public class ImportPlanOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("audioPath", "composition", "detectLoops", "height", "includeAudio", "prefixLayer", "reuseSprites", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("audioPath", "composition", "detectLoops", "height", "includeAudio", "prefixLayer", "reuseSprites", "sampling", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -343,6 +370,10 @@ public class ImportPlanOptions {
       }
       if ((jsonObj.get("composition") != null && !jsonObj.get("composition").isJsonNull()) && !jsonObj.get("composition").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `composition` to be a primitive type in the JSON string but got `%s`", jsonObj.get("composition").toString()));
+      }
+      // validate the optional field `sampling`
+      if (jsonObj.get("sampling") != null && !jsonObj.get("sampling").isJsonNull()) {
+        SamplingMode.validateJsonElement(jsonObj.get("sampling"));
       }
   }
 

@@ -32,6 +32,14 @@ pub struct ImportPlan {
     /// The planned layers.
     #[serde(rename = "layers")]
     pub layers: Vec<models::ImportPlanLayer>,
+    /// The composition's sampling mode for rendered sprites (`draft` when planned with defaults).
+    #[serde(
+        rename = "sampling",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sampling: Option<Option<models::SamplingMode>>,
     /// The composition structure.
     #[serde(rename = "structure")]
     pub structure: Box<models::ImportStructure>,
@@ -60,6 +68,7 @@ impl ImportPlan {
             duration,
             height,
             layers,
+            sampling: None,
             structure: Box::new(structure),
             time_offset,
             width,

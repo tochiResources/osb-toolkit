@@ -32,6 +32,13 @@ import {
     ImportStructureToWire,
     ImportStructureToWireTyped,
 } from './ImportStructure';
+import type { SamplingMode } from '../storyboard/SamplingMode';
+import {
+    SamplingModeFromWire,
+    SamplingModeFromWireTyped,
+    SamplingModeToWire,
+    SamplingModeToWireTyped,
+} from '../storyboard/SamplingMode';
 
 /**
  * A storyboard import plan: the layers a host materializes, in draw order,
@@ -61,6 +68,10 @@ export interface ImportPlan {
      */
     layers: Array<ImportPlanLayer>;
     /**
+     * The composition's sampling mode for rendered sprites (`draft` when planned with defaults).
+     */
+    sampling?: SamplingMode | null;
+    /**
      * The composition structure.
      */
     structure: ImportStructure;
@@ -73,6 +84,8 @@ export interface ImportPlan {
      */
     width: number;
 }
+
+
 
 
 /**
@@ -110,6 +123,7 @@ export function ImportPlanFromWireTyped(json: any, ignoreDiscriminator: boolean)
         'duration': json['duration'],
         'height': json['height'],
         'layers': ((json['layers'] as Array<any>).map(ImportPlanLayerFromWire)),
+        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : SamplingModeFromWire(json['sampling']),
         'structure': ImportStructureFromWire(json['structure']),
         'timeOffset': json['timeOffset'],
         'width': json['width'],
@@ -138,6 +152,7 @@ export function ImportPlanToWireTyped(value?: ImportPlan | null, ignoreDiscrimin
         'duration': value['duration'],
         'height': value['height'],
         'layers': ((value['layers'] as Array<any>).map(ImportPlanLayerToWire)),
+        'sampling': SamplingModeToWire(value['sampling']),
         'structure': ImportStructureToWire(value['structure']),
         'timeOffset': value['timeOffset'],
         'width': value['width'],

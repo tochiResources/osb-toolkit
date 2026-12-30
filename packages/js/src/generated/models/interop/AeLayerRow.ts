@@ -68,6 +68,10 @@ export interface AeLayerRow {
      */
     autoGen?: boolean;
     /**
+     * The blending mode name (`Normal`, `Add`, `Screen`, ...).
+     */
+    blendingMode?: string | null;
+    /**
      * Whether transformations are collapsed.
      */
     collapseTransformations?: boolean;
@@ -148,6 +152,10 @@ export interface AeLayerRow {
      */
     layerName?: string;
     /**
+     * The layer styles (drop shadow, stroke, ...) as JSON.
+     */
+    layerStylesJson?: string | null;
+    /**
      * The layer type.
      */
     layerType?: AeLayerType;
@@ -183,6 +191,14 @@ export interface AeLayerRow {
      * The stored asset path.
      */
     path?: string | null;
+    /**
+     * A 3D primitive (extruded text/shape or model) as JSON.
+     */
+    primitiveJson?: string | null;
+    /**
+     * The Puppet effect's mesh and pins as JSON.
+     */
+    puppetJson?: string | null;
     /**
      * The layer quality (`best`, `draft`, `wireframe`).
      */
@@ -266,6 +282,7 @@ export function AeLayerRowFromWireTyped(json: any, ignoreDiscriminator: boolean)
         'audioLevelLeft': json['audio_level_left'] === undefined ? undefined : json['audio_level_left'] === null ? null : json['audio_level_left'],
         'audioLevelRight': json['audio_level_right'] === undefined ? undefined : json['audio_level_right'] === null ? null : json['audio_level_right'],
         'autoGen': json['auto_gen'] == null ? undefined : json['auto_gen'],
+        'blendingMode': json['blending_mode'] === undefined ? undefined : json['blending_mode'] === null ? null : json['blending_mode'],
         'collapseTransformations': json['collapse_transformations'] == null ? undefined : json['collapse_transformations'],
         'comment': json['comment'] === undefined ? undefined : json['comment'] === null ? null : json['comment'],
         'compId': json['comp_id'] == null ? undefined : json['comp_id'],
@@ -286,6 +303,7 @@ export function AeLayerRowFromWireTyped(json: any, ignoreDiscriminator: boolean)
         'layerIndex': json['layer_index'] == null ? undefined : json['layer_index'],
         'layerKind': json['layer_kind'] === undefined ? undefined : json['layer_kind'] === null ? null : OsbLayerFromWire(json['layer_kind']),
         'layerName': json['layer_name'] == null ? undefined : json['layer_name'],
+        'layerStylesJson': json['layer_styles_json'] === undefined ? undefined : json['layer_styles_json'] === null ? null : json['layer_styles_json'],
         'layerType': json['layer_type'] == null ? undefined : AeLayerTypeFromWire(json['layer_type']),
         'locked': json['locked'] == null ? undefined : json['locked'],
         'motionBlur': json['motion_blur'] == null ? undefined : json['motion_blur'],
@@ -295,6 +313,8 @@ export function AeLayerRowFromWireTyped(json: any, ignoreDiscriminator: boolean)
         'parentLayerId': json['parent_layer_id'] === undefined ? undefined : json['parent_layer_id'] === null ? null : json['parent_layer_id'],
         'parentName': json['parent_name'] === undefined ? undefined : json['parent_name'] === null ? null : json['parent_name'],
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
+        'primitiveJson': json['primitive_json'] === undefined ? undefined : json['primitive_json'] === null ? null : json['primitive_json'],
+        'puppetJson': json['puppet_json'] === undefined ? undefined : json['puppet_json'] === null ? null : json['puppet_json'],
         'quality': json['quality'] === undefined ? undefined : json['quality'] === null ? null : json['quality'],
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : json['sampling'],
         'shy': json['shy'] == null ? undefined : json['shy'],
@@ -334,6 +354,7 @@ export function AeLayerRowToWireTyped(value?: AeLayerRow | null, ignoreDiscrimin
         'audio_level_left': value['audioLevelLeft'],
         'audio_level_right': value['audioLevelRight'],
         'auto_gen': value['autoGen'],
+        'blending_mode': value['blendingMode'],
         'collapse_transformations': value['collapseTransformations'],
         'comment': value['comment'],
         'comp_id': value['compId'],
@@ -354,6 +375,7 @@ export function AeLayerRowToWireTyped(value?: AeLayerRow | null, ignoreDiscrimin
         'layer_index': value['layerIndex'],
         'layer_kind': OsbLayerToWire(value['layerKind']),
         'layer_name': value['layerName'],
+        'layer_styles_json': value['layerStylesJson'],
         'layer_type': AeLayerTypeToWire(value['layerType']),
         'locked': value['locked'],
         'motion_blur': value['motionBlur'],
@@ -363,6 +385,8 @@ export function AeLayerRowToWireTyped(value?: AeLayerRow | null, ignoreDiscrimin
         'parent_layer_id': value['parentLayerId'],
         'parent_name': value['parentName'],
         'path': value['path'],
+        'primitive_json': value['primitiveJson'],
+        'puppet_json': value['puppetJson'],
         'quality': value['quality'],
         'sampling': value['sampling'],
         'shy': value['shy'],

@@ -32,6 +32,8 @@ type AeLayerRow struct {
 	AudioLevelRight NullableFloat64 `json:"audio_level_right,omitempty"`
 	// Whether the frames are auto-generated.
 	AutoGen *bool `json:"auto_gen,omitempty"`
+	// The blending mode name (`Normal`, `Add`, `Screen`, ...).
+	BlendingMode NullableString `json:"blending_mode,omitempty"`
 	// Whether transformations are collapsed.
 	CollapseTransformations *bool `json:"collapse_transformations,omitempty"`
 	// The layer comment.
@@ -72,6 +74,8 @@ type AeLayerRow struct {
 	LayerKind NullableOsbLayer `json:"layer_kind,omitempty"`
 	// The layer name.
 	LayerName *string `json:"layer_name,omitempty"`
+	// The layer styles (drop shadow, stroke, ...) as JSON.
+	LayerStylesJson NullableString `json:"layer_styles_json,omitempty"`
 	// The layer type.
 	LayerType *AeLayerType `json:"layer_type,omitempty"`
 	// Whether the layer is locked.
@@ -90,6 +94,10 @@ type AeLayerRow struct {
 	ParentName NullableString `json:"parent_name,omitempty"`
 	// The stored asset path.
 	Path NullableString `json:"path,omitempty"`
+	// A 3D primitive (extruded text/shape or model) as JSON.
+	PrimitiveJson NullableString `json:"primitive_json,omitempty"`
+	// The Puppet effect's mesh and pins as JSON.
+	PuppetJson NullableString `json:"puppet_json,omitempty"`
 	// The layer quality (`best`, `draft`, `wireframe`).
 	Quality NullableString `json:"quality,omitempty"`
 	// The layer sampling (`bilinear`, `bicubic`).
@@ -500,6 +508,49 @@ func (o *AeLayerRow) HasAutoGen() bool {
 // SetAutoGen gets a reference to the given bool and assigns it to the AutoGen field.
 func (o *AeLayerRow) SetAutoGen(v bool) {
 	o.AutoGen = &v
+}
+
+// GetBlendingMode returns the BlendingMode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayerRow) GetBlendingMode() string {
+	if o == nil || IsNil(o.BlendingMode.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.BlendingMode.Get()
+}
+
+// GetBlendingModeOk returns a tuple with the BlendingMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayerRow) GetBlendingModeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BlendingMode.Get(), o.BlendingMode.IsSet()
+}
+
+// HasBlendingMode returns a boolean if a field has been set.
+func (o *AeLayerRow) HasBlendingMode() bool {
+	if o != nil && o.BlendingMode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBlendingMode gets a reference to the given NullableString and assigns it to the BlendingMode field.
+func (o *AeLayerRow) SetBlendingMode(v string) {
+	o.BlendingMode.Set(&v)
+}
+
+// SetBlendingModeNil sets the value for BlendingMode to be an explicit nil
+func (o *AeLayerRow) SetBlendingModeNil() {
+	o.BlendingMode.Set(nil)
+}
+
+// UnsetBlendingMode ensures that no value is present for BlendingMode, not even an explicit nil
+func (o *AeLayerRow) UnsetBlendingMode() {
+	o.BlendingMode.Unset()
 }
 
 // GetCollapseTransformations returns the CollapseTransformations field value if set, zero value otherwise.
@@ -1230,6 +1281,49 @@ func (o *AeLayerRow) SetLayerName(v string) {
 	o.LayerName = &v
 }
 
+// GetLayerStylesJson returns the LayerStylesJson field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayerRow) GetLayerStylesJson() string {
+	if o == nil || IsNil(o.LayerStylesJson.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LayerStylesJson.Get()
+}
+
+// GetLayerStylesJsonOk returns a tuple with the LayerStylesJson field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayerRow) GetLayerStylesJsonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LayerStylesJson.Get(), o.LayerStylesJson.IsSet()
+}
+
+// HasLayerStylesJson returns a boolean if a field has been set.
+func (o *AeLayerRow) HasLayerStylesJson() bool {
+	if o != nil && o.LayerStylesJson.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLayerStylesJson gets a reference to the given NullableString and assigns it to the LayerStylesJson field.
+func (o *AeLayerRow) SetLayerStylesJson(v string) {
+	o.LayerStylesJson.Set(&v)
+}
+
+// SetLayerStylesJsonNil sets the value for LayerStylesJson to be an explicit nil
+func (o *AeLayerRow) SetLayerStylesJsonNil() {
+	o.LayerStylesJson.Set(nil)
+}
+
+// UnsetLayerStylesJson ensures that no value is present for LayerStylesJson, not even an explicit nil
+func (o *AeLayerRow) UnsetLayerStylesJson() {
+	o.LayerStylesJson.Unset()
+}
+
 // GetLayerType returns the LayerType field value if set, zero value otherwise.
 func (o *AeLayerRow) GetLayerType() AeLayerType {
 	if o == nil || IsNil(o.LayerType) {
@@ -1560,6 +1654,92 @@ func (o *AeLayerRow) SetPathNil() {
 // UnsetPath ensures that no value is present for Path, not even an explicit nil
 func (o *AeLayerRow) UnsetPath() {
 	o.Path.Unset()
+}
+
+// GetPrimitiveJson returns the PrimitiveJson field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayerRow) GetPrimitiveJson() string {
+	if o == nil || IsNil(o.PrimitiveJson.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PrimitiveJson.Get()
+}
+
+// GetPrimitiveJsonOk returns a tuple with the PrimitiveJson field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayerRow) GetPrimitiveJsonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PrimitiveJson.Get(), o.PrimitiveJson.IsSet()
+}
+
+// HasPrimitiveJson returns a boolean if a field has been set.
+func (o *AeLayerRow) HasPrimitiveJson() bool {
+	if o != nil && o.PrimitiveJson.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrimitiveJson gets a reference to the given NullableString and assigns it to the PrimitiveJson field.
+func (o *AeLayerRow) SetPrimitiveJson(v string) {
+	o.PrimitiveJson.Set(&v)
+}
+
+// SetPrimitiveJsonNil sets the value for PrimitiveJson to be an explicit nil
+func (o *AeLayerRow) SetPrimitiveJsonNil() {
+	o.PrimitiveJson.Set(nil)
+}
+
+// UnsetPrimitiveJson ensures that no value is present for PrimitiveJson, not even an explicit nil
+func (o *AeLayerRow) UnsetPrimitiveJson() {
+	o.PrimitiveJson.Unset()
+}
+
+// GetPuppetJson returns the PuppetJson field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayerRow) GetPuppetJson() string {
+	if o == nil || IsNil(o.PuppetJson.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PuppetJson.Get()
+}
+
+// GetPuppetJsonOk returns a tuple with the PuppetJson field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayerRow) GetPuppetJsonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PuppetJson.Get(), o.PuppetJson.IsSet()
+}
+
+// HasPuppetJson returns a boolean if a field has been set.
+func (o *AeLayerRow) HasPuppetJson() bool {
+	if o != nil && o.PuppetJson.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPuppetJson gets a reference to the given NullableString and assigns it to the PuppetJson field.
+func (o *AeLayerRow) SetPuppetJson(v string) {
+	o.PuppetJson.Set(&v)
+}
+
+// SetPuppetJsonNil sets the value for PuppetJson to be an explicit nil
+func (o *AeLayerRow) SetPuppetJsonNil() {
+	o.PuppetJson.Set(nil)
+}
+
+// UnsetPuppetJson ensures that no value is present for PuppetJson, not even an explicit nil
+func (o *AeLayerRow) UnsetPuppetJson() {
+	o.PuppetJson.Unset()
 }
 
 // GetQuality returns the Quality field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2032,6 +2212,9 @@ func (o AeLayerRow) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AutoGen) {
 		toSerialize["auto_gen"] = o.AutoGen
 	}
+	if o.BlendingMode.IsSet() {
+		toSerialize["blending_mode"] = o.BlendingMode.Get()
+	}
 	if !IsNil(o.CollapseTransformations) {
 		toSerialize["collapse_transformations"] = o.CollapseTransformations
 	}
@@ -2092,6 +2275,9 @@ func (o AeLayerRow) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LayerName) {
 		toSerialize["layer_name"] = o.LayerName
 	}
+	if o.LayerStylesJson.IsSet() {
+		toSerialize["layer_styles_json"] = o.LayerStylesJson.Get()
+	}
 	if !IsNil(o.LayerType) {
 		toSerialize["layer_type"] = o.LayerType
 	}
@@ -2118,6 +2304,12 @@ func (o AeLayerRow) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Path.IsSet() {
 		toSerialize["path"] = o.Path.Get()
+	}
+	if o.PrimitiveJson.IsSet() {
+		toSerialize["primitive_json"] = o.PrimitiveJson.Get()
+	}
+	if o.PuppetJson.IsSet() {
+		toSerialize["puppet_json"] = o.PuppetJson.Get()
 	}
 	if o.Quality.IsSet() {
 		toSerialize["quality"] = o.Quality.Get()

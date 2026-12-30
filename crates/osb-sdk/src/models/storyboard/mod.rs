@@ -128,6 +128,8 @@ mod sample_info;
 pub use self::sample_info::SampleInfo;
 mod sampling_algorithm;
 pub use self::sampling_algorithm::SamplingAlgorithm;
+mod sampling_mode;
+pub use self::sampling_mode::SamplingMode;
 mod scale_sampling;
 pub use self::scale_sampling::ScaleSampling;
 mod scale_vec_sampling;

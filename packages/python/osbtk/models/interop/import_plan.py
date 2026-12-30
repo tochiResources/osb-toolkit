@@ -21,6 +21,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.interop.import_audio import ImportAudio
 from osbtk.models.interop.import_plan_layer import ImportPlanLayer
 from osbtk.models.interop.import_structure import ImportStructure
+from osbtk.models.storyboard.sampling_mode import SamplingMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,10 +38,11 @@ class ImportPlan(BaseModel):
     duration: Union[StrictFloat, StrictInt] = Field(description="The content duration in milliseconds.")
     height: Union[StrictFloat, StrictInt] = Field(description="The composition height.")
     layers: List[ImportPlanLayer] = Field(description="The planned layers.")
+    sampling: Optional[SamplingMode] = Field(default=None, description="The composition's sampling mode for rendered sprites (`draft` when planned with defaults).")
     structure: ImportStructure = Field(description="The composition structure.")
     time_offset: Union[StrictFloat, StrictInt] = Field(description="The shift (ms) applied so no command is before 0; the audio starts here.", alias="timeOffset")
     width: Union[StrictFloat, StrictInt] = Field(description="The composition width.")
-    __properties: ClassVar[List[str]] = ["audio", "composition", "duration", "height", "layers", "structure", "timeOffset", "width"]
+    __properties: ClassVar[List[str]] = ["audio", "composition", "duration", "height", "layers", "sampling", "structure", "timeOffset", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -144,6 +146,11 @@ class ImportPlan(BaseModel):
         if self.audio is None and "audio" in self.model_fields_set:
             _dict['audio'] = None
 
+        # set to None if sampling (nullable) is None
+        # and model_fields_set contains the field
+        if self.sampling is None and "sampling" in self.model_fields_set:
+            _dict['sampling'] = None
+
         return _dict
 
     @classmethod
@@ -161,6 +168,7 @@ class ImportPlan(BaseModel):
             "duration": obj.get("duration"),
             "height": obj.get("height"),
             "layers": [ImportPlanLayer.from_dict(_item) for _item in obj["layers"]] if obj.get("layers") is not None else None,
+            "sampling": obj.get("sampling"),
             "structure": ImportStructure.from_dict(obj["structure"]) if obj.get("structure") is not None else None,
             "timeOffset": obj.get("timeOffset"),
             "width": obj.get("width")

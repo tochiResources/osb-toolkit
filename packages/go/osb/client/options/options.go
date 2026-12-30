@@ -101,6 +101,22 @@ func NewAeParseLiveOptions(snapshot osb.AeLiveSnapshot) AeParseLiveOptions {
 	return AeParseLiveOptions{Snapshot: snapshot}
 }
 
+// `AfterEffects.toLiveSnapshot`: a project as live-extraction database rows.
+type AeToLiveSnapshotOptions struct {
+	// The `.aep` file bytes (used when `project` is absent).
+	Bytes []int32
+	// How the `.aep` is parsed (custom easing intensity, project root, ...).
+	Options *osb.AeParseOptions
+	// The `.aep` file path (used when `project` is absent and `bytes` is empty).
+	Path *string
+	// A parsed project (from `parseAep`, `parseAepx` or `parseLive`). Give `path` or `bytes`
+	// instead to parse a `.aep` and convert it in one call, without the project leaving the
+	// toolkit.
+	Project *osb.AeProject
+	// Which compositions and layers are written.
+	Snapshot *osb.AeLiveSnapshotOptions
+}
+
 // `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
 type AeWriteDocumentOptions struct {
 	// Write even when the target format reports losses (default false).

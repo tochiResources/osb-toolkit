@@ -18,6 +18,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from osbtk.models.storyboard.sampling_mode import SamplingMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,8 +34,9 @@ class ImportPlanOptions(BaseModel):
     include_audio: Optional[StrictBool] = Field(default=False, description="Place the mapset audio so the storyboard can be synced.", alias="includeAudio")
     prefix_layer: Optional[StrictBool] = Field(default=False, description="Prefix each layer name with its storyboard layer (`[Background] bg`).", alias="prefixLayer")
     reuse_sprites: Optional[StrictBool] = Field(default=False, description="Merge layers that share a sprite when their active intervals do not overlap.", alias="reuseSprites")
+    sampling: Optional[SamplingMode] = Field(default=None, description="The composition's sampling mode for rendered sprites (default `draft`).")
     width: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The composition width; 854 by default.")
-    __properties: ClassVar[List[str]] = ["audioPath", "composition", "detectLoops", "height", "includeAudio", "prefixLayer", "reuseSprites", "width"]
+    __properties: ClassVar[List[str]] = ["audioPath", "composition", "detectLoops", "height", "includeAudio", "prefixLayer", "reuseSprites", "sampling", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -105,6 +107,11 @@ class ImportPlanOptions(BaseModel):
         if self.height is None and "height" in self.model_fields_set:
             _dict['height'] = None
 
+        # set to None if sampling (nullable) is None
+        # and model_fields_set contains the field
+        if self.sampling is None and "sampling" in self.model_fields_set:
+            _dict['sampling'] = None
+
         # set to None if width (nullable) is None
         # and model_fields_set contains the field
         if self.width is None and "width" in self.model_fields_set:
@@ -129,6 +136,7 @@ class ImportPlanOptions(BaseModel):
             "includeAudio": obj.get("includeAudio") if obj.get("includeAudio") is not None else False,
             "prefixLayer": obj.get("prefixLayer") if obj.get("prefixLayer") is not None else False,
             "reuseSprites": obj.get("reuseSprites") if obj.get("reuseSprites") is not None else False,
+            "sampling": obj.get("sampling"),
             "width": obj.get("width")
         })
         return _obj

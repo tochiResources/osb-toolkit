@@ -58,6 +58,8 @@ struct ImportPlanOptions {
     std::optional<bool> prefix_layer;
     /// Merge layers that share a sprite when their active intervals do not overlap.
     std::optional<bool> reuse_sprites;
+    /// The composition's sampling mode for rendered sprites (default `draft`).
+    std::optional<std::string> sampling;
     /// The composition width; 854 by default.
     std::optional<double> width;
 };
@@ -258,6 +260,8 @@ struct ImportPlanLayer {
     sdk::OsbLayer osb_layer = {};
     /// The sample (samples).
     std::optional<StoryboardSample> sample;
+    /// The layer's sampling mode; falls back to the composition's.
+    std::optional<std::string> sampling;
     /// The sprite or animation with its cleaned commands (sprites and animations).
     std::optional<StoryboardSprite> sprite;
     /// When the layer is visible.
@@ -302,6 +306,8 @@ struct ImportPlanModel {
     double height = 0.0;
     /// The planned layers.
     std::vector<ImportPlanLayer> layers = {};
+    /// The composition's sampling mode for rendered sprites (`draft` when planned with defaults).
+    std::optional<std::string> sampling;
     /// The composition structure.
     ImportStructure structure = {};
     /// The shift (ms) applied so no command is before 0; the audio starts here.
@@ -542,6 +548,8 @@ struct AeLayerRow {
     std::optional<double> audio_level_right;
     /// Whether the frames are auto-generated.
     std::optional<bool> auto_gen;
+    /// The blending mode name (`Normal`, `Add`, `Screen`, ...).
+    std::optional<std::string> blending_mode;
     /// Whether transformations are collapsed.
     std::optional<bool> collapse_transformations;
     /// The layer comment.
@@ -582,6 +590,8 @@ struct AeLayerRow {
     std::optional<sdk::OsbLayer> layer_kind;
     /// The layer name.
     std::optional<std::string> layer_name;
+    /// The layer styles (drop shadow, stroke, ...) as JSON.
+    std::optional<std::string> layer_styles_json;
     /// The layer type.
     std::optional<std::string> layer_type;
     /// Whether the layer is locked.
@@ -600,6 +610,10 @@ struct AeLayerRow {
     std::optional<std::string> parent_name;
     /// The stored asset path.
     std::optional<std::string> path;
+    /// A 3D primitive (extruded text/shape or model) as JSON.
+    std::optional<std::string> primitive_json;
+    /// The Puppet effect's mesh and pins as JSON.
+    std::optional<std::string> puppet_json;
     /// The layer quality (`best`, `draft`, `wireframe`).
     std::optional<std::string> quality;
     /// The layer sampling (`bilinear`, `bicubic`).
@@ -726,6 +740,8 @@ struct AeShapeRow {
     std::optional<double> dash_offset;
     /// The dash_spacing field of AeShapeRow.
     std::optional<double> dash_spacing;
+    /// The fill color (`#rrggbb`).
+    std::optional<std::string> fill_color;
     /// The fill_composite field of AeShapeRow.
     std::optional<std::string> fill_composite;
     /// The fill_opacity field of AeShapeRow.
@@ -740,8 +756,24 @@ struct AeShapeRow {
     std::optional<double> gradient_start_y;
     /// The gradient_type field of AeShapeRow.
     std::optional<std::string> gradient_type;
+    /// The enclosing group transform's x anchor point.
+    std::optional<double> group_anchor_x;
+    /// The enclosing group transform's y anchor point.
+    std::optional<double> group_anchor_y;
+    /// The enclosing group transform's opacity.
+    std::optional<double> group_opacity;
     /// The group_path field of AeShapeRow.
     std::optional<std::string> group_path;
+    /// The enclosing group transform's x position.
+    std::optional<double> group_position_x;
+    /// The enclosing group transform's y position.
+    std::optional<double> group_position_y;
+    /// The enclosing group transform's rotation.
+    std::optional<double> group_rotation;
+    /// The enclosing group transform's x scale.
+    std::optional<double> group_scale_x;
+    /// The enclosing group transform's y scale.
+    std::optional<double> group_scale_y;
     /// The has_dash field of AeShapeRow.
     std::optional<bool> has_dash;
     /// The has_fill field of AeShapeRow.
@@ -804,6 +836,8 @@ struct AeShapeRow {
     std::optional<double> skew;
     /// The skew_axis field of AeShapeRow.
     std::optional<double> skew_axis;
+    /// The stroke color (`#rrggbb`).
+    std::optional<std::string> stroke_color;
     /// The stroke_opacity field of AeShapeRow.
     std::optional<double> stroke_opacity;
     /// The stroke_width field of AeShapeRow.
@@ -846,6 +880,8 @@ struct AeSolidRow {
 struct AeTextRow {
     /// The all_caps field of AeTextRow.
     std::optional<bool> all_caps;
+    /// The text animators (range selectors and animated properties) as JSON.
+    std::optional<std::string> animators_json;
     /// The apply_fill field of AeTextRow.
     std::optional<bool> apply_fill;
     /// The apply_stroke field of AeTextRow.
@@ -954,1382 +990,6 @@ struct AeLiveSnapshot {
     std::optional<std::string> source_version;
     /// The `text` rows.
     std::optional<std::vector<AeTextRow>> text;
-};
-
-/// A lossless chunk of an [`AeDocument`].
-struct AeDocumentChunk {
-    /// Child chunks of a parsed list or nested chunk.
-    std::optional<std::vector<AeDocumentChunk>> children;
-    /// Raw body bytes of a data chunk, or bytes after a list type of an opaque list.
-    std::optional<std::vector<int>> data;
-    /// The four-character chunk id (trailing spaces trimmed).
-    std::string id = "";
-    /// The `LIST` list type, when this is a parsed or opaque list.
-    std::optional<std::string> list_type;
-    /// True when this is a non-`LIST` chunk whose body is a chunk sequence (`tdsn`/`pdnm`/`fnam`).
-    std::optional<bool> nested;
-    /// True when this is an opaque list whose body could not be parsed as chunks.
-    std::optional<bool> opaque;
-    /// The optional odd-size pad byte.
-    std::optional<int> pad;
-};
-
-/// An owned, lossless After Effects project document.
-struct AeDocument {
-    /// The top-level chunks (`nhed`, `Fold`, ...).
-    std::vector<AeDocumentChunk> chunks = {};
-    /// Bytes after the declared container end (usually the XMP packet).
-    std::optional<std::vector<int>> trailer;
-};
-
-/// Depth-of-field fallback sprite metadata.
-struct DOFSpriteInfo {
-    /// The minimum LOD/detail level at which the fallback applies.
-    std::optional<int> level;
-    /// The fallback opacity multiplier.
-    std::optional<double> opacity;
-    /// The fallback texture path.
-    std::optional<std::string> texture_path;
-};
-
-/// Level-of-detail fallback sprite metadata.
-struct LODSpriteInfo {
-    /// The LOD level at which the fallback applies.
-    std::optional<int> level;
-    /// The fallback opacity multiplier.
-    std::optional<double> opacity;
-    /// The fallback texture path.
-    std::optional<std::string> texture_path;
-};
-
-/// One file copy.
-struct AssetCopyEntry {
-    /// The absolute source path.
-    std::string source = "";
-    /// The absolute target path.
-    std::string target = "";
-};
-
-/// Where one asset goes.
-struct AssetManifestEntry {
-    /// What the asset is.
-    std::string kind = "image";
-    /// The path relative to the project root.
-    std::string source = "";
-    /// The path relative to the mapset root (e.g. `sb/bg.png`).
-    std::string target = "";
-};
-
-/// A project asset.
-struct AssetSource {
-    /// What the asset is.
-    std::optional<std::string> kind;
-    /// The display name.
-    std::optional<std::string> name;
-    /// The path relative to the project root (e.g. `assets/bg.png`).
-    std::string path = "";
-};
-
-/// A break interval from the `.osu` `[Events]` section.
-struct BeatmapBreak {
-    /// The break end time in milliseconds.
-    double end_time = 0.0;
-    /// The break start time in milliseconds.
-    double start_time = 0.0;
-};
-
-/// One resolved sample specification for a hit object or slider node.
-struct HitSample {
-    /// The raw osu! hit-sound bitfield for this node.
-    int additions = 0;
-    /// The effective sample set for the hitsound additions.
-    std::string additions_sample_set = "None";
-    /// The effective custom sample-set index (suffix used when `>= 2`).
-    int custom_sample_set = 0;
-    /// The optional custom sample filename.
-    std::string sample_path = "";
-    /// The effective sample set for the normal sample.
-    std::string sample_set = "None";
-    /// The effective sample volume (`0..=100`).
-    double volume = 0.0;
-};
-
-/// One curve-type segment of a slider path.
-struct SliderSegment {
-    /// The segment's curve type.
-    sdk::SliderCurveType curve_type = {};
-    /// Index into `controlPoints` where this segment begins (the segment runs through the next segment's start index, inclusive).
-    int start_index = 0;
-};
-
-/// The geometry a slider needs to be written back to `.osu`.
-struct SliderData {
-    /// The control points, relative to the object's start position. The first point is the implicit `(0, 0)` slider start.
-    std::vector<sdk::Vector2> control_points = {};
-    /// The first segment's curve type.
-    sdk::SliderCurveType curve_type = {};
-    /// The pixel length.
-    double pixel_length = 0.0;
-    /// The number of repeats after the initial slide.
-    int repeat_count = 0;
-    /// The number of slides (osu! `slides`).
-    int repeats = 0;
-    /// The explicit per-segment curve-type descriptors in path order. Always starts at index `0`; a new entry marks a shared control point where the next segment starts with its own curve type.
-    std::optional<std::vector<SliderSegment>> segments;
-    /// The final slider tip position.
-    sdk::Vector2 tip_position = {};
-    /// The number of slider travel segments.
-    int travel_count = 0;
-    /// The duration of one travel segment in milliseconds.
-    double travel_duration = 0.0;
-};
-
-/// A single beatmap hit object.
-struct HitObject {
-    /// The raw osu! hit-sound bitfield.
-    int additions = 0;
-    /// The sample set used by the object's hitsound additions.
-    std::string additions_sample_set = "None";
-    /// The combo color assigned to the object.
-    sdk::Color4 color = {};
-    /// The combo color index.
-    int color_index = 0;
-    /// The one-based combo number.
-    int combo_index = 0;
-    /// The combo offset encoded in the object flags (`0..=7`).
-    int combo_offset = 0;
-    /// The custom sample-set index.
-    int custom_sample_set = 0;
-    /// The object's position at its end time.
-    sdk::Vector2 end_position = {};
-    /// The object's end time in milliseconds (equal to `start_time` for circles).
-    double end_time = 0.0;
-    /// The raw osu! object-type/flags bitfield.
-    int flags = 0;
-    /// The object kind.
-    std::string kind = "Circle";
-    /// Whether the object starts a new combo.
-    bool new_combo = false;
-    /// Resolved per-node samples for sliders (head, repeats..., tail).
-    std::optional<std::vector<HitSample>> node_samples;
-    /// The optional custom sample filename.
-    std::string sample_path = "";
-    /// The sample set used by the object.
-    std::string sample_set = "None";
-    /// Slider geometry, when the object is a slider.
-    std::optional<SliderData> slider;
-    /// The stacking height used for visual offsets.
-    int stack_height = 0;
-    /// The visual stacking offset in storyboard pixels.
-    sdk::Vector2 stack_offset = {};
-    /// The object's start time in milliseconds.
-    double start_time = 0.0;
-    /// The sample volume (`0..=100`).
-    double volume = 0.0;
-    /// Horizontal playfield position in osu! pixels.
-    double x = 0.0;
-    /// Vertical playfield position in osu! pixels.
-    double y = 0.0;
-};
-
-/// A timing or difficulty control point.
-struct ControlPointModel {
-    /// Beat duration in milliseconds (only meaningful on red lines).
-    double beat_duration = 0.0;
-    /// Beats per measure (`meter`).
-    int beat_per_measure = 0;
-    /// Tempo in beats per minute derived from the beat duration.
-    double bpm = 0.0;
-    /// The custom sample-set index.
-    int custom_sample_set = 0;
-    /// The osu! effect flags bitfield.
-    int effect_flags = 0;
-    /// Whether kiai time is active.
-    bool is_kiai = false;
-    /// Whether the first bar line is omitted.
-    bool omit_first_bar_line = false;
-    /// The sample set for hit objects under this point.
-    std::string sample_set = "None";
-    /// Slider velocity multiplier (`1.0` on red lines).
-    double speed_multiplier = 1.0;
-    /// The point's start time in milliseconds.
-    double time = 0.0;
-    /// Whether this is a red (uninherited) line.
-    bool timing_change = false;
-    /// The default sample volume (`0..=100`).
-    double volume = 0.0;
-
-    /// Default constructor.
-    ControlPointModel() = default;
-    /// Converts from the hand-written SDK control point.
-    ControlPointModel(const sdk::ControlPoint& source) {
-        beat_duration = source.beat_duration;
-        beat_per_measure = source.beat_per_measure;
-        bpm = source.bpm;
-        custom_sample_set = source.custom_sample_set;
-        effect_flags = source.effect_flags;
-        is_kiai = source.is_kiai;
-        omit_first_bar_line = source.omit_first_bar_line;
-        sample_set = source.sample_set;
-        speed_multiplier = source.speed_multiplier;
-        time = source.time;
-        timing_change = source.timing_change;
-        volume = source.volume;
-    }
-};
-
-/// An axis-aligned 2D bounding box.
-struct Box2 {
-    /// The maximum corner.
-    sdk::Vector2 max = {};
-    /// The minimum corner.
-    sdk::Vector2 min = {};
-
-    /// Default constructor.
-    Box2() = default;
-    /// Creates a box from its minimum and maximum corners.
-    Box2(sdk::Vector2 min_value, sdk::Vector2 max_value) : min(min_value), max(max_value) {}
-
-    /// The zero box at the origin.
-    static const Box2 Zero;
-    static Box2 from_center_size(sdk::Vector2 center, sdk::Vector2 size_value) {
-        const sdk::Vector2 half = size_value * 0.5;
-        return Box2{center - half, center + half};
-    }
-    static Box2 from_points(const std::vector<sdk::Vector2>& points) {
-        if (points.empty()) return Zero;
-        sdk::Vector2 minimum = points.front();
-        sdk::Vector2 maximum = points.front();
-        for (const sdk::Vector2& point : points) {
-            minimum = minimum.min(point);
-            maximum = maximum.max(point);
-        }
-        return Box2{minimum, maximum};
-    }
-    double width() const { return max.x - min.x; }
-    double height() const { return max.y - min.y; }
-    sdk::Vector2 size() const { return max - min; }
-    sdk::Vector2 half_size() const { return size() * 0.5; }
-    sdk::Vector2 center() const { return (min + max) * 0.5; }
-    bool contains(sdk::Vector2 point) const {
-        return point.x >= min.x && point.x <= max.x && point.y >= min.y && point.y <= max.y;
-    }
-    bool intersects(const Box2& other) const {
-        return min.x <= other.max.x && max.x >= other.min.x && min.y <= other.max.y && max.y >= other.min.y;
-    }
-    Box2 inflated(sdk::Vector2 amount) const { return Box2{min - amount, max + amount}; }
-    Box2 translated(sdk::Vector2 offset) const { return Box2{min + offset, max + offset}; }
-};
-inline const Box2 Box2::Zero{sdk::Vector2::Zero, sdk::Vector2::Zero};
-
-/// Configurable occlusion culling / hidden-surface removal options. The same options can be set globally, per sprite (`sprites`/`spriteNames` or `allSprites`) and per dimension (`2d`/`3d` overrides).
-struct OcclusionOptions {
-    /// Overrides for 2D content.
-    std::optional<std::string> dimension_2d;
-    /// Overrides for 3D content.
-    std::optional<std::string> dimension_3d;
-    /// Apply to every sprite (default true when no sprite list is given).
-    std::optional<bool> all_sprites;
-    /// Cull back-facing polygons (default true).
-    std::optional<bool> backface_culling;
-    /// Enable occlusion processing (default true).
-    std::optional<bool> enabled;
-    /// Cull front-facing polygons.
-    std::optional<bool> front_face_culling;
-    /// Enable/disable hidden-surface removal.
-    std::optional<bool> hidden_surface_removal;
-    /// Use the inverted-hull technique.
-    std::optional<bool> inverted_hull;
-    /// The hidden-surface removal method (`auto` by default).
-    std::optional<std::string> method;
-    /// Enable/disable occlusion culling.
-    std::optional<bool> occlusion_culling;
-    /// Use the painter's algorithm for ordering.
-    std::optional<bool> painter;
-    /// Individual sprite names the options apply to.
-    std::optional<std::vector<std::string>> sprite_names;
-    /// Individual sprite indexes the options apply to.
-    std::optional<std::vector<int>> sprites;
-    /// Use visibility analysis.
-    std::optional<bool> visibility;
-    /// Enable/disable visible-surface determination.
-    std::optional<bool> visible_surface_determination;
-    /// Use z-buffering for hidden-surface removal.
-    std::optional<bool> z_buffering;
-};
-
-/// Forward declaration of `Quaternion` for matrix construction helpers.
-struct Quaternion;
-
-/// A 4x4 matrix, column-major (OpenGL convention): element `m[col * 4 + row]`.
-struct Matrix4 {
-    /// The 16 column-major elements.
-    std::vector<double> m = {};
-
-    /// Creates the identity matrix.
-    Matrix4()
-        : m{1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0,
-            0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0} {}
-    /// Creates a matrix from its column-major elements.
-    explicit Matrix4(std::vector<double> values) : m(std::move(values)) {}
-    /// Creates a matrix from a braced list of column-major elements.
-    Matrix4(std::initializer_list<double> values) : m(values) {}
-
-    /// The zero matrix.
-    static const Matrix4 Zero;
-    static Matrix4 identity() { return Matrix4{}; }
-    static Matrix4 translation(sdk::Vector3 translation_value) {
-        Matrix4 result;
-        result.m[12] = translation_value.x;
-        result.m[13] = translation_value.y;
-        result.m[14] = translation_value.z;
-        return result;
-    }
-    static Matrix4 scale(sdk::Vector3 scale_value) {
-        Matrix4 result;
-        result.m[0] = scale_value.x;
-        result.m[5] = scale_value.y;
-        result.m[10] = scale_value.z;
-        return result;
-    }
-    static Matrix4 rotation_x(double angle) {
-        const double s = std::sin(angle), c = std::cos(angle);
-        Matrix4 result;
-        result.m[5] = c; result.m[6] = s; result.m[9] = -s; result.m[10] = c;
-        return result;
-    }
-    static Matrix4 rotation_y(double angle) {
-        const double s = std::sin(angle), c = std::cos(angle);
-        Matrix4 result;
-        result.m[0] = c; result.m[2] = -s; result.m[8] = s; result.m[10] = c;
-        return result;
-    }
-    static Matrix4 rotation_z(double angle) {
-        const double s = std::sin(angle), c = std::cos(angle);
-        Matrix4 result;
-        result.m[0] = c; result.m[1] = s; result.m[4] = -s; result.m[5] = c;
-        return result;
-    }
-    static Matrix4 from_euler_xyz(double x_value, double y_value, double z_value) {
-        return rotation_z(z_value).multiply(rotation_y(y_value)).multiply(rotation_x(x_value));
-    }
-    static Matrix4 from_quaternion(const Quaternion& quaternion);
-    static Matrix4 look_at(sdk::Vector3 eye, sdk::Vector3 target, sdk::Vector3 up) {
-        const sdk::Vector3 forward = (target - eye).normalized();
-        const sdk::Vector3 side = forward.cross(up).normalized();
-        const sdk::Vector3 up2 = side.cross(forward);
-        return Matrix4{
-            side.x, up2.x, -forward.x, 0.0,
-            side.y, up2.y, -forward.y, 0.0,
-            side.z, up2.z, -forward.z, 0.0,
-            -side.dot(eye), -up2.dot(eye), forward.dot(eye), 1.0,
-        };
-    }
-    static Matrix4 perspective(double fov_y, double aspect, double near_value, double far_value) {
-        const double f = 1.0 / std::tan(fov_y * 0.5);
-        const double range = 1.0 / (near_value - far_value);
-        Matrix4 result{std::vector<double>(16, 0.0)};
-        result.m[0] = f / aspect;
-        result.m[5] = f;
-        result.m[10] = (near_value + far_value) * range;
-        result.m[11] = -1.0;
-        result.m[14] = 2.0 * near_value * far_value * range;
-        return result;
-    }
-    static Matrix4 orthographic(double left, double right, double bottom, double top, double near_value, double far_value) {
-        Matrix4 result{std::vector<double>(16, 0.0)};
-        result.m[0] = 2.0 / (right - left);
-        result.m[5] = 2.0 / (top - bottom);
-        result.m[10] = -2.0 / (far_value - near_value);
-        result.m[12] = -(right + left) / (right - left);
-        result.m[13] = -(top + bottom) / (top - bottom);
-        result.m[14] = -(far_value + near_value) / (far_value - near_value);
-        result.m[15] = 1.0;
-        return result;
-    }
-    double at(int col, int row) const {
-        const int index = col * 4 + row;
-        return index >= 0 && index < static_cast<int>(m.size()) ? m[static_cast<size_t>(index)] : 0.0;
-    }
-    Matrix4 multiply(const Matrix4& other) const {
-        std::vector<double> out(16, 0.0);
-        for (int col = 0; col < 4; ++col) {
-            for (int row = 0; row < 4; ++row) {
-                for (int k = 0; k < 4; ++k) {
-                    out[static_cast<size_t>(col * 4 + row)] += at(k, row) * other.at(col, k);
-                }
-            }
-        }
-        return Matrix4{std::move(out)};
-    }
-    sdk::Vector4 transform(sdk::Vector4 value) const {
-        return sdk::Vector4{
-            at(0, 0) * value.x + at(1, 0) * value.y + at(2, 0) * value.z + at(3, 0) * value.w,
-            at(0, 1) * value.x + at(1, 1) * value.y + at(2, 1) * value.z + at(3, 1) * value.w,
-            at(0, 2) * value.x + at(1, 2) * value.y + at(2, 2) * value.z + at(3, 2) * value.w,
-            at(0, 3) * value.x + at(1, 3) * value.y + at(2, 3) * value.z + at(3, 3) * value.w,
-        };
-    }
-    sdk::Vector3 transform_point(sdk::Vector3 point) const {
-        const sdk::Vector4 clip = transform(sdk::Vector4{point.x, point.y, point.z, 1.0});
-        if (std::abs(clip.w) < 1e-12) return sdk::Vector3{clip.x, clip.y, clip.z};
-        return sdk::Vector3{clip.x / clip.w, clip.y / clip.w, clip.z / clip.w};
-    }
-    Matrix4 transpose() const {
-        std::vector<double> out(16, 0.0);
-        for (int col = 0; col < 4; ++col) {
-            for (int row = 0; row < 4; ++row) {
-                out[static_cast<size_t>(col * 4 + row)] = at(row, col);
-            }
-        }
-        return Matrix4{std::move(out)};
-    }
-    double determinant() const {
-        const auto minor = [&](int row, int col) {
-            std::vector<double> values;
-            for (int r = 0; r < 4; ++r) {
-                if (r == row) continue;
-                for (int c = 0; c < 4; ++c) {
-                    if (c == col) continue;
-                    values.push_back(at(c, r));
-                }
-            }
-            return values[0] * (values[4] * values[8] - values[5] * values[7])
-                - values[1] * (values[3] * values[8] - values[5] * values[6])
-                + values[2] * (values[3] * values[7] - values[4] * values[6]);
-        };
-        double result = 0.0;
-        for (int col = 0; col < 4; ++col) {
-            result += (col % 2 == 0 ? 1.0 : -1.0) * at(col, 0) * minor(0, col);
-        }
-        return result;
-    }
-    Matrix4 operator*(const Matrix4& other) const { return multiply(other); }
-    sdk::Vector4 operator*(sdk::Vector4 value) const { return transform(value); }
-};
-inline const Matrix4 Matrix4::Zero{std::vector<double>(16, 0.0)};
-
-/// Sampled state of a 3D object.
-struct Object3dState {
-    /// The inherited tint.
-    std::optional<sdk::Color4> color;
-    /// The world-transform determinant (negative means mirrored).
-    std::optional<double> determinant;
-    /// Whether depth-of-field processing is disabled.
-    std::optional<bool> dof_disabled;
-    /// The active depth-of-field level.
-    std::optional<int> dof_level;
-    /// Whether level-of-detail processing is disabled.
-    std::optional<bool> lod_disabled;
-    /// The active level-of-detail level.
-    std::optional<int> lod_level;
-    /// The inherited opacity.
-    std::optional<double> opacity;
-    /// Sampled local position.
-    std::optional<sdk::Vector3> position;
-    /// Sampled local Euler rotation.
-    std::optional<sdk::Vector3> rotation;
-    /// Accumulated Euler rotation sampled one frame earlier (`time - 33.3`).
-    std::optional<sdk::Vector3> rotation_before;
-    /// Accumulated Euler rotation in radians.
-    std::optional<sdk::Vector3> rotation_xyz;
-    /// Sampled local scale.
-    std::optional<sdk::Vector3> scale;
-    /// The sample time in milliseconds.
-    std::optional<double> time;
-    /// The accumulated world transform.
-    std::optional<Matrix4> world_transform;
-    /// Accumulated painter's-algorithm depth.
-    std::optional<double> z_depth;
-};
-
-/// Sampled state of a 3D node.
-struct Node3dState : Object3dState {
-    /// The object dimensions.
-    std::optional<sdk::Vector3> dimensions;
-    /// The sampled anchor origin id.
-    std::optional<int> origin;
-    /// The sort key used by index sorters.
-    std::optional<double> sort_index;
-    /// The `sorter` value.
-    std::optional<std::string> sorter;
-    /// The world-space position.
-    std::optional<sdk::Vector3> world_position;
-    /// The world-space rotation.
-    std::optional<sdk::Vector3> world_rotation;
-    /// The world-space scale.
-    std::optional<sdk::Vector3> world_scale;
-};
-
-/// Sampled state of a 3D camera.
-struct Camera3dState : Node3dState {
-    /// The camera aspect ratio.
-    std::optional<double> aspect_ratio;
-    /// DOF focus.
-    std::optional<double> dof_focus;
-    /// DOF max blur.
-    std::optional<double> dof_max_blur;
-    /// DOF range.
-    std::optional<double> dof_range;
-    /// Far clip.
-    std::optional<double> far_clip;
-    /// Far fade.
-    std::optional<double> far_fade;
-    /// The focus distance.
-    std::optional<double> focus_distance;
-    /// Near clip.
-    std::optional<double> near_clip;
-    /// Near fade.
-    std::optional<double> near_fade;
-    /// The `occlusion` value.
-    std::optional<OcclusionOptions> occlusion;
-    /// Screen pixels per world unit.
-    std::optional<double> resolution_scale;
-    /// The camera view-projection matrix.
-    std::optional<Matrix4> view_projection;
-};
-
-/// A keyframe with a scalar, vector or color value.
-struct ChannelKeyframe {
-    /// The easing applied from this keyframe to the next.
-    std::optional<std::string> easing;
-    /// The keyframe time in milliseconds.
-    double time = 0.0;
-    /// The value components (`[x, y]`, `[x, y, z]`, a color, ...).
-    std::vector<double> value = {};
-};
-
-/// A keyframed channel.
-struct Channel2d {
-    /// The keyframes, ordered by time.
-    std::vector<ChannelKeyframe> keys = {};
-};
-
-/// A gradient stop input for color helpers.
-struct ColorStop {
-    /// The stop color.
-    sdk::Color4 color = {};
-    /// The stop offset in `0..=1`.
-    double offset = 0.0;
-};
-
-/// A parsed beatmap: metadata, difficulty, control points and hit objects.
-struct BeatmapModel {
-    /// Approach rate.
-    double approach_rate = 0.0;
-    /// The map artist.
-    std::string artist = "";
-    /// The map artist in its original script.
-    std::optional<std::string> artist_unicode;
-    /// The audio filename referenced by the map.
-    std::string audio_filename = "";
-    /// `[General]` `AudioLeadIn` in milliseconds.
-    std::optional<double> audio_lead_in;
-    /// The map's background filename from `[Events]`, if any.
-    std::optional<std::string> background_path;
-    /// The beatmap set id from `[Metadata]`.
-    std::optional<int> beatmap_set_id;
-    /// Editor bookmark timestamps in milliseconds.
-    std::vector<double> bookmarks = {};
-    /// Break intervals from `[Events]`.
-    std::vector<BeatmapBreak> breaks = {};
-    /// Circle size.
-    double circle_size = 0.0;
-    /// Combo colors from `[Colours]` (empty when the map has none).
-    std::vector<sdk::Color4> combo_colors = {};
-    /// The map creator.
-    std::string creator = "";
-    /// The `.osu` format version.
-    int format_version = 0;
-    /// The map's hit objects.
-    std::vector<HitObject> hit_objects = {};
-    /// HP drain rate.
-    double hp_drain_rate = 0.0;
-    /// The beatmap id from `[Metadata]`.
-    int id = 0;
-    /// The ruleset mode (`0` = osu!standard, `1` = taiko, `2` = catch, `3` = mania).
-    int mode = 0;
-    /// Overall difficulty.
-    double overall_difficulty = 0.0;
-    /// `[General]` `PreviewTime` in milliseconds (`-1` when unset).
-    std::optional<double> preview_time;
-    /// Slider velocity multiplier.
-    double slider_multiplier = 0.0;
-    /// Slider tick rate.
-    double slider_tick_rate = 0.0;
-    /// The map's source.
-    std::optional<std::string> source;
-    /// Stack leniency.
-    double stack_leniency = 0.0;
-    /// The map's tags.
-    std::optional<std::string> tags;
-    /// The map's control points.
-    std::vector<ControlPointModel> timing_points = {};
-    /// The map title.
-    std::string title = "";
-    /// The map title in its original script.
-    std::optional<std::string> title_unicode;
-    /// The difficulty name.
-    std::string version = "";
-
-    /// Default constructor.
-    BeatmapModel() = default;
-    /// Converts from the hand-written SDK beatmap model.
-    BeatmapModel(const sdk::Beatmap& source) {
-        approach_rate = source.approach_rate;
-        artist = source.artist;
-        artist_unicode = source.artist_unicode.empty() ? std::nullopt : std::optional<std::string>(source.artist_unicode);
-        audio_filename = source.audio_filename;
-        audio_lead_in = source.audio_lead_in;
-        background_path = source.background_path;
-        beatmap_set_id = source.beatmap_set_id;
-        bookmarks = source.bookmarks;
-        for (const sdk::BeatmapBreak& item : source.breaks) {
-            BeatmapBreak entry;
-            entry.start_time = item.start_time;
-            entry.end_time = item.end_time;
-            breaks.push_back(entry);
-        }
-        circle_size = source.circle_size;
-        combo_colors = source.combo_colors;
-        creator = source.creator;
-        format_version = source.format_version;
-        hp_drain_rate = source.hp_drain_rate;
-        id = source.id;
-        mode = source.mode;
-        overall_difficulty = source.overall_difficulty;
-        preview_time = source.preview_time;
-        slider_multiplier = source.slider_multiplier;
-        slider_tick_rate = source.slider_tick_rate;
-        this->source = source.source.empty() ? std::nullopt : std::optional<std::string>(source.source);
-        stack_leniency = source.stack_leniency;
-        tags = source.tags.empty() ? std::nullopt : std::optional<std::string>(source.tags);
-        title = source.title;
-        title_unicode = source.title_unicode.empty() ? std::nullopt : std::optional<std::string>(source.title_unicode);
-        version = source.version;
-        for (const sdk::ControlPoint& point : source.timing_points) timing_points.emplace_back(point);
-        for (const sdk::HitObject& source_object : source.hit_objects) {
-            HitObject object;
-            object.additions = source_object.additions;
-            object.additions_sample_set = source_object.additions_sample_set;
-            object.color = source_object.color;
-            object.color_index = source_object.color_index;
-            object.combo_index = source_object.combo_index;
-            object.combo_offset = source_object.combo_offset;
-            object.custom_sample_set = source_object.custom_sample_set;
-            object.end_position = source_object.end_position;
-            object.end_time = source_object.end_time;
-            object.flags = source_object.flags;
-            switch (source_object.kind) {
-                case sdk::HitObjectKind::Slider: object.kind = "Slider"; break;
-                case sdk::HitObjectKind::Spinner: object.kind = "Spinner"; break;
-                case sdk::HitObjectKind::Hold: object.kind = "Hold"; break;
-                default: object.kind = "Circle"; break;
-            }
-            object.new_combo = source_object.new_combo;
-            object.sample_path = source_object.sample_path;
-            object.sample_set = source_object.sample_set;
-            if (!source_object.node_samples.empty()) {
-                object.node_samples.emplace();
-            }
-            for (const sdk::HitSample& source_sample : source_object.node_samples) {
-                HitSample sample;
-                sample.additions = source_sample.additions;
-                sample.additions_sample_set = source_sample.additions_sample_set;
-                sample.sample_set = source_sample.sample_set;
-                sample.custom_sample_set = source_sample.custom_sample_set;
-                sample.volume = source_sample.volume;
-                sample.sample_path = source_sample.sample_path;
-                object.node_samples->push_back(sample);
-            }
-            if (source_object.slider) {
-                SliderData slider;
-                slider.control_points = source_object.slider->control_points;
-                slider.curve_type = source_object.slider->curve_type;
-                if (!source_object.slider->segments.empty()) {
-                    slider.segments.emplace();
-                }
-                for (const sdk::SliderSegment& source_segment : source_object.slider->segments) {
-                    SliderSegment segment;
-                    segment.start_index = source_segment.start_index;
-                    segment.curve_type = source_segment.curve_type;
-                    slider.segments->push_back(segment);
-                }
-                slider.pixel_length = source_object.slider->pixel_length;
-                slider.repeat_count = source_object.slider->repeat_count;
-                slider.repeats = source_object.slider->repeats;
-                slider.tip_position = source_object.slider->tip_position;
-                slider.travel_count = source_object.slider->travel_count;
-                slider.travel_duration = source_object.slider->travel_duration;
-                object.slider = slider;
-            }
-            object.stack_height = source_object.stack_height;
-            object.stack_offset = source_object.stack_offset;
-            object.start_time = source_object.start_time;
-            object.volume = source_object.volume;
-            object.x = source_object.x;
-            object.y = source_object.y;
-            hit_objects.push_back(object);
-        }
-    }
-};
-
-/// A piecewise easing remap segment.
-struct EasingSegment {
-    /// The easing applied inside the segment.
-    std::optional<std::string> easing;
-    /// The segment end in normalized time.
-    double end = 0.0;
-    /// The output value at start.
-    double from = 0.0;
-    /// The segment start in normalized time.
-    double start = 0.0;
-    /// The output value at end.
-    double to = 0.0;
-};
-
-/// Writer/export controls for `.osb` text output.
-struct ExportSettings {
-    /// Detect consistently repeating commands and export them as loop groups (default `true`; `false` keeps the authored command layout).
-    std::optional<bool> detect_loops;
-    /// Optional number format pattern (`F2` or `0.###`-style).
-    std::optional<std::string> number_format;
-    /// Maximum decimal places for formatted numbers.
-    std::optional<int> number_precision;
-    /// Split sprites whose command count exceeds `commandSplitThreshold` (default `true`).
-    std::optional<bool> optimise_sprites;
-    /// Emit move coordinates as floats (`false` rounds them to integers).
-    std::optional<bool> use_float_for_move;
-    /// Emit command/sample times as floats (`false` truncates to whole ms).
-    std::optional<bool> use_float_for_time;
-};
-
-/// How the frames are sampled.
-struct FrameStatsOptions {
-    /// The last sampled time (default: the storyboard's last command).
-    std::optional<double> end;
-    /// The sampling interval in milliseconds (default `100`).
-    std::optional<double> interval;
-    /// The first sampled time (default: the storyboard's first command).
-    std::optional<double> start;
-    /// Texture sizes in pixels by texture path. Without a sprite's size its commands count as effective, and it adds no screen fill or memory.
-    std::optional<std::string> texture_sizes;
-};
-
-/// Converts selected command easings into plain linear commands sampled along their easing curve, so output no longer depends on runtime easing evaluation.
-struct EasingBake {
-    /// Decimal places each sampled value is rounded to.
-    std::optional<int> decimals;
-    /// Whether the conversion is enabled (default `true`).
-    std::optional<bool> enabled;
-    /// Command kinds to convert; empty converts every command kind.
-    std::optional<std::vector<std::string>> kinds;
-    /// Which easing kinds to convert (default `both`).
-    std::optional<std::string> mode;
-    /// Restrict named-easing conversion to these named easings (empty: all).
-    std::optional<std::vector<std::string>> named_easings;
-    /// Sample step in milliseconds for the baked commands.
-    std::optional<double> time_step;
-};
-
-/// Sets the easing intensity of generated commands.
-struct EasingIntensity {
-    /// The easing intensity (`1` is the plain easing).
-    double intensity = 0.0;
-    /// The command kinds to re-ease; empty re-eases every command.
-    std::optional<std::vector<std::string>> kinds;
-};
-
-/// Selects generated layers, sprites, objects and command kinds. As `include`, a sprite is kept when it matches every non-empty list and only the listed command kinds are kept. As `exclude`, a sprite is dropped when it matches any non-empty list and the listed command kinds are dropped.
-struct GenerateFilter {
-    /// Stored object ids (`Node2d.id`/`Node3d.id`; an object matches its sprites and children).
-    std::optional<std::vector<int>> ids;
-    /// Command kinds.
-    std::optional<std::vector<std::string>> kinds;
-    /// Storyboard layer identifiers (`Foreground`, or a named layer).
-    std::optional<std::vector<std::string>> layers;
-    /// Sprite or object names (a sprite's `setName`, an object's `name`; an object matches its sprites and children).
-    std::optional<std::vector<std::string>> names;
-    /// Sprite texture paths.
-    std::optional<std::vector<std::string>> texture_paths;
-};
-
-/// Wraps generated commands in a loop group, like `startLoopGroup`.
-struct CommandLoop {
-    /// How many times the loop repeats.
-    int count = 0;
-    /// The command kinds to wrap; empty wraps every top-level command.
-    std::optional<std::vector<std::string>> kinds;
-    /// The loop start time in milliseconds (default: each sprite's first wrapped command); wrapped command times become relative to it.
-    std::optional<double> start_time;
-};
-
-/// Shifts generated commands in time.
-struct CommandOffset {
-    /// The command kinds to shift; empty shifts every command, loop and trigger.
-    std::optional<std::vector<std::string>> kinds;
-    /// The offset in milliseconds added to the command times.
-    double offset = 0.0;
-};
-
-/// A One Euro filter that removes jitter from sampled motion (such as tracking data) before it is reduced: an exponential smoother whose cutoff rises with the motion's speed, so slow motion is steadied and fast motion keeps up. It runs forward and then backward, so the smoothed motion does not lag.
-struct MotionSmoothing {
-    /// How fast the cutoff rises with speed (per value unit per second, default `0.01`): higher follows fast motion more closely.
-    std::optional<double> beta;
-    /// The cutoff of the speed estimate, in Hz (default `1`).
-    std::optional<double> derivative_cutoff;
-    /// The cutoff frequency at rest, in Hz (default `1`): lower removes more jitter from slow motion.
-    std::optional<double> min_cutoff;
-};
-
-/// Sampling for generated `color` commands; tolerance per color channel in `0..=1` (default `0.002`).
-struct ColorSampling {
-    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
-    std::optional<std::string> algorithm;
-    /// Decimal places each value is rounded to (inherits the sampling default).
-    std::optional<int> decimals;
-    /// Converts easings into sampled linear commands (disabled by default).
-    std::optional<EasingBake> easing_bake;
-    /// Milliseconds before the last keyframe kept as sampled (not reduced).
-    std::optional<double> end_threshold;
-    /// Removes jitter before reducing (inherits the sampling default; off by default).
-    std::optional<MotionSmoothing> smoothing;
-    /// Milliseconds from the first keyframe kept as sampled (not reduced).
-    std::optional<double> start_threshold;
-    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
-    std::optional<double> threshold;
-    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
-    std::optional<double> time_step;
-    /// The largest error a reduced command may have, in this kind's units.
-    std::optional<double> tolerance;
-};
-
-/// Sampling for generated `fade` commands; tolerance in opacity (default `0.001`).
-struct FadeSampling {
-    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
-    std::optional<std::string> algorithm;
-    /// Decimal places each value is rounded to (inherits the sampling default).
-    std::optional<int> decimals;
-    /// Converts easings into sampled linear commands (disabled by default).
-    std::optional<EasingBake> easing_bake;
-    /// Milliseconds before the last keyframe kept as sampled (not reduced).
-    std::optional<double> end_threshold;
-    /// Removes jitter before reducing (inherits the sampling default; off by default).
-    std::optional<MotionSmoothing> smoothing;
-    /// Milliseconds from the first keyframe kept as sampled (not reduced).
-    std::optional<double> start_threshold;
-    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
-    std::optional<double> threshold;
-    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
-    std::optional<double> time_step;
-    /// The largest error a reduced command may have, in this kind's units.
-    std::optional<double> tolerance;
-};
-
-/// Sampling for generated `move` commands; tolerance in storyboard pixels (default `0.1`).
-struct MoveSampling {
-    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
-    std::optional<std::string> algorithm;
-    /// Decimal places each value is rounded to (inherits the sampling default).
-    std::optional<int> decimals;
-    /// Converts easings into sampled linear commands (disabled by default).
-    std::optional<EasingBake> easing_bake;
-    /// Milliseconds before the last keyframe kept as sampled (not reduced).
-    std::optional<double> end_threshold;
-    /// Removes jitter before reducing (inherits the sampling default; off by default).
-    std::optional<MotionSmoothing> smoothing;
-    /// Milliseconds from the first keyframe kept as sampled (not reduced).
-    std::optional<double> start_threshold;
-    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
-    std::optional<double> threshold;
-    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
-    std::optional<double> time_step;
-    /// The largest error a reduced command may have, in this kind's units.
-    std::optional<double> tolerance;
-};
-
-/// Sampling for generated `moveX` commands; tolerance in storyboard pixels (default `0.1`).
-struct MoveXSampling {
-    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
-    std::optional<std::string> algorithm;
-    /// Decimal places each value is rounded to (inherits the sampling default).
-    std::optional<int> decimals;
-    /// Converts easings into sampled linear commands (disabled by default).
-    std::optional<EasingBake> easing_bake;
-    /// Milliseconds before the last keyframe kept as sampled (not reduced).
-    std::optional<double> end_threshold;
-    /// Removes jitter before reducing (inherits the sampling default; off by default).
-    std::optional<MotionSmoothing> smoothing;
-    /// Milliseconds from the first keyframe kept as sampled (not reduced).
-    std::optional<double> start_threshold;
-    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
-    std::optional<double> threshold;
-    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
-    std::optional<double> time_step;
-    /// The largest error a reduced command may have, in this kind's units.
-    std::optional<double> tolerance;
-};
-
-/// Sampling for generated `moveY` commands; tolerance in storyboard pixels (default `0.1`).
-struct MoveYSampling {
-    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
-    std::optional<std::string> algorithm;
-    /// Decimal places each value is rounded to (inherits the sampling default).
-    std::optional<int> decimals;
-    /// Converts easings into sampled linear commands (disabled by default).
-    std::optional<EasingBake> easing_bake;
-    /// Milliseconds before the last keyframe kept as sampled (not reduced).
-    std::optional<double> end_threshold;
-    /// Removes jitter before reducing (inherits the sampling default; off by default).
-    std::optional<MotionSmoothing> smoothing;
-    /// Milliseconds from the first keyframe kept as sampled (not reduced).
-    std::optional<double> start_threshold;
-    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
-    std::optional<double> threshold;
-    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
-    std::optional<double> time_step;
-    /// The largest error a reduced command may have, in this kind's units.
-    std::optional<double> tolerance;
-};
-
-/// Sampling for generated `rotate` commands; tolerance in radians (default `0.001`).
-struct RotateSampling {
-    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
-    std::optional<std::string> algorithm;
-    /// Decimal places each value is rounded to (inherits the sampling default).
-    std::optional<int> decimals;
-    /// Converts easings into sampled linear commands (disabled by default).
-    std::optional<EasingBake> easing_bake;
-    /// Milliseconds before the last keyframe kept as sampled (not reduced).
-    std::optional<double> end_threshold;
-    /// Removes jitter before reducing (inherits the sampling default; off by default).
-    std::optional<MotionSmoothing> smoothing;
-    /// Milliseconds from the first keyframe kept as sampled (not reduced).
-    std::optional<double> start_threshold;
-    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
-    std::optional<double> threshold;
-    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
-    std::optional<double> time_step;
-    /// The largest error a reduced command may have, in this kind's units.
-    std::optional<double> tolerance;
-};
-
-/// Sampling for generated uniform `scale` commands; tolerance in scale units (default `0.001`).
-struct ScaleSampling {
-    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
-    std::optional<std::string> algorithm;
-    /// Decimal places each value is rounded to (inherits the sampling default).
-    std::optional<int> decimals;
-    /// Converts easings into sampled linear commands (disabled by default).
-    std::optional<EasingBake> easing_bake;
-    /// Milliseconds before the last keyframe kept as sampled (not reduced).
-    std::optional<double> end_threshold;
-    /// Removes jitter before reducing (inherits the sampling default; off by default).
-    std::optional<MotionSmoothing> smoothing;
-    /// Milliseconds from the first keyframe kept as sampled (not reduced).
-    std::optional<double> start_threshold;
-    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
-    std::optional<double> threshold;
-    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
-    std::optional<double> time_step;
-    /// The largest error a reduced command may have, in this kind's units.
-    std::optional<double> tolerance;
-};
-
-/// Sampling for generated per-axis `scaleVec` commands; tolerance in scale units (default `0.001`).
-struct ScaleVecSampling {
-    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
-    std::optional<std::string> algorithm;
-    /// Decimal places each value is rounded to (inherits the sampling default).
-    std::optional<int> decimals;
-    /// Converts easings into sampled linear commands (disabled by default).
-    std::optional<EasingBake> easing_bake;
-    /// Milliseconds before the last keyframe kept as sampled (not reduced).
-    std::optional<double> end_threshold;
-    /// Removes jitter before reducing (inherits the sampling default; off by default).
-    std::optional<MotionSmoothing> smoothing;
-    /// Milliseconds from the first keyframe kept as sampled (not reduced).
-    std::optional<double> start_threshold;
-    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
-    std::optional<double> threshold;
-    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
-    std::optional<double> time_step;
-    /// The largest error a reduced command may have, in this kind's units.
-    std::optional<double> tolerance;
-};
-
-/// The sampling of every generated command kind. Unset kinds use the defaults here (`algorithm`, `timeStep`, `decimals`) and then each kind's own default.
-struct CommandSampling {
-    /// The default reduction algorithm for every kind (default `DouglasPeucker`).
-    std::optional<std::string> algorithm;
-    /// `color` sampling.
-    std::optional<ColorSampling> color;
-    /// The default decimal places for every kind (default `3`).
-    std::optional<int> decimals;
-    /// Converts selected easings into sampled linear commands (disabled by default).
-    std::optional<EasingBake> easing_bake;
-    /// The default end threshold (ms before the last keyframe kept as sampled).
-    std::optional<double> end_threshold;
-    /// `fade` sampling.
-    std::optional<FadeSampling> fade;
-    /// `move` sampling.
-    std::optional<MoveSampling> move;
-    /// `moveX` sampling.
-    std::optional<MoveXSampling> move_x;
-    /// `moveY` sampling.
-    std::optional<MoveYSampling> move_y;
-    /// `rotate` sampling.
-    std::optional<RotateSampling> rotate;
-    /// `scale` sampling.
-    std::optional<ScaleSampling> scale;
-    /// `scaleVec` sampling.
-    std::optional<ScaleVecSampling> scale_vec;
-    /// The default jitter smoothing for every kind (off by default).
-    std::optional<MotionSmoothing> smoothing;
-    /// The default start threshold (ms from the first keyframe kept as sampled).
-    std::optional<double> start_threshold;
-    /// The default start and end threshold (ms kept as sampled) for every kind.
-    std::optional<double> threshold;
-    /// The default sample step in milliseconds for every kind (default `16`).
-    std::optional<double> time_step;
-};
-
-/// A mapset assigned to a timeline: a named group of `.osu` difficulties.
-struct Mapset {
-    /// The `.osu` difficulties in this mapset.
-    std::optional<std::vector<BeatmapModel>> beatmaps;
-    /// The mapset name used for assignment and selection.
-    std::string name = "";
-};
-
-/// Options for `Generator.generate` and `Generator.generateScene`.
-struct GenerateOptions {
-    /// Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
-    std::optional<bool> adobe_disk_cache;
-    /// Additional Adobe After Effects disk-cache folders to search.
-    std::optional<std::vector<std::string>> adobe_disk_cache_directories;
-    /// Adobe After Effects disk-cache folder (created when missing).
-    std::optional<std::string> adobe_disk_cache_directory;
-    /// Render resolution multiplier for generated animation frames.
-    std::optional<double> animation_scale;
-    /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
-    std::optional<std::string> backend;
-    /// Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).
-    std::optional<bool> cache;
-    /// Cache folder paths (created when missing; writes go to the first).
-    std::optional<std::vector<std::string>> cache_directories;
-    /// Explicit logical CPU core indices to use.
-    std::optional<std::vector<int>> cpu_cores;
-    /// Store generated artifacts in a disk cache instead of only memory.
-    std::optional<bool> disk_cache;
-    /// Converts selected easings into sampled linear commands (disabled by default).
-    std::optional<EasingBake> easing_bake;
-    /// Easing intensities applied to the generated commands.
-    std::optional<std::vector<EasingIntensity>> easing_intensities;
-    /// What to drop (nothing when absent).
-    std::optional<GenerateFilter> exclude;
-    /// Preferred GPU adapter name substring.
-    std::optional<std::string> gpu_adapter;
-    /// Explicit GPU adapter index.
-    std::optional<int> gpu_index;
-    /// Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
-    std::optional<bool> hardware_acceleration;
-    /// What to keep (everything when absent).
-    std::optional<GenerateFilter> include;
-    /// Loop groups wrapping the generated commands.
-    std::optional<std::vector<CommandLoop>> loops;
-    /// Maximum CPU worker threads.
-    std::optional<int> max_cpu_cores;
-    /// Maximum GPU frames allowed in flight.
-    std::optional<int> max_gpu_frames;
-    /// Maximum GPU VRAM budget in MiB.
-    std::optional<int> max_gpu_vram_mb;
-    /// Maximum CPU memory budget in MiB.
-    std::optional<int> max_memory_mb;
-    /// Generate concurrently with multiple threads (default `true`).
-    std::optional<bool> multithreaded;
-    /// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
-    std::optional<OcclusionOptions> occlusion;
-    /// Time offsets applied to the generated commands.
-    std::optional<std::vector<CommandOffset>> offsets;
-    /// How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).
-    std::optional<std::string> projection;
-    /// Fade/clip layers near or behind the camera (default true).
-    std::optional<bool> projection_depth_fade;
-    /// Perspective-correctly warp baked 3D textures into screen space (default true).
-    std::optional<bool> projection_warp;
-    /// The command sampling, layered over the generator's configured sampling.
-    std::optional<CommandSampling> sampling;
-    /// Render resolution multiplier for generated sprite textures.
-    std::optional<double> sprite_scale;
-    /// The sample step in milliseconds for baked objects (default `16`).
-    std::optional<double> time_step;
-};
-
-/// An 8-bit RGBA colour.
-struct ImageColor {
-    /// The alpha channel.
-    int a = 0;
-    /// The blue channel.
-    int b = 0;
-    /// The green channel.
-    int g = 0;
-    /// The red channel.
-    int r = 0;
-};
-
-/// An inner bevel applied to the image's alpha edges.
-struct ImageBevel {
-    /// The highlight colour (lit from the top-left).
-    ImageColor highlight = {};
-    /// The shadow colour (away from the light).
-    ImageColor shadow = {};
-    /// The bevel strength in `0..=255`.
-    int strength = 0;
-};
-
-/// A crop rectangle.
-struct ImageCrop {
-    /// The height.
-    int height = 0;
-    /// The width.
-    int width = 0;
-    /// The left edge.
-    int x = 0;
-    /// The top edge.
-    int y = 0;
-};
-
-/// A drop shadow drawn behind the image.
-struct ImageDropShadow {
-    /// The Gaussian blur radius.
-    int blur = 0;
-    /// The shadow colour.
-    ImageColor color = {};
-    /// The horizontal offset in pixels.
-    int offset_x = 0;
-    /// The vertical offset in pixels.
-    int offset_y = 0;
-};
-
-/// A glow drawn behind the image.
-struct ImageGlow {
-    /// The glow colour.
-    ImageColor color = {};
-    /// The Gaussian blur radius.
-    int radius = 0;
-};
-
-/// A gradient map: luminance is mapped from [`black`](Self::black) to [`white`](Self::white), preserving the source alpha.
-struct ImageGradientMap {
-    /// The colour mapped to black.
-    ImageColor black = {};
-    /// The colour mapped to white.
-    ImageColor white = {};
-};
-
-/// An outline drawn behind the image.
-struct ImageOutline {
-    /// The outline colour.
-    ImageColor color = {};
-    /// The outline width in pixels.
-    int width = 0;
-};
-
-/// A pattern overlaid on the image.
-struct ImagePattern {
-    /// The pattern colour.
-    ImageColor color = {};
-    /// The pattern kind.
-    std::string kind = "checker";
-    /// The pattern opacity in `0.0..=1.0`.
-    double opacity = 0.0;
-    /// The cell size in pixels.
-    int size = 0;
-};
-
-/// Fine-grained image processing options (all optional; applied in order).
-struct ImageOptions {
-    /// Apply an inner bevel to the alpha edges.
-    std::optional<ImageBevel> bevel;
-    /// Gaussian blur sigma.
-    std::optional<double> blur;
-    /// Brightness in `-1.0..=1.0`.
-    std::optional<double> brightness;
-    /// Contrast in `-1.0..=1.0`.
-    std::optional<double> contrast;
-    /// Crop to a rectangle.
-    std::optional<ImageCrop> crop;
-    /// Morphological dilation radius.
-    std::optional<int> dilate;
-    /// Draw a drop shadow behind the image.
-    std::optional<ImageDropShadow> drop_shadow;
-    /// Apply a Sobel edge filter.
-    std::optional<bool> edge;
-    /// Morphological erosion radius.
-    std::optional<int> erode;
-    /// Mirror horizontally.
-    std::optional<bool> flip_horizontal;
-    /// Mirror vertically.
-    std::optional<bool> flip_vertical;
-    /// Gamma adjustment (`>1` darkens, `<1` lightens).
-    std::optional<double> gamma;
-    /// Draw a glow behind the image.
-    std::optional<ImageGlow> glow;
-    /// Remap luminance between two colours.
-    std::optional<ImageGradientMap> gradient_map;
-    /// Convert to grayscale.
-    std::optional<bool> grayscale;
-    /// Invert the colours.
-    std::optional<bool> invert;
-    /// Median-filter radius in pixels.
-    std::optional<int> median;
-    /// Deterministic monochrome noise amount in `0.0..=1.0`.
-    std::optional<double> noise;
-    /// Draw an outline behind the image.
-    std::optional<ImageOutline> outline;
-    /// Overlay a repeating pattern.
-    std::optional<ImagePattern> pattern;
-    /// Pixelate block size.
-    std::optional<int> pixelate;
-    /// Posterize levels per channel.
-    std::optional<int> posterize;
-    /// Resize to this height (the width is derived when omitted).
-    std::optional<int> resize_height;
-    /// Resize to this width (the height is derived when omitted).
-    std::optional<int> resize_width;
-    /// Rotate by degrees (rounded to a multiple of 90).
-    std::optional<double> rotate;
-    /// Unsharp-mask sigma.
-    std::optional<double> sharpen;
-    /// Luma threshold in `0.0..=1.0` (black/white output).
-    std::optional<double> threshold;
-};
-
-/// Fine-grained import/export selection for After Effects baking.
-struct AeBakeFilter {
-    /// Composition names/patterns to include (empty includes all).
-    std::optional<std::vector<std::string>> compositions;
-    /// Vector axes/dimensions to include (`x`, `y`, `z`; empty includes all).
-    std::optional<std::vector<std::string>> dimensions;
-    /// Channel/property names to exclude.
-    std::optional<std::vector<std::string>> exclude_channels;
-    /// Effect match/display names or effect types to exclude.
-    std::optional<std::vector<std::string>> exclude_effects;
-    /// Layer types to exclude.
-    std::optional<std::vector<std::string>> exclude_layer_types;
-    /// Layer names/patterns to exclude.
-    std::optional<std::vector<std::string>> exclude_layers;
-    /// Storyboard layer identifiers to exclude.
-    std::optional<std::vector<std::string>> exclude_osb_layers;
-    /// Channel/property names to include (e.g. `position`, `opacity`).
-    std::optional<std::vector<std::string>> include_channels;
-    /// Effect match/display names or effect types to include (empty includes all).
-    std::optional<std::vector<std::string>> include_effects;
-    /// Layer types to include (`shape`, `text`, `image`, `solid`, `composition`, ...).
-    std::optional<std::vector<std::string>> include_layer_types;
-    /// Layer names/patterns (`*`/`?` wildcards; `id:<n>` / `ae:<n>` ids).
-    std::optional<std::vector<std::string>> include_layers;
-    /// Storyboard layer identifiers (`Background`, `Foreground`, ...) to include.
-    std::optional<std::vector<std::string>> include_osb_layers;
-};
-
-/// Options for [`from_ae_project`].
-struct AeStoryboardOptions {
-    /// Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
-    std::optional<bool> adobe_disk_cache;
-    /// Additional Adobe After Effects disk-cache folders to search for full-resolution `.aecache` composition frames (created when missing).
-    std::optional<std::vector<std::string>> adobe_disk_cache_directories;
-    /// Adobe After Effects disk-cache folder (created when missing). When unset, the project's stored cache directory and/or the directory list below are used.
-    std::optional<std::string> adobe_disk_cache_directory;
-    /// Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).
-    std::optional<double> animation_frame_rate;
-    /// Render resolution multiplier for animation frame sequences (default: `spriteScale`, then 1.0). Scale commands are compensated as well.
-    std::optional<double> animation_scale;
-    /// Prepended to each asset path (e.g. `sb/`).
-    std::optional<std::string> asset_prefix;
-    /// Removed from the start of each asset path when present (e.g. `assets/`).
-    std::optional<std::string> asset_strip_prefix;
-    /// Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied).
-    std::optional<bool> auto_bake_frames;
-    /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
-    std::optional<std::string> backend;
-    /// Fine-grained composition/layer/type/effect/channel/dimension selection.
-    std::optional<AeBakeFilter> bake_filter;
-    /// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
-    std::optional<bool> bake_textures;
-    /// Cache generated results and textures in the shared memory/disk cache (true by default; false disables cache reads and writes).
-    std::optional<bool> cache;
-    /// Cache folder paths (all created when missing; writes go to the first).
-    std::optional<std::vector<std::string>> cache_directories;
-    /// Clip each sprite's commands to its layer's in/out points.
-    std::optional<bool> clip_to_layer;
-    /// Bake only the composition with this name (every composition when unset).
-    std::optional<std::string> composition;
-    /// Explicit logical CPU core indices to use.
-    std::optional<std::vector<int>> cpu_cores;
-    /// The osu! layer for layers without an assigned one (`Background`).
-    std::optional<sdk::OsbLayer> default_layer;
-    /// Detect consistently repeating commands baked from keyframes and turn them into loop groups (default `true`).
-    std::optional<bool> detect_loops;
-    /// Store generated textures and frames on disk instead of only in memory.
-    std::optional<bool> disk_cache;
-    /// Expand precomposition layers into their child layers (default true).
-    std::optional<bool> expand_precompositions;
-    /// Evaluate enabled property expressions into sampled channels (default true).
-    std::optional<bool> expression_enabled;
-    /// Expression error policy (`fallback` by default).
-    std::optional<std::string> expression_errors;
-    /// Maximum expression samples per channel (default 10000).
-    std::optional<int> expression_max_steps;
-    /// Expression sampling step in milliseconds (default 1000 / 60).
-    std::optional<double> expression_sample_step_ms;
-    /// How sprite-producing effects (Audio Spectrum/Waveform, CC Particle World/Systems II/Mr. Mercury, CC Rainfall/Snowfall/Bubbles/Drizzle/Star Burst, Radio Waves, Foam, Shatter, Card Dance, CC Pixel Polly, Lightning, Advanced Lightning, Numbers, Timecode, Stroke, Write-on, Vegas, Scribble) are baked: `computed` (default) turns their parameters into sprites and commands, `rasterized` renders them into textures or animation frames.
-    std::optional<std::string> generator_effects;
-    /// Preferred GPU adapter name substring.
-    std::optional<std::string> gpu_adapter;
-    /// Explicit GPU adapter index.
-    std::optional<int> gpu_index;
-    /// Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
-    std::optional<bool> hardware_acceleration;
-    /// Include layers that are not visible.
-    std::optional<bool> include_invisible;
-    /// The beatmap folder the storyboard is written to. Footage inside it keeps its path relative to it, without `asset_prefix`, and image sequences in it are counted on disk.
-    std::optional<std::string> mapset_root;
-    /// Maximum number of frames generated for one layer (default 600).
-    std::optional<int> max_baked_frames;
-    /// Maximum CPU worker threads.
-    std::optional<int> max_cpu_cores;
-    /// Most sprites one computed effect may produce (default 256): bars, waveform samples, pooled particle, bubble, ripple or wave-edge sprites, weather items, star discs, layer pieces or cards, bolt segments, glyphs, stroke and scribble bars or dabs.
-    std::optional<int> max_generated_sprites;
-    /// Maximum GPU frames allowed in flight.
-    std::optional<int> max_gpu_frames;
-    /// Maximum GPU VRAM budget in MiB.
-    std::optional<int> max_gpu_vram_mb;
-    /// Maximum CPU memory budget in MiB.
-    std::optional<int> max_memory_mb;
-    /// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
-    std::optional<OcclusionOptions> occlusion;
-    /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
-    std::optional<bool> per_glyph_text;
-    /// How 3D layers and cameras are projected (`auto` uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).
-    std::optional<std::string> projection;
-    /// Fade/clip layers near or behind the camera (default true).
-    std::optional<bool> projection_depth_fade;
-    /// Perspective-correctly warp baked 3D textures into screen space (default true). When false, 3D perspective is approximated by sprite channels.
-    std::optional<bool> projection_warp;
-    /// Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.
-    std::optional<double> segment_bleed_ms;
-    /// Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment.
-    std::optional<double> segment_overlap_ms;
-    /// Render resolution multiplier for single (static) sprite textures (default 1.0). The sprite scale commands are compensated so on-screen size is unchanged.
-    std::optional<double> sprite_scale;
-    /// Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.
-    std::optional<std::string> texture_directory;
-    /// Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).
-    std::optional<std::string> texture_prefix;
-    /// Supersampling factor used for generated shape/solid textures.
-    std::optional<int> texture_supersample;
 };
 
 /// One cached composition frame reference stored with a project.
@@ -3250,6 +1910,1392 @@ struct AeProject {
     std::optional<std::string> expression_engine;
     /// Every item, depth-first; folders, compositions and footage.
     std::vector<AeItem> items = {};
+};
+
+/// Which compositions and layers `AeProject::to_live` writes.
+struct AeLiveSnapshotOptions {
+    /// After Effects composition item ids to write, with every composition nested in them (all compositions when empty).
+    std::optional<std::vector<int>> comp_ids;
+    /// The project name stored on every composition row.
+    std::optional<std::string> project_name;
+    /// Layer ids (`AeLayer.id`) to leave out.
+    std::optional<std::vector<int>> skipped_layer_ids;
+};
+
+/// A lossless chunk of an [`AeDocument`].
+struct AeDocumentChunk {
+    /// Child chunks of a parsed list or nested chunk.
+    std::optional<std::vector<AeDocumentChunk>> children;
+    /// Raw body bytes of a data chunk, or bytes after a list type of an opaque list.
+    std::optional<std::vector<int>> data;
+    /// The four-character chunk id (trailing spaces trimmed).
+    std::string id = "";
+    /// The `LIST` list type, when this is a parsed or opaque list.
+    std::optional<std::string> list_type;
+    /// True when this is a non-`LIST` chunk whose body is a chunk sequence (`tdsn`/`pdnm`/`fnam`).
+    std::optional<bool> nested;
+    /// True when this is an opaque list whose body could not be parsed as chunks.
+    std::optional<bool> opaque;
+    /// The optional odd-size pad byte.
+    std::optional<int> pad;
+};
+
+/// An owned, lossless After Effects project document.
+struct AeDocument {
+    /// The top-level chunks (`nhed`, `Fold`, ...).
+    std::vector<AeDocumentChunk> chunks = {};
+    /// Bytes after the declared container end (usually the XMP packet).
+    std::optional<std::vector<int>> trailer;
+};
+
+/// Depth-of-field fallback sprite metadata.
+struct DOFSpriteInfo {
+    /// The minimum LOD/detail level at which the fallback applies.
+    std::optional<int> level;
+    /// The fallback opacity multiplier.
+    std::optional<double> opacity;
+    /// The fallback texture path.
+    std::optional<std::string> texture_path;
+};
+
+/// Level-of-detail fallback sprite metadata.
+struct LODSpriteInfo {
+    /// The LOD level at which the fallback applies.
+    std::optional<int> level;
+    /// The fallback opacity multiplier.
+    std::optional<double> opacity;
+    /// The fallback texture path.
+    std::optional<std::string> texture_path;
+};
+
+/// One file copy.
+struct AssetCopyEntry {
+    /// The absolute source path.
+    std::string source = "";
+    /// The absolute target path.
+    std::string target = "";
+};
+
+/// Where one asset goes.
+struct AssetManifestEntry {
+    /// What the asset is.
+    std::string kind = "image";
+    /// The path relative to the project root.
+    std::string source = "";
+    /// The path relative to the mapset root (e.g. `sb/bg.png`).
+    std::string target = "";
+};
+
+/// A project asset.
+struct AssetSource {
+    /// What the asset is.
+    std::optional<std::string> kind;
+    /// The display name.
+    std::optional<std::string> name;
+    /// The path relative to the project root (e.g. `assets/bg.png`).
+    std::string path = "";
+};
+
+/// A break interval from the `.osu` `[Events]` section.
+struct BeatmapBreak {
+    /// The break end time in milliseconds.
+    double end_time = 0.0;
+    /// The break start time in milliseconds.
+    double start_time = 0.0;
+};
+
+/// One resolved sample specification for a hit object or slider node.
+struct HitSample {
+    /// The raw osu! hit-sound bitfield for this node.
+    int additions = 0;
+    /// The effective sample set for the hitsound additions.
+    std::string additions_sample_set = "None";
+    /// The effective custom sample-set index (suffix used when `>= 2`).
+    int custom_sample_set = 0;
+    /// The optional custom sample filename.
+    std::string sample_path = "";
+    /// The effective sample set for the normal sample.
+    std::string sample_set = "None";
+    /// The effective sample volume (`0..=100`).
+    double volume = 0.0;
+};
+
+/// One curve-type segment of a slider path.
+struct SliderSegment {
+    /// The segment's curve type.
+    sdk::SliderCurveType curve_type = {};
+    /// Index into `controlPoints` where this segment begins (the segment runs through the next segment's start index, inclusive).
+    int start_index = 0;
+};
+
+/// The geometry a slider needs to be written back to `.osu`.
+struct SliderData {
+    /// The control points, relative to the object's start position. The first point is the implicit `(0, 0)` slider start.
+    std::vector<sdk::Vector2> control_points = {};
+    /// The first segment's curve type.
+    sdk::SliderCurveType curve_type = {};
+    /// The pixel length.
+    double pixel_length = 0.0;
+    /// The number of repeats after the initial slide.
+    int repeat_count = 0;
+    /// The number of slides (osu! `slides`).
+    int repeats = 0;
+    /// The explicit per-segment curve-type descriptors in path order. Always starts at index `0`; a new entry marks a shared control point where the next segment starts with its own curve type.
+    std::optional<std::vector<SliderSegment>> segments;
+    /// The final slider tip position.
+    sdk::Vector2 tip_position = {};
+    /// The number of slider travel segments.
+    int travel_count = 0;
+    /// The duration of one travel segment in milliseconds.
+    double travel_duration = 0.0;
+};
+
+/// A single beatmap hit object.
+struct HitObject {
+    /// The raw osu! hit-sound bitfield.
+    int additions = 0;
+    /// The sample set used by the object's hitsound additions.
+    std::string additions_sample_set = "None";
+    /// The combo color assigned to the object.
+    sdk::Color4 color = {};
+    /// The combo color index.
+    int color_index = 0;
+    /// The one-based combo number.
+    int combo_index = 0;
+    /// The combo offset encoded in the object flags (`0..=7`).
+    int combo_offset = 0;
+    /// The custom sample-set index.
+    int custom_sample_set = 0;
+    /// The object's position at its end time.
+    sdk::Vector2 end_position = {};
+    /// The object's end time in milliseconds (equal to `start_time` for circles).
+    double end_time = 0.0;
+    /// The raw osu! object-type/flags bitfield.
+    int flags = 0;
+    /// The object kind.
+    std::string kind = "Circle";
+    /// Whether the object starts a new combo.
+    bool new_combo = false;
+    /// Resolved per-node samples for sliders (head, repeats..., tail).
+    std::optional<std::vector<HitSample>> node_samples;
+    /// The optional custom sample filename.
+    std::string sample_path = "";
+    /// The sample set used by the object.
+    std::string sample_set = "None";
+    /// Slider geometry, when the object is a slider.
+    std::optional<SliderData> slider;
+    /// The stacking height used for visual offsets.
+    int stack_height = 0;
+    /// The visual stacking offset in storyboard pixels.
+    sdk::Vector2 stack_offset = {};
+    /// The object's start time in milliseconds.
+    double start_time = 0.0;
+    /// The sample volume (`0..=100`).
+    double volume = 0.0;
+    /// Horizontal playfield position in osu! pixels.
+    double x = 0.0;
+    /// Vertical playfield position in osu! pixels.
+    double y = 0.0;
+};
+
+/// A timing or difficulty control point.
+struct ControlPointModel {
+    /// Beat duration in milliseconds (only meaningful on red lines).
+    double beat_duration = 0.0;
+    /// Beats per measure (`meter`).
+    int beat_per_measure = 0;
+    /// Tempo in beats per minute derived from the beat duration.
+    double bpm = 0.0;
+    /// The custom sample-set index.
+    int custom_sample_set = 0;
+    /// The osu! effect flags bitfield.
+    int effect_flags = 0;
+    /// Whether kiai time is active.
+    bool is_kiai = false;
+    /// Whether the first bar line is omitted.
+    bool omit_first_bar_line = false;
+    /// The sample set for hit objects under this point.
+    std::string sample_set = "None";
+    /// Slider velocity multiplier (`1.0` on red lines).
+    double speed_multiplier = 1.0;
+    /// The point's start time in milliseconds.
+    double time = 0.0;
+    /// Whether this is a red (uninherited) line.
+    bool timing_change = false;
+    /// The default sample volume (`0..=100`).
+    double volume = 0.0;
+
+    /// Default constructor.
+    ControlPointModel() = default;
+    /// Converts from the hand-written SDK control point.
+    ControlPointModel(const sdk::ControlPoint& source) {
+        beat_duration = source.beat_duration;
+        beat_per_measure = source.beat_per_measure;
+        bpm = source.bpm;
+        custom_sample_set = source.custom_sample_set;
+        effect_flags = source.effect_flags;
+        is_kiai = source.is_kiai;
+        omit_first_bar_line = source.omit_first_bar_line;
+        sample_set = source.sample_set;
+        speed_multiplier = source.speed_multiplier;
+        time = source.time;
+        timing_change = source.timing_change;
+        volume = source.volume;
+    }
+};
+
+/// An axis-aligned 2D bounding box.
+struct Box2 {
+    /// The maximum corner.
+    sdk::Vector2 max = {};
+    /// The minimum corner.
+    sdk::Vector2 min = {};
+
+    /// Default constructor.
+    Box2() = default;
+    /// Creates a box from its minimum and maximum corners.
+    Box2(sdk::Vector2 min_value, sdk::Vector2 max_value) : min(min_value), max(max_value) {}
+
+    /// The zero box at the origin.
+    static const Box2 Zero;
+    static Box2 from_center_size(sdk::Vector2 center, sdk::Vector2 size_value) {
+        const sdk::Vector2 half = size_value * 0.5;
+        return Box2{center - half, center + half};
+    }
+    static Box2 from_points(const std::vector<sdk::Vector2>& points) {
+        if (points.empty()) return Zero;
+        sdk::Vector2 minimum = points.front();
+        sdk::Vector2 maximum = points.front();
+        for (const sdk::Vector2& point : points) {
+            minimum = minimum.min(point);
+            maximum = maximum.max(point);
+        }
+        return Box2{minimum, maximum};
+    }
+    double width() const { return max.x - min.x; }
+    double height() const { return max.y - min.y; }
+    sdk::Vector2 size() const { return max - min; }
+    sdk::Vector2 half_size() const { return size() * 0.5; }
+    sdk::Vector2 center() const { return (min + max) * 0.5; }
+    bool contains(sdk::Vector2 point) const {
+        return point.x >= min.x && point.x <= max.x && point.y >= min.y && point.y <= max.y;
+    }
+    bool intersects(const Box2& other) const {
+        return min.x <= other.max.x && max.x >= other.min.x && min.y <= other.max.y && max.y >= other.min.y;
+    }
+    Box2 inflated(sdk::Vector2 amount) const { return Box2{min - amount, max + amount}; }
+    Box2 translated(sdk::Vector2 offset) const { return Box2{min + offset, max + offset}; }
+};
+inline const Box2 Box2::Zero{sdk::Vector2::Zero, sdk::Vector2::Zero};
+
+/// Configurable occlusion culling / hidden-surface removal options. The same options can be set globally, per sprite (`sprites`/`spriteNames` or `allSprites`) and per dimension (`2d`/`3d` overrides).
+struct OcclusionOptions {
+    /// Overrides for 2D content.
+    std::optional<std::string> dimension_2d;
+    /// Overrides for 3D content.
+    std::optional<std::string> dimension_3d;
+    /// Apply to every sprite (default true when no sprite list is given).
+    std::optional<bool> all_sprites;
+    /// Cull back-facing polygons (default true).
+    std::optional<bool> backface_culling;
+    /// Enable occlusion processing (default true).
+    std::optional<bool> enabled;
+    /// Cull front-facing polygons.
+    std::optional<bool> front_face_culling;
+    /// Enable/disable hidden-surface removal.
+    std::optional<bool> hidden_surface_removal;
+    /// Use the inverted-hull technique.
+    std::optional<bool> inverted_hull;
+    /// The hidden-surface removal method (`auto` by default).
+    std::optional<std::string> method;
+    /// Enable/disable occlusion culling.
+    std::optional<bool> occlusion_culling;
+    /// Use the painter's algorithm for ordering.
+    std::optional<bool> painter;
+    /// Individual sprite names the options apply to.
+    std::optional<std::vector<std::string>> sprite_names;
+    /// Individual sprite indexes the options apply to.
+    std::optional<std::vector<int>> sprites;
+    /// Use visibility analysis.
+    std::optional<bool> visibility;
+    /// Enable/disable visible-surface determination.
+    std::optional<bool> visible_surface_determination;
+    /// Use z-buffering for hidden-surface removal.
+    std::optional<bool> z_buffering;
+};
+
+/// Forward declaration of `Quaternion` for matrix construction helpers.
+struct Quaternion;
+
+/// A 4x4 matrix, column-major (OpenGL convention): element `m[col * 4 + row]`.
+struct Matrix4 {
+    /// The 16 column-major elements.
+    std::vector<double> m = {};
+
+    /// Creates the identity matrix.
+    Matrix4()
+        : m{1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0,
+            0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0} {}
+    /// Creates a matrix from its column-major elements.
+    explicit Matrix4(std::vector<double> values) : m(std::move(values)) {}
+    /// Creates a matrix from a braced list of column-major elements.
+    Matrix4(std::initializer_list<double> values) : m(values) {}
+
+    /// The zero matrix.
+    static const Matrix4 Zero;
+    static Matrix4 identity() { return Matrix4{}; }
+    static Matrix4 translation(sdk::Vector3 translation_value) {
+        Matrix4 result;
+        result.m[12] = translation_value.x;
+        result.m[13] = translation_value.y;
+        result.m[14] = translation_value.z;
+        return result;
+    }
+    static Matrix4 scale(sdk::Vector3 scale_value) {
+        Matrix4 result;
+        result.m[0] = scale_value.x;
+        result.m[5] = scale_value.y;
+        result.m[10] = scale_value.z;
+        return result;
+    }
+    static Matrix4 rotation_x(double angle) {
+        const double s = std::sin(angle), c = std::cos(angle);
+        Matrix4 result;
+        result.m[5] = c; result.m[6] = s; result.m[9] = -s; result.m[10] = c;
+        return result;
+    }
+    static Matrix4 rotation_y(double angle) {
+        const double s = std::sin(angle), c = std::cos(angle);
+        Matrix4 result;
+        result.m[0] = c; result.m[2] = -s; result.m[8] = s; result.m[10] = c;
+        return result;
+    }
+    static Matrix4 rotation_z(double angle) {
+        const double s = std::sin(angle), c = std::cos(angle);
+        Matrix4 result;
+        result.m[0] = c; result.m[1] = s; result.m[4] = -s; result.m[5] = c;
+        return result;
+    }
+    static Matrix4 from_euler_xyz(double x_value, double y_value, double z_value) {
+        return rotation_z(z_value).multiply(rotation_y(y_value)).multiply(rotation_x(x_value));
+    }
+    static Matrix4 from_quaternion(const Quaternion& quaternion);
+    static Matrix4 look_at(sdk::Vector3 eye, sdk::Vector3 target, sdk::Vector3 up) {
+        const sdk::Vector3 forward = (target - eye).normalized();
+        const sdk::Vector3 side = forward.cross(up).normalized();
+        const sdk::Vector3 up2 = side.cross(forward);
+        return Matrix4{
+            side.x, up2.x, -forward.x, 0.0,
+            side.y, up2.y, -forward.y, 0.0,
+            side.z, up2.z, -forward.z, 0.0,
+            -side.dot(eye), -up2.dot(eye), forward.dot(eye), 1.0,
+        };
+    }
+    static Matrix4 perspective(double fov_y, double aspect, double near_value, double far_value) {
+        const double f = 1.0 / std::tan(fov_y * 0.5);
+        const double range = 1.0 / (near_value - far_value);
+        Matrix4 result{std::vector<double>(16, 0.0)};
+        result.m[0] = f / aspect;
+        result.m[5] = f;
+        result.m[10] = (near_value + far_value) * range;
+        result.m[11] = -1.0;
+        result.m[14] = 2.0 * near_value * far_value * range;
+        return result;
+    }
+    static Matrix4 orthographic(double left, double right, double bottom, double top, double near_value, double far_value) {
+        Matrix4 result{std::vector<double>(16, 0.0)};
+        result.m[0] = 2.0 / (right - left);
+        result.m[5] = 2.0 / (top - bottom);
+        result.m[10] = -2.0 / (far_value - near_value);
+        result.m[12] = -(right + left) / (right - left);
+        result.m[13] = -(top + bottom) / (top - bottom);
+        result.m[14] = -(far_value + near_value) / (far_value - near_value);
+        result.m[15] = 1.0;
+        return result;
+    }
+    double at(int col, int row) const {
+        const int index = col * 4 + row;
+        return index >= 0 && index < static_cast<int>(m.size()) ? m[static_cast<size_t>(index)] : 0.0;
+    }
+    Matrix4 multiply(const Matrix4& other) const {
+        std::vector<double> out(16, 0.0);
+        for (int col = 0; col < 4; ++col) {
+            for (int row = 0; row < 4; ++row) {
+                for (int k = 0; k < 4; ++k) {
+                    out[static_cast<size_t>(col * 4 + row)] += at(k, row) * other.at(col, k);
+                }
+            }
+        }
+        return Matrix4{std::move(out)};
+    }
+    sdk::Vector4 transform(sdk::Vector4 value) const {
+        return sdk::Vector4{
+            at(0, 0) * value.x + at(1, 0) * value.y + at(2, 0) * value.z + at(3, 0) * value.w,
+            at(0, 1) * value.x + at(1, 1) * value.y + at(2, 1) * value.z + at(3, 1) * value.w,
+            at(0, 2) * value.x + at(1, 2) * value.y + at(2, 2) * value.z + at(3, 2) * value.w,
+            at(0, 3) * value.x + at(1, 3) * value.y + at(2, 3) * value.z + at(3, 3) * value.w,
+        };
+    }
+    sdk::Vector3 transform_point(sdk::Vector3 point) const {
+        const sdk::Vector4 clip = transform(sdk::Vector4{point.x, point.y, point.z, 1.0});
+        if (std::abs(clip.w) < 1e-12) return sdk::Vector3{clip.x, clip.y, clip.z};
+        return sdk::Vector3{clip.x / clip.w, clip.y / clip.w, clip.z / clip.w};
+    }
+    Matrix4 transpose() const {
+        std::vector<double> out(16, 0.0);
+        for (int col = 0; col < 4; ++col) {
+            for (int row = 0; row < 4; ++row) {
+                out[static_cast<size_t>(col * 4 + row)] = at(row, col);
+            }
+        }
+        return Matrix4{std::move(out)};
+    }
+    double determinant() const {
+        const auto minor = [&](int row, int col) {
+            std::vector<double> values;
+            for (int r = 0; r < 4; ++r) {
+                if (r == row) continue;
+                for (int c = 0; c < 4; ++c) {
+                    if (c == col) continue;
+                    values.push_back(at(c, r));
+                }
+            }
+            return values[0] * (values[4] * values[8] - values[5] * values[7])
+                - values[1] * (values[3] * values[8] - values[5] * values[6])
+                + values[2] * (values[3] * values[7] - values[4] * values[6]);
+        };
+        double result = 0.0;
+        for (int col = 0; col < 4; ++col) {
+            result += (col % 2 == 0 ? 1.0 : -1.0) * at(col, 0) * minor(0, col);
+        }
+        return result;
+    }
+    Matrix4 operator*(const Matrix4& other) const { return multiply(other); }
+    sdk::Vector4 operator*(sdk::Vector4 value) const { return transform(value); }
+};
+inline const Matrix4 Matrix4::Zero{std::vector<double>(16, 0.0)};
+
+/// Sampled state of a 3D object.
+struct Object3dState {
+    /// The inherited tint.
+    std::optional<sdk::Color4> color;
+    /// The world-transform determinant (negative means mirrored).
+    std::optional<double> determinant;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// The inherited opacity.
+    std::optional<double> opacity;
+    /// Sampled local position.
+    std::optional<sdk::Vector3> position;
+    /// Sampled local Euler rotation.
+    std::optional<sdk::Vector3> rotation;
+    /// Accumulated Euler rotation sampled one frame earlier (`time - 33.3`).
+    std::optional<sdk::Vector3> rotation_before;
+    /// Accumulated Euler rotation in radians.
+    std::optional<sdk::Vector3> rotation_xyz;
+    /// Sampled local scale.
+    std::optional<sdk::Vector3> scale;
+    /// The sample time in milliseconds.
+    std::optional<double> time;
+    /// The accumulated world transform.
+    std::optional<Matrix4> world_transform;
+    /// Accumulated painter's-algorithm depth.
+    std::optional<double> z_depth;
+};
+
+/// Sampled state of a 3D node.
+struct Node3dState : Object3dState {
+    /// The object dimensions.
+    std::optional<sdk::Vector3> dimensions;
+    /// The sampled anchor origin id.
+    std::optional<int> origin;
+    /// The sort key used by index sorters.
+    std::optional<double> sort_index;
+    /// The `sorter` value.
+    std::optional<std::string> sorter;
+    /// The world-space position.
+    std::optional<sdk::Vector3> world_position;
+    /// The world-space rotation.
+    std::optional<sdk::Vector3> world_rotation;
+    /// The world-space scale.
+    std::optional<sdk::Vector3> world_scale;
+};
+
+/// Sampled state of a 3D camera.
+struct Camera3dState : Node3dState {
+    /// The camera aspect ratio.
+    std::optional<double> aspect_ratio;
+    /// DOF focus.
+    std::optional<double> dof_focus;
+    /// DOF max blur.
+    std::optional<double> dof_max_blur;
+    /// DOF range.
+    std::optional<double> dof_range;
+    /// Far clip.
+    std::optional<double> far_clip;
+    /// Far fade.
+    std::optional<double> far_fade;
+    /// The focus distance.
+    std::optional<double> focus_distance;
+    /// Near clip.
+    std::optional<double> near_clip;
+    /// Near fade.
+    std::optional<double> near_fade;
+    /// The `occlusion` value.
+    std::optional<OcclusionOptions> occlusion;
+    /// Screen pixels per world unit.
+    std::optional<double> resolution_scale;
+    /// The camera view-projection matrix.
+    std::optional<Matrix4> view_projection;
+};
+
+/// A keyframe with a scalar, vector or color value.
+struct ChannelKeyframe {
+    /// The easing applied from this keyframe to the next.
+    std::optional<std::string> easing;
+    /// The keyframe time in milliseconds.
+    double time = 0.0;
+    /// The value components (`[x, y]`, `[x, y, z]`, a color, ...).
+    std::vector<double> value = {};
+};
+
+/// A keyframed channel.
+struct Channel2d {
+    /// The keyframes, ordered by time.
+    std::vector<ChannelKeyframe> keys = {};
+};
+
+/// A gradient stop input for color helpers.
+struct ColorStop {
+    /// The stop color.
+    sdk::Color4 color = {};
+    /// The stop offset in `0..=1`.
+    double offset = 0.0;
+};
+
+/// A parsed beatmap: metadata, difficulty, control points and hit objects.
+struct BeatmapModel {
+    /// Approach rate.
+    double approach_rate = 0.0;
+    /// The map artist.
+    std::string artist = "";
+    /// The map artist in its original script.
+    std::optional<std::string> artist_unicode;
+    /// The audio filename referenced by the map.
+    std::string audio_filename = "";
+    /// `[General]` `AudioLeadIn` in milliseconds.
+    std::optional<double> audio_lead_in;
+    /// The map's background filename from `[Events]`, if any.
+    std::optional<std::string> background_path;
+    /// The beatmap set id from `[Metadata]`.
+    std::optional<int> beatmap_set_id;
+    /// Editor bookmark timestamps in milliseconds.
+    std::vector<double> bookmarks = {};
+    /// Break intervals from `[Events]`.
+    std::vector<BeatmapBreak> breaks = {};
+    /// Circle size.
+    double circle_size = 0.0;
+    /// Combo colors from `[Colours]` (empty when the map has none).
+    std::vector<sdk::Color4> combo_colors = {};
+    /// The map creator.
+    std::string creator = "";
+    /// The `.osu` format version.
+    int format_version = 0;
+    /// The map's hit objects.
+    std::vector<HitObject> hit_objects = {};
+    /// HP drain rate.
+    double hp_drain_rate = 0.0;
+    /// The beatmap id from `[Metadata]`.
+    int id = 0;
+    /// The ruleset mode (`0` = osu!standard, `1` = taiko, `2` = catch, `3` = mania).
+    int mode = 0;
+    /// Overall difficulty.
+    double overall_difficulty = 0.0;
+    /// `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+    std::optional<double> preview_time;
+    /// Slider velocity multiplier.
+    double slider_multiplier = 0.0;
+    /// Slider tick rate.
+    double slider_tick_rate = 0.0;
+    /// The map's source.
+    std::optional<std::string> source;
+    /// Stack leniency.
+    double stack_leniency = 0.0;
+    /// The map's tags.
+    std::optional<std::string> tags;
+    /// The map's control points.
+    std::vector<ControlPointModel> timing_points = {};
+    /// The map title.
+    std::string title = "";
+    /// The map title in its original script.
+    std::optional<std::string> title_unicode;
+    /// The difficulty name.
+    std::string version = "";
+
+    /// Default constructor.
+    BeatmapModel() = default;
+    /// Converts from the hand-written SDK beatmap model.
+    BeatmapModel(const sdk::Beatmap& source) {
+        approach_rate = source.approach_rate;
+        artist = source.artist;
+        artist_unicode = source.artist_unicode.empty() ? std::nullopt : std::optional<std::string>(source.artist_unicode);
+        audio_filename = source.audio_filename;
+        audio_lead_in = source.audio_lead_in;
+        background_path = source.background_path;
+        beatmap_set_id = source.beatmap_set_id;
+        bookmarks = source.bookmarks;
+        for (const sdk::BeatmapBreak& item : source.breaks) {
+            BeatmapBreak entry;
+            entry.start_time = item.start_time;
+            entry.end_time = item.end_time;
+            breaks.push_back(entry);
+        }
+        circle_size = source.circle_size;
+        combo_colors = source.combo_colors;
+        creator = source.creator;
+        format_version = source.format_version;
+        hp_drain_rate = source.hp_drain_rate;
+        id = source.id;
+        mode = source.mode;
+        overall_difficulty = source.overall_difficulty;
+        preview_time = source.preview_time;
+        slider_multiplier = source.slider_multiplier;
+        slider_tick_rate = source.slider_tick_rate;
+        this->source = source.source.empty() ? std::nullopt : std::optional<std::string>(source.source);
+        stack_leniency = source.stack_leniency;
+        tags = source.tags.empty() ? std::nullopt : std::optional<std::string>(source.tags);
+        title = source.title;
+        title_unicode = source.title_unicode.empty() ? std::nullopt : std::optional<std::string>(source.title_unicode);
+        version = source.version;
+        for (const sdk::ControlPoint& point : source.timing_points) timing_points.emplace_back(point);
+        for (const sdk::HitObject& source_object : source.hit_objects) {
+            HitObject object;
+            object.additions = source_object.additions;
+            object.additions_sample_set = source_object.additions_sample_set;
+            object.color = source_object.color;
+            object.color_index = source_object.color_index;
+            object.combo_index = source_object.combo_index;
+            object.combo_offset = source_object.combo_offset;
+            object.custom_sample_set = source_object.custom_sample_set;
+            object.end_position = source_object.end_position;
+            object.end_time = source_object.end_time;
+            object.flags = source_object.flags;
+            switch (source_object.kind) {
+                case sdk::HitObjectKind::Slider: object.kind = "Slider"; break;
+                case sdk::HitObjectKind::Spinner: object.kind = "Spinner"; break;
+                case sdk::HitObjectKind::Hold: object.kind = "Hold"; break;
+                default: object.kind = "Circle"; break;
+            }
+            object.new_combo = source_object.new_combo;
+            object.sample_path = source_object.sample_path;
+            object.sample_set = source_object.sample_set;
+            if (!source_object.node_samples.empty()) {
+                object.node_samples.emplace();
+            }
+            for (const sdk::HitSample& source_sample : source_object.node_samples) {
+                HitSample sample;
+                sample.additions = source_sample.additions;
+                sample.additions_sample_set = source_sample.additions_sample_set;
+                sample.sample_set = source_sample.sample_set;
+                sample.custom_sample_set = source_sample.custom_sample_set;
+                sample.volume = source_sample.volume;
+                sample.sample_path = source_sample.sample_path;
+                object.node_samples->push_back(sample);
+            }
+            if (source_object.slider) {
+                SliderData slider;
+                slider.control_points = source_object.slider->control_points;
+                slider.curve_type = source_object.slider->curve_type;
+                if (!source_object.slider->segments.empty()) {
+                    slider.segments.emplace();
+                }
+                for (const sdk::SliderSegment& source_segment : source_object.slider->segments) {
+                    SliderSegment segment;
+                    segment.start_index = source_segment.start_index;
+                    segment.curve_type = source_segment.curve_type;
+                    slider.segments->push_back(segment);
+                }
+                slider.pixel_length = source_object.slider->pixel_length;
+                slider.repeat_count = source_object.slider->repeat_count;
+                slider.repeats = source_object.slider->repeats;
+                slider.tip_position = source_object.slider->tip_position;
+                slider.travel_count = source_object.slider->travel_count;
+                slider.travel_duration = source_object.slider->travel_duration;
+                object.slider = slider;
+            }
+            object.stack_height = source_object.stack_height;
+            object.stack_offset = source_object.stack_offset;
+            object.start_time = source_object.start_time;
+            object.volume = source_object.volume;
+            object.x = source_object.x;
+            object.y = source_object.y;
+            hit_objects.push_back(object);
+        }
+    }
+};
+
+/// A piecewise easing remap segment.
+struct EasingSegment {
+    /// The easing applied inside the segment.
+    std::optional<std::string> easing;
+    /// The segment end in normalized time.
+    double end = 0.0;
+    /// The output value at start.
+    double from = 0.0;
+    /// The segment start in normalized time.
+    double start = 0.0;
+    /// The output value at end.
+    double to = 0.0;
+};
+
+/// Writer/export controls for `.osb` text output.
+struct ExportSettings {
+    /// Detect consistently repeating commands and export them as loop groups (default `true`; `false` keeps the authored command layout).
+    std::optional<bool> detect_loops;
+    /// Optional number format pattern (`F2` or `0.###`-style).
+    std::optional<std::string> number_format;
+    /// Maximum decimal places for formatted numbers.
+    std::optional<int> number_precision;
+    /// Split sprites whose command count exceeds `commandSplitThreshold` (default `false`).
+    std::optional<bool> optimise_sprites;
+    /// Emit move coordinates as floats (`false` rounds them to integers).
+    std::optional<bool> use_float_for_move;
+    /// Emit command/sample times as floats (`false` truncates to whole ms).
+    std::optional<bool> use_float_for_time;
+};
+
+/// How the frames are sampled.
+struct FrameStatsOptions {
+    /// The last sampled time (default: the storyboard's last command).
+    std::optional<double> end;
+    /// The sampling interval in milliseconds (default `100`).
+    std::optional<double> interval;
+    /// The first sampled time (default: the storyboard's first command).
+    std::optional<double> start;
+    /// Texture sizes in pixels by texture path. Without a sprite's size its commands count as effective, and it adds no screen fill or memory.
+    std::optional<std::string> texture_sizes;
+};
+
+/// Converts selected command easings into plain linear commands sampled along their easing curve, so output no longer depends on runtime easing evaluation.
+struct EasingBake {
+    /// Decimal places each sampled value is rounded to.
+    std::optional<int> decimals;
+    /// Whether the conversion is enabled (default `true`).
+    std::optional<bool> enabled;
+    /// Command kinds to convert; empty converts every command kind.
+    std::optional<std::vector<std::string>> kinds;
+    /// Which easing kinds to convert (default `both`).
+    std::optional<std::string> mode;
+    /// Restrict named-easing conversion to these named easings (empty: all).
+    std::optional<std::vector<std::string>> named_easings;
+    /// Sample step in milliseconds for the baked commands.
+    std::optional<double> time_step;
+};
+
+/// Sets the easing intensity of generated commands.
+struct EasingIntensity {
+    /// The easing intensity (`1` is the plain easing).
+    double intensity = 0.0;
+    /// The command kinds to re-ease; empty re-eases every command.
+    std::optional<std::vector<std::string>> kinds;
+};
+
+/// Selects generated layers, sprites, objects and command kinds. As `include`, a sprite is kept when it matches every non-empty list and only the listed command kinds are kept. As `exclude`, a sprite is dropped when it matches any non-empty list and the listed command kinds are dropped.
+struct GenerateFilter {
+    /// Stored object ids (`Node2d.id`/`Node3d.id`; an object matches its sprites and children).
+    std::optional<std::vector<int>> ids;
+    /// Command kinds.
+    std::optional<std::vector<std::string>> kinds;
+    /// Storyboard layer identifiers (`Foreground`, or a named layer).
+    std::optional<std::vector<std::string>> layers;
+    /// Sprite or object names (a sprite's `setName`, an object's `name`; an object matches its sprites and children).
+    std::optional<std::vector<std::string>> names;
+    /// Sprite texture paths.
+    std::optional<std::vector<std::string>> texture_paths;
+};
+
+/// Wraps generated commands in a loop group, like `startLoopGroup`.
+struct CommandLoop {
+    /// How many times the loop repeats.
+    int count = 0;
+    /// The command kinds to wrap; empty wraps every top-level command.
+    std::optional<std::vector<std::string>> kinds;
+    /// The loop start time in milliseconds (default: each sprite's first wrapped command); wrapped command times become relative to it.
+    std::optional<double> start_time;
+};
+
+/// Shifts generated commands in time.
+struct CommandOffset {
+    /// The command kinds to shift; empty shifts every command, loop and trigger.
+    std::optional<std::vector<std::string>> kinds;
+    /// The offset in milliseconds added to the command times.
+    double offset = 0.0;
+};
+
+/// A One Euro filter that removes jitter from sampled motion (such as tracking data) before it is reduced: an exponential smoother whose cutoff rises with the motion's speed, so slow motion is steadied and fast motion keeps up. It runs forward and then backward, so the smoothed motion does not lag.
+struct MotionSmoothing {
+    /// How fast the cutoff rises with speed (per value unit per second, default `0.01`): higher follows fast motion more closely.
+    std::optional<double> beta;
+    /// The cutoff of the speed estimate, in Hz (default `1`).
+    std::optional<double> derivative_cutoff;
+    /// The cutoff frequency at rest, in Hz (default `1`): lower removes more jitter from slow motion.
+    std::optional<double> min_cutoff;
+};
+
+/// Sampling for generated `color` commands; tolerance per color channel in `0..=1` (default `0.002`).
+struct ColorSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated `fade` commands; tolerance in opacity (default `0.001`).
+struct FadeSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated `move` commands; tolerance in storyboard pixels (default `0.1`).
+struct MoveSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated `moveX` commands; tolerance in storyboard pixels (default `0.1`).
+struct MoveXSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated `moveY` commands; tolerance in storyboard pixels (default `0.1`).
+struct MoveYSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated `rotate` commands; tolerance in radians (default `0.001`).
+struct RotateSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated uniform `scale` commands; tolerance in scale units (default `0.001`).
+struct ScaleSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated per-axis `scaleVec` commands; tolerance in scale units (default `0.001`).
+struct ScaleVecSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// The sampling of every generated command kind. Unset kinds use the defaults here (`algorithm`, `timeStep`, `decimals`) and then each kind's own default.
+struct CommandSampling {
+    /// The default reduction algorithm for every kind (default `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// `color` sampling.
+    std::optional<ColorSampling> color;
+    /// The default decimal places for every kind (default `3`).
+    std::optional<int> decimals;
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
+    /// The default end threshold (ms before the last keyframe kept as sampled).
+    std::optional<double> end_threshold;
+    /// `fade` sampling.
+    std::optional<FadeSampling> fade;
+    /// `move` sampling.
+    std::optional<MoveSampling> move;
+    /// `moveX` sampling.
+    std::optional<MoveXSampling> move_x;
+    /// `moveY` sampling.
+    std::optional<MoveYSampling> move_y;
+    /// `rotate` sampling.
+    std::optional<RotateSampling> rotate;
+    /// `scale` sampling.
+    std::optional<ScaleSampling> scale;
+    /// `scaleVec` sampling.
+    std::optional<ScaleVecSampling> scale_vec;
+    /// The default jitter smoothing for every kind (off by default).
+    std::optional<MotionSmoothing> smoothing;
+    /// The default start threshold (ms from the first keyframe kept as sampled).
+    std::optional<double> start_threshold;
+    /// The default start and end threshold (ms kept as sampled) for every kind.
+    std::optional<double> threshold;
+    /// The default sample step in milliseconds for every kind (default `16`).
+    std::optional<double> time_step;
+};
+
+/// A mapset assigned to a timeline: a named group of `.osu` difficulties.
+struct Mapset {
+    /// The `.osu` difficulties in this mapset.
+    std::optional<std::vector<BeatmapModel>> beatmaps;
+    /// The mapset name used for assignment and selection.
+    std::string name = "";
+};
+
+/// Options for `Generator.generate` and `Generator.generateScene`.
+struct GenerateOptions {
+    /// Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
+    std::optional<bool> adobe_disk_cache;
+    /// Additional Adobe After Effects disk-cache folders to search.
+    std::optional<std::vector<std::string>> adobe_disk_cache_directories;
+    /// Adobe After Effects disk-cache folder (created when missing).
+    std::optional<std::string> adobe_disk_cache_directory;
+    /// Render resolution multiplier for generated animation frames.
+    std::optional<double> animation_scale;
+    /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
+    std::optional<std::string> backend;
+    /// Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).
+    std::optional<bool> cache;
+    /// Cache folder paths (created when missing; writes go to the first).
+    std::optional<std::vector<std::string>> cache_directories;
+    /// Explicit logical CPU core indices to use.
+    std::optional<std::vector<int>> cpu_cores;
+    /// Store generated artifacts in a disk cache instead of only memory.
+    std::optional<bool> disk_cache;
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
+    /// Easing intensities applied to the generated commands.
+    std::optional<std::vector<EasingIntensity>> easing_intensities;
+    /// What to drop (nothing when absent).
+    std::optional<GenerateFilter> exclude;
+    /// Preferred GPU adapter name substring.
+    std::optional<std::string> gpu_adapter;
+    /// Explicit GPU adapter index.
+    std::optional<int> gpu_index;
+    /// Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
+    std::optional<bool> hardware_acceleration;
+    /// What to keep (everything when absent).
+    std::optional<GenerateFilter> include;
+    /// Loop groups wrapping the generated commands.
+    std::optional<std::vector<CommandLoop>> loops;
+    /// Maximum CPU worker threads.
+    std::optional<int> max_cpu_cores;
+    /// Maximum GPU frames allowed in flight.
+    std::optional<int> max_gpu_frames;
+    /// Maximum GPU VRAM budget in MiB.
+    std::optional<int> max_gpu_vram_mb;
+    /// Maximum CPU memory budget in MiB.
+    std::optional<int> max_memory_mb;
+    /// Generate concurrently with multiple threads (default `true`).
+    std::optional<bool> multithreaded;
+    /// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+    std::optional<OcclusionOptions> occlusion;
+    /// Time offsets applied to the generated commands.
+    std::optional<std::vector<CommandOffset>> offsets;
+    /// How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).
+    std::optional<std::string> projection;
+    /// Fade/clip layers near or behind the camera (default true).
+    std::optional<bool> projection_depth_fade;
+    /// Perspective-correctly warp baked 3D textures into screen space (default true).
+    std::optional<bool> projection_warp;
+    /// The command sampling, layered over the generator's configured sampling.
+    std::optional<CommandSampling> sampling;
+    /// Render resolution multiplier for generated sprite textures.
+    std::optional<double> sprite_scale;
+    /// The sample step in milliseconds for baked objects (default `16`).
+    std::optional<double> time_step;
+};
+
+/// An 8-bit RGBA colour.
+struct ImageColor {
+    /// The alpha channel.
+    int a = 0;
+    /// The blue channel.
+    int b = 0;
+    /// The green channel.
+    int g = 0;
+    /// The red channel.
+    int r = 0;
+};
+
+/// An inner bevel applied to the image's alpha edges.
+struct ImageBevel {
+    /// The highlight colour (lit from the top-left).
+    ImageColor highlight = {};
+    /// The shadow colour (away from the light).
+    ImageColor shadow = {};
+    /// The bevel strength in `0..=255`.
+    int strength = 0;
+};
+
+/// A crop rectangle.
+struct ImageCrop {
+    /// The height.
+    int height = 0;
+    /// The width.
+    int width = 0;
+    /// The left edge.
+    int x = 0;
+    /// The top edge.
+    int y = 0;
+};
+
+/// A drop shadow drawn behind the image.
+struct ImageDropShadow {
+    /// The Gaussian blur radius.
+    int blur = 0;
+    /// The shadow colour.
+    ImageColor color = {};
+    /// The horizontal offset in pixels.
+    int offset_x = 0;
+    /// The vertical offset in pixels.
+    int offset_y = 0;
+};
+
+/// A glow drawn behind the image.
+struct ImageGlow {
+    /// The glow colour.
+    ImageColor color = {};
+    /// The Gaussian blur radius.
+    int radius = 0;
+};
+
+/// A gradient map: luminance is mapped from [`black`](Self::black) to [`white`](Self::white), preserving the source alpha.
+struct ImageGradientMap {
+    /// The colour mapped to black.
+    ImageColor black = {};
+    /// The colour mapped to white.
+    ImageColor white = {};
+};
+
+/// An outline drawn behind the image.
+struct ImageOutline {
+    /// The outline colour.
+    ImageColor color = {};
+    /// The outline width in pixels.
+    int width = 0;
+};
+
+/// A pattern overlaid on the image.
+struct ImagePattern {
+    /// The pattern colour.
+    ImageColor color = {};
+    /// The pattern kind.
+    std::string kind = "checker";
+    /// The pattern opacity in `0.0..=1.0`.
+    double opacity = 0.0;
+    /// The cell size in pixels.
+    int size = 0;
+};
+
+/// Fine-grained image processing options (all optional; applied in order).
+struct ImageOptions {
+    /// Apply an inner bevel to the alpha edges.
+    std::optional<ImageBevel> bevel;
+    /// Gaussian blur sigma.
+    std::optional<double> blur;
+    /// Brightness in `-1.0..=1.0`.
+    std::optional<double> brightness;
+    /// Contrast in `-1.0..=1.0`.
+    std::optional<double> contrast;
+    /// Crop to a rectangle.
+    std::optional<ImageCrop> crop;
+    /// Morphological dilation radius.
+    std::optional<int> dilate;
+    /// Draw a drop shadow behind the image.
+    std::optional<ImageDropShadow> drop_shadow;
+    /// Apply a Sobel edge filter.
+    std::optional<bool> edge;
+    /// Morphological erosion radius.
+    std::optional<int> erode;
+    /// Mirror horizontally.
+    std::optional<bool> flip_horizontal;
+    /// Mirror vertically.
+    std::optional<bool> flip_vertical;
+    /// Gamma adjustment (`>1` darkens, `<1` lightens).
+    std::optional<double> gamma;
+    /// Draw a glow behind the image.
+    std::optional<ImageGlow> glow;
+    /// Remap luminance between two colours.
+    std::optional<ImageGradientMap> gradient_map;
+    /// Convert to grayscale.
+    std::optional<bool> grayscale;
+    /// Invert the colours.
+    std::optional<bool> invert;
+    /// Median-filter radius in pixels.
+    std::optional<int> median;
+    /// Deterministic monochrome noise amount in `0.0..=1.0`.
+    std::optional<double> noise;
+    /// Draw an outline behind the image.
+    std::optional<ImageOutline> outline;
+    /// Overlay a repeating pattern.
+    std::optional<ImagePattern> pattern;
+    /// Pixelate block size.
+    std::optional<int> pixelate;
+    /// Posterize levels per channel.
+    std::optional<int> posterize;
+    /// Resize to this height (the width is derived when omitted).
+    std::optional<int> resize_height;
+    /// Resize to this width (the height is derived when omitted).
+    std::optional<int> resize_width;
+    /// Rotate by degrees (rounded to a multiple of 90).
+    std::optional<double> rotate;
+    /// Unsharp-mask sigma.
+    std::optional<double> sharpen;
+    /// Luma threshold in `0.0..=1.0` (black/white output).
+    std::optional<double> threshold;
+};
+
+/// Fine-grained import/export selection for After Effects baking.
+struct AeBakeFilter {
+    /// Composition names/patterns to include (empty includes all).
+    std::optional<std::vector<std::string>> compositions;
+    /// Vector axes/dimensions to include (`x`, `y`, `z`; empty includes all).
+    std::optional<std::vector<std::string>> dimensions;
+    /// Channel/property names to exclude.
+    std::optional<std::vector<std::string>> exclude_channels;
+    /// Effect match/display names or effect types to exclude.
+    std::optional<std::vector<std::string>> exclude_effects;
+    /// Layer types to exclude.
+    std::optional<std::vector<std::string>> exclude_layer_types;
+    /// Layer names/patterns to exclude.
+    std::optional<std::vector<std::string>> exclude_layers;
+    /// Storyboard layer identifiers to exclude.
+    std::optional<std::vector<std::string>> exclude_osb_layers;
+    /// Channel/property names to include (e.g. `position`, `opacity`).
+    std::optional<std::vector<std::string>> include_channels;
+    /// Effect match/display names or effect types to include (empty includes all).
+    std::optional<std::vector<std::string>> include_effects;
+    /// Layer types to include (`shape`, `text`, `image`, `solid`, `composition`, ...).
+    std::optional<std::vector<std::string>> include_layer_types;
+    /// Layer names/patterns (`*`/`?` wildcards; `id:<n>` / `ae:<n>` ids).
+    std::optional<std::vector<std::string>> include_layers;
+    /// Storyboard layer identifiers (`Background`, `Foreground`, ...) to include.
+    std::optional<std::vector<std::string>> include_osb_layers;
+};
+
+/// Options for [`from_ae_project`].
+struct AeStoryboardOptions {
+    /// Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
+    std::optional<bool> adobe_disk_cache;
+    /// Additional Adobe After Effects disk-cache folders to search for full-resolution `.aecache` composition frames (created when missing).
+    std::optional<std::vector<std::string>> adobe_disk_cache_directories;
+    /// Adobe After Effects disk-cache folder (created when missing). When unset, the project's stored cache directory and/or the directory list below are used.
+    std::optional<std::string> adobe_disk_cache_directory;
+    /// Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).
+    std::optional<double> animation_frame_rate;
+    /// Render resolution multiplier for animation frame sequences (default: `spriteScale`, then 1.0). Scale commands are compensated as well.
+    std::optional<double> animation_scale;
+    /// Prepended to each asset path (e.g. `sb/`).
+    std::optional<std::string> asset_prefix;
+    /// Removed from the start of each asset path when present (e.g. `assets/`).
+    std::optional<std::string> asset_strip_prefix;
+    /// Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied).
+    std::optional<bool> auto_bake_frames;
+    /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
+    std::optional<std::string> backend;
+    /// Fine-grained composition/layer/type/effect/channel/dimension selection.
+    std::optional<AeBakeFilter> bake_filter;
+    /// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
+    std::optional<bool> bake_textures;
+    /// Cache generated results and textures in the shared memory/disk cache (true by default; false disables cache reads and writes).
+    std::optional<bool> cache;
+    /// Cache folder paths (all created when missing; writes go to the first).
+    std::optional<std::vector<std::string>> cache_directories;
+    /// Clip each sprite's commands to its layer's in/out points.
+    std::optional<bool> clip_to_layer;
+    /// Bake only the composition with this name (every composition when unset).
+    std::optional<std::string> composition;
+    /// Explicit logical CPU core indices to use.
+    std::optional<std::vector<int>> cpu_cores;
+    /// The osu! layer for layers without an assigned one (`Background`).
+    std::optional<sdk::OsbLayer> default_layer;
+    /// Detect consistently repeating commands baked from keyframes and turn them into loop groups (default `true`).
+    std::optional<bool> detect_loops;
+    /// Store generated textures and frames on disk instead of only in memory.
+    std::optional<bool> disk_cache;
+    /// Expand precomposition layers into their child layers (default true).
+    std::optional<bool> expand_precompositions;
+    /// Evaluate enabled property expressions into sampled channels (default true).
+    std::optional<bool> expression_enabled;
+    /// Expression error policy (`fallback` by default).
+    std::optional<std::string> expression_errors;
+    /// Maximum expression samples per channel (default 10000).
+    std::optional<int> expression_max_steps;
+    /// Expression sampling step in milliseconds (default 1000 / 60).
+    std::optional<double> expression_sample_step_ms;
+    /// How sprite-producing effects (Audio Spectrum/Waveform, CC Particle World/Systems II/Mr. Mercury, CC Rainfall/Snowfall/Bubbles/Drizzle/Star Burst, Radio Waves, Foam, Shatter, Card Dance, CC Pixel Polly, Lightning, Advanced Lightning, Numbers, Timecode, Stroke, Write-on, Vegas, Scribble) are baked: `computed` (default) turns their parameters into sprites and commands, `rasterized` renders them into textures or animation frames.
+    std::optional<std::string> generator_effects;
+    /// Preferred GPU adapter name substring.
+    std::optional<std::string> gpu_adapter;
+    /// Explicit GPU adapter index.
+    std::optional<int> gpu_index;
+    /// Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
+    std::optional<bool> hardware_acceleration;
+    /// Include layers that are not visible.
+    std::optional<bool> include_invisible;
+    /// The beatmap folder the storyboard is written to. Footage inside it keeps its path relative to it, without `asset_prefix`, and image sequences in it are counted on disk.
+    std::optional<std::string> mapset_root;
+    /// Maximum number of frames generated for one layer (default 600).
+    std::optional<int> max_baked_frames;
+    /// Maximum CPU worker threads.
+    std::optional<int> max_cpu_cores;
+    /// Most sprites one computed effect may produce (default 256): bars, waveform samples, pooled particle, bubble, ripple or wave-edge sprites, weather items, star discs, layer pieces or cards, bolt segments, glyphs, stroke and scribble bars or dabs.
+    std::optional<int> max_generated_sprites;
+    /// Maximum GPU frames allowed in flight.
+    std::optional<int> max_gpu_frames;
+    /// Maximum GPU VRAM budget in MiB.
+    std::optional<int> max_gpu_vram_mb;
+    /// Maximum CPU memory budget in MiB.
+    std::optional<int> max_memory_mb;
+    /// Occlusion culling / hidden-surface removal / visible-surface determination options applied to the bake.
+    std::optional<OcclusionOptions> occlusion;
+    /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
+    std::optional<bool> per_glyph_text;
+    /// How 3D layers and cameras are projected (`auto` uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).
+    std::optional<std::string> projection;
+    /// Fade/clip layers near or behind the camera (default true).
+    std::optional<bool> projection_depth_fade;
+    /// Perspective-correctly warp baked 3D textures into screen space (default true). When false, 3D perspective is approximated by sprite channels.
+    std::optional<bool> projection_warp;
+    /// Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.
+    std::optional<double> segment_bleed_ms;
+    /// Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment.
+    std::optional<double> segment_overlap_ms;
+    /// Render resolution multiplier for single (static) sprite textures (default 1.0). The sprite scale commands are compensated so on-screen size is unchanged.
+    std::optional<double> sprite_scale;
+    /// Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.
+    std::optional<std::string> texture_directory;
+    /// Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).
+    std::optional<std::string> texture_prefix;
+    /// Supersampling factor used for generated shape/solid textures.
+    std::optional<int> texture_supersample;
 };
 
 /// A file-type filter offered by a native file picker.

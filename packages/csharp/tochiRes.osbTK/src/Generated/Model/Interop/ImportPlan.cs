@@ -33,6 +33,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ImportPlan")]
     public partial class ImportPlan : IValidatableObject
     {
+
+        /// <summary>
+        /// The composition&#39;s sampling mode for rendered sprites (&#x60;draft&#x60; when planned with defaults).
+        /// </summary>
+        /// <value>The composition&#39;s sampling mode for rendered sprites (&#x60;draft&#x60; when planned with defaults).</value>
+        [DataMember(Name = "sampling", EmitDefaultValue = true)]
+        public SamplingMode? Sampling { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ImportPlan" /> class.
         /// </summary>
@@ -46,10 +53,11 @@ namespace tochiRes.osbTK.Model
         /// <param name="duration">The content duration in milliseconds. (required).</param>
         /// <param name="height">The composition height. (required).</param>
         /// <param name="layers">The planned layers. (required).</param>
+        /// <param name="sampling">The composition&#39;s sampling mode for rendered sprites (&#x60;draft&#x60; when planned with defaults)..</param>
         /// <param name="structure">The composition structure. (required).</param>
         /// <param name="timeOffset">The shift (ms) applied so no command is before 0; the audio starts here. (required).</param>
         /// <param name="width">The composition width. (required).</param>
-        public ImportPlan(ImportAudio audio = default, string composition = default, double duration = default, double height = default, List<ImportPlanLayer> layers = default, ImportStructure structure = default, double timeOffset = default, double width = default)
+        public ImportPlan(ImportAudio audio = default, string composition = default, double duration = default, double height = default, List<ImportPlanLayer> layers = default, SamplingMode? sampling = default, ImportStructure structure = default, double timeOffset = default, double width = default)
         {
             // to ensure "composition" is required (not null)
             if (composition == null)
@@ -74,6 +82,7 @@ namespace tochiRes.osbTK.Model
             this.TimeOffset = timeOffset;
             this.Width = width;
             this.Audio = audio;
+            this.Sampling = sampling;
         }
 
         /// <summary>
@@ -166,6 +175,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Duration: ").Append(Duration).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  Layers: ").Append(Layers).Append("\n");
+            sb.Append("  Sampling: ").Append(Sampling).Append("\n");
             sb.Append("  Structure: ").Append(Structure).Append("\n");
             sb.Append("  TimeOffset: ").Append(TimeOffset).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");

@@ -30,10 +30,12 @@ import moe.tochi.osbtk.model.AeBuildAepFileResult;
 import moe.tochi.osbtk.model.AeBuildAepRequest;
 import moe.tochi.osbtk.model.AeDocument;
 import moe.tochi.osbtk.model.AeDocumentParseRequest;
+import moe.tochi.osbtk.model.AeLiveSnapshotExport;
 import moe.tochi.osbtk.model.AeParseAepRequest;
 import moe.tochi.osbtk.model.AeParseAepxRequest;
 import moe.tochi.osbtk.model.AeParseLiveRequest;
 import moe.tochi.osbtk.model.AeProject;
+import moe.tochi.osbtk.model.AeToLiveSnapshotRequest;
 import moe.tochi.osbtk.model.AeWriteDocumentRequest;
 import moe.tochi.osbtk.model.AeWriteResult;
 import moe.tochi.osbtk.model.OkResult;
@@ -957,6 +959,133 @@ public class AfterEffectsAPI {
 
         okhttp3.Call localVarCall = parseLiveValidateBeforeCall(aeParseLiveRequest, _callback);
         Type localVarReturnType = new TypeToken<AeProject>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for toLiveSnapshot
+     * @param aeToLiveSnapshotRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rows, the written compositions and the left-out layers </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call toLiveSnapshotCall(@javax.annotation.Nonnull AeToLiveSnapshotRequest aeToLiveSnapshotRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = aeToLiveSnapshotRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/AfterEffects.toLiveSnapshot";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call toLiveSnapshotValidateBeforeCall(@javax.annotation.Nonnull AeToLiveSnapshotRequest aeToLiveSnapshotRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'aeToLiveSnapshotRequest' is set
+        if (aeToLiveSnapshotRequest == null) {
+            throw new ApiException("Missing the required parameter 'aeToLiveSnapshotRequest' when calling toLiveSnapshot(Async)");
+        }
+
+        return toLiveSnapshotCall(aeToLiveSnapshotRequest, _callback);
+
+    }
+
+    /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+     * Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+     * @param aeToLiveSnapshotRequest  (required)
+     * @return AeLiveSnapshotExport
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rows, the written compositions and the left-out layers </td><td>  -  </td></tr>
+     </table>
+     */
+    public AeLiveSnapshotExport toLiveSnapshot(@javax.annotation.Nonnull AeToLiveSnapshotRequest aeToLiveSnapshotRequest) throws ApiException {
+        ApiResponse<AeLiveSnapshotExport> localVarResp = _toLiveSnapshotWithHttpInfo(aeToLiveSnapshotRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+     * Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+     * @param aeToLiveSnapshotRequest  (required)
+     * @return ApiResponse&lt;AeLiveSnapshotExport&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rows, the written compositions and the left-out layers </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<AeLiveSnapshotExport> _toLiveSnapshotWithHttpInfo(@javax.annotation.Nonnull AeToLiveSnapshotRequest aeToLiveSnapshotRequest) throws ApiException {
+        okhttp3.Call localVarCall = toLiveSnapshotValidateBeforeCall(aeToLiveSnapshotRequest, null);
+        Type localVarReturnType = new TypeToken<AeLiveSnapshotExport>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call. (asynchronously)
+     * Convert a project into the rows of a live After Effects extraction (the inverse of &#x60;parseLive&#x60;): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so &#x60;parseLive&#x60; rebuilds the same project and the bake decides what to draw. Give a &#x60;.aep&#x60; &#x60;path&#x60; or &#x60;bytes&#x60; to parse and convert in one call.
+     * @param aeToLiveSnapshotRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rows, the written compositions and the left-out layers </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call toLiveSnapshotAsync(@javax.annotation.Nonnull AeToLiveSnapshotRequest aeToLiveSnapshotRequest, final ApiCallback<AeLiveSnapshotExport> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = toLiveSnapshotValidateBeforeCall(aeToLiveSnapshotRequest, _callback);
+        Type localVarReturnType = new TypeToken<AeLiveSnapshotExport>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

@@ -39,7 +39,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="detectLoops">Detect consistently repeating commands and export them as loop groups (default &#x60;true&#x60;; &#x60;false&#x60; keeps the authored command layout)..</param>
         /// <param name="numberFormat">Optional number format pattern (&#x60;F2&#x60; or &#x60;0.###&#x60;-style)..</param>
         /// <param name="numberPrecision">Maximum decimal places for formatted numbers..</param>
-        /// <param name="optimiseSprites">Split sprites whose command count exceeds &#x60;commandSplitThreshold&#x60; (default &#x60;true&#x60;)..</param>
+        /// <param name="optimiseSprites">Split sprites whose command count exceeds &#x60;commandSplitThreshold&#x60; (default &#x60;false&#x60;)..</param>
         /// <param name="useFloatForMove">Emit move coordinates as floats (&#x60;false&#x60; rounds them to integers)..</param>
         /// <param name="useFloatForTime">Emit command/sample times as floats (&#x60;false&#x60; truncates to whole ms)..</param>
         public ExportSettings(bool? detectLoops = default, string numberFormat = default, int? numberPrecision = default, bool? optimiseSprites = default, bool? useFloatForMove = default, bool? useFloatForTime = default)
@@ -74,9 +74,9 @@ namespace tochiRes.osbTK.Model
         public int? NumberPrecision { get; set; }
 
         /// <summary>
-        /// Split sprites whose command count exceeds &#x60;commandSplitThreshold&#x60; (default &#x60;true&#x60;).
+        /// Split sprites whose command count exceeds &#x60;commandSplitThreshold&#x60; (default &#x60;false&#x60;).
         /// </summary>
-        /// <value>Split sprites whose command count exceeds &#x60;commandSplitThreshold&#x60; (default &#x60;true&#x60;).</value>
+        /// <value>Split sprites whose command count exceeds &#x60;commandSplitThreshold&#x60; (default &#x60;false&#x60;).</value>
         [DataMember(Name = "optimiseSprites", EmitDefaultValue = true)]
         public bool? OptimiseSprites { get; set; }
 

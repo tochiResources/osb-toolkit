@@ -115,6 +115,12 @@ Create or configure the sampling of generated `fade` commands.
 | `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
 | `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
+## SamplingMode {#SamplingMode}
+
+Sampling mode for a rendered sprite in After Effects.
+
+One of `"draft"`, `"bilinear"`, `"bicubic"`.
+
 ## SamplingMoveRequest {#SamplingMoveRequest}
 
 Create or configure the sampling of generated `move` commands.

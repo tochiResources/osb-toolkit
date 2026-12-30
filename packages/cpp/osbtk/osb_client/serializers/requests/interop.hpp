@@ -124,6 +124,23 @@ inline std::string request_json(const AeParseLiveOptions& value) {
     return body;
 }
 
+inline std::string request_json(const AeToLiveSnapshotOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bytes) add("bytes", json(*value.bytes));
+    if (value.options) add("options", json(*value.options));
+    if (value.path) add("path", sdk::detail::quote(*value.path));
+    if (value.project) add("project", json(*value.project));
+    if (value.snapshot) add("snapshot", json(*value.snapshot));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const AeWriteDocumentOptions& value) {
     std::string body = "{";
     bool first = true;

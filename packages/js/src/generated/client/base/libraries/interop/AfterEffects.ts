@@ -4,11 +4,12 @@ import type { AeBuildAepFileResult } from '../../../../models/api/interop/AeBuil
 import type { AeBuildOptions } from '../../../../models/interop/AeBuildOptions';
 import type { AeDocument } from '../../../../models/interop/AeDocument';
 import type { AeLiveSnapshot } from '../../../../models/interop/AeLiveSnapshot';
+import type { AeLiveSnapshotExport } from '../../../../models/interop/AeLiveSnapshotExport';
 import type { AeParseOptions } from '../../../../models/interop/AeParseOptions';
 import type { AeProject } from '../../../../models/interop/AeProject';
 import type { AeWriteResult } from '../../../../models/api/interop/AeWriteResult';
-import type { AeBuildAepFileOptions, AeBuildAepOptions, AeDocumentParseOptions, AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, AeWriteDocumentOptions } from '../../../options';
-import { isAeBuildAepFileOptions, isAeBuildAepOptions, isAeDocumentParseOptions, isAeParseAepOptions, isAeParseAepxOptions, isAeParseLiveOptions, isAeWriteDocumentOptions } from '../../../options';
+import type { AeBuildAepFileOptions, AeBuildAepOptions, AeDocumentParseOptions, AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, AeToLiveSnapshotOptions, AeWriteDocumentOptions } from '../../../options';
+import { isAeBuildAepFileOptions, isAeBuildAepOptions, isAeDocumentParseOptions, isAeParseAepOptions, isAeParseAepxOptions, isAeParseLiveOptions, isAeToLiveSnapshotOptions, isAeWriteDocumentOptions } from '../../../options';
 
 /**
  * The stateless osbClient `AfterEffects` base client.
@@ -339,6 +340,60 @@ export abstract class AfterEffects {
                   throw new TypeError(`parseLive: unsupported arguments`);
               })();
         return new AfterEffectsAPI(this.configuration).parseLive(options);
+    }
+
+    /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+     *
+     * @returns The rows, the written compositions and the left-out layers
+     */
+    static toLiveSnapshot(): AeLiveSnapshotExport;
+    /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+     *
+     * @param bytes The `.aep` file bytes (used when `project` is absent).
+     *
+     * @returns The rows, the written compositions and the left-out layers
+     */
+    static toLiveSnapshot(bytes: number[]): AeLiveSnapshotExport;
+    /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+     *
+     * @param bytes The `.aep` file bytes (used when `project` is absent).
+     * @param options The remaining options (`options`, `path`, `project`, `snapshot`).
+     *
+     * @returns The rows, the written compositions and the left-out layers
+     */
+    static toLiveSnapshot(bytes: number[], options?: Omit<AeToLiveSnapshotOptions, 'bytes'>): AeLiveSnapshotExport;
+    /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+     *
+     * @param options `AfterEffects.toLiveSnapshot`: a project as live-extraction database rows.
+     *
+     * @returns The rows, the written compositions and the left-out layers
+     */
+    static toLiveSnapshot(options: AeToLiveSnapshotOptions): AeLiveSnapshotExport;
+    /**
+     * Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+     *
+     * @param options `AfterEffects.toLiveSnapshot`: a project as live-extraction database rows.
+     *
+     * @returns The rows, the written compositions and the left-out layers
+     */
+    static toLiveSnapshot(...args: unknown[]): AeLiveSnapshotExport {
+        const options: AeToLiveSnapshotOptions =
+            args.length === 1 && isAeToLiveSnapshotOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as AeToLiveSnapshotOptions)
+            : args.length === 1
+            ? ({ bytes: args[0] } as AeToLiveSnapshotOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), bytes: args[0] } as AeToLiveSnapshotOptions)
+            : (() => {
+                  throw new TypeError(`toLiveSnapshot: unsupported arguments`);
+              })();
+        return new AfterEffectsAPI(this.configuration).toLiveSnapshot(options);
     }
 
     /**

@@ -69,6 +69,7 @@ _EXPORTS = {
     "SampleHandle": "sample_handle",
     "SampleInfo": "sample_info",
     "SamplingAlgorithm": "sampling_algorithm",
+    "SamplingMode": "sampling_mode",
     "ScaleSampling": "scale_sampling",
     "ScaleVecSampling": "scale_vec_sampling",
     "SorterType": "sorter_type",

@@ -12,16 +12,19 @@ from osbtk.models.interop.ae_document_format import AeDocumentFormat
 from osbtk.models.api.interop.ae_document_parse_request import AeDocumentParseRequest
 from osbtk.models.interop.ae_live_enrichment import AeLiveEnrichment
 from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
+from osbtk.models.interop.ae_live_snapshot_export import AeLiveSnapshotExport
+from osbtk.models.interop.ae_live_snapshot_options import AeLiveSnapshotOptions
 from osbtk.models.api.interop.ae_parse_aep_request import AeParseAepRequest
 from osbtk.models.api.interop.ae_parse_aepx_request import AeParseAepxRequest
 from osbtk.models.api.interop.ae_parse_live_request import AeParseLiveRequest
 from osbtk.models.interop.ae_parse_options import AeParseOptions
 from osbtk.models.interop.ae_project import AeProject
+from osbtk.models.api.interop.ae_to_live_snapshot_request import AeToLiveSnapshotRequest
 from osbtk.models.api.interop.ae_write_document_request import AeWriteDocumentRequest
 from osbtk.models.api.interop.ae_write_result import AeWriteResult
 from osbtk.models.interop.import_plan import ImportPlan
 from osbtk.models.storyboard.storyboard import Storyboard
-from osbtk.client.options import AeBuildAepFileOptions, AeBuildAepOptions, AeDocumentParseOptions, AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, AeWriteDocumentOptions, to_kwargs
+from osbtk.client.options import AeBuildAepFileOptions, AeBuildAepOptions, AeDocumentParseOptions, AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, AeToLiveSnapshotOptions, AeWriteDocumentOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -382,6 +385,65 @@ class AfterEffects(ABC):
         """
         options = args[0] if args and isinstance(args[0], AeParseLiveOptions) else AeParseLiveOptions(*args, **kwargs)
         return AfterEffectsAPI(cls._configuration()).parse_live(AeParseLiveRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def to_live_snapshot(cls) -> AeLiveSnapshotExport:
+        """Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+
+        Returns:
+            The rows, the written compositions and the left-out layers
+        """
+        ...
+
+    @overload
+    @classmethod
+    def to_live_snapshot(cls, bytes: Optional[List[int]]) -> AeLiveSnapshotExport:
+        """Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+
+        Args:
+            bytes: The `.aep` file bytes (used when `project` is absent).
+
+        Returns:
+            The rows, the written compositions and the left-out layers
+        """
+        ...
+
+    @overload
+    @classmethod
+    def to_live_snapshot(cls, bytes: Optional[List[int]], *, options: Optional[AeParseOptions] = None, path: Optional[str] = None, project: Optional[AeProject] = None, snapshot: Optional[AeLiveSnapshotOptions] = None) -> AeLiveSnapshotExport:
+        """Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+
+        Args:
+            bytes: The `.aep` file bytes (used when `project` is absent).
+
+        Returns:
+            The rows, the written compositions and the left-out layers
+        """
+        ...
+
+    @overload
+    @classmethod
+    def to_live_snapshot(cls, options: AeToLiveSnapshotOptions) -> AeLiveSnapshotExport:
+        """Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+
+        Args:
+            options: `AfterEffects.toLiveSnapshot`: a project as live-extraction database rows.
+
+        Returns:
+            The rows, the written compositions and the left-out layers
+        """
+        ...
+
+    @classmethod
+    def to_live_snapshot(cls, *args: object, **kwargs: object) -> AeLiveSnapshotExport:
+        """Convert a project into the rows of a live After Effects extraction (the inverse of `parseLive`): compositions, layers, keyframes, effects, expressions, markers, masks, mattes, cameras, lights, solids, shapes and text. Every layer is written, hidden and unsupported kinds included, so `parseLive` rebuilds the same project and the bake decides what to draw. Give a `.aep` `path` or `bytes` to parse and convert in one call.
+
+        Returns:
+            The rows, the written compositions and the left-out layers
+        """
+        options = args[0] if args and isinstance(args[0], AeToLiveSnapshotOptions) else AeToLiveSnapshotOptions(*args, **kwargs)
+        return AfterEffectsAPI(cls._configuration()).to_live_snapshot(AeToLiveSnapshotRequest(**to_kwargs(options)))
 
     @overload
     @classmethod

@@ -47,6 +47,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The osu! layer it came from.</value>
         [DataMember(Name = "osbLayer", IsRequired = true, EmitDefaultValue = true)]
         public OsbLayer OsbLayer { get; set; }
+
+        /// <summary>
+        /// The layer&#39;s sampling mode; falls back to the composition&#39;s.
+        /// </summary>
+        /// <value>The layer&#39;s sampling mode; falls back to the composition&#39;s.</value>
+        [DataMember(Name = "sampling", EmitDefaultValue = true)]
+        public SamplingMode? Sampling { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ImportPlanLayer" /> class.
         /// </summary>
@@ -59,9 +66,10 @@ namespace tochiRes.osbTK.Model
         /// <param name="name">The host layer name. (required).</param>
         /// <param name="osbLayer">The osu! layer it came from. (required).</param>
         /// <param name="sample">The sample (samples)..</param>
+        /// <param name="sampling">The layer&#39;s sampling mode; falls back to the composition&#39;s..</param>
         /// <param name="sprite">The sprite or animation with its cleaned commands (sprites and animations)..</param>
         /// <param name="visibility">When the layer is visible. (required).</param>
-        public ImportPlanLayer(ImportLayerKind kind = default, string name = default, OsbLayer osbLayer = default, StoryboardSample sample = default, StoryboardSprite sprite = default, VisibilityWindow visibility = default)
+        public ImportPlanLayer(ImportLayerKind kind = default, string name = default, OsbLayer osbLayer = default, StoryboardSample sample = default, SamplingMode? sampling = default, StoryboardSprite sprite = default, VisibilityWindow visibility = default)
         {
             this.Kind = kind;
             // to ensure "name" is required (not null)
@@ -78,6 +86,7 @@ namespace tochiRes.osbTK.Model
             }
             this.Visibility = visibility;
             this.Sample = sample;
+            this.Sampling = sampling;
             this.Sprite = sprite;
         }
 
@@ -136,6 +145,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  OsbLayer: ").Append(OsbLayer).Append("\n");
             sb.Append("  Sample: ").Append(Sample).Append("\n");
+            sb.Append("  Sampling: ").Append(Sampling).Append("\n");
             sb.Append("  Sprite: ").Append(Sprite).Append("\n");
             sb.Append("  Visibility: ").Append(Visibility).Append("\n");
             sb.Append("}\n");

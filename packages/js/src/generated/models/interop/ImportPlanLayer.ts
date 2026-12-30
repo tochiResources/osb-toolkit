@@ -25,6 +25,13 @@ import {
     OsbLayerToWire,
     OsbLayerToWireTyped,
 } from '../core/OsbLayer';
+import type { SamplingMode } from '../storyboard/SamplingMode';
+import {
+    SamplingModeFromWire,
+    SamplingModeFromWireTyped,
+    SamplingModeToWire,
+    SamplingModeToWireTyped,
+} from '../storyboard/SamplingMode';
 import type { StoryboardSample } from '../storyboard/StoryboardSample';
 import {
     StoryboardSampleFromWire,
@@ -70,6 +77,10 @@ export interface ImportPlanLayer {
      */
     sample?: StoryboardSample | null;
     /**
+     * The layer's sampling mode; falls back to the composition's.
+     */
+    sampling?: SamplingMode | null;
+    /**
      * The sprite or animation with its cleaned commands (sprites and animations).
      */
     sprite?: StoryboardSprite | null;
@@ -113,6 +124,7 @@ export function ImportPlanLayerFromWireTyped(json: any, ignoreDiscriminator: boo
         'name': json['name'],
         'osbLayer': OsbLayerFromWire(json['osbLayer']),
         'sample': json['sample'] === undefined ? undefined : json['sample'] === null ? null : StoryboardSampleFromWire(json['sample']),
+        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : SamplingModeFromWire(json['sampling']),
         'sprite': json['sprite'] === undefined ? undefined : json['sprite'] === null ? null : StoryboardSpriteFromWire(json['sprite']),
         'visibility': VisibilityWindowFromWire(json['visibility']),
     };
@@ -139,6 +151,7 @@ export function ImportPlanLayerToWireTyped(value?: ImportPlanLayer | null, ignor
         'name': value['name'],
         'osbLayer': OsbLayerToWire(value['osbLayer']),
         'sample': StoryboardSampleToWire(value['sample']),
+        'sampling': SamplingModeToWire(value['sampling']),
         'sprite': StoryboardSpriteToWire(value['sprite']),
         'visibility': VisibilityWindowToWire(value['visibility']),
     };

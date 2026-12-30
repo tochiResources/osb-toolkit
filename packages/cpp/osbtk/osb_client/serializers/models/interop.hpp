@@ -56,6 +56,7 @@ inline std::string json(const ImportPlanOptions& value) {
     if (value.include_audio) add("includeAudio", (*value.include_audio ? "true" : "false"));
     if (value.prefix_layer) add("prefixLayer", (*value.prefix_layer ? "true" : "false"));
     if (value.reuse_sprites) add("reuseSprites", (*value.reuse_sprites ? "true" : "false"));
+    if (value.sampling) add("sampling", sdk::detail::quote(*value.sampling));
     if (value.width) add("width", sdk::detail::number(*value.width));
     body += "}";
     return body;
@@ -125,6 +126,7 @@ inline std::string json(const ImportPlanLayer& value) {
     add("name", sdk::detail::quote(value.name));
     add("osbLayer", sdk::detail::quote(sdk::to_string(value.osb_layer)));
     if (value.sample) add("sample", json(*value.sample));
+    if (value.sampling) add("sampling", sdk::detail::quote(*value.sampling));
     if (value.sprite) add("sprite", json(*value.sprite));
     add("visibility", json(value.visibility));
     body += "}";
@@ -177,6 +179,7 @@ inline std::string json(const ImportPlanModel& value) {
     add("duration", sdk::detail::number(value.duration));
     add("height", sdk::detail::number(value.height));
     add("layers", json(value.layers));
+    if (value.sampling) add("sampling", sdk::detail::quote(*value.sampling));
     add("structure", json(value.structure));
     add("timeOffset", sdk::detail::number(value.time_offset));
     add("width", sdk::detail::number(value.width));
@@ -365,6 +368,7 @@ inline std::string json(const AeLayerRow& value) {
     if (value.audio_level_left) add("audio_level_left", sdk::detail::number(*value.audio_level_left));
     if (value.audio_level_right) add("audio_level_right", sdk::detail::number(*value.audio_level_right));
     if (value.auto_gen) add("auto_gen", (*value.auto_gen ? "true" : "false"));
+    if (value.blending_mode) add("blending_mode", sdk::detail::quote(*value.blending_mode));
     if (value.collapse_transformations) add("collapse_transformations", (*value.collapse_transformations ? "true" : "false"));
     if (value.comment) add("comment", sdk::detail::quote(*value.comment));
     if (value.comp_id) add("comp_id", std::to_string(*value.comp_id));
@@ -385,6 +389,7 @@ inline std::string json(const AeLayerRow& value) {
     if (value.layer_index) add("layer_index", sdk::detail::number(*value.layer_index));
     if (value.layer_kind) add("layer_kind", sdk::detail::quote(sdk::to_string(*value.layer_kind)));
     if (value.layer_name) add("layer_name", sdk::detail::quote(*value.layer_name));
+    if (value.layer_styles_json) add("layer_styles_json", sdk::detail::quote(*value.layer_styles_json));
     if (value.layer_type) add("layer_type", sdk::detail::quote(*value.layer_type));
     if (value.locked) add("locked", (*value.locked ? "true" : "false"));
     if (value.motion_blur) add("motion_blur", (*value.motion_blur ? "true" : "false"));
@@ -394,6 +399,8 @@ inline std::string json(const AeLayerRow& value) {
     if (value.parent_layer_id) add("parent_layer_id", std::to_string(*value.parent_layer_id));
     if (value.parent_name) add("parent_name", sdk::detail::quote(*value.parent_name));
     if (value.path) add("path", sdk::detail::quote(*value.path));
+    if (value.primitive_json) add("primitive_json", sdk::detail::quote(*value.primitive_json));
+    if (value.puppet_json) add("puppet_json", sdk::detail::quote(*value.puppet_json));
     if (value.quality) add("quality", sdk::detail::quote(*value.quality));
     if (value.sampling) add("sampling", sdk::detail::quote(*value.sampling));
     if (value.shy) add("shy", (*value.shy ? "true" : "false"));
@@ -507,6 +514,7 @@ inline std::string json(const AeShapeRow& value) {
     if (value.dash_gap) add("dash_gap", sdk::detail::number(*value.dash_gap));
     if (value.dash_offset) add("dash_offset", sdk::detail::number(*value.dash_offset));
     if (value.dash_spacing) add("dash_spacing", sdk::detail::number(*value.dash_spacing));
+    if (value.fill_color) add("fill_color", sdk::detail::quote(*value.fill_color));
     if (value.fill_composite) add("fill_composite", sdk::detail::quote(*value.fill_composite));
     if (value.fill_opacity) add("fill_opacity", sdk::detail::number(*value.fill_opacity));
     if (value.gradient_end_x) add("gradient_end_x", sdk::detail::number(*value.gradient_end_x));
@@ -514,7 +522,15 @@ inline std::string json(const AeShapeRow& value) {
     if (value.gradient_start_x) add("gradient_start_x", sdk::detail::number(*value.gradient_start_x));
     if (value.gradient_start_y) add("gradient_start_y", sdk::detail::number(*value.gradient_start_y));
     if (value.gradient_type) add("gradient_type", sdk::detail::quote(*value.gradient_type));
+    if (value.group_anchor_x) add("group_anchor_x", sdk::detail::number(*value.group_anchor_x));
+    if (value.group_anchor_y) add("group_anchor_y", sdk::detail::number(*value.group_anchor_y));
+    if (value.group_opacity) add("group_opacity", sdk::detail::number(*value.group_opacity));
     if (value.group_path) add("group_path", sdk::detail::quote(*value.group_path));
+    if (value.group_position_x) add("group_position_x", sdk::detail::number(*value.group_position_x));
+    if (value.group_position_y) add("group_position_y", sdk::detail::number(*value.group_position_y));
+    if (value.group_rotation) add("group_rotation", sdk::detail::number(*value.group_rotation));
+    if (value.group_scale_x) add("group_scale_x", sdk::detail::number(*value.group_scale_x));
+    if (value.group_scale_y) add("group_scale_y", sdk::detail::number(*value.group_scale_y));
     if (value.has_dash) add("has_dash", (*value.has_dash ? "true" : "false"));
     if (value.has_fill) add("has_fill", (*value.has_fill ? "true" : "false"));
     if (value.has_stroke) add("has_stroke", (*value.has_stroke ? "true" : "false"));
@@ -546,6 +562,7 @@ inline std::string json(const AeShapeRow& value) {
     if (value.shape_type) add("shape_type", sdk::detail::quote(*value.shape_type));
     if (value.skew) add("skew", sdk::detail::number(*value.skew));
     if (value.skew_axis) add("skew_axis", sdk::detail::number(*value.skew_axis));
+    if (value.stroke_color) add("stroke_color", sdk::detail::quote(*value.stroke_color));
     if (value.stroke_opacity) add("stroke_opacity", sdk::detail::number(*value.stroke_opacity));
     if (value.stroke_width) add("stroke_width", sdk::detail::number(*value.stroke_width));
     if (value.trim_end) add("trim_end", sdk::detail::number(*value.trim_end));
@@ -587,6 +604,7 @@ inline std::string json(const AeTextRow& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.all_caps) add("all_caps", (*value.all_caps ? "true" : "false"));
+    if (value.animators_json) add("animators_json", sdk::detail::quote(*value.animators_json));
     if (value.apply_fill) add("apply_fill", (*value.apply_fill ? "true" : "false"));
     if (value.apply_stroke) add("apply_stroke", (*value.apply_stroke ? "true" : "false"));
     if (value.baseline_locs) add("baseline_locs", sdk::detail::quote(*value.baseline_locs));
@@ -651,122 +669,6 @@ inline std::string json(const AeLiveSnapshot& value) {
     if (value.source_mtime_ms) add("sourceMtimeMs", sdk::detail::number(*value.source_mtime_ms));
     if (value.source_version) add("sourceVersion", sdk::detail::quote(*value.source_version));
     if (value.text) add("text", json(*value.text));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const AeDocumentChunk& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.children) add("children", json(*value.children));
-    if (value.data) add("data", json(*value.data));
-    add("id", sdk::detail::quote(value.id));
-    if (value.list_type) add("listType", sdk::detail::quote(*value.list_type));
-    if (value.nested) add("nested", (*value.nested ? "true" : "false"));
-    if (value.opaque) add("opaque", (*value.opaque ? "true" : "false"));
-    if (value.pad) add("pad", std::to_string(*value.pad));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const AeDocument& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("chunks", json(value.chunks));
-    if (value.trailer) add("trailer", json(*value.trailer));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const AeBakeFilter& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.compositions) add("compositions", json(*value.compositions));
-    if (value.dimensions) add("dimensions", json(*value.dimensions));
-    if (value.exclude_channels) add("excludeChannels", json(*value.exclude_channels));
-    if (value.exclude_effects) add("excludeEffects", json(*value.exclude_effects));
-    if (value.exclude_layer_types) add("excludeLayerTypes", json(*value.exclude_layer_types));
-    if (value.exclude_layers) add("excludeLayers", json(*value.exclude_layers));
-    if (value.exclude_osb_layers) add("excludeOsbLayers", json(*value.exclude_osb_layers));
-    if (value.include_channels) add("includeChannels", json(*value.include_channels));
-    if (value.include_effects) add("includeEffects", json(*value.include_effects));
-    if (value.include_layer_types) add("includeLayerTypes", json(*value.include_layer_types));
-    if (value.include_layers) add("includeLayers", json(*value.include_layers));
-    if (value.include_osb_layers) add("includeOsbLayers", json(*value.include_osb_layers));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const AeStoryboardOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.adobe_disk_cache) add("adobeDiskCache", (*value.adobe_disk_cache ? "true" : "false"));
-    if (value.adobe_disk_cache_directories) add("adobeDiskCacheDirectories", json(*value.adobe_disk_cache_directories));
-    if (value.adobe_disk_cache_directory) add("adobeDiskCacheDirectory", sdk::detail::quote(*value.adobe_disk_cache_directory));
-    if (value.animation_frame_rate) add("animationFrameRate", sdk::detail::number(*value.animation_frame_rate));
-    if (value.animation_scale) add("animationScale", sdk::detail::number(*value.animation_scale));
-    if (value.asset_prefix) add("assetPrefix", sdk::detail::quote(*value.asset_prefix));
-    if (value.asset_strip_prefix) add("assetStripPrefix", sdk::detail::quote(*value.asset_strip_prefix));
-    if (value.auto_bake_frames) add("autoBakeFrames", (*value.auto_bake_frames ? "true" : "false"));
-    if (value.backend) add("backend", sdk::detail::quote(*value.backend));
-    if (value.bake_filter) add("bakeFilter", json(*value.bake_filter));
-    if (value.bake_textures) add("bakeTextures", (*value.bake_textures ? "true" : "false"));
-    if (value.cache) add("cache", (*value.cache ? "true" : "false"));
-    if (value.cache_directories) add("cacheDirectories", json(*value.cache_directories));
-    if (value.clip_to_layer) add("clipToLayer", (*value.clip_to_layer ? "true" : "false"));
-    if (value.composition) add("composition", sdk::detail::quote(*value.composition));
-    if (value.cpu_cores) add("cpuCores", json(*value.cpu_cores));
-    if (value.default_layer) add("defaultLayer", sdk::detail::quote(sdk::to_string(*value.default_layer)));
-    if (value.detect_loops) add("detectLoops", (*value.detect_loops ? "true" : "false"));
-    if (value.disk_cache) add("diskCache", (*value.disk_cache ? "true" : "false"));
-    if (value.expand_precompositions) add("expandPrecompositions", (*value.expand_precompositions ? "true" : "false"));
-    if (value.expression_enabled) add("expressionEnabled", (*value.expression_enabled ? "true" : "false"));
-    if (value.expression_errors) add("expressionErrors", sdk::detail::quote(*value.expression_errors));
-    if (value.expression_max_steps) add("expressionMaxSteps", std::to_string(*value.expression_max_steps));
-    if (value.expression_sample_step_ms) add("expressionSampleStepMs", sdk::detail::number(*value.expression_sample_step_ms));
-    if (value.generator_effects) add("generatorEffects", sdk::detail::quote(*value.generator_effects));
-    if (value.gpu_adapter) add("gpuAdapter", sdk::detail::quote(*value.gpu_adapter));
-    if (value.gpu_index) add("gpuIndex", std::to_string(*value.gpu_index));
-    if (value.hardware_acceleration) add("hardwareAcceleration", (*value.hardware_acceleration ? "true" : "false"));
-    if (value.include_invisible) add("includeInvisible", (*value.include_invisible ? "true" : "false"));
-    if (value.mapset_root) add("mapsetRoot", sdk::detail::quote(*value.mapset_root));
-    if (value.max_baked_frames) add("maxBakedFrames", std::to_string(*value.max_baked_frames));
-    if (value.max_cpu_cores) add("maxCpuCores", std::to_string(*value.max_cpu_cores));
-    if (value.max_generated_sprites) add("maxGeneratedSprites", std::to_string(*value.max_generated_sprites));
-    if (value.max_gpu_frames) add("maxGpuFrames", std::to_string(*value.max_gpu_frames));
-    if (value.max_gpu_vram_mb) add("maxGpuVramMb", std::to_string(*value.max_gpu_vram_mb));
-    if (value.max_memory_mb) add("maxMemoryMb", std::to_string(*value.max_memory_mb));
-    if (value.occlusion) add("occlusion", json(*value.occlusion));
-    if (value.per_glyph_text) add("perGlyphText", (*value.per_glyph_text ? "true" : "false"));
-    if (value.projection) add("projection", sdk::detail::quote(*value.projection));
-    if (value.projection_depth_fade) add("projectionDepthFade", (*value.projection_depth_fade ? "true" : "false"));
-    if (value.projection_warp) add("projectionWarp", (*value.projection_warp ? "true" : "false"));
-    if (value.segment_bleed_ms) add("segmentBleedMs", sdk::detail::number(*value.segment_bleed_ms));
-    if (value.segment_overlap_ms) add("segmentOverlapMs", sdk::detail::number(*value.segment_overlap_ms));
-    if (value.sprite_scale) add("spriteScale", sdk::detail::number(*value.sprite_scale));
-    if (value.texture_directory) add("textureDirectory", sdk::detail::quote(*value.texture_directory));
-    if (value.texture_prefix) add("texturePrefix", sdk::detail::quote(*value.texture_prefix));
-    if (value.texture_supersample) add("textureSupersample", std::to_string(*value.texture_supersample));
     body += "}";
     return body;
 }
@@ -1607,6 +1509,137 @@ inline std::string json(const AeProject& value) {
     if (value.diagnostics) add("diagnostics", json(*value.diagnostics));
     if (value.expression_engine) add("expressionEngine", sdk::detail::quote(*value.expression_engine));
     add("items", json(value.items));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AeLiveSnapshotOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.comp_ids) add("compIds", json(*value.comp_ids));
+    if (value.project_name) add("projectName", sdk::detail::quote(*value.project_name));
+    if (value.skipped_layer_ids) add("skippedLayerIds", json(*value.skipped_layer_ids));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AeDocumentChunk& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.children) add("children", json(*value.children));
+    if (value.data) add("data", json(*value.data));
+    add("id", sdk::detail::quote(value.id));
+    if (value.list_type) add("listType", sdk::detail::quote(*value.list_type));
+    if (value.nested) add("nested", (*value.nested ? "true" : "false"));
+    if (value.opaque) add("opaque", (*value.opaque ? "true" : "false"));
+    if (value.pad) add("pad", std::to_string(*value.pad));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AeDocument& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("chunks", json(value.chunks));
+    if (value.trailer) add("trailer", json(*value.trailer));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AeBakeFilter& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.compositions) add("compositions", json(*value.compositions));
+    if (value.dimensions) add("dimensions", json(*value.dimensions));
+    if (value.exclude_channels) add("excludeChannels", json(*value.exclude_channels));
+    if (value.exclude_effects) add("excludeEffects", json(*value.exclude_effects));
+    if (value.exclude_layer_types) add("excludeLayerTypes", json(*value.exclude_layer_types));
+    if (value.exclude_layers) add("excludeLayers", json(*value.exclude_layers));
+    if (value.exclude_osb_layers) add("excludeOsbLayers", json(*value.exclude_osb_layers));
+    if (value.include_channels) add("includeChannels", json(*value.include_channels));
+    if (value.include_effects) add("includeEffects", json(*value.include_effects));
+    if (value.include_layer_types) add("includeLayerTypes", json(*value.include_layer_types));
+    if (value.include_layers) add("includeLayers", json(*value.include_layers));
+    if (value.include_osb_layers) add("includeOsbLayers", json(*value.include_osb_layers));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AeStoryboardOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.adobe_disk_cache) add("adobeDiskCache", (*value.adobe_disk_cache ? "true" : "false"));
+    if (value.adobe_disk_cache_directories) add("adobeDiskCacheDirectories", json(*value.adobe_disk_cache_directories));
+    if (value.adobe_disk_cache_directory) add("adobeDiskCacheDirectory", sdk::detail::quote(*value.adobe_disk_cache_directory));
+    if (value.animation_frame_rate) add("animationFrameRate", sdk::detail::number(*value.animation_frame_rate));
+    if (value.animation_scale) add("animationScale", sdk::detail::number(*value.animation_scale));
+    if (value.asset_prefix) add("assetPrefix", sdk::detail::quote(*value.asset_prefix));
+    if (value.asset_strip_prefix) add("assetStripPrefix", sdk::detail::quote(*value.asset_strip_prefix));
+    if (value.auto_bake_frames) add("autoBakeFrames", (*value.auto_bake_frames ? "true" : "false"));
+    if (value.backend) add("backend", sdk::detail::quote(*value.backend));
+    if (value.bake_filter) add("bakeFilter", json(*value.bake_filter));
+    if (value.bake_textures) add("bakeTextures", (*value.bake_textures ? "true" : "false"));
+    if (value.cache) add("cache", (*value.cache ? "true" : "false"));
+    if (value.cache_directories) add("cacheDirectories", json(*value.cache_directories));
+    if (value.clip_to_layer) add("clipToLayer", (*value.clip_to_layer ? "true" : "false"));
+    if (value.composition) add("composition", sdk::detail::quote(*value.composition));
+    if (value.cpu_cores) add("cpuCores", json(*value.cpu_cores));
+    if (value.default_layer) add("defaultLayer", sdk::detail::quote(sdk::to_string(*value.default_layer)));
+    if (value.detect_loops) add("detectLoops", (*value.detect_loops ? "true" : "false"));
+    if (value.disk_cache) add("diskCache", (*value.disk_cache ? "true" : "false"));
+    if (value.expand_precompositions) add("expandPrecompositions", (*value.expand_precompositions ? "true" : "false"));
+    if (value.expression_enabled) add("expressionEnabled", (*value.expression_enabled ? "true" : "false"));
+    if (value.expression_errors) add("expressionErrors", sdk::detail::quote(*value.expression_errors));
+    if (value.expression_max_steps) add("expressionMaxSteps", std::to_string(*value.expression_max_steps));
+    if (value.expression_sample_step_ms) add("expressionSampleStepMs", sdk::detail::number(*value.expression_sample_step_ms));
+    if (value.generator_effects) add("generatorEffects", sdk::detail::quote(*value.generator_effects));
+    if (value.gpu_adapter) add("gpuAdapter", sdk::detail::quote(*value.gpu_adapter));
+    if (value.gpu_index) add("gpuIndex", std::to_string(*value.gpu_index));
+    if (value.hardware_acceleration) add("hardwareAcceleration", (*value.hardware_acceleration ? "true" : "false"));
+    if (value.include_invisible) add("includeInvisible", (*value.include_invisible ? "true" : "false"));
+    if (value.mapset_root) add("mapsetRoot", sdk::detail::quote(*value.mapset_root));
+    if (value.max_baked_frames) add("maxBakedFrames", std::to_string(*value.max_baked_frames));
+    if (value.max_cpu_cores) add("maxCpuCores", std::to_string(*value.max_cpu_cores));
+    if (value.max_generated_sprites) add("maxGeneratedSprites", std::to_string(*value.max_generated_sprites));
+    if (value.max_gpu_frames) add("maxGpuFrames", std::to_string(*value.max_gpu_frames));
+    if (value.max_gpu_vram_mb) add("maxGpuVramMb", std::to_string(*value.max_gpu_vram_mb));
+    if (value.max_memory_mb) add("maxMemoryMb", std::to_string(*value.max_memory_mb));
+    if (value.occlusion) add("occlusion", json(*value.occlusion));
+    if (value.per_glyph_text) add("perGlyphText", (*value.per_glyph_text ? "true" : "false"));
+    if (value.projection) add("projection", sdk::detail::quote(*value.projection));
+    if (value.projection_depth_fade) add("projectionDepthFade", (*value.projection_depth_fade ? "true" : "false"));
+    if (value.projection_warp) add("projectionWarp", (*value.projection_warp ? "true" : "false"));
+    if (value.segment_bleed_ms) add("segmentBleedMs", sdk::detail::number(*value.segment_bleed_ms));
+    if (value.segment_overlap_ms) add("segmentOverlapMs", sdk::detail::number(*value.segment_overlap_ms));
+    if (value.sprite_scale) add("spriteScale", sdk::detail::number(*value.sprite_scale));
+    if (value.texture_directory) add("textureDirectory", sdk::detail::quote(*value.texture_directory));
+    if (value.texture_prefix) add("texturePrefix", sdk::detail::quote(*value.texture_prefix));
+    if (value.texture_supersample) add("textureSupersample", std::to_string(*value.texture_supersample));
     body += "}";
     return body;
 }
