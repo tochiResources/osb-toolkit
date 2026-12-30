@@ -68,7 +68,7 @@ export interface ImportPlan {
      */
     layers: Array<ImportPlanLayer>;
     /**
-     * The composition's sampling mode for rendered sprites (`draft` when planned with defaults).
+     * The composition's explicit sampling mode, when set; unset means per-layer defaults.
      */
     sampling?: SamplingMode | null;
     /**

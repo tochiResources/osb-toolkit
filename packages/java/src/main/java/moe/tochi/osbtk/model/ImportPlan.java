@@ -233,7 +233,7 @@ public class ImportPlan {
   }
 
   /**
-   * The composition&#39;s sampling mode for rendered sprites (&#x60;draft&#x60; when planned with defaults).
+   * The composition&#39;s explicit sampling mode, when set; unset means per-layer defaults.
    * @return sampling
    */
   @javax.annotation.Nullable

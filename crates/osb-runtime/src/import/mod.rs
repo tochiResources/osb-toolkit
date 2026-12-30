@@ -62,7 +62,12 @@ pub struct ImportPlanOptions {
     /// Detect consistently repeating commands and turn them into loop groups
     /// before materializing the plan (default `true`).
     pub detect_loops: bool,
-    /// The composition's sampling mode for rendered sprites (default `draft`).
+    /// Mapset folder used to resolve relative sprite paths and read their
+    /// dimensions for default per-layer sampling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mapset_path: Option<String>,
+    /// Explicit sampling mode for every rendered sprite; when unset, each layer
+    /// defaults by sprite size (`draft` below 50x50 px, otherwise `bilinear`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sampling: Option<SamplingMode>,
 }
@@ -91,7 +96,8 @@ impl Default for ImportPlanOptions {
             audio_path: None,
             reuse_sprites: false,
             detect_loops: true,
-            sampling: Some(SamplingMode::Draft),
+            mapset_path: None,
+            sampling: None,
         }
     }
 }
@@ -180,7 +186,7 @@ pub struct ImportLayer {
     pub sample: Option<OsbSample>,
     /// The layer's visibility window.
     pub visibility: VisibilityWindow,
-    /// The layer's sampling mode; falls back to the composition's.
+    /// The layer's sampling mode; overrides the composition's.
     pub sampling: Option<SamplingMode>,
 }
 
@@ -203,7 +209,7 @@ pub struct ImportPlan {
     pub time_offset: f64,
     /// One composition per osu! layer.
     pub structure: ImportStructure,
-    /// The composition's sampling mode for rendered sprites (`draft` when planned with defaults).
+    /// The composition's explicit sampling mode, when set; unset means per-layer defaults.
     pub sampling: Option<SamplingMode>,
 }
 

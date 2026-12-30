@@ -32,11 +32,12 @@ class ImportPlanOptions(BaseModel):
     detect_loops: Optional[StrictBool] = Field(default=True, description="Detect consistently repeating commands and turn them into loop groups before materializing the plan (default `true`).", alias="detectLoops")
     height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The composition height; 480 by default.")
     include_audio: Optional[StrictBool] = Field(default=False, description="Place the mapset audio so the storyboard can be synced.", alias="includeAudio")
+    mapset_path: Optional[StrictStr] = Field(default=None, description="Mapset folder used to resolve relative sprite paths and read their dimensions for default per-layer sampling.", alias="mapsetPath")
     prefix_layer: Optional[StrictBool] = Field(default=False, description="Prefix each layer name with its storyboard layer (`[Background] bg`).", alias="prefixLayer")
     reuse_sprites: Optional[StrictBool] = Field(default=False, description="Merge layers that share a sprite when their active intervals do not overlap.", alias="reuseSprites")
-    sampling: Optional[SamplingMode] = Field(default=None, description="The composition's sampling mode for rendered sprites (default `draft`).")
+    sampling: Optional[SamplingMode] = Field(default=None, description="Explicit sampling mode for every rendered sprite; when unset, each layer defaults by sprite size (`draft` below 50x50 px, otherwise `bilinear`).")
     width: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The composition width; 854 by default.")
-    __properties: ClassVar[List[str]] = ["audioPath", "composition", "detectLoops", "height", "includeAudio", "prefixLayer", "reuseSprites", "sampling", "width"]
+    __properties: ClassVar[List[str]] = ["audioPath", "composition", "detectLoops", "height", "includeAudio", "mapsetPath", "prefixLayer", "reuseSprites", "sampling", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -107,6 +108,11 @@ class ImportPlanOptions(BaseModel):
         if self.height is None and "height" in self.model_fields_set:
             _dict['height'] = None
 
+        # set to None if mapset_path (nullable) is None
+        # and model_fields_set contains the field
+        if self.mapset_path is None and "mapset_path" in self.model_fields_set:
+            _dict['mapsetPath'] = None
+
         # set to None if sampling (nullable) is None
         # and model_fields_set contains the field
         if self.sampling is None and "sampling" in self.model_fields_set:
@@ -134,6 +140,7 @@ class ImportPlanOptions(BaseModel):
             "detectLoops": obj.get("detectLoops") if obj.get("detectLoops") is not None else True,
             "height": obj.get("height"),
             "includeAudio": obj.get("includeAudio") if obj.get("includeAudio") is not None else False,
+            "mapsetPath": obj.get("mapsetPath"),
             "prefixLayer": obj.get("prefixLayer") if obj.get("prefixLayer") is not None else False,
             "reuseSprites": obj.get("reuseSprites") if obj.get("reuseSprites") is not None else False,
             "sampling": obj.get("sampling"),

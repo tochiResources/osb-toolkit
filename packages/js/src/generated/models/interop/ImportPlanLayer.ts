@@ -77,7 +77,7 @@ export interface ImportPlanLayer {
      */
     sample?: StoryboardSample | null;
     /**
-     * The layer's sampling mode; falls back to the composition's.
+     * The layer's sampling mode; overrides the composition's.
      */
     sampling?: SamplingMode | null;
     /**

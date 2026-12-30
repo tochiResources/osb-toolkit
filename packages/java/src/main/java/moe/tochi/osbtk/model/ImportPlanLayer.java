@@ -190,7 +190,7 @@ public class ImportPlanLayer {
   }
 
   /**
-   * The layer&#39;s sampling mode; falls back to the composition&#39;s.
+   * The layer&#39;s sampling mode; overrides the composition&#39;s.
    * @return sampling
    */
   @javax.annotation.Nullable

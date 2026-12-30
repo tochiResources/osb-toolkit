@@ -567,3 +567,97 @@ fn import_plan_detects_repeating_loops_with_an_opt_out() {
     assert!(sprite.loops().is_empty(), "{sprite:?}");
     assert_eq!(sprite.commands()[&CommandType::Fade].len(), 3);
 }
+
+#[test]
+fn default_sampling_depends_on_both_sprite_dimensions() {
+    assert_eq!(default_sampling_for_size(49, 49), SamplingMode::Draft);
+    assert_eq!(default_sampling_for_size(50, 49), SamplingMode::Bilinear);
+    assert_eq!(default_sampling_for_size(49, 50), SamplingMode::Bilinear);
+    assert_eq!(default_sampling_for_size(50, 50), SamplingMode::Bilinear);
+    assert_eq!(default_sampling_for_size(1, 1), SamplingMode::Draft);
+}
+
+#[test]
+fn plan_defaults_layer_sampling_by_sprite_size() {
+    let directory = osb_core::io::temp_dir_guard("osbtk-import-plan-sampling").unwrap();
+    std::fs::create_dir_all(directory.join("sb")).unwrap();
+    for (name, width, height) in [
+        ("small.png", 49u32, 49u32),
+        ("wide.png", 50, 20),
+        ("tall.png", 20, 50),
+        ("anim0.png", 16, 16),
+    ] {
+        image::RgbaImage::new(width, height)
+            .save(directory.join("sb").join(name))
+            .unwrap();
+    }
+    let make_storyboard = || {
+        let mut storyboard = Storyboard::new();
+        let layer = storyboard.layer(OsbLayer::Foreground);
+        let origin = crate::storyboarding::OsbOrigin::Centre;
+        for path in [
+            "sb/small.png",
+            "sb/wide.png",
+            "sb/tall.png",
+            "sb/missing.png",
+        ] {
+            layer
+                .create_sprite_at(path, origin, Vec2::new(0.0, 0.0))
+                .fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
+        }
+        layer
+            .create_animation(
+                "sb/anim.png",
+                2,
+                100.0,
+                OsbLoopType::LoopForever,
+                origin,
+                Vec2::new(0.0, 0.0),
+            )
+            .fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
+        layer.create_sample("sb/hit.wav", 500.0, 80.0);
+        storyboard
+    };
+    let default_plan = plan(
+        &make_storyboard(),
+        &ImportPlanOptions {
+            mapset_path: Some(directory.to_string_lossy().to_string()),
+            ..Default::default()
+        },
+    );
+    assert_eq!(default_plan.sampling, None);
+    let visual: Vec<Option<SamplingMode>> = default_plan
+        .layers
+        .iter()
+        .filter(|layer| layer.sprite.is_some())
+        .map(|layer| layer.sampling)
+        .collect();
+    assert_eq!(
+        visual,
+        [
+            Some(SamplingMode::Draft),
+            Some(SamplingMode::Bilinear),
+            Some(SamplingMode::Bilinear),
+            Some(SamplingMode::Bilinear),
+            Some(SamplingMode::Draft),
+        ]
+    );
+    let sample = default_plan
+        .layers
+        .iter()
+        .find(|layer| layer.sample.is_some())
+        .unwrap();
+    assert_eq!(sample.sampling, None);
+
+    // An explicit composition sampling mode overrides the per-layer defaults.
+    let explicit = plan(
+        &make_storyboard(),
+        &ImportPlanOptions {
+            mapset_path: Some(directory.to_string_lossy().to_string()),
+            sampling: Some(SamplingMode::Bicubic),
+            ..Default::default()
+        },
+    );
+    assert_eq!(explicit.sampling, Some(SamplingMode::Bicubic));
+    assert!(explicit.layers.iter().all(|layer| layer.sampling.is_none()));
+}

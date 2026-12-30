@@ -1,6 +1,91 @@
 #[allow(unused_imports)]
 use super::*;
 
+/// Sprites narrower and shorter than this many pixels default to Draft sampling.
+pub const DRAFT_SPRITE_SIZE: u32 = 50;
+
+/// The default sampling for a rendered sprite of the given pixel size: Draft
+/// when both its width and height are below 50 px, otherwise Bilinear.
+pub fn default_sampling_for_size(width: u32, height: u32) -> SamplingMode {
+    if width < DRAFT_SPRITE_SIZE && height < DRAFT_SPRITE_SIZE {
+        SamplingMode::Draft
+    } else {
+        SamplingMode::Bilinear
+    }
+}
+
+fn animation_frame_path(path: &str, frame: usize) -> String {
+    let slash = path.rfind(['/', '\\']);
+    match path.rfind('.') {
+        Some(dot) if slash.is_none_or(|slash| dot > slash) => {
+            format!("{}{}{}", &path[..dot], frame, &path[dot..])
+        }
+        _ => format!("{path}{frame}"),
+    }
+}
+
+fn resolve_asset_path(root: &str, path: &str) -> String {
+    let root = root.trim();
+    if root.is_empty() {
+        return path.to_string();
+    }
+    let windows = root.contains('\\') || (root.len() >= 2 && root.as_bytes().get(1) == Some(&b':'));
+    let separator = if windows { '\\' } else { '/' };
+    let normalize = |value: &str| {
+        if windows {
+            value.replace('/', "\\")
+        } else {
+            value.replace('\\', "/")
+        }
+    };
+    let path = normalize(path);
+    let is_absolute =
+        path.starts_with(separator) || (windows && path.as_bytes().get(1) == Some(&b':'));
+    if is_absolute {
+        return path;
+    }
+    let root = normalize(root);
+    let root = root.trim_end_matches(separator);
+    let relative = path.trim_start_matches(separator);
+    if root.is_empty() {
+        if windows {
+            relative.to_string()
+        } else {
+            format!("{separator}{relative}")
+        }
+    } else {
+        format!("{root}{separator}{relative}")
+    }
+}
+
+fn sprite_dimensions(
+    sprite: &OsbSprite,
+    mapset_path: Option<&str>,
+    cache: &mut HashMap<String, Option<(u32, u32)>>,
+) -> Option<(u32, u32)> {
+    let root = mapset_path.map(str::trim).filter(|root| !root.is_empty())?;
+    let relative = if sprite.animation.is_some() {
+        animation_frame_path(&sprite.texture_path, 0)
+    } else {
+        sprite.texture_path.clone()
+    };
+    let resolved = resolve_asset_path(root, &relative);
+    *cache.entry(resolved.clone()).or_insert_with(|| {
+        crate::assets::Bitmap::from_file(&resolved)
+            .map(|bitmap| (bitmap.width.round() as u32, bitmap.height.round() as u32))
+    })
+}
+
+fn default_layer_sampling(
+    sprite: &OsbSprite,
+    mapset_path: Option<&str>,
+    cache: &mut HashMap<String, Option<(u32, u32)>>,
+) -> SamplingMode {
+    sprite_dimensions(sprite, mapset_path, cache)
+        .map(|(width, height)| default_sampling_for_size(width, height))
+        .unwrap_or(SamplingMode::Bilinear)
+}
+
 /// The asset base name: the file name without directory or extension.
 pub fn asset_name(path: &str) -> String {
     let base = path.rsplit(['/', '\\']).next().unwrap_or(path);
@@ -235,6 +320,7 @@ fn plan_items(items: Vec<ExportItemOwned>, options: &ImportPlanOptions) -> Impor
         osb_core::progress::report("plan", 0.0, Some(total_items as f64));
     }
     let mut layers: Vec<ImportLayer> = Vec::with_capacity(total_items);
+    let mut dimension_cache: HashMap<String, Option<(u32, u32)>> = HashMap::new();
     for (index, item) in items.into_iter().enumerate() {
         let (osb_layer, kind, path, name, sprite, sample) = match item {
             ExportItemOwned::Sprite { layer, sprite } => {
@@ -280,6 +366,12 @@ fn plan_items(items: Vec<ExportItemOwned>, options: &ImportPlanOptions) -> Impor
             base
         };
         let visibility = sprite.as_ref().map(visibility).unwrap_or_default();
+        let sampling = match options.sampling {
+            Some(_) => None,
+            None => sprite.as_ref().map(|sprite| {
+                default_layer_sampling(sprite, options.mapset_path.as_deref(), &mut dimension_cache)
+            }),
+        };
         if tracking {
             osb_core::progress::report_with_message(
                 "plan",
@@ -301,7 +393,7 @@ fn plan_items(items: Vec<ExportItemOwned>, options: &ImportPlanOptions) -> Impor
             sprite,
             sample,
             visibility,
-            sampling: None,
+            sampling,
         });
     }
 

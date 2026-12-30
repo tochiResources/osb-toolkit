@@ -35,9 +35,9 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
-        /// The composition&#39;s sampling mode for rendered sprites (&#x60;draft&#x60; when planned with defaults).
+        /// The composition&#39;s explicit sampling mode, when set; unset means per-layer defaults.
         /// </summary>
-        /// <value>The composition&#39;s sampling mode for rendered sprites (&#x60;draft&#x60; when planned with defaults).</value>
+        /// <value>The composition&#39;s explicit sampling mode, when set; unset means per-layer defaults.</value>
         [DataMember(Name = "sampling", EmitDefaultValue = true)]
         public SamplingMode? Sampling { get; set; }
         /// <summary>
@@ -53,7 +53,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="duration">The content duration in milliseconds. (required).</param>
         /// <param name="height">The composition height. (required).</param>
         /// <param name="layers">The planned layers. (required).</param>
-        /// <param name="sampling">The composition&#39;s sampling mode for rendered sprites (&#x60;draft&#x60; when planned with defaults)..</param>
+        /// <param name="sampling">The composition&#39;s explicit sampling mode, when set; unset means per-layer defaults..</param>
         /// <param name="structure">The composition structure. (required).</param>
         /// <param name="timeOffset">The shift (ms) applied so no command is before 0; the audio starts here. (required).</param>
         /// <param name="width">The composition width. (required).</param>

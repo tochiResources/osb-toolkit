@@ -30,7 +30,7 @@ type ImportPlan struct {
 	Height float64 `json:"height"`
 	// The planned layers.
 	Layers []ImportPlanLayer `json:"layers"`
-	// The composition's sampling mode for rendered sprites (`draft` when planned with defaults).
+	// The composition's explicit sampling mode, when set; unset means per-layer defaults.
 	Sampling NullableSamplingMode `json:"sampling,omitempty"`
 	// The composition structure.
 	Structure ImportStructure `json:"structure"`

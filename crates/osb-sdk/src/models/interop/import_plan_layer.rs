@@ -29,7 +29,7 @@ pub struct ImportPlanLayer {
         skip_serializing_if = "Option::is_none"
     )]
     pub sample: Option<Option<Box<models::StoryboardSample>>>,
-    /// The layer's sampling mode; falls back to the composition's.
+    /// The layer's sampling mode; overrides the composition's.
     #[serde(
         rename = "sampling",
         default,

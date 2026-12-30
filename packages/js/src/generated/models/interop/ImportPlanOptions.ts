@@ -47,6 +47,11 @@ export interface ImportPlanOptions {
      */
     includeAudio?: boolean;
     /**
+     * Mapset folder used to resolve relative sprite paths and read their
+     * dimensions for default per-layer sampling.
+     */
+    mapsetPath?: string | null;
+    /**
      * Prefix each layer name with its storyboard layer (`[Background] bg`).
      */
     prefixLayer?: boolean;
@@ -55,7 +60,8 @@ export interface ImportPlanOptions {
      */
     reuseSprites?: boolean;
     /**
-     * The composition's sampling mode for rendered sprites (default `draft`).
+     * Explicit sampling mode for every rendered sprite; when unset, each layer
+     * defaults by sprite size (`draft` below 50x50 px, otherwise `bilinear`).
      */
     sampling?: SamplingMode | null;
     /**
@@ -95,6 +101,7 @@ export function ImportPlanOptionsFromWireTyped(json: any, ignoreDiscriminator: b
         'detectLoops': json['detectLoops'] == null ? undefined : json['detectLoops'],
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
         'includeAudio': json['includeAudio'] == null ? undefined : json['includeAudio'],
+        'mapsetPath': json['mapsetPath'] === undefined ? undefined : json['mapsetPath'] === null ? null : json['mapsetPath'],
         'prefixLayer': json['prefixLayer'] == null ? undefined : json['prefixLayer'],
         'reuseSprites': json['reuseSprites'] == null ? undefined : json['reuseSprites'],
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : SamplingModeFromWire(json['sampling']),
@@ -124,6 +131,7 @@ export function ImportPlanOptionsToWireTyped(value?: ImportPlanOptions | null, i
         'detectLoops': value['detectLoops'],
         'height': value['height'],
         'includeAudio': value['includeAudio'],
+        'mapsetPath': value['mapsetPath'],
         'prefixLayer': value['prefixLayer'],
         'reuseSprites': value['reuseSprites'],
         'sampling': SamplingModeToWire(value['sampling']),

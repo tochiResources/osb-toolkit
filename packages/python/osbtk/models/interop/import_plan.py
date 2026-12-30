@@ -38,7 +38,7 @@ class ImportPlan(BaseModel):
     duration: Union[StrictFloat, StrictInt] = Field(description="The content duration in milliseconds.")
     height: Union[StrictFloat, StrictInt] = Field(description="The composition height.")
     layers: List[ImportPlanLayer] = Field(description="The planned layers.")
-    sampling: Optional[SamplingMode] = Field(default=None, description="The composition's sampling mode for rendered sprites (`draft` when planned with defaults).")
+    sampling: Optional[SamplingMode] = Field(default=None, description="The composition's explicit sampling mode, when set; unset means per-layer defaults.")
     structure: ImportStructure = Field(description="The composition structure.")
     time_offset: Union[StrictFloat, StrictInt] = Field(description="The shift (ms) applied so no command is before 0; the audio starts here.", alias="timeOffset")
     width: Union[StrictFloat, StrictInt] = Field(description="The composition width.")

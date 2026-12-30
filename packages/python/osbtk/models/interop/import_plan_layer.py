@@ -39,7 +39,7 @@ class ImportPlanLayer(BaseModel):
     name: StrictStr = Field(description="The host layer name.")
     osb_layer: OsbLayer = Field(description="The osu! layer it came from.", alias="osbLayer")
     sample: Optional[StoryboardSample] = Field(default=None, description="The sample (samples).")
-    sampling: Optional[SamplingMode] = Field(default=None, description="The layer's sampling mode; falls back to the composition's.")
+    sampling: Optional[SamplingMode] = Field(default=None, description="The layer's sampling mode; overrides the composition's.")
     sprite: Optional[StoryboardSprite] = Field(default=None, description="The sprite or animation with its cleaned commands (sprites and animations).")
     visibility: VisibilityWindow = Field(description="When the layer is visible.")
     __properties: ClassVar[List[str]] = ["kind", "name", "osbLayer", "sample", "sampling", "sprite", "visibility"]

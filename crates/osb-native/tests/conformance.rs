@@ -273,6 +273,7 @@ fn aep_plan_sampling_sets_layer_quality_and_sampling() {
         "options": { "sampling": "bicubic", "detectLoops": false }
     }));
     assert_eq!(plan["sampling"], "bicubic", "{plan}");
+    assert!(plan["layers"][0].get("sampling").is_none(), "{plan}");
     plan["layers"][0]["sampling"] = json!("bilinear");
     let document = call(json!({
         "op": "AfterEffects.buildAep",
@@ -299,6 +300,28 @@ fn aep_plan_sampling_sets_layer_quality_and_sampling() {
     };
     assert_eq!(sampling("a"), "bilinear");
     assert_eq!(sampling("b"), "bicubic");
+}
+
+#[test]
+fn import_plan_defaults_layer_sampling_without_explicit_mode() {
+    let plan = call(json!({
+        "op": "ImportPlan.create",
+        "text": "[Events]\nSprite,Foreground,Centre,\"a.png\",0,0\n F,0,0,1000,1\n",
+        "options": { "mapsetPath": "Z:/missing-mapset" }
+    }));
+    assert!(plan["sampling"].is_null(), "{plan}");
+    assert_eq!(plan["layers"][0]["sampling"], "bilinear", "{plan}");
+    // An explicit sampling mode stays at the composition level.
+    let explicit = call(json!({
+        "op": "ImportPlan.create",
+        "text": "[Events]\nSprite,Foreground,Centre,\"a.png\",0,0\n F,0,0,1000,1\n",
+        "options": { "mapsetPath": "Z:/missing-mapset", "sampling": "draft" }
+    }));
+    assert_eq!(explicit["sampling"], "draft", "{explicit}");
+    assert!(
+        explicit["layers"][0].get("sampling").is_none(),
+        "{explicit}"
+    );
 }
 
 #[test]
@@ -330,8 +353,8 @@ fn builds_an_executable_aep_from_storyboard_and_plan() {
         .iter()
         .find(|layer| layer["name"] == "dot")
         .expect("sprite layer");
-    // Import plans default to Draft (nearest-neighbour) sprite sampling.
-    assert_eq!(layer["quality"], "draft", "{layer}");
+    // Import plans default large or unmeasured sprites to Bilinear.
+    assert_eq!(layer["quality"], "best", "{layer}");
     assert_eq!(layer["sampling"], "bilinear", "{layer}");
     let channels = layer["channels"].as_array().unwrap();
     let channel = |property: &str, axis: &str| {

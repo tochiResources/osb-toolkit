@@ -42,13 +42,21 @@ pub struct ImportPlanOptions {
     /// Place the mapset audio so the storyboard can be synced.
     #[serde(rename = "includeAudio", skip_serializing_if = "Option::is_none")]
     pub include_audio: Option<bool>,
+    /// Mapset folder used to resolve relative sprite paths and read their dimensions for default per-layer sampling.
+    #[serde(
+        rename = "mapsetPath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mapset_path: Option<Option<String>>,
     /// Prefix each layer name with its storyboard layer (`[Background] bg`).
     #[serde(rename = "prefixLayer", skip_serializing_if = "Option::is_none")]
     pub prefix_layer: Option<bool>,
     /// Merge layers that share a sprite when their active intervals do not overlap.
     #[serde(rename = "reuseSprites", skip_serializing_if = "Option::is_none")]
     pub reuse_sprites: Option<bool>,
-    /// The composition's sampling mode for rendered sprites (default `draft`).
+    /// Explicit sampling mode for every rendered sprite; when unset, each layer defaults by sprite size (`draft` below 50x50 px, otherwise `bilinear`).
     #[serde(
         rename = "sampling",
         default,
@@ -75,6 +83,7 @@ impl ImportPlanOptions {
             detect_loops: None,
             height: None,
             include_audio: None,
+            mapset_path: None,
             prefix_layer: None,
             reuse_sprites: None,
             sampling: None,

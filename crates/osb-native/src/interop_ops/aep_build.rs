@@ -414,10 +414,9 @@ impl<'a> Assembler<'a> {
         output.source_id = Some(source_id);
         output.kind = LayerKind::Av;
         output.blend_mode = super::aep_blend::BLEND_NORMAL;
-        let mode = layer
-            .sampling
-            .or(self.sampling)
-            .unwrap_or(SamplingMode::Bilinear);
+        let mode = layer.sampling.or(self.sampling).unwrap_or_else(|| {
+            osb_runtime::import::default_sampling_for_size(texture_width, texture_height)
+        });
         output.quality = ae_quality(mode);
         output.sampling = ae_sampling(mode);
         // `V` scales each axis on its own: unlink After Effects' Scale.
@@ -1794,7 +1793,16 @@ fn plan_builder(request: AeBuildAepRequest) -> Result<osb_ae::DocumentBuilder, S
         (Some(plan), _) => plan,
         (None, Some(storyboard)) => {
             let runtime = storyboard.to_runtime();
-            let plan_options = options.plan_options.clone().unwrap_or_default();
+            let mut plan_options = options.plan_options.clone().unwrap_or_default();
+            if plan_options
+                .mapset_path
+                .as_deref()
+                .map(str::trim)
+                .unwrap_or("")
+                .is_empty()
+            {
+                plan_options.mapset_path = options.mapset_path.clone();
+            }
             let planned = osb_runtime::import::plan_owned(runtime, &plan_options);
             ImportPlan::from(&planned)
         }
@@ -1960,16 +1968,39 @@ mod keyframe_tests {
             .to_string(),
         );
         let default_plan: ImportPlan = serde_json::from_str(&default_response).unwrap();
-        assert_eq!(default_plan.sampling, Some(SamplingMode::Draft));
+        assert_eq!(default_plan.sampling, None);
+        assert_eq!(
+            default_plan.layers[0].sampling,
+            Some(SamplingMode::Bilinear)
+        );
         let options = AeBuildOptions::default();
         let mut default_assembler = Assembler::new(&default_plan, &options);
         let default_reference = default_assembler.layer_reference("(Background) sb", 7);
-        assert_eq!(default_reference.quality, DRAFT_QUALITY);
+        assert_eq!(default_reference.quality, BEST_QUALITY);
+        assert_eq!(
+            default_reference.sampling,
+            osb_ae::LayerSamplingMode::Bilinear
+        );
         let default_layer = default_plan.layers[0].clone();
         let default_sprite = default_layer.sprite.as_ref().unwrap().to_runtime();
         let default_visual =
             default_assembler.visual_layer(&default_layer, &default_sprite, 1, 1, 1);
-        assert_eq!(default_visual.quality, DRAFT_QUALITY);
+        assert_eq!(default_visual.quality, BEST_QUALITY);
+        // The export fallback for a plan without sampling uses the sprite size.
+        let mut fallback_layer = default_layer.clone();
+        fallback_layer.sampling = None;
+        let mut fallback_plan = default_plan.clone();
+        fallback_plan.sampling = None;
+        let mut fallback_assembler = Assembler::new(&fallback_plan, &options);
+        let small = fallback_assembler.visual_layer(&fallback_layer, &default_sprite, 1, 49, 49);
+        assert_eq!(small.quality, DRAFT_QUALITY);
+        assert_eq!(small.sampling, osb_ae::LayerSamplingMode::Bilinear);
+        for (width, height) in [(50, 49), (49, 50), (50, 50)] {
+            let fallback =
+                fallback_assembler.visual_layer(&fallback_layer, &default_sprite, 1, width, height);
+            assert_eq!(fallback.quality, BEST_QUALITY);
+            assert_eq!(fallback.sampling, osb_ae::LayerSamplingMode::Bilinear);
+        }
         let response = crate::exec(
             &serde_json::json!({
                 "op": "ImportPlan.create",

@@ -35,9 +35,9 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
-        /// The composition&#39;s sampling mode for rendered sprites (default &#x60;draft&#x60;).
+        /// Explicit sampling mode for every rendered sprite; when unset, each layer defaults by sprite size (&#x60;draft&#x60; below 50x50 px, otherwise &#x60;bilinear&#x60;).
         /// </summary>
-        /// <value>The composition&#39;s sampling mode for rendered sprites (default &#x60;draft&#x60;).</value>
+        /// <value>Explicit sampling mode for every rendered sprite; when unset, each layer defaults by sprite size (&#x60;draft&#x60; below 50x50 px, otherwise &#x60;bilinear&#x60;).</value>
         [DataMember(Name = "sampling", EmitDefaultValue = true)]
         public SamplingMode? Sampling { get; set; }
         /// <summary>
@@ -48,17 +48,19 @@ namespace tochiRes.osbTK.Model
         /// <param name="detectLoops">Detect consistently repeating commands and turn them into loop groups before materializing the plan (default &#x60;true&#x60;). (default to true).</param>
         /// <param name="height">The composition height; 480 by default..</param>
         /// <param name="includeAudio">Place the mapset audio so the storyboard can be synced. (default to false).</param>
+        /// <param name="mapsetPath">Mapset folder used to resolve relative sprite paths and read their dimensions for default per-layer sampling..</param>
         /// <param name="prefixLayer">Prefix each layer name with its storyboard layer (&#x60;[Background] bg&#x60;). (default to false).</param>
         /// <param name="reuseSprites">Merge layers that share a sprite when their active intervals do not overlap. (default to false).</param>
-        /// <param name="sampling">The composition&#39;s sampling mode for rendered sprites (default &#x60;draft&#x60;)..</param>
+        /// <param name="sampling">Explicit sampling mode for every rendered sprite; when unset, each layer defaults by sprite size (&#x60;draft&#x60; below 50x50 px, otherwise &#x60;bilinear&#x60;)..</param>
         /// <param name="width">The composition width; 854 by default..</param>
-        public ImportPlanOptions(string audioPath = default, string composition = default, bool detectLoops = true, double? height = default, bool includeAudio = false, bool prefixLayer = false, bool reuseSprites = false, SamplingMode? sampling = default, double? width = default)
+        public ImportPlanOptions(string audioPath = default, string composition = default, bool detectLoops = true, double? height = default, bool includeAudio = false, string mapsetPath = default, bool prefixLayer = false, bool reuseSprites = false, SamplingMode? sampling = default, double? width = default)
         {
             this.AudioPath = audioPath;
             this.Composition = composition;
             this.DetectLoops = detectLoops;
             this.Height = height;
             this.IncludeAudio = includeAudio;
+            this.MapsetPath = mapsetPath;
             this.PrefixLayer = prefixLayer;
             this.ReuseSprites = reuseSprites;
             this.Sampling = sampling;
@@ -101,6 +103,13 @@ namespace tochiRes.osbTK.Model
         public bool IncludeAudio { get; set; }
 
         /// <summary>
+        /// Mapset folder used to resolve relative sprite paths and read their dimensions for default per-layer sampling.
+        /// </summary>
+        /// <value>Mapset folder used to resolve relative sprite paths and read their dimensions for default per-layer sampling.</value>
+        [DataMember(Name = "mapsetPath", EmitDefaultValue = true)]
+        public string MapsetPath { get; set; }
+
+        /// <summary>
         /// Prefix each layer name with its storyboard layer (&#x60;[Background] bg&#x60;).
         /// </summary>
         /// <value>Prefix each layer name with its storyboard layer (&#x60;[Background] bg&#x60;).</value>
@@ -134,6 +143,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  DetectLoops: ").Append(DetectLoops).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  IncludeAudio: ").Append(IncludeAudio).Append("\n");
+            sb.Append("  MapsetPath: ").Append(MapsetPath).Append("\n");
             sb.Append("  PrefixLayer: ").Append(PrefixLayer).Append("\n");
             sb.Append("  ReuseSprites: ").Append(ReuseSprites).Append("\n");
             sb.Append("  Sampling: ").Append(Sampling).Append("\n");

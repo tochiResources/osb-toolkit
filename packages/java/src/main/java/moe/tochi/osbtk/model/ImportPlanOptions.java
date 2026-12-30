@@ -76,6 +76,11 @@ public class ImportPlanOptions {
   @javax.annotation.Nullable
   private Boolean includeAudio = false;
 
+  public static final String SERIALIZED_NAME_MAPSET_PATH = "mapsetPath";
+  @SerializedName(SERIALIZED_NAME_MAPSET_PATH)
+  @javax.annotation.Nullable
+  private String mapsetPath;
+
   public static final String SERIALIZED_NAME_PREFIX_LAYER = "prefixLayer";
   @SerializedName(SERIALIZED_NAME_PREFIX_LAYER)
   @javax.annotation.Nullable
@@ -194,6 +199,25 @@ public class ImportPlanOptions {
   }
 
 
+  public ImportPlanOptions mapsetPath(@javax.annotation.Nullable String mapsetPath) {
+    this.mapsetPath = mapsetPath;
+    return this;
+  }
+
+  /**
+   * Mapset folder used to resolve relative sprite paths and read their dimensions for default per-layer sampling.
+   * @return mapsetPath
+   */
+  @javax.annotation.Nullable
+  public String getMapsetPath() {
+    return mapsetPath;
+  }
+
+  public void setMapsetPath(@javax.annotation.Nullable String mapsetPath) {
+    this.mapsetPath = mapsetPath;
+  }
+
+
   public ImportPlanOptions prefixLayer(@javax.annotation.Nullable Boolean prefixLayer) {
     this.prefixLayer = prefixLayer;
     return this;
@@ -238,7 +262,7 @@ public class ImportPlanOptions {
   }
 
   /**
-   * The composition&#39;s sampling mode for rendered sprites (default &#x60;draft&#x60;).
+   * Explicit sampling mode for every rendered sprite; when unset, each layer defaults by sprite size (&#x60;draft&#x60; below 50x50 px, otherwise &#x60;bilinear&#x60;).
    * @return sampling
    */
   @javax.annotation.Nullable
@@ -285,6 +309,7 @@ public class ImportPlanOptions {
         Objects.equals(this.detectLoops, importPlanOptions.detectLoops) &&
         Objects.equals(this.height, importPlanOptions.height) &&
         Objects.equals(this.includeAudio, importPlanOptions.includeAudio) &&
+        Objects.equals(this.mapsetPath, importPlanOptions.mapsetPath) &&
         Objects.equals(this.prefixLayer, importPlanOptions.prefixLayer) &&
         Objects.equals(this.reuseSprites, importPlanOptions.reuseSprites) &&
         Objects.equals(this.sampling, importPlanOptions.sampling) &&
@@ -297,7 +322,7 @@ public class ImportPlanOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(audioPath, composition, detectLoops, height, includeAudio, prefixLayer, reuseSprites, sampling, width);
+    return Objects.hash(audioPath, composition, detectLoops, height, includeAudio, mapsetPath, prefixLayer, reuseSprites, sampling, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -316,6 +341,7 @@ public class ImportPlanOptions {
     sb.append("    detectLoops: ").append(toIndentedString(detectLoops)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    includeAudio: ").append(toIndentedString(includeAudio)).append("\n");
+    sb.append("    mapsetPath: ").append(toIndentedString(mapsetPath)).append("\n");
     sb.append("    prefixLayer: ").append(toIndentedString(prefixLayer)).append("\n");
     sb.append("    reuseSprites: ").append(toIndentedString(reuseSprites)).append("\n");
     sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
@@ -338,7 +364,7 @@ public class ImportPlanOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("audioPath", "composition", "detectLoops", "height", "includeAudio", "prefixLayer", "reuseSprites", "sampling", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("audioPath", "composition", "detectLoops", "height", "includeAudio", "mapsetPath", "prefixLayer", "reuseSprites", "sampling", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -370,6 +396,9 @@ public class ImportPlanOptions {
       }
       if ((jsonObj.get("composition") != null && !jsonObj.get("composition").isJsonNull()) && !jsonObj.get("composition").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `composition` to be a primitive type in the JSON string but got `%s`", jsonObj.get("composition").toString()));
+      }
+      if ((jsonObj.get("mapsetPath") != null && !jsonObj.get("mapsetPath").isJsonNull()) && !jsonObj.get("mapsetPath").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mapsetPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mapsetPath").toString()));
       }
       // validate the optional field `sampling`
       if (jsonObj.get("sampling") != null && !jsonObj.get("sampling").isJsonNull()) {

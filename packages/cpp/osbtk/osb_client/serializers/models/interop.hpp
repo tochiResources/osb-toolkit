@@ -54,6 +54,7 @@ inline std::string json(const ImportPlanOptions& value) {
     if (value.detect_loops) add("detectLoops", (*value.detect_loops ? "true" : "false"));
     if (value.height) add("height", sdk::detail::number(*value.height));
     if (value.include_audio) add("includeAudio", (*value.include_audio ? "true" : "false"));
+    if (value.mapset_path) add("mapsetPath", sdk::detail::quote(*value.mapset_path));
     if (value.prefix_layer) add("prefixLayer", (*value.prefix_layer ? "true" : "false"));
     if (value.reuse_sprites) add("reuseSprites", (*value.reuse_sprites ? "true" : "false"));
     if (value.sampling) add("sampling", sdk::detail::quote(*value.sampling));

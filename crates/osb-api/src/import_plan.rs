@@ -34,7 +34,7 @@ pub struct ImportPlanLayer {
     pub sample: Option<StoryboardSample>,
     /// When the layer is visible.
     pub visibility: VisibilityWindow,
-    /// The layer's sampling mode; falls back to the composition's.
+    /// The layer's sampling mode; overrides the composition's.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sampling: Option<SamplingMode>,
 }
@@ -61,7 +61,7 @@ pub struct ImportPlan {
     pub time_offset: f64,
     /// The composition structure.
     pub structure: ImportStructure,
-    /// The composition's sampling mode for rendered sprites (`draft` when planned with defaults).
+    /// The composition's explicit sampling mode, when set; unset means per-layer defaults.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sampling: Option<SamplingMode>,
 }

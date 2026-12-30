@@ -28,11 +28,13 @@ type ImportPlanOptions struct {
 	Height NullableFloat64 `json:"height,omitempty"`
 	// Place the mapset audio so the storyboard can be synced.
 	IncludeAudio *bool `json:"includeAudio,omitempty"`
+	// Mapset folder used to resolve relative sprite paths and read their dimensions for default per-layer sampling.
+	MapsetPath NullableString `json:"mapsetPath,omitempty"`
 	// Prefix each layer name with its storyboard layer (`[Background] bg`).
 	PrefixLayer *bool `json:"prefixLayer,omitempty"`
 	// Merge layers that share a sprite when their active intervals do not overlap.
 	ReuseSprites *bool `json:"reuseSprites,omitempty"`
-	// The composition's sampling mode for rendered sprites (default `draft`).
+	// Explicit sampling mode for every rendered sprite; when unset, each layer defaults by sprite size (`draft` below 50x50 px, otherwise `bilinear`).
 	Sampling NullableSamplingMode `json:"sampling,omitempty"`
 	// The composition width; 854 by default.
 	Width NullableFloat64 `json:"width,omitempty"`
@@ -264,6 +266,49 @@ func (o *ImportPlanOptions) SetIncludeAudio(v bool) {
 	o.IncludeAudio = &v
 }
 
+// GetMapsetPath returns the MapsetPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImportPlanOptions) GetMapsetPath() string {
+	if o == nil || IsNil(o.MapsetPath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.MapsetPath.Get()
+}
+
+// GetMapsetPathOk returns a tuple with the MapsetPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImportPlanOptions) GetMapsetPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MapsetPath.Get(), o.MapsetPath.IsSet()
+}
+
+// HasMapsetPath returns a boolean if a field has been set.
+func (o *ImportPlanOptions) HasMapsetPath() bool {
+	if o != nil && o.MapsetPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMapsetPath gets a reference to the given NullableString and assigns it to the MapsetPath field.
+func (o *ImportPlanOptions) SetMapsetPath(v string) {
+	o.MapsetPath.Set(&v)
+}
+
+// SetMapsetPathNil sets the value for MapsetPath to be an explicit nil
+func (o *ImportPlanOptions) SetMapsetPathNil() {
+	o.MapsetPath.Set(nil)
+}
+
+// UnsetMapsetPath ensures that no value is present for MapsetPath, not even an explicit nil
+func (o *ImportPlanOptions) UnsetMapsetPath() {
+	o.MapsetPath.Unset()
+}
+
 // GetPrefixLayer returns the PrefixLayer field value if set, zero value otherwise.
 func (o *ImportPlanOptions) GetPrefixLayer() bool {
 	if o == nil || IsNil(o.PrefixLayer) {
@@ -438,6 +483,9 @@ func (o ImportPlanOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IncludeAudio) {
 		toSerialize["includeAudio"] = o.IncludeAudio
+	}
+	if o.MapsetPath.IsSet() {
+		toSerialize["mapsetPath"] = o.MapsetPath.Get()
 	}
 	if !IsNil(o.PrefixLayer) {
 		toSerialize["prefixLayer"] = o.PrefixLayer

@@ -28,7 +28,7 @@ type ImportPlanLayer struct {
 	OsbLayer OsbLayer `json:"osbLayer"`
 	// The sample (samples).
 	Sample NullableStoryboardSample `json:"sample,omitempty"`
-	// The layer's sampling mode; falls back to the composition's.
+	// The layer's sampling mode; overrides the composition's.
 	Sampling NullableSamplingMode `json:"sampling,omitempty"`
 	// The sprite or animation with its cleaned commands (sprites and animations).
 	Sprite NullableStoryboardSprite `json:"sprite,omitempty"`

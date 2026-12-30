@@ -54,11 +54,13 @@ struct ImportPlanOptions {
     std::optional<double> height;
     /// Place the mapset audio so the storyboard can be synced.
     std::optional<bool> include_audio;
+    /// Mapset folder used to resolve relative sprite paths and read their dimensions for default per-layer sampling.
+    std::optional<std::string> mapset_path;
     /// Prefix each layer name with its storyboard layer (`[Background] bg`).
     std::optional<bool> prefix_layer;
     /// Merge layers that share a sprite when their active intervals do not overlap.
     std::optional<bool> reuse_sprites;
-    /// The composition's sampling mode for rendered sprites (default `draft`).
+    /// Explicit sampling mode for every rendered sprite; when unset, each layer defaults by sprite size (`draft` below 50x50 px, otherwise `bilinear`).
     std::optional<std::string> sampling;
     /// The composition width; 854 by default.
     std::optional<double> width;
@@ -260,7 +262,7 @@ struct ImportPlanLayer {
     sdk::OsbLayer osb_layer = {};
     /// The sample (samples).
     std::optional<StoryboardSample> sample;
-    /// The layer's sampling mode; falls back to the composition's.
+    /// The layer's sampling mode; overrides the composition's.
     std::optional<std::string> sampling;
     /// The sprite or animation with its cleaned commands (sprites and animations).
     std::optional<StoryboardSprite> sprite;
@@ -306,7 +308,7 @@ struct ImportPlanModel {
     double height = 0.0;
     /// The planned layers.
     std::vector<ImportPlanLayer> layers = {};
-    /// The composition's sampling mode for rendered sprites (`draft` when planned with defaults).
+    /// The composition's explicit sampling mode, when set; unset means per-layer defaults.
     std::optional<std::string> sampling;
     /// The composition structure.
     ImportStructure structure = {};

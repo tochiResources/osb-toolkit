@@ -54569,13 +54569,13 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/SamplingMode",
-                "description": "The composition's sampling mode for rendered sprites (`draft` when planned with defaults)."
+                "description": "The composition's explicit sampling mode, when set; unset means per-layer defaults."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "The composition's sampling mode for rendered sprites (`draft` when planned with defaults)."
+            "description": "The composition's explicit sampling mode, when set; unset means per-layer defaults."
           },
           "structure": {
             "$ref": "#/components/schemas/ImportStructure",
@@ -54789,13 +54789,13 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/SamplingMode",
-                "description": "The layer's sampling mode; falls back to the composition's."
+                "description": "The layer's sampling mode; overrides the composition's."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "The layer's sampling mode; falls back to the composition's."
+            "description": "The layer's sampling mode; overrides the composition's."
           },
           "sprite": {
             "oneOf": [
@@ -54863,6 +54863,15 @@
             "type": "boolean",
             "x-osbtk-sdk-name": "include_audio"
           },
+          "mapsetPath": {
+            "default": null,
+            "description": "Mapset folder used to resolve relative sprite paths and read their\ndimensions for default per-layer sampling.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "mapset_path"
+          },
           "prefixLayer": {
             "default": false,
             "description": "Prefix each layer name with its storyboard layer (`[Background] bg`).",
@@ -54876,17 +54885,17 @@
             "x-osbtk-sdk-name": "reuse_sprites"
           },
           "sampling": {
-            "default": "draft",
+            "default": null,
             "oneOf": [
               {
                 "$ref": "#/components/schemas/SamplingMode",
-                "description": "The composition's sampling mode for rendered sprites (default `draft`)."
+                "description": "Explicit sampling mode for every rendered sprite; when unset, each layer\ndefaults by sprite size (`draft` below 50x50 px, otherwise `bilinear`)."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "The composition's sampling mode for rendered sprites (default `draft`)."
+            "description": "Explicit sampling mode for every rendered sprite; when unset, each layer\ndefaults by sprite size (`draft` below 50x50 px, otherwise `bilinear`)."
           },
           "width": {
             "default": null,

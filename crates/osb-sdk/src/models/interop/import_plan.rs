@@ -32,7 +32,7 @@ pub struct ImportPlan {
     /// The planned layers.
     #[serde(rename = "layers")]
     pub layers: Vec<models::ImportPlanLayer>,
-    /// The composition's sampling mode for rendered sprites (`draft` when planned with defaults).
+    /// The composition's explicit sampling mode, when set; unset means per-layer defaults.
     #[serde(
         rename = "sampling",
         default,
