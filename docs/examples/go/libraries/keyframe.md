@@ -13,7 +13,7 @@ Constructors, channel transforms and generic call.
 
 Source: [`examples/go/libraries/keyframe.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/keyframe.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/keyframe.go

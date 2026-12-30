@@ -16,8 +16,9 @@ own runnable `.cs` file. Shared fixtures and host helpers live in
 
 Every example is compiled into the shared
 [`Examples.csproj`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/csharp/Examples.csproj) project, which references the existing
-binding project (`packages/csharp/tochiRes.osbTK/tochiRes.osbTK.csproj`) by
-relative path. All example entry points are compiled together; the
+binding project
+([`packages/csharp/tochiRes.osbTK/tochiRes.osbTK.csproj`](https://github.com/tochiResources/osb-toolkit/blob/dev/packages/csharp/tochiRes.osbTK/tochiRes.osbTK.csproj))
+by relative path. All example entry points are compiled together; the
 `ExampleStartup` MSBuild property selects which one becomes the program entry
 point. A small build target stamps the selected entry point so incremental
 `dotnet run` invocations always rebuild the right example.
@@ -33,7 +34,7 @@ point. A small build target stamps the selected entry point so incremental
 
 ## Storyboard
 
-The full storyboard pipeline entry point is intentionally thin: the storyboard is built by the SDK sources in [`storyboard/angelic/`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/csharp/storyboard/angelic), split by effect and scene bake, and loaded from the `fixtures/storyboards/2301567` mapset. The docs page for the full pipeline includes those sources with the layer setup and 3D-bake walkthrough.
+The full storyboard pipeline entry point is intentionally thin: the storyboard is built by the SDK sources in [`storyboard/angelic/`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/csharp/storyboard/angelic), split by effect and scene bake, and loaded from the [`fixtures/storyboards/2301567`](https://github.com/tochiResources/osb-toolkit/blob/dev/fixtures/storyboards/2301567) mapset. The docs page for the full pipeline includes those sources with the layer setup and 3D-bake walkthrough.
 
 | File                                                      | What it shows                                                                                                                                                                                                                                                                                |
 | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

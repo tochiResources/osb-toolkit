@@ -13,7 +13,7 @@ Vectors, bounds, anchor resolution and 3D anchors.
 
 Source: [`examples/go/libraries/origin.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/origin.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/origin.go

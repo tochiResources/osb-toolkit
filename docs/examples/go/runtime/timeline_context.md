@@ -13,7 +13,7 @@ Mapset assignment, difficulty selection, timeline-hosted scenes and world baking
 
 Source: [`examples/go/runtime/timeline_context.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/runtime/timeline_context.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./runtime/timeline_context.go

@@ -29,7 +29,7 @@ native-library discovery and host helpers live in
 
 ## Storyboard
 
-The full storyboard pipeline entry point is intentionally thin: the storyboard is built by the SDK storyboard sources in [`storyboard/angelic/`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/storyboard/angelic), split by beatmap data, live effects, lyrics and 3D world bakes. Beatmap, hit-object and asset data come from the showcase mapset fixture in `fixtures/storyboards/2301567`; runtime-generated assets such as lyric text units are written to a temporary asset root (`osbtk-cpp-angelic-layer`) so the fixture tree stays untouched. The docs page for the full pipeline includes those sources with the layer setup and 3D-bake walkthrough.
+The full storyboard pipeline entry point is intentionally thin: the storyboard is built by the SDK storyboard sources in [`storyboard/angelic/`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/storyboard/angelic), split by beatmap data, live effects, lyrics and 3D world bakes. Beatmap, hit-object and asset data come from the showcase mapset fixture in [`fixtures/storyboards/2301567`](https://github.com/tochiResources/osb-toolkit/blob/dev/fixtures/storyboards/2301567); runtime-generated assets such as lyric text units are written to a temporary asset root (`osbtk-cpp-angelic-layer`) so the fixture tree stays untouched. The docs page for the full pipeline includes those sources with the layer setup and 3D-bake walkthrough.
 
 | File                                                          | What it shows                                                                                                                                                                                                                                                                                                                                                     |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -110,8 +110,8 @@ generated storyboard of 4,000 sprites, and prints one `BENCH {json}` line.
 
 Run from the repository root. The helper script locates MSVC with `vswhere` on
 Windows and falls back to a system `c++` compiler on other hosts. It builds
-against `packages/cpp` and `examples/cpp`, and writes outputs under
-`examples/cpp/build/`.
+against [`packages/cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/packages/cpp) and [`examples/cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp),
+and writes outputs under `build/` inside that examples folder.
 
 ```powershell
 # Build and run one example

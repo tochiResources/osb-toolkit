@@ -9,7 +9,7 @@ editLink: false
 
 # All operations
 
-Operation coverage manifest for the C# osbClient SDK clients. Generated from packages/openapi/osbtk.openapi.json: every operationId is listed with the osbClient that exposes it and its call shape.
+Operation coverage manifest for the C# osbClient SDK clients. Generated from [packages/openapi/osbtk.openapi.json](https://github.com/tochiResources/osb-toolkit/blob/dev/packages/openapi/osbtk.openapi.json): every operationId is listed with the osbClient that exposes it and its call shape.
 
 Source: [`examples/csharp/operations/AllOperations.cs`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/csharp/operations/AllOperations.cs)
 

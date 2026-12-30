@@ -13,7 +13,7 @@ Directories, text/bytes, copies, listings and host info. The Go SDK exposes the 
 
 Source: [`examples/go/libraries/io.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/io.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/io.go

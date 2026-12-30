@@ -27,6 +27,7 @@ import {
 } from 'node:fs';
 import { cpus, release } from 'node:os';
 import { join, resolve } from 'node:path';
+import { repoBlob } from './repo-links';
 
 const root = resolve('.');
 const targetDir = process.env.CARGO_TARGET_DIR || join(root, 'target');
@@ -47,6 +48,7 @@ const OPTIONS = {
 const ReplayModeAutopilot = 'autopilot';
 const VideoPresetUltrafast = 'ultrafast';
 const OUTPUT_DIR = join(root, 'artifacts', 'media-bench');
+const artifactLink = (path: string) => `[\`${path}\`](${repoBlob}/${path})`;
 
 function option(name: string): string | undefined {
     const index = process.argv.indexOf(name);
@@ -314,11 +316,11 @@ async function main(): Promise<void> {
                 `${gif.ms.toFixed(1)} ms (${gif.duration.toFixed(3)} s)`,
                 `${frames.ms.toFixed(1)} ms (${frames.count} frames)`,
                 ...(full ? [`${full.ms.toFixed(1)} ms (${full.duration.toFixed(3)} s)`] : []),
-                `\`artifacts/media-bench/${entry.id}/${entry.id}${full ? '-full' : ''}.mp4\` |`,
+                `${artifactLink(`artifacts/media-bench/${entry.id}/${entry.id}${full ? '-full' : ''}.mp4`)} |`,
             ].join(' | ');
         }),
         '',
-        'Raw timings and retained artifact paths: `artifacts/media-bench/results.json`.',
+        `Raw timings and retained artifact paths: ${artifactLink('artifacts/media-bench/results.json')}.`,
         '',
     ].join('\n');
     writeFileSync(join(OUTPUT_DIR, 'report.md'), report);

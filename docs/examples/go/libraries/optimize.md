@@ -13,7 +13,7 @@ Storyboard/beatmap optimization, export and live-model export.
 
 Source: [`examples/go/libraries/optimize.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/optimize.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/optimize.go

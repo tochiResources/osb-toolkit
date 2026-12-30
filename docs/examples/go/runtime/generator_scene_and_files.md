@@ -13,7 +13,7 @@ Live generator scene operations and file-backed mapset/project queries.
 
 Source: [`examples/go/runtime/generator_scene_and_files.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/runtime/generator_scene_and_files.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./runtime/generator_scene_and_files.go

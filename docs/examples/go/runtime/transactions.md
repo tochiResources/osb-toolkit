@@ -13,7 +13,7 @@ Runtime and generator transaction rollback/commit behavior.
 
 Source: [`examples/go/runtime/transactions.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/runtime/transactions.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./runtime/transactions.go

@@ -13,7 +13,7 @@ Generator context, logging, dependencies, deterministic RNG and audio metadata.
 
 Source: [`examples/go/runtime/generator_context.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/runtime/generator_context.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./runtime/generator_context.go

@@ -24,6 +24,7 @@ import {
     flattenSchemas,
     resultTypeText,
 } from './sdk-reference-info';
+import { repoBlob } from './repo-links';
 import type { Schema } from './sdk-reference-info';
 import { root } from './sdk-targets';
 
@@ -462,7 +463,7 @@ async function main(): Promise<void> {
 
     const overview = [
         'Every SDK exposes the same classes and models, generated from one contract',
-        '(`packages/openapi/osbtk.openapi.json`). Each class page shows every method',
+        `([\`packages/openapi/osbtk.openapi.json\`](${repoBlob}/packages/openapi/osbtk.openapi.json)). Each class page shows every method`,
         'as a call in each SDK, with its parameters and its return type; the models',
         'list each field under its name in each SDK.',
         '',

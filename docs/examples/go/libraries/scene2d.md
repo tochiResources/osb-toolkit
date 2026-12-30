@@ -13,7 +13,7 @@ Nodes, sprites, lines, triangles, meshes and baking.
 
 Source: [`examples/go/libraries/scene2d.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/scene2d.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/scene2d.go

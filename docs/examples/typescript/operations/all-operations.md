@@ -9,7 +9,7 @@ editLink: false
 
 # All operations
 
-Operation coverage manifest for the TypeScript osbClient SDK clients. Generated from packages/openapi/osbtk.openapi.json: every operationId is listed with the osbClient that exposes it and its call shape. The runnable examples across the category folders demonstrate concrete inputs; this file is a compile-checked index of all operations.
+Operation coverage manifest for the TypeScript osbClient SDK clients. Generated from [packages/openapi/osbtk.openapi.json](https://github.com/tochiResources/osb-toolkit/blob/dev/packages/openapi/osbtk.openapi.json): every operationId is listed with the osbClient that exposes it and its call shape. The runnable examples across the category folders demonstrate concrete inputs; this file is a compile-checked index of all operations.
 
 Source: [`examples/typescript/operations/all-operations.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/typescript/operations/all-operations.ts)
 

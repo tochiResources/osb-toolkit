@@ -13,7 +13,7 @@ Adjustments, mixing, gradients, spaces and channels.
 
 Source: [`examples/go/libraries/color.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/color.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/color.go

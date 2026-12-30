@@ -12,8 +12,8 @@ These examples use the public `osbtk` entry point, its generated models and
 clients, and the handle-bound runtime clients. Examples are grouped by category
 folder, with each example in its own runnable file. Shared fixtures, temporary
 file staging and host helpers live in
-[`helpers.py`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/python/helpers.py); it also adds `packages/python` to
-`sys.path`, so no install step is required in a checkout.
+[`helpers.py`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/python/helpers.py); it also adds [`packages/python`](https://github.com/tochiResources/osb-toolkit/blob/dev/packages/python)
+to `sys.path`, so no install step is required in a checkout.
 
 **Contents**
 
@@ -102,10 +102,10 @@ python examples/python/benchmark/benchmark.py
 
 ## Running
 
-The examples locate `packages/python` and the native library automatically from
-a repository checkout. Build the native library first if it is not already
-present (`cargo build -p osb-native` builds debug by default; add `--release`
-only for release builds).
+The examples locate [`packages/python`](https://github.com/tochiResources/osb-toolkit/blob/dev/packages/python) and the native
+library automatically from a repository checkout. Build the native library
+first if it is not already present (`cargo build -p osb-native` builds debug by
+default; add `--release` only for release builds).
 
 Run any example from the repository root:
 

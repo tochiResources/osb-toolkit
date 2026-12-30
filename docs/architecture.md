@@ -1,8 +1,9 @@
 # Architecture
 
-These diagrams are rendered from the Mermaid sources in `docs/architecture` with
-`yarn diagrams`. Each diagram has a light and a dark variant that follows the
-documentation theme.
+These diagrams are rendered from the Mermaid sources in
+[`docs/architecture`](https://github.com/tochiResources/osb-toolkit/tree/dev/docs/architecture)
+with `yarn diagrams`. Each diagram has a light and a dark variant that follows
+the documentation theme.
 
 ## System overview
 
@@ -22,8 +23,9 @@ native, WASM and SDK surfaces.
 
 ## Contract and SDK pipeline
 
-How `crates/osb-api` becomes the OpenAPI document, the generated SDKs, the
-native/WASM bridges and the generated documentation.
+How [`crates/osb-api`](https://github.com/tochiResources/osb-toolkit/tree/dev/crates/osb-api)
+becomes the OpenAPI document, the generated SDKs, the native/WASM bridges and
+the generated documentation.
 
 <img class="osbtk-diagram osbtk-diagram-light" src="/architecture/03-pipeline.svg" alt="Contract and SDK pipeline">
 <img class="osbtk-diagram osbtk-diagram-dark" src="/architecture/03-pipeline.dark.svg" alt="Contract and SDK pipeline">

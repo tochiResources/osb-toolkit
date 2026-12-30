@@ -13,7 +13,7 @@ Bounding boxes, sampling, tangents, distances, fit/stroke and booleans.
 
 Source: [`examples/go/libraries/curve.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/curve.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/curve.go

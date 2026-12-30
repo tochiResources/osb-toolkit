@@ -15,7 +15,7 @@ Source: [`examples/go/benchmark/benchmark.go`](https://github.com/tochiResources
 
 Times Engine.Version (the smallest call: what crossing into the native library and decoding the result costs) and Parsing.ParseOsb, Diagnostics.DiagnoseOsb, Optimize.OptimizeOsb and the export (the parsed Storyboard model back to `.osb` text with IO.ExportStoryboard, then written to a file) on one storyboard: the `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES sprites (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24). OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing. OSBTK_BENCH_PIPELINE=1 builds the export model with the Angelic Layer pipeline instead of parsing the fixture, and OSBTK_BENCH_OPTIMIZE=1 also times the optimization passes. Prints one `BENCH {json}` line; `yarn bench` runs every SDK's benchmark over several scenarios and tabulates them.
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./benchmark/benchmark.go

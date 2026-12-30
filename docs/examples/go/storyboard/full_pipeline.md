@@ -13,7 +13,7 @@ Recreates the "Angelic layer (Kurubukko Remix)" storyboard by [tochiii](https://
 
 Source: [`examples/go/storyboard/full_pipeline.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/storyboard/full_pipeline.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./storyboard/full_pipeline.go

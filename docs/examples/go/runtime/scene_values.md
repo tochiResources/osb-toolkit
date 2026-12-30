@@ -13,7 +13,7 @@ Generator scene-value factories and stateless scene baking.
 
 Source: [`examples/go/runtime/scene_values.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/runtime/scene_values.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./runtime/scene_values.go

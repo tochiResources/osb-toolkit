@@ -13,7 +13,7 @@ Selection, transforms, easing, quantization and generic call.
 
 Source: [`examples/go/libraries/command.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/command.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/command.go

@@ -13,7 +13,7 @@ Resolving sprite orientation against a 3D camera context.
 
 Source: [`examples/go/libraries/orientation.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/orientation.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/orientation.go

@@ -13,7 +13,7 @@ Runtime mapset loading, mapset context queries and the Beatmap/ControlPoint clie
 
 Source: [`examples/go/runtime/beatmaps.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/runtime/beatmaps.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./runtime/beatmaps.go

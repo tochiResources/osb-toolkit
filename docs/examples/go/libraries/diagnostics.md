@@ -13,7 +13,7 @@ editLink: false
 
 Source: [`examples/go/libraries/diagnostics.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/diagnostics.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/diagnostics.go

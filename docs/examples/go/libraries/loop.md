@@ -13,7 +13,7 @@ Detecting periodic signals in sampled values.
 
 Source: [`examples/go/libraries/loop.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/loop.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/loop.go

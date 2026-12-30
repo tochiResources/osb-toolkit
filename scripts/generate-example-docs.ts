@@ -35,11 +35,11 @@ import {
 } from 'node:fs';
 import { basename, dirname, extname, join, posix, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { linkifyRepoPaths, repoBlob } from './repo-links';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const examplesRoot = join(root, 'examples');
 const outRoot = join(root, 'docs', 'examples');
-const repoBlob = 'https://github.com/tochiResources/osb-toolkit/blob/dev';
 
 interface Language {
     dir: string;
@@ -174,7 +174,7 @@ function proseToMarkdown(lines: string[]): string {
     let paragraph: string[] = [];
     let commands: string[] = [];
     const flushParagraph = () => {
-        if (paragraph.length) out.push(escapeProse(paragraph.join(' ')), '');
+        if (paragraph.length) out.push(linkifyRepoPaths(escapeProse(paragraph.join(' '))), '');
         paragraph = [];
     };
     const flushCommands = () => {
@@ -516,7 +516,7 @@ function renderExample(
         '',
         `# ${title}`,
         '',
-        escapeProse(description),
+        linkifyRepoPaths(escapeProse(description)),
         '',
         `Source: [\`examples/${relativePath}\`](${repoBlob}/examples/${relativePath})`,
         '',
@@ -594,7 +594,7 @@ function renderIndex(language: Language, readme: string): string {
             const repoPath = posix.normalize(posix.join('examples', language.dir, target));
             return `](${repoBlob}/${repoPath}${hash})`;
         });
-    const withToc = insertTableOfContents(body.trim());
+    const withToc = insertTableOfContents(linkifyRepoPaths(body).trim());
     const firstHeading = /^#\s+(.+)$/m.exec(withToc)?.[1] ?? `${language.title} examples`;
     return [
         '---',
@@ -655,7 +655,7 @@ function generate(): Map<string, string> {
             '',
             '# Examples',
             '',
-            'Every SDK ships the same set of runnable examples under `examples/<language>`, grouped into',
+            `Every SDK ships the same set of runnable examples under [\`examples/\`](${repoBlob}/examples), grouped into`,
             'storyboard walkthroughs, runtime clients, libraries and a tour of every operation. Each page',
             'below explains one example section by section and ends with its complete source.',
             '',

@@ -9,8 +9,8 @@ file. Shared fixtures and host helpers live in [`helpers.go`](./helpers.go)
 
 Every example file carries `//go:build ignore` so it can be run individually
 with `go run`, while the `helpers` and `storyboard` packages stay importable.
-Always run commands from `examples/go` (the module root with the
-`../../packages/go` replace).
+Always run commands from [`examples/go`](../../examples/go) (the module root
+with the [`../../packages/go`](../../packages/go) replace).
 Build the native library first (`cargo build -p osb-native` builds debug by
 default; add `--release` only for release builds, or run `yarn test`), or point
 `OSBTK_NATIVE_LIB` at an existing shared library.
@@ -93,7 +93,7 @@ go run ./benchmark/benchmark.go
 
 ## Running
 
-From `examples/go`:
+From [`examples/go`](../../examples/go):
 
 ```bash
 cd examples/go

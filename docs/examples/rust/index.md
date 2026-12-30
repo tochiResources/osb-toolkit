@@ -103,7 +103,7 @@ cargo run --release --manifest-path examples/rust/Cargo.toml --example benchmark
 [`benchmark/media.rs`](./benchmark/media) is the retained media benchmark:
 it exports a 15-second clip from a beatmap's preview time to video, GIF and PNG
 frames and prints a `MEDIA {json}` line. `yarn bench:media` runs it across every
-real storyboard fixture and retains the outputs under `artifacts/media-bench/`;
+real storyboard fixture and retains the outputs under [`artifacts/media-bench/`](https://github.com/tochiResources/osb-toolkit/blob/dev/artifacts/media-bench);
 it is local-only and never part of CI. See
 [the benchmarks page](https://github.com/tochiResources/osb-toolkit/blob/dev/docs/benchmarks.md#media-export-clips-retained-outputs).
 

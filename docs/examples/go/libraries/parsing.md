@@ -13,7 +13,7 @@ Inline/file parsing, simplification, `.osu` export and `.osz` archives.
 
 Source: [`examples/go/libraries/parsing.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/parsing.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/parsing.go

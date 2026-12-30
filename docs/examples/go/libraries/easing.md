@@ -13,7 +13,7 @@ Amplification, blending, remapping, sampling and generic call.
 
 Source: [`examples/go/libraries/easing.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/easing.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/easing.go

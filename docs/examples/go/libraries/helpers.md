@@ -13,7 +13,7 @@ Typed motion-graphics helper namespaces and the generated Helpers client.
 
 Source: [`examples/go/libraries/helpers.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/helpers.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/helpers.go

@@ -13,7 +13,7 @@ Helpers, metadata and class guards.
 
 Source: [`examples/go/runtime/animations_and_samples.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/runtime/animations_and_samples.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./runtime/animations_and_samples.go

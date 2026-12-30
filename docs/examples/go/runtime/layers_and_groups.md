@@ -13,7 +13,7 @@ Layer listings, depth/index controls, flush/discard and nested groups.
 
 Source: [`examples/go/runtime/layers_and_groups.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/runtime/layers_and_groups.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./runtime/layers_and_groups.go

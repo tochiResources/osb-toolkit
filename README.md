@@ -86,8 +86,9 @@ yarn typecheck
 yarn test
 ```
 
-Use `npx tsx scripts/generate-openapi/index.ts` to regenerate the contract and
-all SDKs, and `yarn build:all` to build packages and staged SDK artifacts. See
+Use `npx tsx` [`scripts/generate-openapi/index.ts`](./scripts/generate-openapi/index.ts)
+to regenerate the contract and all SDKs, and `yarn build:all` to build packages
+and staged SDK artifacts. See
 the [development guide](https://osbtk.tochi.moe/getting-started) for build
 profiles and the full command list.
 

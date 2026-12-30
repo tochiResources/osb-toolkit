@@ -9,8 +9,9 @@ Every SDK calls the same Rust engine. The SDKs differ in how a call reaches it:
 - **TypeScript** runs the engine as WebAssembly (`@tochii/osb-sdk-wasm`) and
   exchanges the same binary wire frames.
 
-Each SDK's benchmark example (`examples/<language>/benchmark/`) times the same
-calls on the same input:
+Each SDK's benchmark example (under
+[`examples/`](https://github.com/tochiResources/osb-toolkit/tree/dev/examples),
+in each SDK's `benchmark/` folder) times the same calls on the same input:
 
 - **`Engine.version`, per call:** the smallest call, timed over 10,000 calls.
   It is almost all transport: crossing into the engine and decoding the result.
@@ -45,13 +46,14 @@ calls on the same input:
   seconds from the export start time, which is the preview time for real
   beatmap scenarios; unset for full length) override the video settings for
   quick local checks.
-- **Media export clips (retained outputs):** `scripts/bench-media.ts` uses the
-  native Rust SDK to export a 15-second clip starting at the beatmap preview
+- **Media export clips (retained outputs):**
+  [`scripts/bench-media.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/scripts/bench-media.ts)
+  uses the native Rust SDK to export a 15-second clip starting at the beatmap preview
   time to video, animated GIF and PNG frames for every real storyboard fixture
   with visible hit objects, follow points and a generated autopilot cursor,
-  keeps the outputs under `artifacts/media-bench/<id>/` (plus `report.md`), and
+  keeps the outputs under [`artifacts/media-bench/<id>/`](https://github.com/tochiResources/osb-toolkit/tree/dev/artifacts/media-bench) (plus `report.md`), and
   records timings in the media section below and in
-  `artifacts/media-bench/results.json`. Run it locally with
+  [`artifacts/media-bench/results.json`](https://github.com/tochiResources/osb-toolkit/blob/dev/artifacts/media-bench/results.json). Run it locally with
   `yarn bench:media`; `yarn bench:media --full --write` also renders each
   storyboard's full-length video and updates the media section of this page
   (`--full` alone keeps the full videos; `--seconds`, `--runs` and
@@ -75,8 +77,9 @@ The scenarios:
 
     Commands are the indented lines of the `[Events]` section, loops and
     triggers included. Each storyboard is its storyboarder's work, credited
-    above and in `fixtures/storyboards/index.json`; they are used here only to
-    measure the toolkit.
+    above and in
+    [`fixtures/storyboards/index.json`](https://github.com/tochiResources/osb-toolkit/blob/dev/fixtures/storyboards/index.json);
+    they are used here only to measure the toolkit.
 
 By default each figure is the median of the timed runs after a warm-up: 7 runs
 on the generated storyboards and 3 on the real ones. The snapshot line at the
@@ -378,12 +381,12 @@ Rendered on win32 10.0.19045, AMD Ryzen 7 1800X Eight-Core Processor with the sh
 
 | Storyboard                                                                    | Preview   | Video                 | GIF                   | Frames                | Full video               | Retained video                                   |
 | ----------------------------------------------------------------------------- | --------- | --------------------- | --------------------- | --------------------- | ------------------------ | ------------------------------------------------ |
-| SHIKI - Angelic layer (Kurubukko Remix)                                       | 202.300 s | 10714.9 ms (15.000 s) | 25812.2 ms (15.000 s) | 1286.8 ms (30 frames) | 146403.3 ms (320.792 s)  | `artifacts/media-bench/2301567/2301567-full.mp4` |
-| compllege / Diverse System / wavforme - Taishi.App.Team//songs_compilation::1 | 553.443 s | 18513.9 ms (15.000 s) | 32675.9 ms (15.000 s) | 8747.0 ms (30 frames) | 737652.0 ms (1005.542 s) | `artifacts/media-bench/1777727/1777727-full.mp4` |
-| Endorfin. & Feryquitous - Sincuvate                                           | 111.736 s | 8360.4 ms (15.000 s)  | 22717.3 ms (15.000 s) | 1729.3 ms (30 frames) | 94432.8 ms (213.958 s)   | `artifacts/media-bench/1382661/1382661-full.mp4` |
-| Camellia vs Akira Complex - Reality Distortion                                | 258.653 s | 13566.8 ms (15.000 s) | 23424.1 ms (15.000 s) | 3011.5 ms (30 frames) | 406924.1 ms (642.167 s)  | `artifacts/media-bench/582089/582089-full.mp4`   |
+| SHIKI - Angelic layer (Kurubukko Remix)                                       | 202.300 s | 10714.9 ms (15.000 s) | 25812.2 ms (15.000 s) | 1286.8 ms (30 frames) | 146403.3 ms (320.792 s)  | [`artifacts/media-bench/2301567/2301567-full.mp4`](https://github.com/tochiResources/osb-toolkit/blob/dev/artifacts/media-bench/2301567/2301567-full.mp4) |
+| compllege / Diverse System / wavforme - Taishi.App.Team//songs_compilation::1 | 553.443 s | 18513.9 ms (15.000 s) | 32675.9 ms (15.000 s) | 8747.0 ms (30 frames) | 737652.0 ms (1005.542 s) | [`artifacts/media-bench/1777727/1777727-full.mp4`](https://github.com/tochiResources/osb-toolkit/blob/dev/artifacts/media-bench/1777727/1777727-full.mp4) |
+| Endorfin. & Feryquitous - Sincuvate                                           | 111.736 s | 8360.4 ms (15.000 s)  | 22717.3 ms (15.000 s) | 1729.3 ms (30 frames) | 94432.8 ms (213.958 s)   | [`artifacts/media-bench/1382661/1382661-full.mp4`](https://github.com/tochiResources/osb-toolkit/blob/dev/artifacts/media-bench/1382661/1382661-full.mp4) |
+| Camellia vs Akira Complex - Reality Distortion                                | 258.653 s | 13566.8 ms (15.000 s) | 23424.1 ms (15.000 s) | 3011.5 ms (30 frames) | 406924.1 ms (642.167 s)  | [`artifacts/media-bench/582089/582089-full.mp4`](https://github.com/tochiResources/osb-toolkit/blob/dev/artifacts/media-bench/582089/582089-full.mp4)   |
 
-Raw timings and retained artifact paths: `artifacts/media-bench/results.json`.
+Raw timings and retained artifact paths: [`artifacts/media-bench/results.json`](https://github.com/tochiResources/osb-toolkit/blob/dev/artifacts/media-bench/results.json).
 
 <!-- media-bench:end -->
 
@@ -414,7 +417,7 @@ the Angelic Layer pipeline) and `OSBTK_BENCH_OPTIMIZE` (also time every
 optimization pass).
 
 Media clips (video/GIF/frames at the preview time, retained under
-`artifacts/media-bench/`, local only and never run by CI):
+[`artifacts/media-bench/`](https://github.com/tochiResources/osb-toolkit/tree/dev/artifacts/media-bench), local only and never run by CI):
 
 ```sh
 yarn bench:media --full --write

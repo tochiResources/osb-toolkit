@@ -64,11 +64,12 @@ SDK does not expose an IO client.
 ## Scaffolding
 
 [`run.mjs`](./run.mjs) compiles examples with `javac` against the existing Java
-binding build (`packages/java/target/classes`) and its Maven runtime dependency
-classpath, then runs the selected example with the native library found by
-`moe.tochi.osbtk.bridge.NativeBridge` (`OSBTK_NATIVE_LIB` can override the path).
-If `packages/java/target/classes` is missing, the script runs
-`mvn -f packages/java/pom.xml -DskipTests compile` first.
+binding build (`target/classes` under [`packages/java`](../../packages/java)) and
+its Maven runtime dependency classpath, then runs the selected example with the
+native library found by `moe.tochi.osbtk.bridge.NativeBridge`
+(`OSBTK_NATIVE_LIB` can override the path). If that build is missing, the script
+runs `mvn -f` [`packages/java/pom.xml`](../../packages/java/pom.xml)
+`-DskipTests compile` first.
 
 Requirements: JDK 25, Maven, and a built `osb-native` shared library (for example
 `cargo build -p osb-native`).

@@ -13,7 +13,7 @@ Sprite commands, loop/trigger groups, state queries and command editing.
 
 Source: [`examples/go/runtime/sprites.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/runtime/sprites.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./runtime/sprites.go

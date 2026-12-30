@@ -8,7 +8,7 @@ editLink: false
 
 # Examples
 
-Every SDK ships the same set of runnable examples under `examples/<language>`, grouped into
+Every SDK ships the same set of runnable examples under [`examples/`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples), grouped into
 storyboard walkthroughs, runtime clients, libraries and a tour of every operation. Each page
 below explains one example section by section and ends with its complete source.
 

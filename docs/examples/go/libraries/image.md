@@ -13,7 +13,7 @@ Shapes, effects, processing, info and atlases.
 
 Source: [`examples/go/libraries/image.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/image.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/image.go

@@ -13,7 +13,7 @@ Styled text rendered to PNGs, split into letters, words or lines, and placed as 
 
 Source: [`examples/go/libraries/text.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/text.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/text.go

@@ -13,7 +13,7 @@ Creation, sampling and projections.
 
 Source: [`examples/go/runtime/cameras.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/runtime/cameras.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./runtime/cameras.go

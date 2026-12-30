@@ -13,7 +13,7 @@ Probing, frame extraction, encoding, audio extraction and video export.
 
 Source: [`examples/go/libraries/media.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/media.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/media.go

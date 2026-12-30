@@ -13,7 +13,7 @@ Composition, slicing, transforms and generic call.
 
 Source: [`examples/go/libraries/timeline.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/libraries/timeline.go)
 
-Run from examples/go:
+Run from [examples/go](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go):
 
 ```sh
 go run ./libraries/timeline.go

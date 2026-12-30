@@ -89,31 +89,45 @@ also be constructed directly around value models.
 
 ## Generated package and category layout
 
-The generated SDK packages live beside the other packages in `packages/`:
+The generated SDK packages live beside the other packages in
+[`packages/`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages):
 
-- `packages/js` (`@tochii/osb-sdk-js`) with raw generated code under
-  `src/generated/{models,api,client}` and the handwritten transport seam in
-  `src/interceptor.ts`.
-- `packages/wasm` (`@tochii/osb-sdk-wasm`, the standalone WebAssembly SDK) with
-  the WASM runtime, generated stateless noun classes, node/browser IO hosts and
-  public type subpaths.
-- `packages/csharp`, `packages/cpp`, `packages/go`, `packages/java`,
-  `packages/python` for the native bindings and their generated SDKs, and
-  `packages/openapi/osbtk.openapi.json` for the checked-in contract.
-- `crates/osb-sdk/src/models` for the Rust SDK models.
+- [`packages/js`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/js)
+  (`@tochii/osb-sdk-js`) with raw generated code under
+  [`packages/js/src/generated`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/js/src/generated)
+  (`models/`, `api/`, `client/`) and the handwritten transport seam in
+  [`packages/js/src/interceptor.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/packages/js/src/interceptor.ts).
+- [`packages/wasm`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/wasm)
+  (`@tochii/osb-sdk-wasm`, the standalone WebAssembly SDK) with the WASM
+  runtime, generated stateless noun classes, node/browser IO hosts and public
+  type subpaths.
+- [`packages/csharp`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/csharp),
+  [`packages/cpp`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/cpp),
+  [`packages/go`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/go),
+  [`packages/java`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/java),
+  [`packages/python`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/python)
+  for the native bindings and their generated SDKs, and
+  [`packages/openapi/osbtk.openapi.json`](https://github.com/tochiResources/osb-toolkit/blob/dev/packages/openapi/osbtk.openapi.json)
+  for the checked-in contract.
+- [`crates/osb-sdk/src/models`](https://github.com/tochiResources/osb-toolkit/tree/dev/crates/osb-sdk/src/models)
+  for the Rust SDK models.
 
 OpenAPI models, API files and clean clients are organized by semantic
 categories (`audio`, `beatmap`, `color`, `command`, `core`, `curve`,
 `diagnostics`, `easing`, `effects`, `image`, `interop`, `io`, `keyframe`,
 `loops`, `media`, `optimize`, `orientation`, `parsing`, `procedural`,
 `project`, `scene`, `storyboard`, `storyboarding`, `subdivision`, `text`,
-`timeline`) as described by `scripts/generate-openapi/layout.ts`. API request and result models (names
-ending in `Request` or `Result`) are grouped under an additional
-`models/api/<category>` subfolder in the folder-based SDKs (for example
-`packages/js/src/generated/models/api/scene/WorldCreateRequest.ts`,
-`packages/python/osbtk/models/api/scene/world_create_request.py`,
-`packages/csharp/tochiRes.osbTK/src/Generated/Model/Api/Scene/WorldCreateRequest.cs`
-and `crates/osb-sdk/src/models/api/scene/world_create_request.rs`). Languages
+`timeline`) as described by
+[`scripts/generate-openapi/layout.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/scripts/generate-openapi/layout.ts).
+API request and result models (names ending in `Request` or `Result`) are
+grouped under an additional `models/api/<category>` subfolder in the
+folder-based SDKs (for example
+[`packages/js/src/generated/models/api/scene/WorldCreateRequest.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/packages/js/src/generated/models/api/scene/WorldCreateRequest.ts),
+[`packages/python/osbtk/models/api/scene/world_create_request.py`](https://github.com/tochiResources/osb-toolkit/blob/dev/packages/python/osbtk/models/api/scene/world_create_request.py),
+[`packages/csharp/tochiRes.osbTK/src/Generated/Model/Api/Scene/WorldCreateRequest.cs`](https://github.com/tochiResources/osb-toolkit/blob/dev/packages/csharp/tochiRes.osbTK/src/Generated/Model/Api/Scene/WorldCreateRequest.cs)
+and
+[`crates/osb-sdk/src/models/api/scene/world_create_request.rs`](https://github.com/tochiResources/osb-toolkit/blob/dev/crates/osb-sdk/src/models/api/scene/world_create_request.rs)).
+Languages
 that support folder-based code splitting (`TypeScript`, `C#`, `Python`,
 `Rust`, `C++`) place raw models/APIs/clients under category folders while
 preserving their public namespaces or package re-exports (for example, C#
@@ -121,33 +135,49 @@ keeps `tochiRes.osbTK.Model` and `tochiRes.osbTK.Api` unchanged regardless of
 the category folder and uses PascalCase `Generated/{Api,Client,Model}`
 folders, Rust re-exports every model from `osb_sdk::models`, and C++ keeps the
 root umbrella headers while splitting implementation under
-`packages/cpp/osbtk/sdk/` and `packages/cpp/osbtk/osb_client/` with
-`options/<category>`, `serializers/<category>`, `base/<category>`,
+[`packages/cpp/osbtk/sdk/`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/cpp/osbtk/sdk)
+and
+[`packages/cpp/osbtk/osb_client/`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/cpp/osbtk/osb_client)
+with `options/<category>`, `serializers/<category>`, `base/<category>`,
 `clients/{stateless,runtime}/<category>` and
 `impl/<section>/<category>/<Tag>.hpp`). Namespace-coupled SDK layouts (`Java`
 packages and `Go` packages) keep their section package layout.
 
 The cross-platform build pipeline is driven by `yarn sdk:build` (see
-`scripts/build.ts`) and `yarn sdk:test` (see `scripts/test-sdk.ts`). It stages
-native runtime libraries and built SDK packages for each target under
+[`scripts/build.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/scripts/build.ts))
+and `yarn sdk:test` (see
+[`scripts/test-sdk.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/scripts/test-sdk.ts)).
+It stages native runtime libraries and built SDK packages for each target under
 `dist/sdk/<target>/` with a manifest, and `yarn sdk:test --target <target>` runs
-the examples in `examples/` against those staged packages (switching imports
-from workspace sources to the built artifacts). Rust and SDK builds default to
-the debug/dev profile; pass `--release` (or use `yarn sdk:build:release`) only
-when release artifacts are needed. The dbx-managed `.github/workflows/sdk.yml`
+the examples in
+[`examples/`](https://github.com/tochiResources/osb-toolkit/tree/dev/examples)
+against those staged packages (switching imports from workspace sources to the
+built artifacts). Rust and SDK builds default to the debug/dev profile; pass
+`--release` (or use `yarn sdk:build:release`) only when release artifacts are
+needed. The dbx-managed
+[`.github/workflows/sdk.yml`](https://github.com/tochiResources/osb-toolkit/blob/dev/.github/workflows/sdk.yml)
 matrix runs the debug build/test flow on Windows, Linux, macOS and WASM runners,
-while `.github/workflows/release.yml` uses `yarn sdk:build:release`.
+while
+[`.github/workflows/release.yml`](https://github.com/tochiResources/osb-toolkit/blob/dev/.github/workflows/release.yml)
+uses `yarn sdk:build:release`.
 
 Changelog versioning uses the `individual` target so each workspace only bumps
 when its own source or a dependency changed. The top-level `changelog` config
 defines the shared commitlint scopes (including each SDK) and bump rules, while
 `toolchain.hooks.afterVersion` runs `yarn sdk:changelog` after dbx writes the
-root and Yarn workspace changelogs. `scripts/changelog.ts` reads the new root
-version and latest root changelog entry, matches its commits by scope or by
-SDK/shared source paths, and updates the non-workspace SDK manifests plus
-per-SDK release notes under `packages/csharp/tochiRes.osbTK/`,
-`packages/java/`, `packages/python/`, `packages/go/`, `packages/cpp/` and
-`crates/osb-sdk/`. SDKs with no related commits are skipped. The hook payload
+root and Yarn workspace changelogs.
+[`scripts/changelog.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/scripts/changelog.ts)
+reads the new root version and latest root changelog entry, matches its commits
+by scope or by SDK/shared source paths, and updates the non-workspace SDK
+manifests plus per-SDK release notes under
+[`packages/csharp/tochiRes.osbTK/`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/csharp/tochiRes.osbTK),
+[`packages/java/`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/java),
+[`packages/python/`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/python),
+[`packages/go/`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/go),
+[`packages/cpp/`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/cpp)
+and
+[`crates/osb-sdk/`](https://github.com/tochiResources/osb-toolkit/tree/dev/crates/osb-sdk).
+SDKs with no related commits are skipped. The hook payload
 (`cwd`, `version`, `changelog`) is passed as JSON via `--hook-info`; run
 `yarn sdk:changelog --dry-run` to preview changes without writing.
 `yarn dbx changelog --format-only` reformats the root and Yarn workspace
@@ -156,10 +186,13 @@ the C#, Java, Python, Go, Rust and C++ SDK changelogs.
 
 The dbx-managed changelog workflow runs on `dev` and commits changelog/version
 updates back to `dev`; it does not open release PRs automatically. The
-dbx-managed `.github/workflows/release.yml` workflow runs only on pushes to
-`main`: it creates the `v<version>` git tag and GitHub Release with the grouped
-root release notes, builds and tests the staged SDK artifacts across Windows,
-Linux, macOS and WASM, then runs `yarn sdk:publish` (`scripts/publish-sdks.ts`).
+dbx-managed
+[`.github/workflows/release.yml`](https://github.com/tochiResources/osb-toolkit/blob/dev/.github/workflows/release.yml)
+workflow runs only on pushes to `main`: it creates the `v<version>` git tag and
+GitHub Release with the grouped root release notes, builds and tests the staged
+SDK artifacts across Windows, Linux, macOS and WASM, then runs
+`yarn sdk:publish`
+([`scripts/publish-sdks.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/scripts/publish-sdks.ts)).
 Publishing is gated by per-SDK version tags, so unchanged SDKs are skipped; use
 `yarn sdk:publish --dry-run` to preview the planned publishes locally. The
 publish job uses GitHub OIDC trusted publishing for npm, NuGet, PyPI and
@@ -167,7 +200,7 @@ crates.io (plus the built-in `GITHUB_TOKEN` for Go tags and the GitHub
 Release); Maven Central currently still requires Central Portal and GPG signing
 credentials as repository secrets.
 
-The build staging pipeline copies the root `LICENSE` into each SDK distribution
+The build staging pipeline copies the root [`LICENSE`](https://github.com/tochiResources/osb-toolkit/blob/dev/LICENSE) into each SDK distribution
 folder and package output (NuGet, Maven JAR, Python wheel, Go module, staged
 Rust crates, C++ headers, and npm tarballs), with the package metadata pointing
 at the bundled license file.

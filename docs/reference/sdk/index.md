@@ -6,7 +6,7 @@ outline: [2, 3]
 # SDK reference
 
 Every SDK exposes the same classes and models, generated from one contract
-(`packages/openapi/osbtk.openapi.json`). Each class page shows every method
+([`packages/openapi/osbtk.openapi.json`](https://github.com/tochiResources/osb-toolkit/blob/dev/packages/openapi/osbtk.openapi.json)). Each class page shows every method
 as a call in each SDK, with its parameters and its return type; the models
 list each field under its name in each SDK.
 
