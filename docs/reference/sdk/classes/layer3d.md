@@ -7,6 +7,8 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
+Derived classes: [EffectLayer3d](/reference/sdk/classes/effectlayer3d).
+
 | Method                                                    | Summary                                                                                                                                                                                                                                                   |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [createAnimation](#createAnimation)                       | Create a 3D animation on the layer; the layer is assigned from this layer.                                                                                                                                                                                |
@@ -80,7 +82,26 @@ auto result = layer3d.create_animation(texture_path, origin, name, options);
 
 :::
 
-**Returns** [Object3d](/reference/sdk/models/o#Object3d): Create a 3D animation on the layer; the layer is assigned from this layer.
+**Parameters** (the fields of `Layer3dSpriteCreateOptions`)
+
+| Name                                                                                                        | Type                                                         | Required | Description                                         |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | --------------------------------------------------- |
+| `additive` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Additive` (C#, Go)                         | `boolean` \| `null`                                          |          | Whether the sprite composites additively.           |
+| `dofDisabled` (TypeScript, WebAssembly, Java, Python) · `DofDisabled` (C#, Go) · `dof_disabled` (Rust, C++) | `boolean`                                                    |          | Whether depth-of-field fallbacks are disabled.      |
+| `dofLevel` (TypeScript, WebAssembly, Java, Python) · `DofLevel` (C#, Go) · `dof_level` (Rust, C++)          | `integer`                                                    |          | The active depth-of-field level.                    |
+| `dofSprites` (TypeScript, WebAssembly, Java, Python) · `DofSprites` (C#, Go) · `dof_sprites` (Rust, C++)    | [DOFSpriteInfo](/reference/sdk/models/d#DOFSpriteInfo)[]     |          | Depth-of-field fallback textures.                   |
+| `frameDelay` (TypeScript, WebAssembly, Java, Python) · `FrameDelay` (C#, Go) · `frame_delay` (Rust, C++)    | `number` \| `null`                                           |          | Optional animation frame delay in milliseconds.     |
+| `frames` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Frames` (C#, Go)                             | `integer` \| `null`                                          |          | Optional animation frame count.                     |
+| `lodDisabled` (TypeScript, WebAssembly, Java, Python) · `LodDisabled` (C#, Go) · `lod_disabled` (Rust, C++) | `boolean`                                                    |          | Whether level-of-detail fallbacks are disabled.     |
+| `lodLevel` (TypeScript, WebAssembly, Java, Python) · `LodLevel` (C#, Go) · `lod_level` (Rust, C++)          | `integer`                                                    |          | The active level-of-detail level.                   |
+| `lodSprites` (TypeScript, WebAssembly, Java, Python) · `LodSprites` (C#, Go) · `lod_sprites` (Rust, C++)    | [LODSpriteInfo](/reference/sdk/models/l#LODSpriteInfo)[]     |          | Level-of-detail fallback textures.                  |
+| `loopType` (TypeScript, WebAssembly, Java, Python) · `LoopType` (C#, Go) · `loop_type` (Rust, C++)          | [OsbLoopType](/reference/sdk/models/o#OsbLoopType) \| `null` |          | Optional animation loop mode.                       |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                           |          | An optional sprite node name for generator lookups. |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go)                             | `integer` \| `null`                                          |          | The 3D anchor origin id (`0..8`).                   |
+| `texturePath` (TypeScript, WebAssembly, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++) | `string`                                                     | yes      | The sprite texture path.                            |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [Layer3d](/reference/sdk/models/l#Layer3d)                   | yes      | The layer the object is created on.                 |
+
+**Returns** [Animation3d](/reference/sdk/classes/animation3d): Create a 3D animation on the layer; the layer is assigned from this layer.
 
 ## createGameplayCursor3d {#createGameplayCursor3d}
 
@@ -186,7 +207,21 @@ auto result = layer3d.create_gameplay_cursor3d(beatmap, replay_path, replay_mode
 
 :::
 
-**Returns** [Node3d](/reference/sdk/models/n#Node3d): Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+**Parameters** (the fields of `Layer3dAutopilotCursorCreateOptions`)
+
+| Name                                                                                                     | Type                                                                 | Required | Description                                                                                                                                     |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go)                        | [Beatmap](/reference/sdk/models/b#Beatmap) \| `null`                 |          | The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.                                                               |
+| `directory` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Directory` (C#, Go)                    | `string`                                                             |          | The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).                                       |
+| `gameplay` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gameplay` (C#, Go)                      | [GameplayOptions](/reference/sdk/models/g#GameplayOptions) \| `null` |          | Gameplay appearance options shared with `Media.exportStoryboardVideo`.                                                                          |
+| `mods` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mods` (C#, Go)                              | `string`[] \| `null`                                                 |          | Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.                       |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                              | `string` \| `null`                                                   |          | An optional group/node label for `Layer2d`/`Layer3d` operations.                                                                                |
+| `replayMode` (TypeScript, WebAssembly, Java, Python) · `ReplayMode` (C#, Go) · `replay_mode` (Rust, C++) | [ReplayMode](/reference/sdk/models/r#ReplayMode) \| `null`           |          | How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor). |
+| `replayPath` (TypeScript, WebAssembly, Java, Python) · `ReplayPath` (C#, Go) · `replay_path` (Rust, C++) | `string` \| `null`                                                   |          | An `.osr` replay file whose cursor is drawn; wins over `replayMode`.                                                                            |
+| `skinPath` (TypeScript, WebAssembly, Java, Python) · `SkinPath` (C#, Go) · `skin_path` (Rust, C++)       | `string` \| `null`                                                   |          | A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).                                                 |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                            | [Layer3d](/reference/sdk/models/l#Layer3d)                           | yes      | The layer to create the cursor on.                                                                                                              |
+
+**Returns** [Node3d](/reference/sdk/classes/node3d): Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
 
 ## createGameplayHitobjects3d {#createGameplayHitobjects3d}
 
@@ -265,7 +300,19 @@ auto result = layer3d.create_gameplay_hitobjects3d(beatmap, gameplay, mods, skin
 
 :::
 
-**Returns** [Node3d](/reference/sdk/models/n#Node3d): Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+**Parameters** (the fields of `Layer3dHitobjectsCreateOptions`)
+
+| Name                                                                                               | Type                                                                 | Required | Description                                                                                                               |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go)                  | [Beatmap](/reference/sdk/models/b#Beatmap) \| `null`                 |          | The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.                                         |
+| `directory` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Directory` (C#, Go)              | `string`                                                             |          | The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).                 |
+| `gameplay` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gameplay` (C#, Go)                | [GameplayOptions](/reference/sdk/models/g#GameplayOptions) \| `null` |          | Gameplay appearance options shared with `Media.exportStoryboardVideo`.                                                    |
+| `mods` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mods` (C#, Go)                        | `string`[] \| `null`                                                 |          | Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations. |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                        | `string` \| `null`                                                   |          | An optional group/node label for `Layer2d`/`Layer3d` operations.                                                          |
+| `skinPath` (TypeScript, WebAssembly, Java, Python) · `SkinPath` (C#, Go) · `skin_path` (Rust, C++) | `string` \| `null`                                                   |          | A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).                           |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | [Layer3d](/reference/sdk/models/l#Layer3d)                           | yes      | The layer to create the objects on.                                                                                       |
+
+**Returns** [Node3d](/reference/sdk/classes/node3d): Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
 
 ## createGameplaySpinners3d {#createGameplaySpinners3d}
 
@@ -337,7 +384,19 @@ auto result = layer3d.create_gameplay_spinners3d(beatmap, gameplay, mods, skin_p
 
 :::
 
-**Returns** [Node3d](/reference/sdk/models/n#Node3d): Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+**Parameters** (the fields of `Layer3dSpinnerCreateOptions`)
+
+| Name                                                                                               | Type                                                                 | Required | Description                                                                                                               |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go)                  | [Beatmap](/reference/sdk/models/b#Beatmap) \| `null`                 |          | The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.                                         |
+| `directory` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Directory` (C#, Go)              | `string`                                                             |          | The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).                 |
+| `gameplay` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gameplay` (C#, Go)                | [GameplayOptions](/reference/sdk/models/g#GameplayOptions) \| `null` |          | Gameplay appearance options shared with `Media.exportStoryboardVideo`.                                                    |
+| `mods` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mods` (C#, Go)                        | `string`[] \| `null`                                                 |          | Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations. |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                        | `string` \| `null`                                                   |          | An optional group/node label for `Layer2d`/`Layer3d` operations.                                                          |
+| `skinPath` (TypeScript, WebAssembly, Java, Python) · `SkinPath` (C#, Go) · `skin_path` (Rust, C++) | `string` \| `null`                                                   |          | A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).                           |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | [Layer3d](/reference/sdk/models/l#Layer3d)                           | yes      | The layer to create the spinners on.                                                                                      |
+
+**Returns** [Node3d](/reference/sdk/classes/node3d): Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
 
 ## createLine {#createLine}
 
@@ -394,7 +453,17 @@ auto result = layer3d.create_line(texture_path, bitmap_size, origin, name);
 
 :::
 
-**Returns** [Object3d](/reference/sdk/models/o#Object3d): Create a 3D line on the layer; the layer is assigned from this layer.
+**Parameters** (the fields of `Layer3dLineCreateOptions`)
+
+| Name                                                                                                        | Type                                       | Required | Description                                       |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------------- |
+| `bitmapSize` (TypeScript, WebAssembly, Java, Python) · `BitmapSize` (C#, Go) · `bitmap_size` (Rust, C++)    | `number`[] \| `null`                       |          | The texture size used for scale conversion.       |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                         |          | An optional line node name for generator lookups. |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go)                             | `integer` \| `null`                        |          | The line anchor origin id (`0..8`).               |
+| `texturePath` (TypeScript, WebAssembly, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++) | `string`                                   | yes      | The line texture path.                            |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer the object is created on.               |
+
+**Returns** [Line3d](/reference/sdk/classes/line3d): Create a 3D line on the layer; the layer is assigned from this layer.
 
 ## createLineEx {#createLineEx}
 
@@ -456,7 +525,25 @@ auto result = layer3d.create_line_ex(texture_path, edge_sprite, cap_sprite, orig
 
 :::
 
-**Returns** [Object3d](/reference/sdk/models/o#Object3d): Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+**Parameters** (the fields of `Layer3dLineExCreateOptions`)
+
+| Name                                                                                                                  | Type                                       | Required | Description                                  |
+| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------------------- |
+| `bitmapSize` (TypeScript, WebAssembly, Java, Python) · `BitmapSize` (C#, Go) · `bitmap_size` (Rust, C++)              | `number`[] \| `null`                       |          | The texture size used for scale conversion.  |
+| `capOverlap` (TypeScript, WebAssembly, Java, Python) · `CapOverlap` (C#, Go) · `cap_overlap` (Rust, C++)              | `number` \| `null`                         |          | Cap overlap distance.                        |
+| `capSprite` (TypeScript, WebAssembly, Java, Python) · `CapSprite` (C#, Go) · `cap_sprite` (Rust, C++)                 | `string` \| `null`                         |          | Optional cap texture path.                   |
+| `edgeOverlap` (TypeScript, WebAssembly, Java, Python) · `EdgeOverlap` (C#, Go) · `edge_overlap` (Rust, C++)           | `number` \| `null`                         |          | Minimum visible edge height.                 |
+| `edgeSprite` (TypeScript, WebAssembly, Java, Python) · `EdgeSprite` (C#, Go) · `edge_sprite` (Rust, C++)              | `string` \| `null`                         |          | Optional edge texture path.                  |
+| `enableEndCap` (TypeScript, WebAssembly, Java, Python) · `EnableEndCap` (C#, Go) · `enable_end_cap` (Rust, C++)       | `boolean` \| `null`                        |          | Whether the end cap is enabled.              |
+| `enableStartCap` (TypeScript, WebAssembly, Java, Python) · `EnableStartCap` (C#, Go) · `enable_start_cap` (Rust, C++) | `boolean` \| `null`                        |          | Whether the start cap is enabled.            |
+| `endThickness` (TypeScript, WebAssembly, Java, Python) · `EndThickness` (C#, Go) · `end_thickness` (Rust, C++)        | `number` \| `null`                         |          | Initial end thickness multiplier.            |
+| `orientedCaps` (TypeScript, WebAssembly, Java, Python) · `OrientedCaps` (C#, Go) · `oriented_caps` (Rust, C++)        | `boolean` \| `null`                        |          | Whether caps rotate with the line direction. |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go)                                       | `integer` \| `null`                        |          | The line anchor origin id (`0..8`).          |
+| `startThickness` (TypeScript, WebAssembly, Java, Python) · `StartThickness` (C#, Go) · `start_thickness` (Rust, C++)  | `number` \| `null`                         |          | Initial start thickness multiplier.          |
+| `texturePath` (TypeScript, WebAssembly, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++)           | `string`                                   | yes      | The body texture path.                       |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                         | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer the object is created on.          |
+
+**Returns** [Line3d](/reference/sdk/classes/line3d): Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
 
 ## createMesh {#createMesh}
 
@@ -503,7 +590,14 @@ auto result = layer3d.create_mesh(name);
 
 :::
 
-**Returns** [Object3d](/reference/sdk/models/o#Object3d): Create a 3D mesh on the layer; the layer is assigned from this layer.
+**Parameters** (the fields of `Layer3dMeshCreateOptions`)
+
+| Name                                                                          | Type                                       | Required | Description                         |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------- |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | A label for debugging.              |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer the object is created on. |
+
+**Returns** [Mesh3d](/reference/sdk/classes/mesh3d): Create a 3D mesh on the layer; the layer is assigned from this layer.
 
 ## createSprite {#createSprite}
 
@@ -560,7 +654,26 @@ auto result = layer3d.create_sprite(texture_path, origin, name, options);
 
 :::
 
-**Returns** [Object3d](/reference/sdk/models/o#Object3d): Create a 3D sprite on the layer; the layer is assigned from this layer.
+**Parameters** (the fields of `Layer3dSpriteCreateOptions`)
+
+| Name                                                                                                        | Type                                                         | Required | Description                                         |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | --------------------------------------------------- |
+| `additive` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Additive` (C#, Go)                         | `boolean` \| `null`                                          |          | Whether the sprite composites additively.           |
+| `dofDisabled` (TypeScript, WebAssembly, Java, Python) · `DofDisabled` (C#, Go) · `dof_disabled` (Rust, C++) | `boolean`                                                    |          | Whether depth-of-field fallbacks are disabled.      |
+| `dofLevel` (TypeScript, WebAssembly, Java, Python) · `DofLevel` (C#, Go) · `dof_level` (Rust, C++)          | `integer`                                                    |          | The active depth-of-field level.                    |
+| `dofSprites` (TypeScript, WebAssembly, Java, Python) · `DofSprites` (C#, Go) · `dof_sprites` (Rust, C++)    | [DOFSpriteInfo](/reference/sdk/models/d#DOFSpriteInfo)[]     |          | Depth-of-field fallback textures.                   |
+| `frameDelay` (TypeScript, WebAssembly, Java, Python) · `FrameDelay` (C#, Go) · `frame_delay` (Rust, C++)    | `number` \| `null`                                           |          | Optional animation frame delay in milliseconds.     |
+| `frames` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Frames` (C#, Go)                             | `integer` \| `null`                                          |          | Optional animation frame count.                     |
+| `lodDisabled` (TypeScript, WebAssembly, Java, Python) · `LodDisabled` (C#, Go) · `lod_disabled` (Rust, C++) | `boolean`                                                    |          | Whether level-of-detail fallbacks are disabled.     |
+| `lodLevel` (TypeScript, WebAssembly, Java, Python) · `LodLevel` (C#, Go) · `lod_level` (Rust, C++)          | `integer`                                                    |          | The active level-of-detail level.                   |
+| `lodSprites` (TypeScript, WebAssembly, Java, Python) · `LodSprites` (C#, Go) · `lod_sprites` (Rust, C++)    | [LODSpriteInfo](/reference/sdk/models/l#LODSpriteInfo)[]     |          | Level-of-detail fallback textures.                  |
+| `loopType` (TypeScript, WebAssembly, Java, Python) · `LoopType` (C#, Go) · `loop_type` (Rust, C++)          | [OsbLoopType](/reference/sdk/models/o#OsbLoopType) \| `null` |          | Optional animation loop mode.                       |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                           |          | An optional sprite node name for generator lookups. |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go)                             | `integer` \| `null`                                          |          | The 3D anchor origin id (`0..8`).                   |
+| `texturePath` (TypeScript, WebAssembly, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++) | `string`                                                     | yes      | The sprite texture path.                            |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [Layer3d](/reference/sdk/models/l#Layer3d)                   | yes      | The layer the object is created on.                 |
+
+**Returns** [Sprite3d](/reference/sdk/classes/sprite3d): Create a 3D sprite on the layer; the layer is assigned from this layer.
 
 ## createText {#createText}
 
@@ -635,7 +748,7 @@ auto result = layer3d.create_text(text, position, unit, style, options);
 | `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)           | `string`                                       | yes      | The text to render.                                           |
 | `unit` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Unit` (C#, Go)           | [TextUnit](/reference/sdk/models/t#TextUnit)   |          | Which units become separate sprites.                          |
 
-**Returns** [Node3d](/reference/sdk/models/n#Node3d): Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+**Returns** [Node3d](/reference/sdk/classes/node3d): Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
 
 ## createTriangle {#createTriangle}
 
@@ -692,7 +805,17 @@ auto result = layer3d.create_triangle(texture_path, bitmap_size, origin, name);
 
 :::
 
-**Returns** [Object3d](/reference/sdk/models/o#Object3d): Create a 3D triangle on the layer; the layer is assigned from this layer.
+**Parameters** (the fields of `Layer3dTriangleCreateOptions`)
+
+| Name                                                                                                        | Type                                       | Required | Description                                           |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------- |
+| `bitmapSize` (TypeScript, WebAssembly, Java, Python) · `BitmapSize` (C#, Go) · `bitmap_size` (Rust, C++)    | `number`[] \| `null`                       |          | The texture size used for scale conversion.           |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                         |          | An optional triangle node name for generator lookups. |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go)                             | `integer` \| `null`                        |          | The triangle anchor origin id (`0..8`).               |
+| `texturePath` (TypeScript, WebAssembly, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++) | `string`                                   | yes      | The triangle texture path.                            |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer the object is created on.                   |
+
+**Returns** [Triangle3d](/reference/sdk/classes/triangle3d): Create a 3D triangle on the layer; the layer is assigned from this layer.
 
 ## getAnimation {#getAnimation}
 
@@ -752,7 +875,7 @@ auto result = layer3d.get_animation(index, options);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
-**Returns** [Object3d](/reference/sdk/models/o#Object3d): Look up a 3D animation created on the layer by index or name.
+**Returns** [Animation3d](/reference/sdk/classes/animation3d): Look up a 3D animation created on the layer by index or name.
 
 ## getLine {#getLine}
 
@@ -812,7 +935,7 @@ auto result = layer3d.get_line(index, options);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
-**Returns** [Object3d](/reference/sdk/models/o#Object3d): Look up a 3D line created on the layer by index or name.
+**Returns** [Line3d](/reference/sdk/classes/line3d): Look up a 3D line created on the layer by index or name.
 
 ## getMesh {#getMesh}
 
@@ -872,7 +995,7 @@ auto result = layer3d.get_mesh(index, options);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
-**Returns** [Object3d](/reference/sdk/models/o#Object3d): Look up a 3D mesh created on the layer by index or name.
+**Returns** [Mesh3d](/reference/sdk/classes/mesh3d): Look up a 3D mesh created on the layer by index or name.
 
 ## getSprite {#getSprite}
 
@@ -932,7 +1055,7 @@ auto result = layer3d.get_sprite(index, options);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
-**Returns** [Object3d](/reference/sdk/models/o#Object3d): Look up a 3D sprite created on the layer by index or name.
+**Returns** [Sprite3d](/reference/sdk/classes/sprite3d): Look up a 3D sprite created on the layer by index or name.
 
 ## getTriangle {#getTriangle}
 
@@ -992,4 +1115,4 @@ auto result = layer3d.get_triangle(index, options);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
-**Returns** [Object3d](/reference/sdk/models/o#Object3d): Look up a 3D triangle created on the layer by index or name.
+**Returns** [Triangle3d](/reference/sdk/classes/triangle3d): Look up a 3D triangle created on the layer by index or name.

@@ -10,6 +10,15 @@ Every SDK exposes the same classes and models, generated from one contract
 as a call in each SDK, with its parameters and its return type; the models
 list each field under its name in each SDK.
 
+Factories return the concrete runtime class (for example `Layer2d.createSprite`
+returns `Sprite2d`, not the generic `Object2d` base). Runtime classes mirror the
+native value hierarchy: `Object2d` → `Node2d` → `Sprite2d`, with `Line2d`,
+`Triangle2d`, `Mesh2d` and `Animation2d` derived from `Sprite2d`; `Camera2d` derives
+from `Node2d` and `Scene2d` from `Object2d` via `StoryboardObjectScene2d`, and the 3D
+classes mirror the same tree from `Object3d`. Class and model pages list inherited
+and derived types; methods
+and fields inherited from a base type are documented on the base page.
+
 ## SDKs
 
 | SDK         | Package                                             | Version | Methods | Parameters | Members | Positional overloads |

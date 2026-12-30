@@ -19,6 +19,8 @@ A request to apply one scalar adjustment to an image.
 
 An inner bevel applied to the image's alpha edges.
 
+Derived models: [ImageBevelCreateRequest](/reference/sdk/models/i#ImageBevelCreateRequest), [ImageBevelRequest](/reference/sdk/models/i#ImageBevelRequest).
+
 | Name                                                                                  | Type                                             | Required | Description                                   |
 | ------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------------- |
 | `highlight` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Highlight` (C#, Go) | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The highlight colour (lit from the top-left). |
@@ -29,17 +31,33 @@ An inner bevel applied to the image's alpha edges.
 
 A request to create a bevel effect.
 
-A [ImageBevel](/reference/sdk/models/i#ImageBevel).
+Inherits [ImageBevel](/reference/sdk/models/i#ImageBevel).
+
+| Name                                                                                  | Type                                             | Required | Description                                   |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------------- |
+| `highlight` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Highlight` (C#, Go) | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The highlight colour (lit from the top-left). |
+| `shadow` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Shadow` (C#, Go)       | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The shadow colour (away from the light).      |
+| `strength` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Strength` (C#, Go)   | `integer`                                        | yes      | The bevel strength in `0..=255`.              |
 
 ## ImageBevelRequest {#ImageBevelRequest}
 
 A request to bevel an image's alpha edges.
 
-A `object`.
+Inherits [ImageBevel](/reference/sdk/models/i#ImageBevel).
+
+| Name                                                                                  | Type                                             | Required | Description                                               |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------------------------- |
+| `highlight` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Highlight` (C#, Go) | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The highlight colour (lit from the top-left).             |
+| `shadow` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Shadow` (C#, Go)       | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The shadow colour (away from the light).                  |
+| `strength` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Strength` (C#, Go)   | `integer`                                        | yes      | The bevel strength in `0..=255`.                          |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go)       | `string`                                         | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)           | `string`                                         | yes      | The input image path.                                     |
 
 ## ImageColor {#ImageColor}
 
 An 8-bit RGBA colour.
+
+Derived models: [ImageColorCreateRequest](/reference/sdk/models/i#ImageColorCreateRequest).
 
 | Name                                                                  | Type      | Required | Description        |
 | --------------------------------------------------------------------- | --------- | -------- | ------------------ |
@@ -52,7 +70,14 @@ An 8-bit RGBA colour.
 
 A request to create an 8-bit RGBA image color.
 
-A [ImageColor](/reference/sdk/models/i#ImageColor).
+Inherits [ImageColor](/reference/sdk/models/i#ImageColor).
+
+| Name                                                                  | Type      | Required | Description        |
+| --------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | `integer` | yes      | The alpha channel. |
+| `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | `integer` | yes      | The blue channel.  |
+| `g` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `G` (C#, Go) | `integer` | yes      | The green channel. |
+| `r` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `R` (C#, Go) | `integer` | yes      | The red channel.   |
 
 ## ImageCrop {#ImageCrop}
 
@@ -69,6 +94,8 @@ A crop rectangle.
 
 A drop shadow drawn behind the image.
 
+Derived models: [ImageDropShadowCreateRequest](/reference/sdk/models/i#ImageDropShadowCreateRequest), [ImageDropShadowRequest](/reference/sdk/models/i#ImageDropShadowRequest).
+
 | Name                                                                                            | Type                                             | Required | Description                      |
 | ----------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | -------------------------------- |
 | `blur` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Blur` (C#, Go)                     | `integer`                                        | yes      | The Gaussian blur radius.        |
@@ -80,13 +107,29 @@ A drop shadow drawn behind the image.
 
 A request to create a drop-shadow effect.
 
-A [ImageDropShadow](/reference/sdk/models/i#ImageDropShadow).
+Inherits [ImageDropShadow](/reference/sdk/models/i#ImageDropShadow).
+
+| Name                                                                                            | Type                                             | Required | Description                      |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | -------------------------------- |
+| `blur` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Blur` (C#, Go)                     | `integer`                                        | yes      | The Gaussian blur radius.        |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The shadow colour.               |
+| `offsetX` (TypeScript, WebAssembly, Java, Python) · `OffsetX` (C#, Go) · `offset_x` (Rust, C++) | `integer`                                        | yes      | The horizontal offset in pixels. |
+| `offsetY` (TypeScript, WebAssembly, Java, Python) · `OffsetY` (C#, Go) · `offset_y` (Rust, C++) | `integer`                                        | yes      | The vertical offset in pixels.   |
 
 ## ImageDropShadowRequest {#ImageDropShadowRequest}
 
 A request to draw a drop shadow behind an image.
 
-A `object`.
+Inherits [ImageDropShadow](/reference/sdk/models/i#ImageDropShadow).
+
+| Name                                                                                            | Type                                             | Required | Description                                               |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------------------------- |
+| `blur` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Blur` (C#, Go)                     | `integer`                                        | yes      | The Gaussian blur radius.                                 |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The shadow colour.                                        |
+| `offsetX` (TypeScript, WebAssembly, Java, Python) · `OffsetX` (C#, Go) · `offset_x` (Rust, C++) | `integer`                                        | yes      | The horizontal offset in pixels.                          |
+| `offsetY` (TypeScript, WebAssembly, Java, Python) · `OffsetY` (C#, Go) · `offset_y` (Rust, C++) | `integer`                                        | yes      | The vertical offset in pixels.                            |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go)                 | `string`                                         | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                     | `string`                                         | yes      | The input image path.                                     |
 
 ## ImageFilterRequest {#ImageFilterRequest}
 
@@ -101,6 +144,8 @@ A request to apply a parameterless filter to an image.
 
 A glow drawn behind the image.
 
+Derived models: [ImageGlowCreateRequest](/reference/sdk/models/i#ImageGlowCreateRequest), [ImageGlowRequest](/reference/sdk/models/i#ImageGlowRequest).
+
 | Name                                                                            | Type                                             | Required | Description               |
 | ------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ------------------------- |
 | `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The glow colour.          |
@@ -110,18 +155,32 @@ A glow drawn behind the image.
 
 A request to create a glow effect.
 
-A [ImageGlow](/reference/sdk/models/i#ImageGlow).
+Inherits [ImageGlow](/reference/sdk/models/i#ImageGlow).
+
+| Name                                                                            | Type                                             | Required | Description               |
+| ------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The glow colour.          |
+| `radius` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Radius` (C#, Go) | `integer`                                        | yes      | The Gaussian blur radius. |
 
 ## ImageGlowRequest {#ImageGlowRequest}
 
 A request to draw a glow behind an image.
 
-A `object`.
+Inherits [ImageGlow](/reference/sdk/models/i#ImageGlow).
+
+| Name                                                                            | Type                                             | Required | Description                                               |
+| ------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The glow colour.                                          |
+| `radius` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Radius` (C#, Go) | `integer`                                        | yes      | The Gaussian blur radius.                                 |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string`                                         | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                         | yes      | The input image path.                                     |
 
 ## ImageGradientMap {#ImageGradientMap}
 
 A gradient map: luminance is mapped from [`black`](Self::black) to
 [`white`](Self::white), preserving the source alpha.
+
+Derived models: [ImageGradientMapCreateRequest](/reference/sdk/models/i#ImageGradientMapCreateRequest), [ImageGradientMapRequest](/reference/sdk/models/i#ImageGradientMapRequest).
 
 | Name                                                                          | Type                                             | Required | Description                 |
 | ----------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------- |
@@ -132,13 +191,25 @@ A gradient map: luminance is mapped from [`black`](Self::black) to
 
 A request to create a gradient-map effect.
 
-A [ImageGradientMap](/reference/sdk/models/i#ImageGradientMap).
+Inherits [ImageGradientMap](/reference/sdk/models/i#ImageGradientMap).
+
+| Name                                                                          | Type                                             | Required | Description                 |
+| ----------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------- |
+| `black` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Black` (C#, Go) | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The colour mapped to black. |
+| `white` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `White` (C#, Go) | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The colour mapped to white. |
 
 ## ImageGradientMapRequest {#ImageGradientMapRequest}
 
 A request to remap an image's luminance between two colors.
 
-A `object`.
+Inherits [ImageGradientMap](/reference/sdk/models/i#ImageGradientMap).
+
+| Name                                                                            | Type                                             | Required | Description                                               |
+| ------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------------------------- |
+| `black` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Black` (C#, Go)   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The colour mapped to black.                               |
+| `white` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `White` (C#, Go)   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The colour mapped to white.                               |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string`                                         | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                         | yes      | The input image path.                                     |
 
 ## ImageInfo {#ImageInfo}
 
@@ -191,6 +262,8 @@ Fine-grained image processing options (all optional; applied in order).
 
 An outline drawn behind the image.
 
+Derived models: [ImageOutlineCreateRequest](/reference/sdk/models/i#ImageOutlineCreateRequest), [ImageOutlineRequest](/reference/sdk/models/i#ImageOutlineRequest).
+
 | Name                                                                          | Type                                             | Required | Description                  |
 | ----------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ---------------------------- |
 | `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go) | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The outline colour.          |
@@ -200,17 +273,31 @@ An outline drawn behind the image.
 
 A request to create an outline effect.
 
-A [ImageOutline](/reference/sdk/models/i#ImageOutline).
+Inherits [ImageOutline](/reference/sdk/models/i#ImageOutline).
+
+| Name                                                                          | Type                                             | Required | Description                  |
+| ----------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ---------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go) | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The outline colour.          |
+| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go) | `integer`                                        | yes      | The outline width in pixels. |
 
 ## ImageOutlineRequest {#ImageOutlineRequest}
 
 A request to draw an outline behind an image.
 
-A `object`.
+Inherits [ImageOutline](/reference/sdk/models/i#ImageOutline).
+
+| Name                                                                            | Type                                             | Required | Description                                               |
+| ------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The outline colour.                                       |
+| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)   | `integer`                                        | yes      | The outline width in pixels.                              |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string`                                         | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                         | yes      | The input image path.                                     |
 
 ## ImagePattern {#ImagePattern}
 
 A pattern overlaid on the image.
+
+Derived models: [ImagePatternCreateRequest](/reference/sdk/models/i#ImagePatternCreateRequest), [ImagePatternRequest](/reference/sdk/models/i#ImagePatternRequest).
 
 | Name                                                                              | Type                                                         | Required | Description                         |
 | --------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ----------------------------------- |
@@ -223,7 +310,14 @@ A pattern overlaid on the image.
 
 A request to create a pattern effect.
 
-A [ImagePattern](/reference/sdk/models/i#ImagePattern).
+Inherits [ImagePattern](/reference/sdk/models/i#ImagePattern).
+
+| Name                                                                              | Type                                                         | Required | Description                         |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ----------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)     | [ImageColor](/reference/sdk/models/i#ImageColor)             | yes      | The pattern colour.                 |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)       | [ImagePatternKind](/reference/sdk/models/i#ImagePatternKind) | yes      | The pattern kind.                   |
+| `opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Opacity` (C#, Go) | `number`                                                     | yes      | The pattern opacity in `0.0..=1.0`. |
+| `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)       | `integer`                                                    | yes      | The cell size in pixels.            |
 
 ## ImagePatternKind {#ImagePatternKind}
 
@@ -235,7 +329,16 @@ One of `"checker"`, `"grid"`, `"dots"`, `"stripes"`.
 
 A request to overlay a repeating pattern on an image.
 
-A `object`.
+Inherits [ImagePattern](/reference/sdk/models/i#ImagePattern).
+
+| Name                                                                              | Type                                                         | Required | Description                                               |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | --------------------------------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)     | [ImageColor](/reference/sdk/models/i#ImageColor)             | yes      | The pattern colour.                                       |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)       | [ImagePatternKind](/reference/sdk/models/i#ImagePatternKind) | yes      | The pattern kind.                                         |
+| `opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Opacity` (C#, Go) | `number`                                                     | yes      | The pattern opacity in `0.0..=1.0`.                       |
+| `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)       | `integer`                                                    | yes      | The cell size in pixels.                                  |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go)   | `string`                                                     | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`                                                     | yes      | The input image path.                                     |
 
 ## ImageProcessRequest {#ImageProcessRequest}
 

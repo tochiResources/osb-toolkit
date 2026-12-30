@@ -67,7 +67,7 @@ auto result = Origin::call(name, input);
 | `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
-**Returns** [HelperResult](/reference/sdk/models/h#HelperResult): The vector or boolean returned by the invoked origin helper
+**Returns** `unknown`: The vector or boolean returned by the invoked origin helper
 
 ## getOriginVector {#getOriginVector}
 
@@ -117,7 +117,7 @@ auto result = Origin::get_origin_vector(origin, width, height);
 | `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go) | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) | yes      | The anchor origin. |
 | `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)   | `number`                                       | yes      | The image width.   |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): The anchor offset vector for the origin
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): The anchor offset vector for the origin
 
 ## inScreenBounds {#inScreenBounds}
 
@@ -168,7 +168,7 @@ auto result = Origin::in_screen_bounds(position, size, rotation, origin);
 | `rotation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rotation` (C#, Go) | `number`                                   | yes      | The rotation in radians.    |
 | `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)         | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The sprite size.            |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the sampled sprite bounds intersect the screen
+**Returns** `boolean`: Whether the sampled sprite bounds intersect the screen
 
 ## resolveAnchor {#resolveAnchor}
 
@@ -219,7 +219,7 @@ auto result = Origin::resolve_anchor(origin, anchor, width, height);
 | `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go) | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) | yes      | The anchor origin.                   |
 | `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)   | `number`                                       | yes      | The image width.                     |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): The resolved 2D anchor point
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): The resolved 2D anchor point
 
 ## resolveAnchor3d {#resolveAnchor3d}
 
@@ -270,4 +270,4 @@ auto result = Origin::resolve_anchor3d(origin, anchor, width, height);
 | `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go) | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) | yes      | The anchor origin.                   |
 | `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)   | `number`                                       | yes      | The image width.                     |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): The resolved 3D anchor point
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): The resolved 3D anchor point

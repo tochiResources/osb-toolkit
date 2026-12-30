@@ -68,7 +68,7 @@ auto result = Vector3::add(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The first 3D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The second 3D vector. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Add two 3D vectors.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Add two 3D vectors.
 
 ## cross {#cross}
 
@@ -117,7 +117,7 @@ auto result = Vector3::cross(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The first 3D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The second 3D vector. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Compute the cross product of two 3D vectors.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Compute the cross product of two 3D vectors.
 
 ## dot {#dot}
 
@@ -166,7 +166,7 @@ auto result = Vector3::dot(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The first 3D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The second 3D vector. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Compute the dot product of two 3D vectors.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Compute the dot product of two 3D vectors.
 
 ## length {#length}
 
@@ -214,7 +214,7 @@ auto result = Vector3::length(value);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The input vector. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Return the length of a 3D vector.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Return the length of a 3D vector.
 
 ## lerp {#lerp}
 
@@ -264,7 +264,7 @@ auto result = Vector3::lerp(a, b, t);
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The vector at `t = 1`.    |
 | `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go) | `number`                                   | yes      | The interpolation factor. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Linearly interpolate between two 3D vectors.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Linearly interpolate between two 3D vectors.
 
 ## multiply {#multiply}
 
@@ -313,7 +313,7 @@ auto result = Vector3::multiply(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The first 3D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The second 3D vector. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Multiply two 3D vectors component-wise.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Multiply two 3D vectors component-wise.
 
 ## negate {#negate}
 
@@ -361,7 +361,7 @@ auto result = Vector3::negate(value);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | --------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The vector to negate. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Negate a 3D vector.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Negate a 3D vector.
 
 ## normalize {#normalize}
 
@@ -409,7 +409,7 @@ auto result = Vector3::normalize(value);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The vector to normalize. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Normalize a 3D vector to unit length.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Normalize a 3D vector to unit length.
 
 ## scale {#scale}
 
@@ -458,7 +458,7 @@ auto result = Vector3::scale(value, factor);
 | `factor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Factor` (C#, Go) | `number`                                   | yes      | The scale factor.    |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)   | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The vector to scale. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Scale a 3D vector by a scalar.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Scale a 3D vector by a scalar.
 
 ## subtract {#subtract}
 
@@ -507,7 +507,7 @@ auto result = Vector3::subtract(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The first 3D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The second 3D vector. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Subtract two 3D vectors.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Subtract two 3D vectors.
 
 ## xy {#xy}
 
@@ -555,4 +555,4 @@ auto result = Vector3::xy(value);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The input vector. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Return the XY components of a 3D vector.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Return the XY components of a 3D vector.

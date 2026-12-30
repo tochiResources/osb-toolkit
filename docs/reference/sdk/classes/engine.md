@@ -198,4 +198,4 @@ auto result = Engine::version();
 
 :::
 
-**Returns** [VersionResult](/reference/sdk/models/v#VersionResult): The runtime version
+**Returns** `string`: The runtime version

@@ -7,6 +7,10 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
+Inherits [Object3d](/reference/sdk/classes/object3d).
+
+Derived classes: [Camera3d](/reference/sdk/classes/camera3d), [Sprite3d](/reference/sdk/classes/sprite3d).
+
 | Method                                      | Summary                                                                                                                                                                                                                          |
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [additive](#additive)                       | Toggle additive blending on to the 3d node.                                                                                                                                                                                      |
@@ -87,40 +91,40 @@ Toggle additive blending on to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.additive(time);
-const result = node3d.additive(startTime, endTime);
+node3d.additive(time);
+node3d.additive(startTime, endTime);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.additive(options);
+node3d.additive(options);
 ```
 
 ```csharp [C#]
-var result = node3d.Additive(time);
-var result = node3d.Additive(startTime, endTime);
+node3d.Additive(time);
+node3d.Additive(startTime, endTime);
 ```
 
 ```java [Java]
-var result = node3d.additive(time);
-var result = node3d.additive(startTime, endTime);
+node3d.additive(time);
+node3d.additive(startTime, endTime);
 ```
 
 ```python [Python]
-result = node3d.additive(time)
-result = node3d.additive(startTime, endTime)
+node3d.additive(time)
+node3d.additive(startTime, endTime)
 ```
 
 ```go [Go]
-result, _, err := node3d.Additive(ctx, options.Node3dToggleCommandOptions{StartTime: startTime})
+_, err := node3d.Additive(ctx, options.Node3dToggleCommandOptions{StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.additive(Node3dToggleCommandOptions::new(start_time))?;
+node3d.additive(Node3dToggleCommandOptions::new(start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.additive(time);
-auto result = node3d.additive(start_time, end_time);
+node3d.additive(time);
+node3d.additive(start_time, end_time);
 ```
 
 :::
@@ -133,7 +137,7 @@ auto result = node3d.additive(start_time, end_time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                                                              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Toggle additive blending on to the 3d node.
+**Returns** nothing.
 
 ## additiveEasingAt {#additiveEasingAt}
 
@@ -182,7 +186,7 @@ auto result = node3d.additive_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
 
 ## anchor {#anchor}
 
@@ -191,45 +195,45 @@ Append an anchor command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.anchor(time, anchor);
-const result = node3d.anchor(startTime, endTime, startAnchor, endAnchor);
-const result = node3d.anchor(easing, startTime, endTime, startAnchor, endAnchor);
+node3d.anchor(time, anchor);
+node3d.anchor(startTime, endTime, startAnchor, endAnchor);
+node3d.anchor(easing, startTime, endTime, startAnchor, endAnchor);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.anchor(options);
+node3d.anchor(options);
 ```
 
 ```csharp [C#]
-var result = node3d.Anchor(time, anchor);
-var result = node3d.Anchor(startTime, endTime, startAnchor, endAnchor);
-var result = node3d.Anchor(easing, startTime, endTime, startAnchor, endAnchor);
+node3d.Anchor(time, anchor);
+node3d.Anchor(startTime, endTime, startAnchor, endAnchor);
+node3d.Anchor(easing, startTime, endTime, startAnchor, endAnchor);
 ```
 
 ```java [Java]
-var result = node3d.anchor(time, anchor);
-var result = node3d.anchor(startTime, endTime, startAnchor, endAnchor);
-var result = node3d.anchor(easing, startTime, endTime, startAnchor, endAnchor);
+node3d.anchor(time, anchor);
+node3d.anchor(startTime, endTime, startAnchor, endAnchor);
+node3d.anchor(easing, startTime, endTime, startAnchor, endAnchor);
 ```
 
 ```python [Python]
-result = node3d.anchor(time, anchor)
-result = node3d.anchor(startTime, endTime, startAnchor, endAnchor)
-result = node3d.anchor(easing, startTime, endTime, startAnchor, endAnchor)
+node3d.anchor(time, anchor)
+node3d.anchor(startTime, endTime, startAnchor, endAnchor)
+node3d.anchor(easing, startTime, endTime, startAnchor, endAnchor)
 ```
 
 ```go [Go]
-result, _, err := node3d.Anchor(ctx, options.Node3dVectorCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.Anchor(ctx, options.Node3dVectorCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.anchor(Node3dVectorCommandOptions::new(start, start_time))?;
+node3d.anchor(Node3dVectorCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.anchor(time, anchor);
-auto result = node3d.anchor(start_time, end_time, start_anchor, end_anchor);
-auto result = node3d.anchor(easing, start_time, end_time, start_anchor, end_anchor);
+node3d.anchor(time, anchor);
+node3d.anchor(start_time, end_time, start_anchor, end_anchor);
+node3d.anchor(easing, start_time, end_time, start_anchor, end_anchor);
 ```
 
 :::
@@ -245,7 +249,7 @@ auto result = node3d.anchor(easing, start_time, end_time, start_anchor, end_anch
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector3](/reference/sdk/models/v#Vector3)             | yes      | The starting vector value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an anchor command to the 3d node.
+**Returns** nothing.
 
 ## anchorAt {#anchorAt}
 
@@ -294,7 +298,7 @@ auto result = node3d.anchor_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's local anchor at a time.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Sample the 3d node's local anchor at a time.
 
 ## anchorEasingAt {#anchorEasingAt}
 
@@ -343,7 +347,7 @@ auto result = node3d.anchor_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
 
 ## anchorX {#anchorX}
 
@@ -352,45 +356,45 @@ Append an X-axis anchor command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.anchorX(time, anchorX);
-const result = node3d.anchorX(startTime, endTime, startAnchorX, endAnchorX);
-const result = node3d.anchorX(easing, startTime, endTime, startAnchorX, endAnchorX);
+node3d.anchorX(time, anchorX);
+node3d.anchorX(startTime, endTime, startAnchorX, endAnchorX);
+node3d.anchorX(easing, startTime, endTime, startAnchorX, endAnchorX);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.anchorX(options);
+node3d.anchorX(options);
 ```
 
 ```csharp [C#]
-var result = node3d.AnchorX(time, anchorX);
-var result = node3d.AnchorX(startTime, endTime, startAnchorX, endAnchorX);
-var result = node3d.AnchorX(easing, startTime, endTime, startAnchorX, endAnchorX);
+node3d.AnchorX(time, anchorX);
+node3d.AnchorX(startTime, endTime, startAnchorX, endAnchorX);
+node3d.AnchorX(easing, startTime, endTime, startAnchorX, endAnchorX);
 ```
 
 ```java [Java]
-var result = node3d.anchorX(time, anchorX);
-var result = node3d.anchorX(startTime, endTime, startAnchorX, endAnchorX);
-var result = node3d.anchorX(easing, startTime, endTime, startAnchorX, endAnchorX);
+node3d.anchorX(time, anchorX);
+node3d.anchorX(startTime, endTime, startAnchorX, endAnchorX);
+node3d.anchorX(easing, startTime, endTime, startAnchorX, endAnchorX);
 ```
 
 ```python [Python]
-result = node3d.anchor_x(time, anchorX)
-result = node3d.anchor_x(startTime, endTime, startAnchorX, endAnchorX)
-result = node3d.anchor_x(easing, startTime, endTime, startAnchorX, endAnchorX)
+node3d.anchor_x(time, anchorX)
+node3d.anchor_x(startTime, endTime, startAnchorX, endAnchorX)
+node3d.anchor_x(easing, startTime, endTime, startAnchorX, endAnchorX)
 ```
 
 ```go [Go]
-result, _, err := node3d.AnchorX(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.AnchorX(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.anchor_x(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.anchor_x(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.anchor_x(time, anchor_x);
-auto result = node3d.anchor_x(start_time, end_time, start_anchor_x, end_anchor_x);
-auto result = node3d.anchor_x(easing, start_time, end_time, start_anchor_x, end_anchor_x);
+node3d.anchor_x(time, anchor_x);
+node3d.anchor_x(start_time, end_time, start_anchor_x, end_anchor_x);
+node3d.anchor_x(easing, start_time, end_time, start_anchor_x, end_anchor_x);
 ```
 
 :::
@@ -406,7 +410,7 @@ auto result = node3d.anchor_x(easing, start_time, end_time, start_anchor_x, end_
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an X-axis anchor command to the 3d node.
+**Returns** nothing.
 
 ## anchorXEasingAt {#anchorXEasingAt}
 
@@ -455,7 +459,7 @@ auto result = node3d.anchor_x_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
 
 ## anchorY {#anchorY}
 
@@ -464,45 +468,45 @@ Append a Y-axis anchor command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.anchorY(time, anchorY);
-const result = node3d.anchorY(startTime, endTime, startAnchorY, endAnchorY);
-const result = node3d.anchorY(easing, startTime, endTime, startAnchorY, endAnchorY);
+node3d.anchorY(time, anchorY);
+node3d.anchorY(startTime, endTime, startAnchorY, endAnchorY);
+node3d.anchorY(easing, startTime, endTime, startAnchorY, endAnchorY);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.anchorY(options);
+node3d.anchorY(options);
 ```
 
 ```csharp [C#]
-var result = node3d.AnchorY(time, anchorY);
-var result = node3d.AnchorY(startTime, endTime, startAnchorY, endAnchorY);
-var result = node3d.AnchorY(easing, startTime, endTime, startAnchorY, endAnchorY);
+node3d.AnchorY(time, anchorY);
+node3d.AnchorY(startTime, endTime, startAnchorY, endAnchorY);
+node3d.AnchorY(easing, startTime, endTime, startAnchorY, endAnchorY);
 ```
 
 ```java [Java]
-var result = node3d.anchorY(time, anchorY);
-var result = node3d.anchorY(startTime, endTime, startAnchorY, endAnchorY);
-var result = node3d.anchorY(easing, startTime, endTime, startAnchorY, endAnchorY);
+node3d.anchorY(time, anchorY);
+node3d.anchorY(startTime, endTime, startAnchorY, endAnchorY);
+node3d.anchorY(easing, startTime, endTime, startAnchorY, endAnchorY);
 ```
 
 ```python [Python]
-result = node3d.anchor_y(time, anchorY)
-result = node3d.anchor_y(startTime, endTime, startAnchorY, endAnchorY)
-result = node3d.anchor_y(easing, startTime, endTime, startAnchorY, endAnchorY)
+node3d.anchor_y(time, anchorY)
+node3d.anchor_y(startTime, endTime, startAnchorY, endAnchorY)
+node3d.anchor_y(easing, startTime, endTime, startAnchorY, endAnchorY)
 ```
 
 ```go [Go]
-result, _, err := node3d.AnchorY(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.AnchorY(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.anchor_y(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.anchor_y(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.anchor_y(time, anchor_y);
-auto result = node3d.anchor_y(start_time, end_time, start_anchor_y, end_anchor_y);
-auto result = node3d.anchor_y(easing, start_time, end_time, start_anchor_y, end_anchor_y);
+node3d.anchor_y(time, anchor_y);
+node3d.anchor_y(start_time, end_time, start_anchor_y, end_anchor_y);
+node3d.anchor_y(easing, start_time, end_time, start_anchor_y, end_anchor_y);
 ```
 
 :::
@@ -518,7 +522,7 @@ auto result = node3d.anchor_y(easing, start_time, end_time, start_anchor_y, end_
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Y-axis anchor command to the 3d node.
+**Returns** nothing.
 
 ## anchorYEasingAt {#anchorYEasingAt}
 
@@ -567,7 +571,7 @@ auto result = node3d.anchor_y_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
 
 ## anchorZ {#anchorZ}
 
@@ -576,45 +580,45 @@ Append a Z-axis anchor command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.anchorZ(time, anchorZ);
-const result = node3d.anchorZ(startTime, endTime, startAnchorZ, endAnchorZ);
-const result = node3d.anchorZ(easing, startTime, endTime, startAnchorZ, endAnchorZ);
+node3d.anchorZ(time, anchorZ);
+node3d.anchorZ(startTime, endTime, startAnchorZ, endAnchorZ);
+node3d.anchorZ(easing, startTime, endTime, startAnchorZ, endAnchorZ);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.anchorZ(options);
+node3d.anchorZ(options);
 ```
 
 ```csharp [C#]
-var result = node3d.AnchorZ(time, anchorZ);
-var result = node3d.AnchorZ(startTime, endTime, startAnchorZ, endAnchorZ);
-var result = node3d.AnchorZ(easing, startTime, endTime, startAnchorZ, endAnchorZ);
+node3d.AnchorZ(time, anchorZ);
+node3d.AnchorZ(startTime, endTime, startAnchorZ, endAnchorZ);
+node3d.AnchorZ(easing, startTime, endTime, startAnchorZ, endAnchorZ);
 ```
 
 ```java [Java]
-var result = node3d.anchorZ(time, anchorZ);
-var result = node3d.anchorZ(startTime, endTime, startAnchorZ, endAnchorZ);
-var result = node3d.anchorZ(easing, startTime, endTime, startAnchorZ, endAnchorZ);
+node3d.anchorZ(time, anchorZ);
+node3d.anchorZ(startTime, endTime, startAnchorZ, endAnchorZ);
+node3d.anchorZ(easing, startTime, endTime, startAnchorZ, endAnchorZ);
 ```
 
 ```python [Python]
-result = node3d.anchor_z(time, anchorZ)
-result = node3d.anchor_z(startTime, endTime, startAnchorZ, endAnchorZ)
-result = node3d.anchor_z(easing, startTime, endTime, startAnchorZ, endAnchorZ)
+node3d.anchor_z(time, anchorZ)
+node3d.anchor_z(startTime, endTime, startAnchorZ, endAnchorZ)
+node3d.anchor_z(easing, startTime, endTime, startAnchorZ, endAnchorZ)
 ```
 
 ```go [Go]
-result, _, err := node3d.AnchorZ(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.AnchorZ(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.anchor_z(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.anchor_z(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.anchor_z(time, anchor_z);
-auto result = node3d.anchor_z(start_time, end_time, start_anchor_z, end_anchor_z);
-auto result = node3d.anchor_z(easing, start_time, end_time, start_anchor_z, end_anchor_z);
+node3d.anchor_z(time, anchor_z);
+node3d.anchor_z(start_time, end_time, start_anchor_z, end_anchor_z);
+node3d.anchor_z(easing, start_time, end_time, start_anchor_z, end_anchor_z);
 ```
 
 :::
@@ -630,7 +634,7 @@ auto result = node3d.anchor_z(easing, start_time, end_time, start_anchor_z, end_
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Z-axis anchor command to the 3d node.
+**Returns** nothing.
 
 ## anchorZEasingAt {#anchorZEasingAt}
 
@@ -679,7 +683,7 @@ auto result = node3d.anchor_z_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
 
 ## clearAllCommands {#clearAllCommands}
 
@@ -741,7 +745,7 @@ auto result = node3d.clear_all_commands(clean_cut, options);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                    | [Object3d](/reference/sdk/models/o#Object3d) \| `null`                           |          | The 3D object to update.                  |
 | `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                               |          | The range end in milliseconds.            |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Remove all commands from the 3d node.
+**Returns** `boolean`: Remove all commands from the 3d node.
 
 ## clearCommands {#clearCommands}
 
@@ -803,7 +807,7 @@ auto result = node3d.clear_commands(clean_cut, options);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                    | [Object3d](/reference/sdk/models/o#Object3d) \| `null`                           |          | The 3D object to update.                  |
 | `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                               |          | The range end in milliseconds.            |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Clear matching commands from the 3d node.
+**Returns** `boolean`: Clear matching commands from the 3d node.
 
 ## command {#command}
 
@@ -812,50 +816,50 @@ Append a transform command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.command(kind, time, value);
-const result = node3d.command(kind, startTime, endTime, startValue, endValue);
-const result = node3d.command(kind, easing, startTime, endTime, startValue, endValue);
-const result = node3d.command(kind, easing, startTime, endTime, startValue, endValue, options);
+node3d.command(kind, time, value);
+node3d.command(kind, startTime, endTime, startValue, endValue);
+node3d.command(kind, easing, startTime, endTime, startValue, endValue);
+node3d.command(kind, easing, startTime, endTime, startValue, endValue, options);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.command(options);
+node3d.command(options);
 ```
 
 ```csharp [C#]
-var result = node3d.Command(kind, time, value);
-var result = node3d.Command(kind, startTime, endTime, startValue, endValue);
-var result = node3d.Command(kind, easing, startTime, endTime, startValue, endValue);
-var result = node3d.Command(kind, easing, startTime, endTime, startValue, endValue, options);
+node3d.Command(kind, time, value);
+node3d.Command(kind, startTime, endTime, startValue, endValue);
+node3d.Command(kind, easing, startTime, endTime, startValue, endValue);
+node3d.Command(kind, easing, startTime, endTime, startValue, endValue, options);
 ```
 
 ```java [Java]
-var result = node3d.command(kind, time, value);
-var result = node3d.command(kind, startTime, endTime, startValue, endValue);
-var result = node3d.command(kind, easing, startTime, endTime, startValue, endValue);
-var result = node3d.command(kind, easing, startTime, endTime, startValue, endValue, options);
+node3d.command(kind, time, value);
+node3d.command(kind, startTime, endTime, startValue, endValue);
+node3d.command(kind, easing, startTime, endTime, startValue, endValue);
+node3d.command(kind, easing, startTime, endTime, startValue, endValue, options);
 ```
 
 ```python [Python]
-result = node3d.command(kind, time, value)
-result = node3d.command(kind, startTime, endTime, startValue, endValue)
-result = node3d.command(kind, easing, startTime, endTime, startValue, endValue)
-result = node3d.command(kind, easing, startTime, endTime, startValue, endValue, options)
+node3d.command(kind, time, value)
+node3d.command(kind, startTime, endTime, startValue, endValue)
+node3d.command(kind, easing, startTime, endTime, startValue, endValue)
+node3d.command(kind, easing, startTime, endTime, startValue, endValue, options)
 ```
 
 ```go [Go]
-result, _, err := node3d.Command(ctx, options.Node3dCommandOptions{})
+_, err := node3d.Command(ctx, options.Node3dCommandOptions{})
 ```
 
 ```rust [Rust]
-let result = node3d.command(Node3dCommandOptions::default())?;
+node3d.command(Node3dCommandOptions::default())?;
 ```
 
 ```cpp [C++]
-auto result = node3d.command(kind, time, value);
-auto result = node3d.command(kind, start_time, end_time, start_value, end_value);
-auto result = node3d.command(kind, easing, start_time, end_time, start_value, end_value);
-auto result = node3d.command(kind, easing, start_time, end_time, start_value, end_value, options);
+node3d.command(kind, time, value);
+node3d.command(kind, start_time, end_time, start_value, end_value);
+node3d.command(kind, easing, start_time, end_time, start_value, end_value);
+node3d.command(kind, easing, start_time, end_time, start_value, end_value, options);
 ```
 
 :::
@@ -873,7 +877,7 @@ auto result = node3d.command(kind, easing, start_time, end_time, start_value, en
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`         |          | The command's start value payload.          |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                               |          | The command start time in milliseconds.     |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a transform command to the 3d node.
+**Returns** nothing.
 
 ## commands {#commands}
 
@@ -1011,6 +1015,29 @@ auto result = node3d.configure();
 
 :::
 
+**Parameters**
+
+| Name                                                                                                                                       | Type                                                               | Required | Description                                                                                                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeSpans` (TypeScript, WebAssembly, Java, Python) · `ActiveSpans` (C#, Go) · `active_spans` (Rust, C++)                                | [ActiveSpan](/reference/sdk/models/a#ActiveSpan)[] \| `null`       |          | The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them. |
+| `commandSplitThreshold` (TypeScript, WebAssembly, Java, Python) · `CommandSplitThreshold` (C#, Go) · `command_split_threshold` (Rust, C++) | `number` \| `null`                                                 |          | The command split threshold for `.osb` export.                                                                                                                                                                                            |
+| `dofDisabled` (TypeScript, WebAssembly, Java, Python) · `DofDisabled` (C#, Go) · `dof_disabled` (Rust, C++)                                | `boolean` \| `null`                                                |          | Whether depth-of-field processing is disabled.                                                                                                                                                                                            |
+| `dofLevel` (TypeScript, WebAssembly, Java, Python) · `DofLevel` (C#, Go) · `dof_level` (Rust, C++)                                         | `integer` \| `null`                                                |          | The active depth-of-field level.                                                                                                                                                                                                          |
+| `dofSprites` (TypeScript, WebAssembly, Java, Python) · `DofSprites` (C#, Go) · `dof_sprites` (Rust, C++)                                   | [DOFSpriteInfo](/reference/sdk/models/d#DOFSpriteInfo)[] \| `null` |          | Depth-of-field fallback textures.                                                                                                                                                                                                         |
+| `effects` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Effects` (C#, Go)                                                          | [Effect](/reference/sdk/models/e#Effect)[] \| `null`               |          | The effects applied to this object and its descendants.                                                                                                                                                                                   |
+| `exclude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                          | `boolean` \| `null`                                                |          | Whether the object is excluded from output.                                                                                                                                                                                               |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                              | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null`             |          | The osu! layer assignment.                                                                                                                                                                                                                |
+| `lodDisabled` (TypeScript, WebAssembly, Java, Python) · `LodDisabled` (C#, Go) · `lod_disabled` (Rust, C++)                                | `boolean` \| `null`                                                |          | Whether level-of-detail processing is disabled.                                                                                                                                                                                           |
+| `lodLevel` (TypeScript, WebAssembly, Java, Python) · `LodLevel` (C#, Go) · `lod_level` (Rust, C++)                                         | `integer` \| `null`                                                |          | The active level-of-detail level.                                                                                                                                                                                                         |
+| `lodSprites` (TypeScript, WebAssembly, Java, Python) · `LodSprites` (C#, Go) · `lod_sprites` (Rust, C++)                                   | [LODSpriteInfo](/reference/sdk/models/l#LODSpriteInfo)[] \| `null` |          | Level-of-detail fallback textures.                                                                                                                                                                                                        |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                                                | `string` \| `null`                                                 |          | A label for debugging.                                                                                                                                                                                                                    |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                                                            | [Object3d](/reference/sdk/models/o#Object3d) \| `null`             |          |                                                                                                                                                                                                                                           |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go)                                                            | `integer` \| `null`                                                |          | The sprite anchor origin id (`0..8`).                                                                                                                                                                                                     |
+| `pivot` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pivot` (C#, Go)                                                              | [Vector3](/reference/sdk/models/v#Vector3) \| `null`               |          |                                                                                                                                                                                                                                           |
+| `sortIndex` (TypeScript, WebAssembly, Java, Python) · `SortIndex` (C#, Go) · `sort_index` (Rust, C++)                                      | `number` \| `null`                                                 |          | The sort key used by index sorters.                                                                                                                                                                                                       |
+| `sorter` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sorter` (C#, Go)                                                            | [SorterType](/reference/sdk/models/s#SorterType) \| `null`         |          |                                                                                                                                                                                                                                           |
+| `zDepth` (TypeScript, WebAssembly, Java, Python) · `ZDepth` (C#, Go) · `z_depth` (Rust, C++)                                               | `number` \| `null`                                                 |          | The painter's-algorithm depth.                                                                                                                                                                                                            |
+
 **Returns** [Node3dInfo](/reference/sdk/models/n#Node3dInfo): Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
 ## dimensionsAt {#dimensionsAt}
@@ -1060,7 +1087,7 @@ auto result = node3d.dimensions_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's dimensions at a time.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Sample the 3d node's dimensions at a time.
 
 ## endGroup {#endGroup}
 
@@ -1069,35 +1096,35 @@ Close the most recent loop or trigger command group on the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.endGroup();
+node3d.endGroup();
 ```
 
 ```ts [WebAssembly]
-const result = node3d.endGroup();
+node3d.endGroup();
 ```
 
 ```csharp [C#]
-var result = node3d.EndGroup();
+node3d.EndGroup();
 ```
 
 ```java [Java]
-var result = node3d.endGroup();
+node3d.endGroup();
 ```
 
 ```python [Python]
-result = node3d.end_group()
+node3d.end_group()
 ```
 
 ```go [Go]
-result, _, err := node3d.EndGroup(ctx)
+_, err := node3d.EndGroup(ctx)
 ```
 
 ```rust [Rust]
-let result = node3d.end_group()?;
+node3d.end_group()?;
 ```
 
 ```cpp [C++]
-auto result = node3d.end_group();
+node3d.end_group();
 ```
 
 :::
@@ -1108,7 +1135,7 @@ auto result = node3d.end_group();
 | ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------- |
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Close the most recent loop or trigger command group on the 3d node.
+**Returns** nothing.
 
 ## flipH {#flipH}
 
@@ -1117,40 +1144,40 @@ Toggle horizontal flipping on to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.flipH(time);
-const result = node3d.flipH(startTime, endTime);
+node3d.flipH(time);
+node3d.flipH(startTime, endTime);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.flipH(options);
+node3d.flipH(options);
 ```
 
 ```csharp [C#]
-var result = node3d.FlipH(time);
-var result = node3d.FlipH(startTime, endTime);
+node3d.FlipH(time);
+node3d.FlipH(startTime, endTime);
 ```
 
 ```java [Java]
-var result = node3d.flipH(time);
-var result = node3d.flipH(startTime, endTime);
+node3d.flipH(time);
+node3d.flipH(startTime, endTime);
 ```
 
 ```python [Python]
-result = node3d.flip_h(time)
-result = node3d.flip_h(startTime, endTime)
+node3d.flip_h(time)
+node3d.flip_h(startTime, endTime)
 ```
 
 ```go [Go]
-result, _, err := node3d.FlipH(ctx, options.Node3dToggleCommandOptions{StartTime: startTime})
+_, err := node3d.FlipH(ctx, options.Node3dToggleCommandOptions{StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.flip_h(Node3dToggleCommandOptions::new(start_time))?;
+node3d.flip_h(Node3dToggleCommandOptions::new(start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.flip_h(time);
-auto result = node3d.flip_h(start_time, end_time);
+node3d.flip_h(time);
+node3d.flip_h(start_time, end_time);
 ```
 
 :::
@@ -1163,7 +1190,7 @@ auto result = node3d.flip_h(start_time, end_time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                                                              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Toggle horizontal flipping on to the 3d node.
+**Returns** nothing.
 
 ## flipHEasingAt {#flipHEasingAt}
 
@@ -1212,7 +1239,7 @@ auto result = node3d.flip_h_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
 
 ## flipV {#flipV}
 
@@ -1221,40 +1248,40 @@ Toggle vertical flipping on to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.flipV(time);
-const result = node3d.flipV(startTime, endTime);
+node3d.flipV(time);
+node3d.flipV(startTime, endTime);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.flipV(options);
+node3d.flipV(options);
 ```
 
 ```csharp [C#]
-var result = node3d.FlipV(time);
-var result = node3d.FlipV(startTime, endTime);
+node3d.FlipV(time);
+node3d.FlipV(startTime, endTime);
 ```
 
 ```java [Java]
-var result = node3d.flipV(time);
-var result = node3d.flipV(startTime, endTime);
+node3d.flipV(time);
+node3d.flipV(startTime, endTime);
 ```
 
 ```python [Python]
-result = node3d.flip_v(time)
-result = node3d.flip_v(startTime, endTime)
+node3d.flip_v(time)
+node3d.flip_v(startTime, endTime)
 ```
 
 ```go [Go]
-result, _, err := node3d.FlipV(ctx, options.Node3dToggleCommandOptions{StartTime: startTime})
+_, err := node3d.FlipV(ctx, options.Node3dToggleCommandOptions{StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.flip_v(Node3dToggleCommandOptions::new(start_time))?;
+node3d.flip_v(Node3dToggleCommandOptions::new(start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.flip_v(time);
-auto result = node3d.flip_v(start_time, end_time);
+node3d.flip_v(time);
+node3d.flip_v(start_time, end_time);
 ```
 
 :::
@@ -1267,7 +1294,7 @@ auto result = node3d.flip_v(start_time, end_time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                                                              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Toggle vertical flipping on to the 3d node.
+**Returns** nothing.
 
 ## flipVEasingAt {#flipVEasingAt}
 
@@ -1316,7 +1343,7 @@ auto result = node3d.flip_v_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
 
 ## info {#info}
 
@@ -1421,7 +1448,7 @@ auto result = node3d.in_screen_bounds(time, size, options);
 | `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)                                    | [Vector3](/reference/sdk/models/v#Vector3)           | yes      | The sprite size including depth. |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number`                                             | yes      | The sample time in milliseconds. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Check whether the 3d node's sampled bounds intersect the screen.
+**Returns** `boolean`: Check whether the 3d node's sampled bounds intersect the screen.
 
 ## move {#move}
 
@@ -1430,45 +1457,45 @@ Append a move command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.move(time, position);
-const result = node3d.move(startTime, endTime, startPosition, endPosition);
-const result = node3d.move(easing, startTime, endTime, startPosition, endPosition);
+node3d.move(time, position);
+node3d.move(startTime, endTime, startPosition, endPosition);
+node3d.move(easing, startTime, endTime, startPosition, endPosition);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.move(options);
+node3d.move(options);
 ```
 
 ```csharp [C#]
-var result = node3d.Move(time, position);
-var result = node3d.Move(startTime, endTime, startPosition, endPosition);
-var result = node3d.Move(easing, startTime, endTime, startPosition, endPosition);
+node3d.Move(time, position);
+node3d.Move(startTime, endTime, startPosition, endPosition);
+node3d.Move(easing, startTime, endTime, startPosition, endPosition);
 ```
 
 ```java [Java]
-var result = node3d.move(time, position);
-var result = node3d.move(startTime, endTime, startPosition, endPosition);
-var result = node3d.move(easing, startTime, endTime, startPosition, endPosition);
+node3d.move(time, position);
+node3d.move(startTime, endTime, startPosition, endPosition);
+node3d.move(easing, startTime, endTime, startPosition, endPosition);
 ```
 
 ```python [Python]
-result = node3d.move(time, position)
-result = node3d.move(startTime, endTime, startPosition, endPosition)
-result = node3d.move(easing, startTime, endTime, startPosition, endPosition)
+node3d.move(time, position)
+node3d.move(startTime, endTime, startPosition, endPosition)
+node3d.move(easing, startTime, endTime, startPosition, endPosition)
 ```
 
 ```go [Go]
-result, _, err := node3d.Move(ctx, options.Node3dVectorCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.Move(ctx, options.Node3dVectorCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.move(Node3dVectorCommandOptions::new(start, start_time))?;
+node3d.move(Node3dVectorCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.move(time, position);
-auto result = node3d.move(start_time, end_time, start_position, end_position);
-auto result = node3d.move(easing, start_time, end_time, start_position, end_position);
+node3d.move(time, position);
+node3d.move(start_time, end_time, start_position, end_position);
+node3d.move(easing, start_time, end_time, start_position, end_position);
 ```
 
 :::
@@ -1484,7 +1511,7 @@ auto result = node3d.move(easing, start_time, end_time, start_position, end_posi
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector3](/reference/sdk/models/v#Vector3)             | yes      | The starting vector value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a move command to the 3d node.
+**Returns** nothing.
 
 ## moveEasingAt {#moveEasingAt}
 
@@ -1533,7 +1560,7 @@ auto result = node3d.move_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
 
 ## moveX {#moveX}
 
@@ -1542,45 +1569,45 @@ Append a horizontal move command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.moveX(time, x);
-const result = node3d.moveX(startTime, endTime, startX, endX);
-const result = node3d.moveX(easing, startTime, endTime, startX, endX);
+node3d.moveX(time, x);
+node3d.moveX(startTime, endTime, startX, endX);
+node3d.moveX(easing, startTime, endTime, startX, endX);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.moveX(options);
+node3d.moveX(options);
 ```
 
 ```csharp [C#]
-var result = node3d.MoveX(time, x);
-var result = node3d.MoveX(startTime, endTime, startX, endX);
-var result = node3d.MoveX(easing, startTime, endTime, startX, endX);
+node3d.MoveX(time, x);
+node3d.MoveX(startTime, endTime, startX, endX);
+node3d.MoveX(easing, startTime, endTime, startX, endX);
 ```
 
 ```java [Java]
-var result = node3d.moveX(time, x);
-var result = node3d.moveX(startTime, endTime, startX, endX);
-var result = node3d.moveX(easing, startTime, endTime, startX, endX);
+node3d.moveX(time, x);
+node3d.moveX(startTime, endTime, startX, endX);
+node3d.moveX(easing, startTime, endTime, startX, endX);
 ```
 
 ```python [Python]
-result = node3d.move_x(time, x)
-result = node3d.move_x(startTime, endTime, startX, endX)
-result = node3d.move_x(easing, startTime, endTime, startX, endX)
+node3d.move_x(time, x)
+node3d.move_x(startTime, endTime, startX, endX)
+node3d.move_x(easing, startTime, endTime, startX, endX)
 ```
 
 ```go [Go]
-result, _, err := node3d.MoveX(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.MoveX(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.move_x(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.move_x(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.move_x(time, x);
-auto result = node3d.move_x(start_time, end_time, start_x, end_x);
-auto result = node3d.move_x(easing, start_time, end_time, start_x, end_x);
+node3d.move_x(time, x);
+node3d.move_x(start_time, end_time, start_x, end_x);
+node3d.move_x(easing, start_time, end_time, start_x, end_x);
 ```
 
 :::
@@ -1596,7 +1623,7 @@ auto result = node3d.move_x(easing, start_time, end_time, start_x, end_x);
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a horizontal move command to the 3d node.
+**Returns** nothing.
 
 ## moveXEasingAt {#moveXEasingAt}
 
@@ -1645,7 +1672,7 @@ auto result = node3d.move_x_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
 
 ## moveY {#moveY}
 
@@ -1654,45 +1681,45 @@ Append a vertical move command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.moveY(time, y);
-const result = node3d.moveY(startTime, endTime, startY, endY);
-const result = node3d.moveY(easing, startTime, endTime, startY, endY);
+node3d.moveY(time, y);
+node3d.moveY(startTime, endTime, startY, endY);
+node3d.moveY(easing, startTime, endTime, startY, endY);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.moveY(options);
+node3d.moveY(options);
 ```
 
 ```csharp [C#]
-var result = node3d.MoveY(time, y);
-var result = node3d.MoveY(startTime, endTime, startY, endY);
-var result = node3d.MoveY(easing, startTime, endTime, startY, endY);
+node3d.MoveY(time, y);
+node3d.MoveY(startTime, endTime, startY, endY);
+node3d.MoveY(easing, startTime, endTime, startY, endY);
 ```
 
 ```java [Java]
-var result = node3d.moveY(time, y);
-var result = node3d.moveY(startTime, endTime, startY, endY);
-var result = node3d.moveY(easing, startTime, endTime, startY, endY);
+node3d.moveY(time, y);
+node3d.moveY(startTime, endTime, startY, endY);
+node3d.moveY(easing, startTime, endTime, startY, endY);
 ```
 
 ```python [Python]
-result = node3d.move_y(time, y)
-result = node3d.move_y(startTime, endTime, startY, endY)
-result = node3d.move_y(easing, startTime, endTime, startY, endY)
+node3d.move_y(time, y)
+node3d.move_y(startTime, endTime, startY, endY)
+node3d.move_y(easing, startTime, endTime, startY, endY)
 ```
 
 ```go [Go]
-result, _, err := node3d.MoveY(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.MoveY(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.move_y(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.move_y(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.move_y(time, y);
-auto result = node3d.move_y(start_time, end_time, start_y, end_y);
-auto result = node3d.move_y(easing, start_time, end_time, start_y, end_y);
+node3d.move_y(time, y);
+node3d.move_y(start_time, end_time, start_y, end_y);
+node3d.move_y(easing, start_time, end_time, start_y, end_y);
 ```
 
 :::
@@ -1708,7 +1735,7 @@ auto result = node3d.move_y(easing, start_time, end_time, start_y, end_y);
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a vertical move command to the 3d node.
+**Returns** nothing.
 
 ## moveYEasingAt {#moveYEasingAt}
 
@@ -1757,7 +1784,7 @@ auto result = node3d.move_y_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
 
 ## moveZ {#moveZ}
 
@@ -1766,45 +1793,45 @@ Append a Z-axis move command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.moveZ(time, z);
-const result = node3d.moveZ(startTime, endTime, startZ, endZ);
-const result = node3d.moveZ(easing, startTime, endTime, startZ, endZ);
+node3d.moveZ(time, z);
+node3d.moveZ(startTime, endTime, startZ, endZ);
+node3d.moveZ(easing, startTime, endTime, startZ, endZ);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.moveZ(options);
+node3d.moveZ(options);
 ```
 
 ```csharp [C#]
-var result = node3d.MoveZ(time, z);
-var result = node3d.MoveZ(startTime, endTime, startZ, endZ);
-var result = node3d.MoveZ(easing, startTime, endTime, startZ, endZ);
+node3d.MoveZ(time, z);
+node3d.MoveZ(startTime, endTime, startZ, endZ);
+node3d.MoveZ(easing, startTime, endTime, startZ, endZ);
 ```
 
 ```java [Java]
-var result = node3d.moveZ(time, z);
-var result = node3d.moveZ(startTime, endTime, startZ, endZ);
-var result = node3d.moveZ(easing, startTime, endTime, startZ, endZ);
+node3d.moveZ(time, z);
+node3d.moveZ(startTime, endTime, startZ, endZ);
+node3d.moveZ(easing, startTime, endTime, startZ, endZ);
 ```
 
 ```python [Python]
-result = node3d.move_z(time, z)
-result = node3d.move_z(startTime, endTime, startZ, endZ)
-result = node3d.move_z(easing, startTime, endTime, startZ, endZ)
+node3d.move_z(time, z)
+node3d.move_z(startTime, endTime, startZ, endZ)
+node3d.move_z(easing, startTime, endTime, startZ, endZ)
 ```
 
 ```go [Go]
-result, _, err := node3d.MoveZ(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.MoveZ(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.move_z(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.move_z(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.move_z(time, z);
-auto result = node3d.move_z(start_time, end_time, start_z, end_z);
-auto result = node3d.move_z(easing, start_time, end_time, start_z, end_z);
+node3d.move_z(time, z);
+node3d.move_z(start_time, end_time, start_z, end_z);
+node3d.move_z(easing, start_time, end_time, start_z, end_z);
 ```
 
 :::
@@ -1820,7 +1847,7 @@ auto result = node3d.move_z(easing, start_time, end_time, start_z, end_z);
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Z-axis move command to the 3d node.
+**Returns** nothing.
 
 ## moveZEasingAt {#moveZEasingAt}
 
@@ -1869,7 +1896,7 @@ auto result = node3d.move_z_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
 
 ## orientation {#orientation}
 
@@ -1878,57 +1905,50 @@ Append a quaternion orientation command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.orientation(time, orientation);
-const result = node3d.orientation(startTime, endTime, startOrientation, endOrientation);
-const result = node3d.orientation(easing, startTime, endTime, startOrientation, endOrientation);
-const result = node3d.orientation(
-    easing,
-    startTime,
-    endTime,
-    startOrientation,
-    endOrientation,
-    options
-);
+node3d.orientation(time, orientation);
+node3d.orientation(startTime, endTime, startOrientation, endOrientation);
+node3d.orientation(easing, startTime, endTime, startOrientation, endOrientation);
+node3d.orientation(easing, startTime, endTime, startOrientation, endOrientation, options);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.orientation(options);
+node3d.orientation(options);
 ```
 
 ```csharp [C#]
-var result = node3d.Orientation(time, orientation);
-var result = node3d.Orientation(startTime, endTime, startOrientation, endOrientation);
-var result = node3d.Orientation(easing, startTime, endTime, startOrientation, endOrientation);
-var result = node3d.Orientation(easing, startTime, endTime, startOrientation, endOrientation, options);
+node3d.Orientation(time, orientation);
+node3d.Orientation(startTime, endTime, startOrientation, endOrientation);
+node3d.Orientation(easing, startTime, endTime, startOrientation, endOrientation);
+node3d.Orientation(easing, startTime, endTime, startOrientation, endOrientation, options);
 ```
 
 ```java [Java]
-var result = node3d.orientation(time, orientation);
-var result = node3d.orientation(startTime, endTime, startOrientation, endOrientation);
-var result = node3d.orientation(easing, startTime, endTime, startOrientation, endOrientation);
-var result = node3d.orientation(easing, startTime, endTime, startOrientation, endOrientation, options);
+node3d.orientation(time, orientation);
+node3d.orientation(startTime, endTime, startOrientation, endOrientation);
+node3d.orientation(easing, startTime, endTime, startOrientation, endOrientation);
+node3d.orientation(easing, startTime, endTime, startOrientation, endOrientation, options);
 ```
 
 ```python [Python]
-result = node3d.orientation(time, orientation)
-result = node3d.orientation(startTime, endTime, startOrientation, endOrientation)
-result = node3d.orientation(easing, startTime, endTime, startOrientation, endOrientation)
-result = node3d.orientation(easing, startTime, endTime, startOrientation, endOrientation, options)
+node3d.orientation(time, orientation)
+node3d.orientation(startTime, endTime, startOrientation, endOrientation)
+node3d.orientation(easing, startTime, endTime, startOrientation, endOrientation)
+node3d.orientation(easing, startTime, endTime, startOrientation, endOrientation, options)
 ```
 
 ```go [Go]
-result, _, err := node3d.Orientation(ctx, options.Node3dOrientationOptions{})
+_, err := node3d.Orientation(ctx, options.Node3dOrientationOptions{})
 ```
 
 ```rust [Rust]
-let result = node3d.orientation(Node3dOrientationOptions::default())?;
+node3d.orientation(Node3dOrientationOptions::default())?;
 ```
 
 ```cpp [C++]
-auto result = node3d.orientation(time, orientation);
-auto result = node3d.orientation(start_time, end_time, start_orientation, end_orientation);
-auto result = node3d.orientation(easing, start_time, end_time, start_orientation, end_orientation);
-auto result = node3d.orientation(easing, start_time, end_time, start_orientation, end_orientation, options);
+node3d.orientation(time, orientation);
+node3d.orientation(start_time, end_time, start_orientation, end_orientation);
+node3d.orientation(easing, start_time, end_time, start_orientation, end_orientation);
+node3d.orientation(easing, start_time, end_time, start_orientation, end_orientation, options);
 ```
 
 :::
@@ -1945,7 +1965,7 @@ auto result = node3d.orientation(easing, start_time, end_time, start_orientation
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                            | [Vector4](/reference/sdk/models/v#Vector4)             |          | The starting orientation quaternion.             |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++)    | `number`                                               |          | The command start time in milliseconds.          |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a quaternion orientation command to the 3d node.
+**Returns** nothing.
 
 ## orientationAt {#orientationAt}
 
@@ -1994,7 +2014,7 @@ auto result = node3d.orientation_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Sample the 3d node's orientation quaternion at a time.
+**Returns** [Vector4](/reference/sdk/models/v#Vector4): Sample the 3d node's orientation quaternion at a time.
 
 ## orientationEasingAt {#orientationEasingAt}
 
@@ -2043,7 +2063,7 @@ auto result = node3d.orientation_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
 
 ## parameter {#parameter}
 
@@ -2052,45 +2072,45 @@ Append a parameter command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.parameter(time, parameter);
-const result = node3d.parameter(startTime, endTime, parameter);
-const result = node3d.parameter(easing, startTime, endTime, parameter);
+node3d.parameter(time, parameter);
+node3d.parameter(startTime, endTime, parameter);
+node3d.parameter(easing, startTime, endTime, parameter);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.parameter(options);
+node3d.parameter(options);
 ```
 
 ```csharp [C#]
-var result = node3d.Parameter(time, parameter);
-var result = node3d.Parameter(startTime, endTime, parameter);
-var result = node3d.Parameter(easing, startTime, endTime, parameter);
+node3d.Parameter(time, parameter);
+node3d.Parameter(startTime, endTime, parameter);
+node3d.Parameter(easing, startTime, endTime, parameter);
 ```
 
 ```java [Java]
-var result = node3d.parameter(time, parameter);
-var result = node3d.parameter(startTime, endTime, parameter);
-var result = node3d.parameter(easing, startTime, endTime, parameter);
+node3d.parameter(time, parameter);
+node3d.parameter(startTime, endTime, parameter);
+node3d.parameter(easing, startTime, endTime, parameter);
 ```
 
 ```python [Python]
-result = node3d.parameter(time, parameter)
-result = node3d.parameter(startTime, endTime, parameter)
-result = node3d.parameter(easing, startTime, endTime, parameter)
+node3d.parameter(time, parameter)
+node3d.parameter(startTime, endTime, parameter)
+node3d.parameter(easing, startTime, endTime, parameter)
 ```
 
 ```go [Go]
-result, _, err := node3d.Parameter(ctx, options.Node3dParameterCommandOptions{StartTime: startTime})
+_, err := node3d.Parameter(ctx, options.Node3dParameterCommandOptions{StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.parameter(Node3dParameterCommandOptions::new(start_time))?;
+node3d.parameter(Node3dParameterCommandOptions::new(start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.parameter(time, parameter);
-auto result = node3d.parameter(start_time, end_time, parameter);
-auto result = node3d.parameter(easing, start_time, end_time, parameter);
+node3d.parameter(time, parameter);
+node3d.parameter(start_time, end_time, parameter);
+node3d.parameter(easing, start_time, end_time, parameter);
 ```
 
 :::
@@ -2107,7 +2127,7 @@ auto result = node3d.parameter(easing, start_time, end_time, parameter);
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                                         |          | The starting scalar amount.             |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a parameter command to the 3d node.
+**Returns** nothing.
 
 ## parameterEasingAt {#parameterEasingAt}
 
@@ -2156,7 +2176,7 @@ auto result = node3d.parameter_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
 
 ## positionAt {#positionAt}
 
@@ -2205,7 +2225,7 @@ auto result = node3d.position_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's local position at a time.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Sample the 3d node's local position at a time.
 
 ## rotate {#rotate}
 
@@ -2214,45 +2234,45 @@ Append a rotation command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.rotate(time, rotation);
-const result = node3d.rotate(startTime, endTime, startRotation, endRotation);
-const result = node3d.rotate(easing, startTime, endTime, startRotation, endRotation);
+node3d.rotate(time, rotation);
+node3d.rotate(startTime, endTime, startRotation, endRotation);
+node3d.rotate(easing, startTime, endTime, startRotation, endRotation);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.rotate(options);
+node3d.rotate(options);
 ```
 
 ```csharp [C#]
-var result = node3d.Rotate(time, rotation);
-var result = node3d.Rotate(startTime, endTime, startRotation, endRotation);
-var result = node3d.Rotate(easing, startTime, endTime, startRotation, endRotation);
+node3d.Rotate(time, rotation);
+node3d.Rotate(startTime, endTime, startRotation, endRotation);
+node3d.Rotate(easing, startTime, endTime, startRotation, endRotation);
 ```
 
 ```java [Java]
-var result = node3d.rotate(time, rotation);
-var result = node3d.rotate(startTime, endTime, startRotation, endRotation);
-var result = node3d.rotate(easing, startTime, endTime, startRotation, endRotation);
+node3d.rotate(time, rotation);
+node3d.rotate(startTime, endTime, startRotation, endRotation);
+node3d.rotate(easing, startTime, endTime, startRotation, endRotation);
 ```
 
 ```python [Python]
-result = node3d.rotate(time, rotation)
-result = node3d.rotate(startTime, endTime, startRotation, endRotation)
-result = node3d.rotate(easing, startTime, endTime, startRotation, endRotation)
+node3d.rotate(time, rotation)
+node3d.rotate(startTime, endTime, startRotation, endRotation)
+node3d.rotate(easing, startTime, endTime, startRotation, endRotation)
 ```
 
 ```go [Go]
-result, _, err := node3d.Rotate(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.Rotate(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.rotate(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.rotate(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.rotate(time, rotation);
-auto result = node3d.rotate(start_time, end_time, start_rotation, end_rotation);
-auto result = node3d.rotate(easing, start_time, end_time, start_rotation, end_rotation);
+node3d.rotate(time, rotation);
+node3d.rotate(start_time, end_time, start_rotation, end_rotation);
+node3d.rotate(easing, start_time, end_time, start_rotation, end_rotation);
 ```
 
 :::
@@ -2268,7 +2288,7 @@ auto result = node3d.rotate(easing, start_time, end_time, start_rotation, end_ro
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a rotation command to the 3d node.
+**Returns** nothing.
 
 ## rotateEasingAt {#rotateEasingAt}
 
@@ -2317,7 +2337,7 @@ auto result = node3d.rotate_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
 
 ## rotateX {#rotateX}
 
@@ -2326,45 +2346,45 @@ Append an X-axis rotation command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.rotateX(time, rotationX);
-const result = node3d.rotateX(startTime, endTime, startRotationX, endRotationX);
-const result = node3d.rotateX(easing, startTime, endTime, startRotationX, endRotationX);
+node3d.rotateX(time, rotationX);
+node3d.rotateX(startTime, endTime, startRotationX, endRotationX);
+node3d.rotateX(easing, startTime, endTime, startRotationX, endRotationX);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.rotateX(options);
+node3d.rotateX(options);
 ```
 
 ```csharp [C#]
-var result = node3d.RotateX(time, rotationX);
-var result = node3d.RotateX(startTime, endTime, startRotationX, endRotationX);
-var result = node3d.RotateX(easing, startTime, endTime, startRotationX, endRotationX);
+node3d.RotateX(time, rotationX);
+node3d.RotateX(startTime, endTime, startRotationX, endRotationX);
+node3d.RotateX(easing, startTime, endTime, startRotationX, endRotationX);
 ```
 
 ```java [Java]
-var result = node3d.rotateX(time, rotationX);
-var result = node3d.rotateX(startTime, endTime, startRotationX, endRotationX);
-var result = node3d.rotateX(easing, startTime, endTime, startRotationX, endRotationX);
+node3d.rotateX(time, rotationX);
+node3d.rotateX(startTime, endTime, startRotationX, endRotationX);
+node3d.rotateX(easing, startTime, endTime, startRotationX, endRotationX);
 ```
 
 ```python [Python]
-result = node3d.rotate_x(time, rotationX)
-result = node3d.rotate_x(startTime, endTime, startRotationX, endRotationX)
-result = node3d.rotate_x(easing, startTime, endTime, startRotationX, endRotationX)
+node3d.rotate_x(time, rotationX)
+node3d.rotate_x(startTime, endTime, startRotationX, endRotationX)
+node3d.rotate_x(easing, startTime, endTime, startRotationX, endRotationX)
 ```
 
 ```go [Go]
-result, _, err := node3d.RotateX(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.RotateX(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.rotate_x(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.rotate_x(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.rotate_x(time, rotation_x);
-auto result = node3d.rotate_x(start_time, end_time, start_rotation_x, end_rotation_x);
-auto result = node3d.rotate_x(easing, start_time, end_time, start_rotation_x, end_rotation_x);
+node3d.rotate_x(time, rotation_x);
+node3d.rotate_x(start_time, end_time, start_rotation_x, end_rotation_x);
+node3d.rotate_x(easing, start_time, end_time, start_rotation_x, end_rotation_x);
 ```
 
 :::
@@ -2380,7 +2400,7 @@ auto result = node3d.rotate_x(easing, start_time, end_time, start_rotation_x, en
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an X-axis rotation command to the 3d node.
+**Returns** nothing.
 
 ## rotateXEasingAt {#rotateXEasingAt}
 
@@ -2429,7 +2449,7 @@ auto result = node3d.rotate_x_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
 
 ## rotateY {#rotateY}
 
@@ -2438,45 +2458,45 @@ Append a Y-axis rotation command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.rotateY(time, rotationY);
-const result = node3d.rotateY(startTime, endTime, startRotationY, endRotationY);
-const result = node3d.rotateY(easing, startTime, endTime, startRotationY, endRotationY);
+node3d.rotateY(time, rotationY);
+node3d.rotateY(startTime, endTime, startRotationY, endRotationY);
+node3d.rotateY(easing, startTime, endTime, startRotationY, endRotationY);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.rotateY(options);
+node3d.rotateY(options);
 ```
 
 ```csharp [C#]
-var result = node3d.RotateY(time, rotationY);
-var result = node3d.RotateY(startTime, endTime, startRotationY, endRotationY);
-var result = node3d.RotateY(easing, startTime, endTime, startRotationY, endRotationY);
+node3d.RotateY(time, rotationY);
+node3d.RotateY(startTime, endTime, startRotationY, endRotationY);
+node3d.RotateY(easing, startTime, endTime, startRotationY, endRotationY);
 ```
 
 ```java [Java]
-var result = node3d.rotateY(time, rotationY);
-var result = node3d.rotateY(startTime, endTime, startRotationY, endRotationY);
-var result = node3d.rotateY(easing, startTime, endTime, startRotationY, endRotationY);
+node3d.rotateY(time, rotationY);
+node3d.rotateY(startTime, endTime, startRotationY, endRotationY);
+node3d.rotateY(easing, startTime, endTime, startRotationY, endRotationY);
 ```
 
 ```python [Python]
-result = node3d.rotate_y(time, rotationY)
-result = node3d.rotate_y(startTime, endTime, startRotationY, endRotationY)
-result = node3d.rotate_y(easing, startTime, endTime, startRotationY, endRotationY)
+node3d.rotate_y(time, rotationY)
+node3d.rotate_y(startTime, endTime, startRotationY, endRotationY)
+node3d.rotate_y(easing, startTime, endTime, startRotationY, endRotationY)
 ```
 
 ```go [Go]
-result, _, err := node3d.RotateY(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.RotateY(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.rotate_y(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.rotate_y(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.rotate_y(time, rotation_y);
-auto result = node3d.rotate_y(start_time, end_time, start_rotation_y, end_rotation_y);
-auto result = node3d.rotate_y(easing, start_time, end_time, start_rotation_y, end_rotation_y);
+node3d.rotate_y(time, rotation_y);
+node3d.rotate_y(start_time, end_time, start_rotation_y, end_rotation_y);
+node3d.rotate_y(easing, start_time, end_time, start_rotation_y, end_rotation_y);
 ```
 
 :::
@@ -2492,7 +2512,7 @@ auto result = node3d.rotate_y(easing, start_time, end_time, start_rotation_y, en
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Y-axis rotation command to the 3d node.
+**Returns** nothing.
 
 ## rotateYEasingAt {#rotateYEasingAt}
 
@@ -2541,7 +2561,7 @@ auto result = node3d.rotate_y_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
 
 ## rotateZ {#rotateZ}
 
@@ -2550,45 +2570,45 @@ Append a Z-axis rotation command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.rotateZ(time, rotationZ);
-const result = node3d.rotateZ(startTime, endTime, startRotationZ, endRotationZ);
-const result = node3d.rotateZ(easing, startTime, endTime, startRotationZ, endRotationZ);
+node3d.rotateZ(time, rotationZ);
+node3d.rotateZ(startTime, endTime, startRotationZ, endRotationZ);
+node3d.rotateZ(easing, startTime, endTime, startRotationZ, endRotationZ);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.rotateZ(options);
+node3d.rotateZ(options);
 ```
 
 ```csharp [C#]
-var result = node3d.RotateZ(time, rotationZ);
-var result = node3d.RotateZ(startTime, endTime, startRotationZ, endRotationZ);
-var result = node3d.RotateZ(easing, startTime, endTime, startRotationZ, endRotationZ);
+node3d.RotateZ(time, rotationZ);
+node3d.RotateZ(startTime, endTime, startRotationZ, endRotationZ);
+node3d.RotateZ(easing, startTime, endTime, startRotationZ, endRotationZ);
 ```
 
 ```java [Java]
-var result = node3d.rotateZ(time, rotationZ);
-var result = node3d.rotateZ(startTime, endTime, startRotationZ, endRotationZ);
-var result = node3d.rotateZ(easing, startTime, endTime, startRotationZ, endRotationZ);
+node3d.rotateZ(time, rotationZ);
+node3d.rotateZ(startTime, endTime, startRotationZ, endRotationZ);
+node3d.rotateZ(easing, startTime, endTime, startRotationZ, endRotationZ);
 ```
 
 ```python [Python]
-result = node3d.rotate_z(time, rotationZ)
-result = node3d.rotate_z(startTime, endTime, startRotationZ, endRotationZ)
-result = node3d.rotate_z(easing, startTime, endTime, startRotationZ, endRotationZ)
+node3d.rotate_z(time, rotationZ)
+node3d.rotate_z(startTime, endTime, startRotationZ, endRotationZ)
+node3d.rotate_z(easing, startTime, endTime, startRotationZ, endRotationZ)
 ```
 
 ```go [Go]
-result, _, err := node3d.RotateZ(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.RotateZ(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.rotate_z(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.rotate_z(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.rotate_z(time, rotation_z);
-auto result = node3d.rotate_z(start_time, end_time, start_rotation_z, end_rotation_z);
-auto result = node3d.rotate_z(easing, start_time, end_time, start_rotation_z, end_rotation_z);
+node3d.rotate_z(time, rotation_z);
+node3d.rotate_z(start_time, end_time, start_rotation_z, end_rotation_z);
+node3d.rotate_z(easing, start_time, end_time, start_rotation_z, end_rotation_z);
 ```
 
 :::
@@ -2604,7 +2624,7 @@ auto result = node3d.rotate_z(easing, start_time, end_time, start_rotation_z, en
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Z-axis rotation command to the 3d node.
+**Returns** nothing.
 
 ## rotateZEasingAt {#rotateZEasingAt}
 
@@ -2653,7 +2673,7 @@ auto result = node3d.rotate_z_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
 
 ## rotationAt {#rotationAt}
 
@@ -2702,7 +2722,7 @@ auto result = node3d.rotation_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's local rotation at a time.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Sample the 3d node's local rotation at a time.
 
 ## scale {#scale}
 
@@ -2711,45 +2731,45 @@ Append a uniform scale command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.scale(time, scale);
-const result = node3d.scale(startTime, endTime, startScale, endScale);
-const result = node3d.scale(easing, startTime, endTime, startScale, endScale);
+node3d.scale(time, scale);
+node3d.scale(startTime, endTime, startScale, endScale);
+node3d.scale(easing, startTime, endTime, startScale, endScale);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.scale(options);
+node3d.scale(options);
 ```
 
 ```csharp [C#]
-var result = node3d.Scale(time, scale);
-var result = node3d.Scale(startTime, endTime, startScale, endScale);
-var result = node3d.Scale(easing, startTime, endTime, startScale, endScale);
+node3d.Scale(time, scale);
+node3d.Scale(startTime, endTime, startScale, endScale);
+node3d.Scale(easing, startTime, endTime, startScale, endScale);
 ```
 
 ```java [Java]
-var result = node3d.scale(time, scale);
-var result = node3d.scale(startTime, endTime, startScale, endScale);
-var result = node3d.scale(easing, startTime, endTime, startScale, endScale);
+node3d.scale(time, scale);
+node3d.scale(startTime, endTime, startScale, endScale);
+node3d.scale(easing, startTime, endTime, startScale, endScale);
 ```
 
 ```python [Python]
-result = node3d.scale(time, scale)
-result = node3d.scale(startTime, endTime, startScale, endScale)
-result = node3d.scale(easing, startTime, endTime, startScale, endScale)
+node3d.scale(time, scale)
+node3d.scale(startTime, endTime, startScale, endScale)
+node3d.scale(easing, startTime, endTime, startScale, endScale)
 ```
 
 ```go [Go]
-result, _, err := node3d.Scale(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.Scale(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.scale(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.scale(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.scale(time, scale);
-auto result = node3d.scale(start_time, end_time, start_scale, end_scale);
-auto result = node3d.scale(easing, start_time, end_time, start_scale, end_scale);
+node3d.scale(time, scale);
+node3d.scale(start_time, end_time, start_scale, end_scale);
+node3d.scale(easing, start_time, end_time, start_scale, end_scale);
 ```
 
 :::
@@ -2765,7 +2785,7 @@ auto result = node3d.scale(easing, start_time, end_time, start_scale, end_scale)
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a uniform scale command to the 3d node.
+**Returns** nothing.
 
 ## scaleAt {#scaleAt}
 
@@ -2814,7 +2834,7 @@ auto result = node3d.scale_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's local scale at a time.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Sample the 3d node's local scale at a time.
 
 ## scaleEasingAt {#scaleEasingAt}
 
@@ -2863,7 +2883,7 @@ auto result = node3d.scale_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
 
 ## scaleVec {#scaleVec}
 
@@ -2872,45 +2892,45 @@ Append a per-axis scale command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.scaleVec(time, scale);
-const result = node3d.scaleVec(startTime, endTime, startScale, endScale);
-const result = node3d.scaleVec(easing, startTime, endTime, startScale, endScale);
+node3d.scaleVec(time, scale);
+node3d.scaleVec(startTime, endTime, startScale, endScale);
+node3d.scaleVec(easing, startTime, endTime, startScale, endScale);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.scaleVec(options);
+node3d.scaleVec(options);
 ```
 
 ```csharp [C#]
-var result = node3d.ScaleVec(time, scale);
-var result = node3d.ScaleVec(startTime, endTime, startScale, endScale);
-var result = node3d.ScaleVec(easing, startTime, endTime, startScale, endScale);
+node3d.ScaleVec(time, scale);
+node3d.ScaleVec(startTime, endTime, startScale, endScale);
+node3d.ScaleVec(easing, startTime, endTime, startScale, endScale);
 ```
 
 ```java [Java]
-var result = node3d.scaleVec(time, scale);
-var result = node3d.scaleVec(startTime, endTime, startScale, endScale);
-var result = node3d.scaleVec(easing, startTime, endTime, startScale, endScale);
+node3d.scaleVec(time, scale);
+node3d.scaleVec(startTime, endTime, startScale, endScale);
+node3d.scaleVec(easing, startTime, endTime, startScale, endScale);
 ```
 
 ```python [Python]
-result = node3d.scale_vec(time, scale)
-result = node3d.scale_vec(startTime, endTime, startScale, endScale)
-result = node3d.scale_vec(easing, startTime, endTime, startScale, endScale)
+node3d.scale_vec(time, scale)
+node3d.scale_vec(startTime, endTime, startScale, endScale)
+node3d.scale_vec(easing, startTime, endTime, startScale, endScale)
 ```
 
 ```go [Go]
-result, _, err := node3d.ScaleVec(ctx, options.Node3dVectorCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.ScaleVec(ctx, options.Node3dVectorCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.scale_vec(Node3dVectorCommandOptions::new(start, start_time))?;
+node3d.scale_vec(Node3dVectorCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.scale_vec(time, scale);
-auto result = node3d.scale_vec(start_time, end_time, start_scale, end_scale);
-auto result = node3d.scale_vec(easing, start_time, end_time, start_scale, end_scale);
+node3d.scale_vec(time, scale);
+node3d.scale_vec(start_time, end_time, start_scale, end_scale);
+node3d.scale_vec(easing, start_time, end_time, start_scale, end_scale);
 ```
 
 :::
@@ -2926,7 +2946,7 @@ auto result = node3d.scale_vec(easing, start_time, end_time, start_scale, end_sc
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector3](/reference/sdk/models/v#Vector3)             | yes      | The starting vector value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a per-axis scale command to the 3d node.
+**Returns** nothing.
 
 ## scaleVecEasingAt {#scaleVecEasingAt}
 
@@ -2975,7 +2995,7 @@ auto result = node3d.scale_vec_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
 
 ## scaleX {#scaleX}
 
@@ -2984,45 +3004,45 @@ Append an X-axis scale command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.scaleX(time, scaleX);
-const result = node3d.scaleX(startTime, endTime, startScaleX, endScaleX);
-const result = node3d.scaleX(easing, startTime, endTime, startScaleX, endScaleX);
+node3d.scaleX(time, scaleX);
+node3d.scaleX(startTime, endTime, startScaleX, endScaleX);
+node3d.scaleX(easing, startTime, endTime, startScaleX, endScaleX);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.scaleX(options);
+node3d.scaleX(options);
 ```
 
 ```csharp [C#]
-var result = node3d.ScaleX(time, scaleX);
-var result = node3d.ScaleX(startTime, endTime, startScaleX, endScaleX);
-var result = node3d.ScaleX(easing, startTime, endTime, startScaleX, endScaleX);
+node3d.ScaleX(time, scaleX);
+node3d.ScaleX(startTime, endTime, startScaleX, endScaleX);
+node3d.ScaleX(easing, startTime, endTime, startScaleX, endScaleX);
 ```
 
 ```java [Java]
-var result = node3d.scaleX(time, scaleX);
-var result = node3d.scaleX(startTime, endTime, startScaleX, endScaleX);
-var result = node3d.scaleX(easing, startTime, endTime, startScaleX, endScaleX);
+node3d.scaleX(time, scaleX);
+node3d.scaleX(startTime, endTime, startScaleX, endScaleX);
+node3d.scaleX(easing, startTime, endTime, startScaleX, endScaleX);
 ```
 
 ```python [Python]
-result = node3d.scale_x(time, scaleX)
-result = node3d.scale_x(startTime, endTime, startScaleX, endScaleX)
-result = node3d.scale_x(easing, startTime, endTime, startScaleX, endScaleX)
+node3d.scale_x(time, scaleX)
+node3d.scale_x(startTime, endTime, startScaleX, endScaleX)
+node3d.scale_x(easing, startTime, endTime, startScaleX, endScaleX)
 ```
 
 ```go [Go]
-result, _, err := node3d.ScaleX(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.ScaleX(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.scale_x(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.scale_x(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.scale_x(time, scale_x);
-auto result = node3d.scale_x(start_time, end_time, start_scale_x, end_scale_x);
-auto result = node3d.scale_x(easing, start_time, end_time, start_scale_x, end_scale_x);
+node3d.scale_x(time, scale_x);
+node3d.scale_x(start_time, end_time, start_scale_x, end_scale_x);
+node3d.scale_x(easing, start_time, end_time, start_scale_x, end_scale_x);
 ```
 
 :::
@@ -3038,7 +3058,7 @@ auto result = node3d.scale_x(easing, start_time, end_time, start_scale_x, end_sc
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an X-axis scale command to the 3d node.
+**Returns** nothing.
 
 ## scaleXEasingAt {#scaleXEasingAt}
 
@@ -3087,7 +3107,7 @@ auto result = node3d.scale_x_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
 
 ## scaleY {#scaleY}
 
@@ -3096,45 +3116,45 @@ Append a Y-axis scale command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.scaleY(time, scaleY);
-const result = node3d.scaleY(startTime, endTime, startScaleY, endScaleY);
-const result = node3d.scaleY(easing, startTime, endTime, startScaleY, endScaleY);
+node3d.scaleY(time, scaleY);
+node3d.scaleY(startTime, endTime, startScaleY, endScaleY);
+node3d.scaleY(easing, startTime, endTime, startScaleY, endScaleY);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.scaleY(options);
+node3d.scaleY(options);
 ```
 
 ```csharp [C#]
-var result = node3d.ScaleY(time, scaleY);
-var result = node3d.ScaleY(startTime, endTime, startScaleY, endScaleY);
-var result = node3d.ScaleY(easing, startTime, endTime, startScaleY, endScaleY);
+node3d.ScaleY(time, scaleY);
+node3d.ScaleY(startTime, endTime, startScaleY, endScaleY);
+node3d.ScaleY(easing, startTime, endTime, startScaleY, endScaleY);
 ```
 
 ```java [Java]
-var result = node3d.scaleY(time, scaleY);
-var result = node3d.scaleY(startTime, endTime, startScaleY, endScaleY);
-var result = node3d.scaleY(easing, startTime, endTime, startScaleY, endScaleY);
+node3d.scaleY(time, scaleY);
+node3d.scaleY(startTime, endTime, startScaleY, endScaleY);
+node3d.scaleY(easing, startTime, endTime, startScaleY, endScaleY);
 ```
 
 ```python [Python]
-result = node3d.scale_y(time, scaleY)
-result = node3d.scale_y(startTime, endTime, startScaleY, endScaleY)
-result = node3d.scale_y(easing, startTime, endTime, startScaleY, endScaleY)
+node3d.scale_y(time, scaleY)
+node3d.scale_y(startTime, endTime, startScaleY, endScaleY)
+node3d.scale_y(easing, startTime, endTime, startScaleY, endScaleY)
 ```
 
 ```go [Go]
-result, _, err := node3d.ScaleY(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.ScaleY(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.scale_y(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.scale_y(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.scale_y(time, scale_y);
-auto result = node3d.scale_y(start_time, end_time, start_scale_y, end_scale_y);
-auto result = node3d.scale_y(easing, start_time, end_time, start_scale_y, end_scale_y);
+node3d.scale_y(time, scale_y);
+node3d.scale_y(start_time, end_time, start_scale_y, end_scale_y);
+node3d.scale_y(easing, start_time, end_time, start_scale_y, end_scale_y);
 ```
 
 :::
@@ -3150,7 +3170,7 @@ auto result = node3d.scale_y(easing, start_time, end_time, start_scale_y, end_sc
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Y-axis scale command to the 3d node.
+**Returns** nothing.
 
 ## scaleYEasingAt {#scaleYEasingAt}
 
@@ -3199,7 +3219,7 @@ auto result = node3d.scale_y_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
 
 ## scaleZ {#scaleZ}
 
@@ -3208,45 +3228,45 @@ Append a Z-axis scale command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.scaleZ(time, scaleZ);
-const result = node3d.scaleZ(startTime, endTime, startScaleZ, endScaleZ);
-const result = node3d.scaleZ(easing, startTime, endTime, startScaleZ, endScaleZ);
+node3d.scaleZ(time, scaleZ);
+node3d.scaleZ(startTime, endTime, startScaleZ, endScaleZ);
+node3d.scaleZ(easing, startTime, endTime, startScaleZ, endScaleZ);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.scaleZ(options);
+node3d.scaleZ(options);
 ```
 
 ```csharp [C#]
-var result = node3d.ScaleZ(time, scaleZ);
-var result = node3d.ScaleZ(startTime, endTime, startScaleZ, endScaleZ);
-var result = node3d.ScaleZ(easing, startTime, endTime, startScaleZ, endScaleZ);
+node3d.ScaleZ(time, scaleZ);
+node3d.ScaleZ(startTime, endTime, startScaleZ, endScaleZ);
+node3d.ScaleZ(easing, startTime, endTime, startScaleZ, endScaleZ);
 ```
 
 ```java [Java]
-var result = node3d.scaleZ(time, scaleZ);
-var result = node3d.scaleZ(startTime, endTime, startScaleZ, endScaleZ);
-var result = node3d.scaleZ(easing, startTime, endTime, startScaleZ, endScaleZ);
+node3d.scaleZ(time, scaleZ);
+node3d.scaleZ(startTime, endTime, startScaleZ, endScaleZ);
+node3d.scaleZ(easing, startTime, endTime, startScaleZ, endScaleZ);
 ```
 
 ```python [Python]
-result = node3d.scale_z(time, scaleZ)
-result = node3d.scale_z(startTime, endTime, startScaleZ, endScaleZ)
-result = node3d.scale_z(easing, startTime, endTime, startScaleZ, endScaleZ)
+node3d.scale_z(time, scaleZ)
+node3d.scale_z(startTime, endTime, startScaleZ, endScaleZ)
+node3d.scale_z(easing, startTime, endTime, startScaleZ, endScaleZ)
 ```
 
 ```go [Go]
-result, _, err := node3d.ScaleZ(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
+_, err := node3d.ScaleZ(ctx, options.Node3dScalarCommandOptions{Start: start, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = node3d.scale_z(Node3dScalarCommandOptions::new(start, start_time))?;
+node3d.scale_z(Node3dScalarCommandOptions::new(start, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = node3d.scale_z(time, scale_z);
-auto result = node3d.scale_z(start_time, end_time, start_scale_z, end_scale_z);
-auto result = node3d.scale_z(easing, start_time, end_time, start_scale_z, end_scale_z);
+node3d.scale_z(time, scale_z);
+node3d.scale_z(start_time, end_time, start_scale_z, end_scale_z);
+node3d.scale_z(easing, start_time, end_time, start_scale_z, end_scale_z);
 ```
 
 :::
@@ -3262,7 +3282,7 @@ auto result = node3d.scale_z(easing, start_time, end_time, start_scale_z, end_sc
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Z-axis scale command to the 3d node.
+**Returns** nothing.
 
 ## scaleZEasingAt {#scaleZEasingAt}
 
@@ -3311,7 +3331,7 @@ auto result = node3d.scale_z_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
 
 ## setName {#setName}
 
@@ -3320,40 +3340,40 @@ Set the 3d node's display name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.setName();
-const result = node3d.setName(name);
+node3d.setName();
+node3d.setName(name);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.setName(options);
+node3d.setName(options);
 ```
 
 ```csharp [C#]
-var result = node3d.SetName();
-var result = node3d.SetName(name);
+node3d.SetName();
+node3d.SetName(name);
 ```
 
 ```java [Java]
-var result = node3d.setName();
-var result = node3d.setName(name);
+node3d.setName();
+node3d.setName(name);
 ```
 
 ```python [Python]
-result = node3d.set_name()
-result = node3d.set_name(name)
+node3d.set_name()
+node3d.set_name(name)
 ```
 
 ```go [Go]
-result, _, err := node3d.SetName(ctx, options.Node3dNameOptions{})
+_, err := node3d.SetName(ctx, options.Node3dNameOptions{})
 ```
 
 ```rust [Rust]
-let result = node3d.set_name(Node3dNameOptions::default())?;
+node3d.set_name(Node3dNameOptions::default())?;
 ```
 
 ```cpp [C++]
-auto result = node3d.set_name();
-auto result = node3d.set_name(name);
+node3d.set_name();
+node3d.set_name(name);
 ```
 
 :::
@@ -3365,7 +3385,7 @@ auto result = node3d.set_name(name);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)     | `string`                                               |          | The new display name.    |
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Set the 3d node's display name.
+**Returns** nothing.
 
 ## startLoopGroup {#startLoopGroup}
 
@@ -3374,45 +3394,45 @@ Start a loop command group on the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.startLoopGroup();
-const result = node3d.startLoopGroup(count);
-const result = node3d.startLoopGroup(count, options);
+node3d.startLoopGroup();
+node3d.startLoopGroup(count);
+node3d.startLoopGroup(count, options);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.startLoopGroup(options);
+node3d.startLoopGroup(options);
 ```
 
 ```csharp [C#]
-var result = node3d.StartLoopGroup();
-var result = node3d.StartLoopGroup(count);
-var result = node3d.StartLoopGroup(count, options);
+node3d.StartLoopGroup();
+node3d.StartLoopGroup(count);
+node3d.StartLoopGroup(count, options);
 ```
 
 ```java [Java]
-var result = node3d.startLoopGroup();
-var result = node3d.startLoopGroup(count);
-var result = node3d.startLoopGroup(count, options);
+node3d.startLoopGroup();
+node3d.startLoopGroup(count);
+node3d.startLoopGroup(count, options);
 ```
 
 ```python [Python]
-result = node3d.start_loop_group()
-result = node3d.start_loop_group(count)
-result = node3d.start_loop_group(count, options)
+node3d.start_loop_group()
+node3d.start_loop_group(count)
+node3d.start_loop_group(count, options)
 ```
 
 ```go [Go]
-result, _, err := node3d.StartLoopGroup(ctx, options.Node3dLoopOptions{})
+_, err := node3d.StartLoopGroup(ctx, options.Node3dLoopOptions{})
 ```
 
 ```rust [Rust]
-let result = node3d.start_loop_group(Node3dLoopOptions::default())?;
+node3d.start_loop_group(Node3dLoopOptions::default())?;
 ```
 
 ```cpp [C++]
-auto result = node3d.start_loop_group();
-auto result = node3d.start_loop_group(count);
-auto result = node3d.start_loop_group(count, options);
+node3d.start_loop_group();
+node3d.start_loop_group(count);
+node3d.start_loop_group(count, options);
 ```
 
 :::
@@ -3425,7 +3445,7 @@ auto result = node3d.start_loop_group(count, options);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.             |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               |          | The loop start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Start a loop command group on the 3d node.
+**Returns** nothing.
 
 ## startTriggerGroup {#startTriggerGroup}
 
@@ -3434,45 +3454,45 @@ Start a trigger command group on the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = node3d.startTriggerGroup();
-const result = node3d.startTriggerGroup(endTime);
-const result = node3d.startTriggerGroup(endTime, options);
+node3d.startTriggerGroup();
+node3d.startTriggerGroup(endTime);
+node3d.startTriggerGroup(endTime, options);
 ```
 
 ```ts [WebAssembly]
-const result = node3d.startTriggerGroup(options);
+node3d.startTriggerGroup(options);
 ```
 
 ```csharp [C#]
-var result = node3d.StartTriggerGroup();
-var result = node3d.StartTriggerGroup(endTime);
-var result = node3d.StartTriggerGroup(endTime, options);
+node3d.StartTriggerGroup();
+node3d.StartTriggerGroup(endTime);
+node3d.StartTriggerGroup(endTime, options);
 ```
 
 ```java [Java]
-var result = node3d.startTriggerGroup();
-var result = node3d.startTriggerGroup(endTime);
-var result = node3d.startTriggerGroup(endTime, options);
+node3d.startTriggerGroup();
+node3d.startTriggerGroup(endTime);
+node3d.startTriggerGroup(endTime, options);
 ```
 
 ```python [Python]
-result = node3d.start_trigger_group()
-result = node3d.start_trigger_group(endTime)
-result = node3d.start_trigger_group(endTime, options)
+node3d.start_trigger_group()
+node3d.start_trigger_group(endTime)
+node3d.start_trigger_group(endTime, options)
 ```
 
 ```go [Go]
-result, _, err := node3d.StartTriggerGroup(ctx, options.Node3dTriggerOptions{})
+_, err := node3d.StartTriggerGroup(ctx, options.Node3dTriggerOptions{})
 ```
 
 ```rust [Rust]
-let result = node3d.start_trigger_group(Node3dTriggerOptions::default())?;
+node3d.start_trigger_group(Node3dTriggerOptions::default())?;
 ```
 
 ```cpp [C++]
-auto result = node3d.start_trigger_group();
-auto result = node3d.start_trigger_group(end_time);
-auto result = node3d.start_trigger_group(end_time, options);
+node3d.start_trigger_group();
+node3d.start_trigger_group(end_time);
+node3d.start_trigger_group(end_time, options);
 ```
 
 :::
@@ -3487,7 +3507,7 @@ auto result = node3d.start_trigger_group(end_time, options);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               |          | The trigger start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Start a trigger command group on the 3d node.
+**Returns** nothing.
 
 ## stateAt {#stateAt}
 
@@ -3585,7 +3605,7 @@ auto result = node3d.world_dimensions_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's world dimensions at a time.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Sample the 3d node's world dimensions at a time.
 
 ## worldOpacityAt {#worldOpacityAt}
 
@@ -3634,7 +3654,7 @@ auto result = node3d.world_opacity_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3d node's world opacity at a time.
+**Returns** `number`: Sample the 3d node's world opacity at a time.
 
 ## worldPositionAt {#worldPositionAt}
 
@@ -3683,7 +3703,7 @@ auto result = node3d.world_position_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's world position at a time.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Sample the 3d node's world position at a time.
 
 ## worldRotationAt {#worldRotationAt}
 
@@ -3732,7 +3752,7 @@ auto result = node3d.world_rotation_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's world rotation at a time.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Sample the 3d node's world rotation at a time.
 
 ## worldScaleAt {#worldScaleAt}
 
@@ -3781,7 +3801,7 @@ auto result = node3d.world_scale_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's world scale at a time.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Sample the 3d node's world scale at a time.
 
 ## worldZDepthAt {#worldZDepthAt}
 
@@ -3830,7 +3850,7 @@ auto result = node3d.world_z_depth_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3d node's world depth at a time.
+**Returns** `number`: Sample the 3d node's world depth at a time.
 
 ## zDepthAt {#zDepthAt}
 
@@ -3879,4 +3899,4 @@ auto result = node3d.z_depth_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3d node's local depth at a time.
+**Returns** `number`: Sample the 3d node's local depth at a time.

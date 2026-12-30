@@ -59,7 +59,7 @@ auto result = control_point.bpm();
 | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------- |
 | `controlPoint` (TypeScript, WebAssembly, Java, Python) · `ControlPoint` (C#, Go) · `control_point` (Rust, C++) | [ControlPoint](/reference/sdk/models/c#ControlPoint) | yes      | The control point whose properties are queried. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The BPM for the control point
+**Returns** `number`: The BPM for the control point
 
 ## configure {#configure}
 
@@ -110,7 +110,7 @@ auto result = control_point.configure();
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number` \| `null`                                             |          | The point's start time in milliseconds. |
 | `volume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Volume` (C#, Go)                                | `number` \| `null`                                             |          | The default sample volume.              |
 
-**Returns** [ControlPoint](/reference/sdk/models/c#ControlPoint): Update the control point runtime value's fields and return it.
+**Returns** [ControlPoint](/reference/sdk/classes/controlpoint): Update the control point runtime value's fields and return it.
 
 ## isInherited {#isInherited}
 
@@ -158,4 +158,4 @@ auto result = control_point.is_inherited();
 | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------- |
 | `controlPoint` (TypeScript, WebAssembly, Java, Python) · `ControlPoint` (C#, Go) · `control_point` (Rust, C++) | [ControlPoint](/reference/sdk/models/c#ControlPoint) | yes      | The control point whose properties are queried. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the control point is inherited
+**Returns** `boolean`: Whether the control point is inherited

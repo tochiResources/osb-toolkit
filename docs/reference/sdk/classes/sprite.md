@@ -91,7 +91,7 @@ auto result = sprite.additive_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## anchorEasingAt {#anchorEasingAt}
 
@@ -141,7 +141,7 @@ auto result = sprite.anchor_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## clearAllCommands {#clearAllCommands}
 
@@ -203,7 +203,7 @@ auto result = sprite.clear_all_commands(clean_cut, options);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                    | `integer`           | yes      | The sprite handle.                                                      |
 | `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`  |          | The range end in milliseconds (unbounded when omitted).                 |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether any commands were cleared
+**Returns** `boolean`: Whether any commands were cleared
 
 ## clearCommands {#clearCommands}
 
@@ -261,7 +261,7 @@ auto result = sprite.clear_commands(kind, options);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                    | `integer`                                                              | yes      | The sprite handle.                                                      |
 | `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                     |          | The range end in milliseconds (unbounded when omitted).                 |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether any commands were cleared
+**Returns** `boolean`: Whether any commands were cleared
 
 ## colorEasingAt {#colorEasingAt}
 
@@ -311,7 +311,7 @@ auto result = sprite.color_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## colorHsbEasingAt {#colorHsbEasingAt}
 
@@ -361,7 +361,7 @@ auto result = sprite.color_hsb_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## command {#command}
 
@@ -370,50 +370,50 @@ Append a typed sprite command such as move, scale, fade or parameter.
 ::: code-group
 
 ```ts [TypeScript]
-const result = sprite.command(kind, time, value);
-const result = sprite.command(kind, startTime, endTime, startValue, endValue);
-const result = sprite.command(kind, easing, startTime, endTime, startValue, endValue);
-const result = sprite.command(kind, easing, startTime, endTime, startValue, endValue, options);
+sprite.command(kind, time, value);
+sprite.command(kind, startTime, endTime, startValue, endValue);
+sprite.command(kind, easing, startTime, endTime, startValue, endValue);
+sprite.command(kind, easing, startTime, endTime, startValue, endValue, options);
 ```
 
 ```ts [WebAssembly]
-const result = sprite.command(options);
+sprite.command(options);
 ```
 
 ```csharp [C#]
-var result = sprite.Command(kind, time, value);
-var result = sprite.Command(kind, startTime, endTime, startValue, endValue);
-var result = sprite.Command(kind, easing, startTime, endTime, startValue, endValue);
-var result = sprite.Command(kind, easing, startTime, endTime, startValue, endValue, options);
+sprite.Command(kind, time, value);
+sprite.Command(kind, startTime, endTime, startValue, endValue);
+sprite.Command(kind, easing, startTime, endTime, startValue, endValue);
+sprite.Command(kind, easing, startTime, endTime, startValue, endValue, options);
 ```
 
 ```java [Java]
-var result = sprite.command(kind, time, value);
-var result = sprite.command(kind, startTime, endTime, startValue, endValue);
-var result = sprite.command(kind, easing, startTime, endTime, startValue, endValue);
-var result = sprite.command(kind, easing, startTime, endTime, startValue, endValue, options);
+sprite.command(kind, time, value);
+sprite.command(kind, startTime, endTime, startValue, endValue);
+sprite.command(kind, easing, startTime, endTime, startValue, endValue);
+sprite.command(kind, easing, startTime, endTime, startValue, endValue, options);
 ```
 
 ```python [Python]
-result = sprite.command(kind, time, value)
-result = sprite.command(kind, startTime, endTime, startValue, endValue)
-result = sprite.command(kind, easing, startTime, endTime, startValue, endValue)
-result = sprite.command(kind, easing, startTime, endTime, startValue, endValue, options)
+sprite.command(kind, time, value)
+sprite.command(kind, startTime, endTime, startValue, endValue)
+sprite.command(kind, easing, startTime, endTime, startValue, endValue)
+sprite.command(kind, easing, startTime, endTime, startValue, endValue, options)
 ```
 
 ```go [Go]
-result, _, err := sprite.Command(ctx, options.CommandOptions{EndTime: endTime, Kind: kind, StartTime: startTime})
+_, err := sprite.Command(ctx, options.CommandOptions{EndTime: endTime, Kind: kind, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = sprite.command(CommandOptions::new(end_time, kind, start_time))?;
+sprite.command(CommandOptions::new(end_time, kind, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = sprite.command(kind, time, value);
-auto result = sprite.command(kind, start_time, end_time, start_value, end_value);
-auto result = sprite.command(kind, easing, start_time, end_time, start_value, end_value);
-auto result = sprite.command(kind, easing, start_time, end_time, start_value, end_value, options);
+sprite.command(kind, time, value);
+sprite.command(kind, start_time, end_time, start_value, end_value);
+sprite.command(kind, easing, start_time, end_time, start_value, end_value);
+sprite.command(kind, easing, start_time, end_time, start_value, end_value, options);
 ```
 
 :::
@@ -432,7 +432,7 @@ auto result = sprite.command(kind, easing, start_time, end_time, start_value, en
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`   |          | The typed start value (scalar, point, color or parameter). |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The command start time in milliseconds.                    |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The command was appended to the sprite
+**Returns** nothing.
 
 ## commands {#commands}
 
@@ -592,35 +592,35 @@ Close the most recent loop or trigger command group on the sprite.
 ::: code-group
 
 ```ts [TypeScript]
-const result = sprite.endGroup();
+sprite.endGroup();
 ```
 
 ```ts [WebAssembly]
-const result = sprite.endGroup();
+sprite.endGroup();
 ```
 
 ```csharp [C#]
-var result = sprite.EndGroup();
+sprite.EndGroup();
 ```
 
 ```java [Java]
-var result = sprite.endGroup();
+sprite.endGroup();
 ```
 
 ```python [Python]
-result = sprite.end_group()
+sprite.end_group()
 ```
 
 ```go [Go]
-result, _, err := sprite.EndGroup(ctx)
+_, err := sprite.EndGroup(ctx)
 ```
 
 ```rust [Rust]
-let result = sprite.end_group()?;
+sprite.end_group()?;
 ```
 
 ```cpp [C++]
-auto result = sprite.end_group();
+sprite.end_group();
 ```
 
 :::
@@ -632,7 +632,7 @@ auto result = sprite.end_group();
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The active loop or trigger group was closed
+**Returns** nothing.
 
 ## fadeEasingAt {#fadeEasingAt}
 
@@ -682,7 +682,7 @@ auto result = sprite.fade_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## flipHEasingAt {#flipHEasingAt}
 
@@ -732,7 +732,7 @@ auto result = sprite.flip_h_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## flipVEasingAt {#flipVEasingAt}
 
@@ -782,7 +782,7 @@ auto result = sprite.flip_v_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## info {#info}
 
@@ -889,7 +889,7 @@ auto result = sprite.in_screen_bounds(time, size, options);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                | `integer`                                            | yes      | The sprite handle.                                                      |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number`                                             | yes      | The sample time in milliseconds.                                        |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the sprite's sampled bounds intersect the screen
+**Returns** `boolean`: Whether the sprite's sampled bounds intersect the screen
 
 ## isActive {#isActive}
 
@@ -939,7 +939,7 @@ auto result = sprite.is_active(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether any command is active at the time
+**Returns** `boolean`: Whether any command is active at the time
 
 ## moveEasingAt {#moveEasingAt}
 
@@ -989,7 +989,7 @@ auto result = sprite.move_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## moveXEasingAt {#moveXEasingAt}
 
@@ -1039,7 +1039,7 @@ auto result = sprite.move_x_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## moveYEasingAt {#moveYEasingAt}
 
@@ -1089,7 +1089,7 @@ auto result = sprite.move_y_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## parameterEasingAt {#parameterEasingAt}
 
@@ -1139,7 +1139,7 @@ auto result = sprite.parameter_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## rotateEasingAt {#rotateEasingAt}
 
@@ -1189,7 +1189,7 @@ auto result = sprite.rotate_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## scaleEasingAt {#scaleEasingAt}
 
@@ -1239,7 +1239,7 @@ auto result = sprite.scale_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## scaleVecEasingAt {#scaleVecEasingAt}
 
@@ -1289,7 +1289,7 @@ auto result = sprite.scale_vec_easing_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
+**Returns** `number`: The eased normalized progress at the requested time
 
 ## setExclude {#setExclude}
 
@@ -1298,35 +1298,35 @@ Set whether the sprite is excluded from storyboard output.
 ::: code-group
 
 ```ts [TypeScript]
-const result = sprite.setExclude(exclude);
+sprite.setExclude(exclude);
 ```
 
 ```ts [WebAssembly]
-const result = sprite.setExclude(options);
+sprite.setExclude(options);
 ```
 
 ```csharp [C#]
-var result = sprite.SetExclude(exclude);
+sprite.SetExclude(exclude);
 ```
 
 ```java [Java]
-var result = sprite.setExclude(exclude);
+sprite.setExclude(exclude);
 ```
 
 ```python [Python]
-result = sprite.set_exclude(exclude)
+sprite.set_exclude(exclude)
 ```
 
 ```go [Go]
-result, _, err := sprite.SetExclude(ctx, options.SpriteExcludeOptions{Exclude: exclude})
+_, err := sprite.SetExclude(ctx, options.SpriteExcludeOptions{Exclude: exclude})
 ```
 
 ```rust [Rust]
-let result = sprite.set_exclude(SpriteExcludeOptions::new(exclude))?;
+sprite.set_exclude(SpriteExcludeOptions::new(exclude))?;
 ```
 
 ```cpp [C++]
-auto result = sprite.set_exclude(exclude);
+sprite.set_exclude(exclude);
 ```
 
 :::
@@ -1339,7 +1339,7 @@ auto result = sprite.set_exclude(exclude);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)     | `integer` | yes      | The layer handle.                           |
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)   | `integer` | yes      | The sprite handle.                          |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The sprite excluded flag was updated
+**Returns** nothing.
 
 ## setInitialState {#setInitialState}
 
@@ -1420,35 +1420,35 @@ Set the sprite's display name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = sprite.setName(name);
+sprite.setName(name);
 ```
 
 ```ts [WebAssembly]
-const result = sprite.setName(options);
+sprite.setName(options);
 ```
 
 ```csharp [C#]
-var result = sprite.SetName(name);
+sprite.SetName(name);
 ```
 
 ```java [Java]
-var result = sprite.setName(name);
+sprite.setName(name);
 ```
 
 ```python [Python]
-result = sprite.set_name(name)
+sprite.set_name(name)
 ```
 
 ```go [Go]
-result, _, err := sprite.SetName(ctx, options.SpriteNameOptions{Name: name})
+_, err := sprite.SetName(ctx, options.SpriteNameOptions{Name: name})
 ```
 
 ```rust [Rust]
-let result = sprite.set_name(SpriteNameOptions::new(name))?;
+sprite.set_name(SpriteNameOptions::new(name))?;
 ```
 
 ```cpp [C++]
-auto result = sprite.set_name(name);
+sprite.set_name(name);
 ```
 
 :::
@@ -1461,7 +1461,7 @@ auto result = sprite.set_name(name);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)     | `string`  | yes      | The new sprite name. |
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.   |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The sprite display name was updated
+**Returns** nothing.
 
 ## startLoopGroup {#startLoopGroup}
 
@@ -1470,35 +1470,35 @@ Start a loop command group on the sprite with a count and start time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = sprite.startLoopGroup(startTime, count);
+sprite.startLoopGroup(startTime, count);
 ```
 
 ```ts [WebAssembly]
-const result = sprite.startLoopGroup(options);
+sprite.startLoopGroup(options);
 ```
 
 ```csharp [C#]
-var result = sprite.StartLoopGroup(startTime, count);
+sprite.StartLoopGroup(startTime, count);
 ```
 
 ```java [Java]
-var result = sprite.startLoopGroup(startTime, count);
+sprite.startLoopGroup(startTime, count);
 ```
 
 ```python [Python]
-result = sprite.start_loop_group(startTime, count)
+sprite.start_loop_group(startTime, count)
 ```
 
 ```go [Go]
-result, _, err := sprite.StartLoopGroup(ctx, options.StartLoopGroupOptions{Count: count, StartTime: startTime})
+_, err := sprite.StartLoopGroup(ctx, options.StartLoopGroupOptions{Count: count, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = sprite.start_loop_group(StartLoopGroupOptions::new(count, start_time))?;
+sprite.start_loop_group(StartLoopGroupOptions::new(count, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = sprite.start_loop_group(start_time, count);
+sprite.start_loop_group(start_time, count);
 ```
 
 :::
@@ -1512,7 +1512,7 @@ auto result = sprite.start_loop_group(start_time, count);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                       | `integer` | yes      | The sprite handle.                   |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`  | yes      | The loop start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The loop group was started on the sprite
+**Returns** nothing.
 
 ## startTriggerGroup {#startTriggerGroup}
 
@@ -1521,35 +1521,35 @@ Start a trigger command group on the sprite with a name, time span and group id.
 ::: code-group
 
 ```ts [TypeScript]
-const result = sprite.startTriggerGroup(name, startTime, endTime, group);
+sprite.startTriggerGroup(name, startTime, endTime, group);
 ```
 
 ```ts [WebAssembly]
-const result = sprite.startTriggerGroup(options);
+sprite.startTriggerGroup(options);
 ```
 
 ```csharp [C#]
-var result = sprite.StartTriggerGroup(name, startTime, endTime, group);
+sprite.StartTriggerGroup(name, startTime, endTime, group);
 ```
 
 ```java [Java]
-var result = sprite.startTriggerGroup(name, startTime, endTime, group);
+sprite.startTriggerGroup(name, startTime, endTime, group);
 ```
 
 ```python [Python]
-result = sprite.start_trigger_group(name, startTime, endTime, group)
+sprite.start_trigger_group(name, startTime, endTime, group)
 ```
 
 ```go [Go]
-result, _, err := sprite.StartTriggerGroup(ctx, options.StartTriggerGroupOptions{EndTime: endTime, Group: group, Name: name, StartTime: startTime})
+_, err := sprite.StartTriggerGroup(ctx, options.StartTriggerGroupOptions{EndTime: endTime, Group: group, Name: name, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = sprite.start_trigger_group(StartTriggerGroupOptions::new(end_time, group, name, start_time))?;
+sprite.start_trigger_group(StartTriggerGroupOptions::new(end_time, group, name, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = sprite.start_trigger_group(name, start_time, end_time, group);
+sprite.start_trigger_group(name, start_time, end_time, group);
 ```
 
 :::
@@ -1565,7 +1565,7 @@ auto result = sprite.start_trigger_group(name, start_time, end_time, group);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                       | `integer` | yes      | The sprite handle.                       |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`  | yes      | The trigger start time in milliseconds.  |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The trigger group was started on the sprite
+**Returns** nothing.
 
 ## stateAt {#stateAt}
 
@@ -1776,4 +1776,4 @@ auto result = sprite.write_osb(export_settings);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                        | `integer`                                                          | yes      | The layer handle.                |
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                      | `integer`                                                          | yes      | The sprite handle.               |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The sprite's `.osb` text
+**Returns** `string`: The sprite's `.osb` text

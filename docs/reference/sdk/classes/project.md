@@ -592,4 +592,4 @@ auto result = Project::write_manifest(manifest);
 | ----------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------- |
 | `manifest` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Manifest` (C#, Go) | [ProjectManifest](/reference/sdk/models/p#ProjectManifest) | yes      | The manifest. |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The YAML
+**Returns** `string`: The YAML

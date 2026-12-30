@@ -7,6 +7,8 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
+Inherits [World](/reference/sdk/classes/world) → [StoryboardObjectGenerator](/reference/sdk/classes/storyboardobjectgenerator).
+
 | Method            | Summary                                                                                                                                                               |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [create](#create) | Create a world value with an initial empty 2D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world. |
@@ -81,4 +83,4 @@ auto result = world2d.create(children, options);
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go)                   | [TransformTimeline3d](/reference/sdk/models/t#TransformTimeline3d) \| `null` |          | The world node's per-field transform timeline applied to elements in the world.           |
 | `zDepth` (TypeScript, WebAssembly, Java, Python) · `ZDepth` (C#, Go) · `z_depth` (Rust, C++)          | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root depth-offset keyframes applied to elements in the world.                       |
 
-**Returns** [World](/reference/sdk/models/w#World): Create a world value with an initial empty 2D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+**Returns** [World2d](/reference/sdk/classes/world2d): Create a world value with an initial empty 2D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.

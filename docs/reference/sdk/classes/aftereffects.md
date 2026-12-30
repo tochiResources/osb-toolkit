@@ -143,40 +143,40 @@ Clear the shared memory and disk cache used by After Effects baking and generato
 ::: code-group
 
 ```ts [TypeScript]
-const result = AfterEffects.clearCache();
+AfterEffects.clearCache();
 ```
 
 ```ts [WebAssembly]
-const result = AfterEffects.clearCache();
+AfterEffects.clearCache();
 ```
 
 ```csharp [C#]
-var result = AfterEffects.ClearCache();
+AfterEffects.ClearCache();
 ```
 
 ```java [Java]
-var result = AfterEffects.clearCache();
+AfterEffects.clearCache();
 ```
 
 ```python [Python]
-result = AfterEffects.clear_cache()
+AfterEffects.clear_cache()
 ```
 
 ```go [Go]
-result, _, err := client.AfterEffects.ClearCache(ctx)
+_, err := client.AfterEffects.ClearCache(ctx)
 ```
 
 ```rust [Rust]
-let result = AfterEffects::clear_cache()?;
+AfterEffects::clear_cache()?;
 ```
 
 ```cpp [C++]
-auto result = AfterEffects::clear_cache();
+AfterEffects::clear_cache();
 ```
 
 :::
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The cache was cleared
+**Returns** nothing.
 
 ## parseAep {#parseAep}
 

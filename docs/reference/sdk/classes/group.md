@@ -46,35 +46,35 @@ Record a depth index on the group for ordering diagnostics and exports.
 ::: code-group
 
 ```ts [TypeScript]
-const result = group.addIndex(index);
+group.addIndex(index);
 ```
 
 ```ts [WebAssembly]
-const result = group.addIndex(options);
+group.addIndex(options);
 ```
 
 ```csharp [C#]
-var result = group.AddIndex(index);
+group.AddIndex(index);
 ```
 
 ```java [Java]
-var result = group.addIndex(index);
+group.addIndex(index);
 ```
 
 ```python [Python]
-result = group.add_index(index)
+group.add_index(index)
 ```
 
 ```go [Go]
-result, _, err := group.AddIndex(ctx, options.GroupAddIndexOptions{Index: index})
+_, err := group.AddIndex(ctx, options.GroupAddIndexOptions{Index: index})
 ```
 
 ```rust [Rust]
-let result = group.add_index(GroupAddIndexOptions::new(index))?;
+group.add_index(GroupAddIndexOptions::new(index))?;
 ```
 
 ```cpp [C++]
-auto result = group.add_index(index);
+group.add_index(index);
 ```
 
 :::
@@ -86,7 +86,7 @@ auto result = group.add_index(index);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `number`  | yes      | The index to record. |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle.    |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The depth index was recorded on the group
+**Returns** nothing.
 
 ## changePosition {#changePosition}
 
@@ -95,35 +95,35 @@ Move the group to a different standard osu! layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = group.changePosition(osbLayer);
+group.changePosition(osbLayer);
 ```
 
 ```ts [WebAssembly]
-const result = group.changePosition(options);
+group.changePosition(options);
 ```
 
 ```csharp [C#]
-var result = group.ChangePosition(osbLayer);
+group.ChangePosition(osbLayer);
 ```
 
 ```java [Java]
-var result = group.changePosition(osbLayer);
+group.changePosition(osbLayer);
 ```
 
 ```python [Python]
-result = group.change_position(osbLayer)
+group.change_position(osbLayer)
 ```
 
 ```go [Go]
-result, _, err := group.ChangePosition(ctx, options.GroupChangePositionOptions{OsbLayer: osbLayer})
+_, err := group.ChangePosition(ctx, options.GroupChangePositionOptions{OsbLayer: osbLayer})
 ```
 
 ```rust [Rust]
-let result = group.change_position(GroupChangePositionOptions::new(osb_layer))?;
+group.change_position(GroupChangePositionOptions::new(osb_layer))?;
 ```
 
 ```cpp [C++]
-auto result = group.change_position(osb_layer);
+group.change_position(osb_layer);
 ```
 
 :::
@@ -135,7 +135,7 @@ auto result = group.change_position(osb_layer);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                    | yes      | The group handle.           |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++) | [OsbLayer](/reference/sdk/models/o#OsbLayer) | yes      | The destination osu! layer. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The group was moved to the requested osu! layer
+**Returns** nothing.
 
 ## clearAllCommands {#clearAllCommands}
 
@@ -196,7 +196,7 @@ auto result = group.clear_all_commands(clean_cut, options);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`           | yes      | The group handle.                                                       |
 | `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`  |          | The range end in milliseconds (unbounded when omitted).                 |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether any commands were cleared
+**Returns** `boolean`: Whether any commands were cleared
 
 ## clearCommands {#clearCommands}
 
@@ -253,7 +253,7 @@ auto result = group.clear_commands(kind, options);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                                              | yes      | The group handle.                                                       |
 | `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                     |          | The range end in milliseconds (unbounded when omitted).                 |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether any commands were cleared
+**Returns** `boolean`: Whether any commands were cleared
 
 ## command {#command}
 
@@ -262,50 +262,50 @@ Append a transform command to the group that applies vector math to all descenda
 ::: code-group
 
 ```ts [TypeScript]
-const result = group.command(kind, time, value);
-const result = group.command(kind, startTime, endTime, startValue, endValue);
-const result = group.command(kind, easing, startTime, endTime, startValue, endValue);
-const result = group.command(kind, easing, startTime, endTime, startValue, endValue, options);
+group.command(kind, time, value);
+group.command(kind, startTime, endTime, startValue, endValue);
+group.command(kind, easing, startTime, endTime, startValue, endValue);
+group.command(kind, easing, startTime, endTime, startValue, endValue, options);
 ```
 
 ```ts [WebAssembly]
-const result = group.command(options);
+group.command(options);
 ```
 
 ```csharp [C#]
-var result = group.Command(kind, time, value);
-var result = group.Command(kind, startTime, endTime, startValue, endValue);
-var result = group.Command(kind, easing, startTime, endTime, startValue, endValue);
-var result = group.Command(kind, easing, startTime, endTime, startValue, endValue, options);
+group.Command(kind, time, value);
+group.Command(kind, startTime, endTime, startValue, endValue);
+group.Command(kind, easing, startTime, endTime, startValue, endValue);
+group.Command(kind, easing, startTime, endTime, startValue, endValue, options);
 ```
 
 ```java [Java]
-var result = group.command(kind, time, value);
-var result = group.command(kind, startTime, endTime, startValue, endValue);
-var result = group.command(kind, easing, startTime, endTime, startValue, endValue);
-var result = group.command(kind, easing, startTime, endTime, startValue, endValue, options);
+group.command(kind, time, value);
+group.command(kind, startTime, endTime, startValue, endValue);
+group.command(kind, easing, startTime, endTime, startValue, endValue);
+group.command(kind, easing, startTime, endTime, startValue, endValue, options);
 ```
 
 ```python [Python]
-result = group.command(kind, time, value)
-result = group.command(kind, startTime, endTime, startValue, endValue)
-result = group.command(kind, easing, startTime, endTime, startValue, endValue)
-result = group.command(kind, easing, startTime, endTime, startValue, endValue, options)
+group.command(kind, time, value)
+group.command(kind, startTime, endTime, startValue, endValue)
+group.command(kind, easing, startTime, endTime, startValue, endValue)
+group.command(kind, easing, startTime, endTime, startValue, endValue, options)
 ```
 
 ```go [Go]
-result, _, err := group.Command(ctx, options.GroupCommandOptions{EndTime: endTime, Kind: kind, StartTime: startTime})
+_, err := group.Command(ctx, options.GroupCommandOptions{EndTime: endTime, Kind: kind, StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = group.command(GroupCommandOptions::new(end_time, kind, start_time))?;
+group.command(GroupCommandOptions::new(end_time, kind, start_time))?;
 ```
 
 ```cpp [C++]
-auto result = group.command(kind, time, value);
-auto result = group.command(kind, start_time, end_time, start_value, end_value);
-auto result = group.command(kind, easing, start_time, end_time, start_value, end_value);
-auto result = group.command(kind, easing, start_time, end_time, start_value, end_value, options);
+group.command(kind, time, value);
+group.command(kind, start_time, end_time, start_value, end_value);
+group.command(kind, easing, start_time, end_time, start_value, end_value);
+group.command(kind, easing, start_time, end_time, start_value, end_value, options);
 ```
 
 :::
@@ -323,7 +323,7 @@ auto result = group.command(kind, easing, start_time, end_time, start_value, end
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`   |          | The typed start value (scalar, point, color or parameter). |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The command start time in milliseconds.                    |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The transform command was appended to the group
+**Returns** nothing.
 
 ## commands {#commands}
 
@@ -479,7 +479,7 @@ auto result = group.create_animation(path, frames, frame_delay, loop_type, origi
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`                                           | yes      | The texture path (relative to the mapset).               |
 | `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)         | yes      | The initial position.                                    |
 
-**Returns** [Handle](/reference/sdk/models/h#Handle): The new animation handle inside the group
+**Returns** [Animation](/reference/sdk/classes/animation): The new animation handle inside the group
 
 ## createGroup {#createGroup}
 
@@ -527,7 +527,7 @@ auto result = group.create_group();
 | ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
-**Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The created nested group handle under the layer or group
+**Returns** [Group](/reference/sdk/classes/group): The created nested group handle under the layer or group
 
 ## createSample {#createSample}
 
@@ -589,7 +589,7 @@ auto result = group.create_sample(path, time, volume, layer);
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                 | `number`            | yes      | The sample time in milliseconds.                         |
 | `volume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Volume` (C#, Go)                             | `number` \| `null`  |          | The sample volume (`0..=100`).                           |
 
-**Returns** [SampleHandle](/reference/sdk/models/s#SampleHandle): The new sample handle inside the group
+**Returns** [Sample](/reference/sdk/classes/sample): The new sample handle inside the group
 
 ## createSprite {#createSprite}
 
@@ -651,7 +651,7 @@ auto result = group.create_sprite(path, origin, position, layer);
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`                                             | yes      | The texture path (relative to the mapset).                |
 | `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The initial position; omitted means the sprite's default. |
 
-**Returns** [Handle](/reference/sdk/models/h#Handle): The new sprite handle inside the group
+**Returns** [Sprite](/reference/sdk/classes/sprite): The new sprite handle inside the group
 
 ## createText {#createText}
 
@@ -725,7 +725,7 @@ auto result = group.create_text(text, position, unit, style, options);
 | `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)           | `string`                                       | yes      | The text.                                         |
 | `unit` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Unit` (C#, Go)           | [TextUnit](/reference/sdk/models/t#TextUnit)   |          | How the text is split into sprites.               |
 
-**Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The group holding the text's unit sprites, in reading order
+**Returns** [Group](/reference/sdk/classes/group): The group holding the text's unit sprites, in reading order
 
 ## discard {#discard}
 
@@ -773,7 +773,7 @@ auto result = group.discard();
 | ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
-**Returns** [GroupDiscardResult](/reference/sdk/models/g#GroupDiscardResult): The remaining top-level layer count
+**Returns** `number`: The remaining top-level layer count
 
 ## discardSprite {#discardSprite}
 
@@ -822,7 +822,7 @@ auto result = group.discard_sprite();
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the sprite was discarded
+**Returns** `boolean`: Whether the sprite was discarded
 
 ## flush {#flush}
 
@@ -870,7 +870,7 @@ auto result = group.flush();
 | ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
-**Returns** [GroupFlushResult](/reference/sdk/models/g#GroupFlushResult): The number of sprites removed
+**Returns** `number`: The number of sprites removed
 
 ## getAnimation {#getAnimation}
 
@@ -919,7 +919,7 @@ auto result = group.get_animation(index);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The index among the layer's sprites, animations or samples. |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The layer or group handle.                                  |
 
-**Returns** [Handle](/reference/sdk/models/h#Handle): The animation handle
+**Returns** [Animation](/reference/sdk/classes/animation): The animation handle
 
 ## getSample {#getSample}
 
@@ -968,7 +968,7 @@ auto result = group.get_sample(index);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The index among the layer's sprites, animations or samples. |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The layer or group handle.                                  |
 
-**Returns** [SampleHandle](/reference/sdk/models/s#SampleHandle): The sample handle
+**Returns** [Sample](/reference/sdk/classes/sample): The sample handle
 
 ## getSprite {#getSprite}
 
@@ -1017,7 +1017,7 @@ auto result = group.get_sprite(index);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The index among the layer's sprites, animations or samples. |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The layer or group handle.                                  |
 
-**Returns** [Handle](/reference/sdk/models/h#Handle): The sprite handle
+**Returns** [Sprite](/reference/sdk/classes/sprite): The sprite handle
 
 ## indexes {#indexes}
 
@@ -1122,7 +1122,7 @@ auto result = group.in_screen_bounds(time, size, options);
 | `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)                                    | [Vector2](/reference/sdk/models/v#Vector2)           | yes      | The group bitmap size in pixels.                                        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number`                                             | yes      | The sample time in milliseconds.                                        |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the group's bounds intersect the screen
+**Returns** `boolean`: Whether the group's bounds intersect the screen
 
 ## isActive {#isActive}
 
@@ -1171,7 +1171,7 @@ auto result = group.is_active(time);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle.                |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether a group command is active
+**Returns** `boolean`: Whether a group command is active
 
 ## moveToBottom {#moveToBottom}
 
@@ -1180,35 +1180,35 @@ Move the group first among its siblings so it draws below them.
 ::: code-group
 
 ```ts [TypeScript]
-const result = group.moveToBottom();
+group.moveToBottom();
 ```
 
 ```ts [WebAssembly]
-const result = group.moveToBottom();
+group.moveToBottom();
 ```
 
 ```csharp [C#]
-var result = group.MoveToBottom();
+group.MoveToBottom();
 ```
 
 ```java [Java]
-var result = group.moveToBottom();
+group.moveToBottom();
 ```
 
 ```python [Python]
-result = group.move_to_bottom()
+group.move_to_bottom()
 ```
 
 ```go [Go]
-result, _, err := group.MoveToBottom(ctx)
+_, err := group.MoveToBottom(ctx)
 ```
 
 ```rust [Rust]
-let result = group.move_to_bottom()?;
+group.move_to_bottom()?;
 ```
 
 ```cpp [C++]
-auto result = group.move_to_bottom();
+group.move_to_bottom();
 ```
 
 :::
@@ -1219,7 +1219,7 @@ auto result = group.move_to_bottom();
 | ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The group was moved to draw below its siblings
+**Returns** nothing.
 
 ## moveToTop {#moveToTop}
 
@@ -1228,35 +1228,35 @@ Move the group last among its siblings so it draws above them.
 ::: code-group
 
 ```ts [TypeScript]
-const result = group.moveToTop();
+group.moveToTop();
 ```
 
 ```ts [WebAssembly]
-const result = group.moveToTop();
+group.moveToTop();
 ```
 
 ```csharp [C#]
-var result = group.MoveToTop();
+group.MoveToTop();
 ```
 
 ```java [Java]
-var result = group.moveToTop();
+group.moveToTop();
 ```
 
 ```python [Python]
-result = group.move_to_top()
+group.move_to_top()
 ```
 
 ```go [Go]
-result, _, err := group.MoveToTop(ctx)
+_, err := group.MoveToTop(ctx)
 ```
 
 ```rust [Rust]
-let result = group.move_to_top()?;
+group.move_to_top()?;
 ```
 
 ```cpp [C++]
-auto result = group.move_to_top();
+group.move_to_top();
 ```
 
 :::
@@ -1267,7 +1267,7 @@ auto result = group.move_to_top();
 | ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The group was moved to draw above its siblings
+**Returns** nothing.
 
 ## reverseDepth {#reverseDepth}
 
@@ -1276,35 +1276,35 @@ Set whether the group's children are emitted in reverse depth order.
 ::: code-group
 
 ```ts [TypeScript]
-const result = group.reverseDepth(value);
+group.reverseDepth(value);
 ```
 
 ```ts [WebAssembly]
-const result = group.reverseDepth(options);
+group.reverseDepth(options);
 ```
 
 ```csharp [C#]
-var result = group.ReverseDepth(value);
+group.ReverseDepth(value);
 ```
 
 ```java [Java]
-var result = group.reverseDepth(value);
+group.reverseDepth(value);
 ```
 
 ```python [Python]
-result = group.reverse_depth(value)
+group.reverse_depth(value)
 ```
 
 ```go [Go]
-result, _, err := group.ReverseDepth(ctx, options.GroupReverseDepthOptions{Value: value})
+_, err := group.ReverseDepth(ctx, options.GroupReverseDepthOptions{Value: value})
 ```
 
 ```rust [Rust]
-let result = group.reverse_depth(GroupReverseDepthOptions::new(value))?;
+group.reverse_depth(GroupReverseDepthOptions::new(value))?;
 ```
 
 ```cpp [C++]
-auto result = group.reverse_depth(value);
+group.reverse_depth(value);
 ```
 
 :::
@@ -1316,7 +1316,7 @@ auto result = group.reverse_depth(value);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle.                              |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `boolean` | yes      | Whether children are emitted in reverse order. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The group reverse-depth flag was updated
+**Returns** nothing.
 
 ## samples {#samples}
 

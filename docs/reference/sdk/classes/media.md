@@ -411,40 +411,40 @@ Extract the audio track from a media file to the requested output path.
 ::: code-group
 
 ```ts [TypeScript]
-const result = Media.extractAudio(input, output);
-const result = Media.extractAudio(input, output, options);
+Media.extractAudio(input, output);
+Media.extractAudio(input, output, options);
 ```
 
 ```ts [WebAssembly]
-const result = Media.extractAudio(options);
+Media.extractAudio(options);
 ```
 
 ```csharp [C#]
-var result = Media.ExtractAudio(input, output);
-var result = Media.ExtractAudio(input, output, options);
+Media.ExtractAudio(input, output);
+Media.ExtractAudio(input, output, options);
 ```
 
 ```java [Java]
-var result = Media.extractAudio(input, output);
-var result = Media.extractAudio(input, output, options);
+Media.extractAudio(input, output);
+Media.extractAudio(input, output, options);
 ```
 
 ```python [Python]
-result = Media.extract_audio(input, output)
-result = Media.extract_audio(input, output, options)
+Media.extract_audio(input, output)
+Media.extract_audio(input, output, options)
 ```
 
 ```go [Go]
-result, _, err := client.Media.ExtractAudio(ctx, options.ExtractAudioOptions{Input: input, Output: output})
+_, err := client.Media.ExtractAudio(ctx, options.ExtractAudioOptions{Input: input, Output: output})
 ```
 
 ```rust [Rust]
-let result = Media::extract_audio(ExtractAudioOptions::new(input, output))?;
+Media::extract_audio(ExtractAudioOptions::new(input, output))?;
 ```
 
 ```cpp [C++]
-auto result = Media::extract_audio(input, output);
-auto result = Media::extract_audio(input, output, options);
+Media::extract_audio(input, output);
+Media::extract_audio(input, output, options);
 ```
 
 :::
@@ -457,7 +457,7 @@ auto result = Media::extract_audio(input, output, options);
 | `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go)                            | `string`           | yes      | The input media path.                                                           |
 | `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go)                          | `string`           | yes      | The output audio path (its extension selects the format).                       |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The audio track was extracted to the requested output path
+**Returns** nothing.
 
 ## extractFrames {#extractFrames}
 

@@ -76,6 +76,27 @@ auto result = Text::create_style(size, color, font, options);
 
 :::
 
+**Parameters** (the fields of `TextStyleCreateOptions`)
+
+| Name                                                                                                              | Type                                                           | Required | Description                                                                                   |
+| ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------- |
+| `align` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Align` (C#, Go)                                     | [TextAlign](/reference/sdk/models/t#TextAlign)                 |          | How lines align inside the block.                                                             |
+| `boxHeight` (TypeScript, WebAssembly, Java, Python) · `BoxHeight` (C#, Go) · `box_height` (Rust, C++)             | `number` \| `null`                                             |          | Paragraph box height; glyphs outside are clipped when rendered.                               |
+| `boxWidth` (TypeScript, WebAssembly, Java, Python) · `BoxWidth` (C#, Go) · `box_width` (Rust, C++)                | `number` \| `null`                                             |          | Paragraph box width used for wrapping and alignment.                                          |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                                     | [Color4](/reference/sdk/models/c#Color4)                       |          | The fill color.                                                                               |
+| `direction` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Direction` (C#, Go)                             | [TextDirection](/reference/sdk/models/t#TextDirection)         |          | The reading direction.                                                                        |
+| `effects` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Effects` (C#, Go)                                 | [ImageOptions](/reference/sdk/models/i#ImageOptions) \| `null` |          | Image effects (glow, shadow, outline, gradient, pattern, ...) applied to each rendered image. |
+| `font` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Font` (C#, Go)                                       | [TextFont](/reference/sdk/models/t#TextFont)                   |          | The font.                                                                                     |
+| `justify` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Justify` (C#, Go)                                 | [TextJustify](/reference/sdk/models/t#TextJustify) \| `null`   |          | Paragraph justification; overrides `align` when set.                                          |
+| `kerning` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kerning` (C#, Go)                                 | [TextKernRun](/reference/sdk/models/t#TextKernRun)[]           |          | Per-character manual kerning runs.                                                            |
+| `letterSpacing` (TypeScript, WebAssembly, Java, Python) · `LetterSpacing` (C#, Go) · `letter_spacing` (Rust, C++) | `number`                                                       |          | Extra space between characters in pixels (tracking).                                          |
+| `lineHeight` (TypeScript, WebAssembly, Java, Python) · `LineHeight` (C#, Go) · `line_height` (Rust, C++)          | `number`                                                       |          | The line height as a multiple of the font's natural line height.                              |
+| `maxWidth` (TypeScript, WebAssembly, Java, Python) · `MaxWidth` (C#, Go) · `max_width` (Rust, C++)                | `number` \| `null`                                             |          | Wrap horizontal lines longer than this many pixels at word boundaries.                        |
+| `padding` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Padding` (C#, Go)                                 | `integer`                                                      |          | Transparent pixels around each rendered image, leaving room for effects.                      |
+| `runs` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Runs` (C#, Go)                                       | [TextStyleRun](/reference/sdk/models/t#TextStyleRun)[]         |          | Per-character style runs.                                                                     |
+| `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)                                       | `number`                                                       |          | The font size in pixels (the em height).                                                      |
+| `wordSpacing` (TypeScript, WebAssembly, Java, Python) · `WordSpacing` (C#, Go) · `word_spacing` (Rust, C++)       | `number`                                                       |          | Extra space added to whitespace characters in pixels.                                         |
+
 **Returns** [TextStyle](/reference/sdk/models/t#TextStyle): The text style
 
 ## layout {#layout}

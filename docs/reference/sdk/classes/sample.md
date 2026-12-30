@@ -126,7 +126,7 @@ auto result = sample.create(path, time, volume, layer);
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                 | `number`            | yes      | The sample time in milliseconds.                         |
 | `volume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Volume` (C#, Go)                             | `number` \| `null`  |          | The sample volume (`0..=100`).                           |
 
-**Returns** [SampleHandle](/reference/sdk/models/s#SampleHandle): The created sample handle
+**Returns** [Sample](/reference/sdk/classes/sample): The created sample handle
 
 ## info {#info}
 
@@ -184,35 +184,35 @@ Set whether a sample is excluded from storyboard output.
 ::: code-group
 
 ```ts [TypeScript]
-const result = sample.setExclude(exclude);
+sample.setExclude(exclude);
 ```
 
 ```ts [WebAssembly]
-const result = sample.setExclude(options);
+sample.setExclude(options);
 ```
 
 ```csharp [C#]
-var result = sample.SetExclude(exclude);
+sample.SetExclude(exclude);
 ```
 
 ```java [Java]
-var result = sample.setExclude(exclude);
+sample.setExclude(exclude);
 ```
 
 ```python [Python]
-result = sample.set_exclude(exclude)
+sample.set_exclude(exclude)
 ```
 
 ```go [Go]
-result, _, err := sample.SetExclude(ctx, options.SampleExcludeOptions{Exclude: exclude})
+_, err := sample.SetExclude(ctx, options.SampleExcludeOptions{Exclude: exclude})
 ```
 
 ```rust [Rust]
-let result = sample.set_exclude(SampleExcludeOptions::new(exclude))?;
+sample.set_exclude(SampleExcludeOptions::new(exclude))?;
 ```
 
 ```cpp [C++]
-auto result = sample.set_exclude(exclude);
+sample.set_exclude(exclude);
 ```
 
 :::
@@ -225,7 +225,7 @@ auto result = sample.set_exclude(exclude);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)     | `integer` | yes      | The layer handle.                           |
 | `sample` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sample` (C#, Go)   | `integer` | yes      | The sample handle.                          |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The sample excluded flag was updated
+**Returns** nothing.
 
 ## writeOsb {#writeOsb}
 
@@ -280,4 +280,4 @@ auto result = sample.write_osb(export_settings);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                        | `integer`                                                          | yes      | The layer handle.                |
 | `sample` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sample` (C#, Go)                                      | `integer`                                                          | yes      | The sample handle.               |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The sample's `.osb` line
+**Returns** `string`: The sample's `.osb` line

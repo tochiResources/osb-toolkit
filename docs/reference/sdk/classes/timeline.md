@@ -80,7 +80,7 @@ auto result = Timeline::add(timeline, channel, options);
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                   |          | The clip start time.          |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree.            |
 
-**Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The timeline with the clip added
+**Returns** [TimelineTree](/reference/sdk/models/t#TimelineTree): The timeline with the clip added
 
 ## allClips {#allClips}
 
@@ -128,7 +128,7 @@ auto result = Timeline::all_clips(timeline);
 | ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
-**Returns** [TimelineClipListResult](/reference/sdk/models/t#TimelineClipListResult): Every timeline clip in shared time coordinates
+**Returns** [TimelineClipItem](/reference/sdk/models/t#TimelineClipItem)[]: Every timeline clip in shared time coordinates
 
 ## call {#call}
 
@@ -182,7 +182,7 @@ auto result = Timeline::call(name, input);
 | `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
-**Returns** [HelperResult](/reference/sdk/models/h#HelperResult): The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
+**Returns** `unknown`: The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
 
 ## childCount {#childCount}
 
@@ -230,7 +230,7 @@ auto result = Timeline::child_count(timeline);
 | ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The number of direct child timelines
+**Returns** `number`: The number of direct child timelines
 
 ## clipCount {#clipCount}
 
@@ -278,7 +278,7 @@ auto result = Timeline::clip_count(timeline);
 | ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The total number of clips in the timeline tree
+**Returns** `number`: The total number of clips in the timeline tree
 
 ## duration {#duration}
 
@@ -326,7 +326,7 @@ auto result = Timeline::duration(timeline);
 | ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The latest clip end time in milliseconds
+**Returns** `number`: The latest clip end time in milliseconds
 
 ## flush {#flush}
 
@@ -374,7 +374,7 @@ auto result = Timeline::flush(timeline);
 | ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
-**Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The flattened timeline tree with absolute clip times
+**Returns** [TimelineTree](/reference/sdk/models/t#TimelineTree): The flattened timeline tree with absolute clip times
 
 ## group {#group}
 
@@ -428,7 +428,7 @@ auto result = Timeline::group(timeline, options);
 | `child` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Child` (C#, Go)       | [TimelineTree](/reference/sdk/models/t#TimelineTree) \| `null` |          | The child timeline to group. |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree)           | yes      | The timeline tree.           |
 
-**Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The timeline with the child group added
+**Returns** [TimelineTree](/reference/sdk/models/t#TimelineTree): The timeline with the child group added
 
 ## merge {#merge}
 
@@ -477,7 +477,7 @@ auto result = Timeline::merge(timeline, other);
 | `other` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Other` (C#, Go)       | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The other timeline. |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree.  |
 
-**Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The timeline with the other tree overlaid
+**Returns** [TimelineTree](/reference/sdk/models/t#TimelineTree): The timeline with the other tree overlaid
 
 ## new {#new}
 
@@ -519,7 +519,7 @@ auto result = Timeline::new();
 
 :::
 
-**Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): An empty timeline tree
+**Returns** [TimelineTree](/reference/sdk/models/t#TimelineTree): An empty timeline tree
 
 ## repeat {#repeat}
 
@@ -574,7 +574,7 @@ auto result = Timeline::repeat(timeline, options);
 | `pingPong` (TypeScript, WebAssembly, Java, Python) · `PingPong` (C#, Go) · `ping_pong` (Rust, C++) | `boolean` \| `null`                                  |          | Whether alternating copies ping-pong. |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go)                | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree.                    |
 
-**Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The repeated timeline tree
+**Returns** [TimelineTree](/reference/sdk/models/t#TimelineTree): The repeated timeline tree
 
 ## reverse {#reverse}
 
@@ -629,7 +629,7 @@ auto result = Timeline::reverse(timeline, options);
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                   |          | The range start.   |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
-**Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The time-reversed timeline tree
+**Returns** [TimelineTree](/reference/sdk/models/t#TimelineTree): The time-reversed timeline tree
 
 ## scale {#scale}
 
@@ -684,7 +684,7 @@ auto result = Timeline::scale(timeline, factor, options);
 | `factor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Factor` (C#, Go)     | `number`                                             | yes      | The scaling factor.      |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree.       |
 
-**Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The time-scaled timeline tree
+**Returns** [TimelineTree](/reference/sdk/models/t#TimelineTree): The time-scaled timeline tree
 
 ## shift {#shift}
 
@@ -733,7 +733,7 @@ auto result = Timeline::shift(timeline, delta);
 | `delta` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Delta` (C#, Go)       | `number`                                             | yes      | The shift delta.   |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
-**Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The shifted timeline tree
+**Returns** [TimelineTree](/reference/sdk/models/t#TimelineTree): The shifted timeline tree
 
 ## slice {#slice}
 
@@ -788,7 +788,7 @@ auto result = Timeline::slice(timeline, start, options);
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number`                                             | yes      | The slice start.   |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
-**Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The sliced sub-timeline rebased to zero
+**Returns** [TimelineTree](/reference/sdk/models/t#TimelineTree): The sliced sub-timeline rebased to zero
 
 ## stagger {#stagger}
 
@@ -837,7 +837,7 @@ auto result = Timeline::stagger(timeline, step);
 | `step` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Step` (C#, Go)         | `number`                                             | yes      | The stagger step.  |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
-**Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The staggered timeline tree
+**Returns** [TimelineTree](/reference/sdk/models/t#TimelineTree): The staggered timeline tree
 
 ## timeRange {#timeRange}
 
@@ -885,4 +885,4 @@ auto result = Timeline::time_range(timeline);
 | ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
-**Returns** [OptionalTimeRangeResult](/reference/sdk/models/o#OptionalTimeRangeResult): The occupied start and end time, or `null` when empty
+**Returns** [TimeRangeResult](/reference/sdk/models/t#TimeRangeResult) | `null`: The occupied start and end time, or `null` when empty

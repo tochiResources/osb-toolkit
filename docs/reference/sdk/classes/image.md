@@ -73,6 +73,16 @@ auto result = Image::bevel(path, output, strength, highlight, shadow);
 
 :::
 
+**Parameters** (the fields of `ImageBevelOptions`)
+
+| Name                                                                                  | Type                                             | Required | Description                                               |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------------------------- |
+| `highlight` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Highlight` (C#, Go) | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The highlight colour (lit from the top-left).             |
+| `shadow` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Shadow` (C#, Go)       | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The shadow colour (away from the light).                  |
+| `strength` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Strength` (C#, Go)   | `integer`                                        | yes      | The bevel strength in `0..=255`.                          |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go)       | `string`                                         | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)           | `string`                                         | yes      | The input image path.                                     |
+
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata
 
 ## blur {#blur}
@@ -265,6 +275,14 @@ auto result = Image::create_bevel(strength, highlight, shadow);
 
 :::
 
+**Parameters** (the fields of `ImageBevelCreateOptions`)
+
+| Name                                                                                  | Type                                             | Required | Description                                   |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------------- |
+| `highlight` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Highlight` (C#, Go) | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The highlight colour (lit from the top-left). |
+| `shadow` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Shadow` (C#, Go)       | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The shadow colour (away from the light).      |
+| `strength` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Strength` (C#, Go)   | `integer`                                        | yes      | The bevel strength in `0..=255`.              |
+
 **Returns** [ImageBevel](/reference/sdk/models/i#ImageBevel): The effect value, reusable in image and text options
 
 ## createColor {#createColor}
@@ -306,6 +324,15 @@ auto result = Image::create_color(r, g, b, a);
 ```
 
 :::
+
+**Parameters** (the fields of `ImageColorCreateOptions`)
+
+| Name                                                                  | Type      | Required | Description        |
+| --------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | `integer` | yes      | The alpha channel. |
+| `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | `integer` | yes      | The blue channel.  |
+| `g` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `G` (C#, Go) | `integer` | yes      | The green channel. |
+| `r` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `R` (C#, Go) | `integer` | yes      | The red channel.   |
 
 **Returns** [ImageColor](/reference/sdk/models/i#ImageColor): The effect value, reusable in image and text options
 
@@ -349,6 +376,15 @@ auto result = Image::create_drop_shadow(offset_x, offset_y, blur, color);
 
 :::
 
+**Parameters** (the fields of `ImageDropShadowCreateOptions`)
+
+| Name                                                                                            | Type                                             | Required | Description                      |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | -------------------------------- |
+| `blur` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Blur` (C#, Go)                     | `integer`                                        | yes      | The Gaussian blur radius.        |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The shadow colour.               |
+| `offsetX` (TypeScript, WebAssembly, Java, Python) · `OffsetX` (C#, Go) · `offset_x` (Rust, C++) | `integer`                                        | yes      | The horizontal offset in pixels. |
+| `offsetY` (TypeScript, WebAssembly, Java, Python) · `OffsetY` (C#, Go) · `offset_y` (Rust, C++) | `integer`                                        | yes      | The vertical offset in pixels.   |
+
 **Returns** [ImageDropShadow](/reference/sdk/models/i#ImageDropShadow): The effect value, reusable in image and text options
 
 ## createGlow {#createGlow}
@@ -390,6 +426,13 @@ auto result = Image::create_glow(radius, color);
 ```
 
 :::
+
+**Parameters** (the fields of `ImageGlowCreateOptions`)
+
+| Name                                                                            | Type                                             | Required | Description               |
+| ------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The glow colour.          |
+| `radius` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Radius` (C#, Go) | `integer`                                        | yes      | The Gaussian blur radius. |
 
 **Returns** [ImageGlow](/reference/sdk/models/i#ImageGlow): The effect value, reusable in image and text options
 
@@ -433,6 +476,13 @@ auto result = Image::create_gradient_map(black, white);
 
 :::
 
+**Parameters** (the fields of `ImageGradientMapCreateOptions`)
+
+| Name                                                                          | Type                                             | Required | Description                 |
+| ----------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------- |
+| `black` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Black` (C#, Go) | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The colour mapped to black. |
+| `white` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `White` (C#, Go) | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The colour mapped to white. |
+
 **Returns** [ImageGradientMap](/reference/sdk/models/i#ImageGradientMap): The effect value, reusable in image and text options
 
 ## createOutline {#createOutline}
@@ -474,6 +524,13 @@ auto result = Image::create_outline(width, color);
 ```
 
 :::
+
+**Parameters** (the fields of `ImageOutlineCreateOptions`)
+
+| Name                                                                          | Type                                             | Required | Description                  |
+| ----------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ---------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go) | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The outline colour.          |
+| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go) | `integer`                                        | yes      | The outline width in pixels. |
 
 **Returns** [ImageOutline](/reference/sdk/models/i#ImageOutline): The effect value, reusable in image and text options
 
@@ -517,6 +574,15 @@ auto result = Image::create_pattern(kind, size, color, opacity);
 
 :::
 
+**Parameters** (the fields of `ImagePatternCreateOptions`)
+
+| Name                                                                              | Type                                                         | Required | Description                         |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ----------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)     | [ImageColor](/reference/sdk/models/i#ImageColor)             | yes      | The pattern colour.                 |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)       | [ImagePatternKind](/reference/sdk/models/i#ImagePatternKind) | yes      | The pattern kind.                   |
+| `opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Opacity` (C#, Go) | `number`                                                     | yes      | The pattern opacity in `0.0..=1.0`. |
+| `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)       | `integer`                                                    | yes      | The cell size in pixels.            |
+
 **Returns** [ImagePattern](/reference/sdk/models/i#ImagePattern): The effect value, reusable in image and text options
 
 ## dropShadow {#dropShadow}
@@ -558,6 +624,17 @@ auto result = Image::drop_shadow(path, output, offset_x, offset_y, blur, color);
 ```
 
 :::
+
+**Parameters** (the fields of `ImageDropShadowOptions`)
+
+| Name                                                                                            | Type                                             | Required | Description                                               |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------------------------- |
+| `blur` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Blur` (C#, Go)                     | `integer`                                        | yes      | The Gaussian blur radius.                                 |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The shadow colour.                                        |
+| `offsetX` (TypeScript, WebAssembly, Java, Python) · `OffsetX` (C#, Go) · `offset_x` (Rust, C++) | `integer`                                        | yes      | The horizontal offset in pixels.                          |
+| `offsetY` (TypeScript, WebAssembly, Java, Python) · `OffsetY` (C#, Go) · `offset_y` (Rust, C++) | `integer`                                        | yes      | The vertical offset in pixels.                            |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go)                 | `string`                                         | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                     | `string`                                         | yes      | The input image path.                                     |
 
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata
 
@@ -601,6 +678,15 @@ auto result = Image::glow(path, output, radius, color);
 
 :::
 
+**Parameters** (the fields of `ImageGlowOptions`)
+
+| Name                                                                            | Type                                             | Required | Description                                               |
+| ------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The glow colour.                                          |
+| `radius` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Radius` (C#, Go) | `integer`                                        | yes      | The Gaussian blur radius.                                 |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string`                                         | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                         | yes      | The input image path.                                     |
+
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata
 
 ## gradientMap {#gradientMap}
@@ -642,6 +728,15 @@ auto result = Image::gradient_map(path, output, black, white);
 ```
 
 :::
+
+**Parameters** (the fields of `ImageGradientMapOptions`)
+
+| Name                                                                            | Type                                             | Required | Description                                               |
+| ------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------------------------- |
+| `black` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Black` (C#, Go)   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The colour mapped to black.                               |
+| `white` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `White` (C#, Go)   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The colour mapped to white.                               |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string`                                         | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                         | yes      | The input image path.                                     |
 
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata
 
@@ -831,6 +926,15 @@ auto result = Image::outline(path, output, width, color);
 
 :::
 
+**Parameters** (the fields of `ImageOutlineOptions`)
+
+| Name                                                                            | Type                                             | Required | Description                                               |
+| ------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [ImageColor](/reference/sdk/models/i#ImageColor) | yes      | The outline colour.                                       |
+| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)   | `integer`                                        | yes      | The outline width in pixels.                              |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string`                                         | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                         | yes      | The input image path.                                     |
+
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata
 
 ## pattern {#pattern}
@@ -872,6 +976,17 @@ auto result = Image::pattern(path, output, kind, size, color, opacity);
 ```
 
 :::
+
+**Parameters** (the fields of `ImagePatternOptions`)
+
+| Name                                                                              | Type                                                         | Required | Description                                               |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | --------------------------------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)     | [ImageColor](/reference/sdk/models/i#ImageColor)             | yes      | The pattern colour.                                       |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)       | [ImagePatternKind](/reference/sdk/models/i#ImagePatternKind) | yes      | The pattern kind.                                         |
+| `opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Opacity` (C#, Go) | `number`                                                     | yes      | The pattern opacity in `0.0..=1.0`.                       |
+| `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)       | `integer`                                                    | yes      | The cell size in pixels.                                  |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go)   | `string`                                                     | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`                                                     | yes      | The input image path.                                     |
 
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata
 

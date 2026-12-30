@@ -7,6 +7,8 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
+Inherits [Layer](/reference/sdk/classes/layer).
+
 | Method                          | Summary                                                                                                                                                                   |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [addEffect](#addEffect)         | Add one effect to an effect layer; the layer behaves like an After Effects adjustment layer and applies its effects recursively to its sprites, groups and scene objects. |

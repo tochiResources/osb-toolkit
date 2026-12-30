@@ -63,7 +63,7 @@ auto result = Vector4::add(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The first 4D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The second 4D vector. |
 
-**Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Add two 4D vectors.
+**Returns** [Vector4](/reference/sdk/models/v#Vector4): Add two 4D vectors.
 
 ## dot {#dot}
 
@@ -112,7 +112,7 @@ auto result = Vector4::dot(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The first 4D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The second 4D vector. |
 
-**Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Compute the dot product of two 4D vectors.
+**Returns** [Vector4](/reference/sdk/models/v#Vector4): Compute the dot product of two 4D vectors.
 
 ## length {#length}
 
@@ -160,7 +160,7 @@ auto result = Vector4::length(value);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The input vector. |
 
-**Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Return the length of a 4D vector.
+**Returns** [Vector4](/reference/sdk/models/v#Vector4): Return the length of a 4D vector.
 
 ## normalize {#normalize}
 
@@ -208,7 +208,7 @@ auto result = Vector4::normalize(value);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The vector to normalize. |
 
-**Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Normalize a 4D vector to unit length.
+**Returns** [Vector4](/reference/sdk/models/v#Vector4): Normalize a 4D vector to unit length.
 
 ## scale {#scale}
 
@@ -257,7 +257,7 @@ auto result = Vector4::scale(value, factor);
 | `factor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Factor` (C#, Go) | `number`                                   | yes      | The scale factor.    |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)   | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The vector to scale. |
 
-**Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Scale a 4D vector by a scalar.
+**Returns** [Vector4](/reference/sdk/models/v#Vector4): Scale a 4D vector by a scalar.
 
 ## subtract {#subtract}
 
@@ -306,4 +306,4 @@ auto result = Vector4::subtract(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The first 4D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The second 4D vector. |
 
-**Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Subtract two 4D vectors.
+**Returns** [Vector4](/reference/sdk/models/v#Vector4): Subtract two 4D vectors.

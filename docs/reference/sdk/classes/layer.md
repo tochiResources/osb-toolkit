@@ -7,6 +7,8 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
+Derived classes: [EffectLayer](/reference/sdk/classes/effectlayer).
+
 | Method                                                | Summary                                                                                                                                                                                                                                                                                                           |
 | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [addIndex](#addIndex)                                 | Record a depth index on the layer or group for ordering diagnostics and exports.                                                                                                                                                                                                                                  |
@@ -40,35 +42,35 @@ Record a depth index on the layer or group for ordering diagnostics and exports.
 ::: code-group
 
 ```ts [TypeScript]
-const result = layer.addIndex(index);
+layer.addIndex(index);
 ```
 
 ```ts [WebAssembly]
-const result = layer.addIndex(options);
+layer.addIndex(options);
 ```
 
 ```csharp [C#]
-var result = layer.AddIndex(index);
+layer.AddIndex(index);
 ```
 
 ```java [Java]
-var result = layer.addIndex(index);
+layer.addIndex(index);
 ```
 
 ```python [Python]
-result = layer.add_index(index)
+layer.add_index(index)
 ```
 
 ```go [Go]
-result, _, err := layer.AddIndex(ctx, options.GroupAddIndexOptions{Index: index})
+_, err := layer.AddIndex(ctx, options.GroupAddIndexOptions{Index: index})
 ```
 
 ```rust [Rust]
-let result = layer.add_index(GroupAddIndexOptions::new(index))?;
+layer.add_index(GroupAddIndexOptions::new(index))?;
 ```
 
 ```cpp [C++]
-auto result = layer.add_index(index);
+layer.add_index(index);
 ```
 
 :::
@@ -80,7 +82,7 @@ auto result = layer.add_index(index);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `number`  | yes      | The index to record. |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle.    |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The depth index was recorded on the layer or group
+**Returns** nothing.
 
 ## changePosition {#changePosition}
 
@@ -89,35 +91,35 @@ Move the layer or group to a different standard osu! layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = layer.changePosition(osbLayer);
+layer.changePosition(osbLayer);
 ```
 
 ```ts [WebAssembly]
-const result = layer.changePosition(options);
+layer.changePosition(options);
 ```
 
 ```csharp [C#]
-var result = layer.ChangePosition(osbLayer);
+layer.ChangePosition(osbLayer);
 ```
 
 ```java [Java]
-var result = layer.changePosition(osbLayer);
+layer.changePosition(osbLayer);
 ```
 
 ```python [Python]
-result = layer.change_position(osbLayer)
+layer.change_position(osbLayer)
 ```
 
 ```go [Go]
-result, _, err := layer.ChangePosition(ctx, options.GroupChangePositionOptions{OsbLayer: osbLayer})
+_, err := layer.ChangePosition(ctx, options.GroupChangePositionOptions{OsbLayer: osbLayer})
 ```
 
 ```rust [Rust]
-let result = layer.change_position(GroupChangePositionOptions::new(osb_layer))?;
+layer.change_position(GroupChangePositionOptions::new(osb_layer))?;
 ```
 
 ```cpp [C++]
-auto result = layer.change_position(osb_layer);
+layer.change_position(osb_layer);
 ```
 
 :::
@@ -129,7 +131,7 @@ auto result = layer.change_position(osb_layer);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                    | yes      | The group handle.           |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++) | [OsbLayer](/reference/sdk/models/o#OsbLayer) | yes      | The destination osu! layer. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The layer or group was moved to the requested osu! layer
+**Returns** nothing.
 
 ## configure {#configure}
 
@@ -138,35 +140,35 @@ Set the layer's or group's static configuration: reverse depth and in/out points
 ::: code-group
 
 ```ts [TypeScript]
-const result = layer.configure();
+layer.configure();
 ```
 
 ```ts [WebAssembly]
-const result = layer.configure();
+layer.configure();
 ```
 
 ```csharp [C#]
-var result = layer.Configure();
+layer.Configure();
 ```
 
 ```java [Java]
-var result = layer.configure();
+layer.configure();
 ```
 
 ```python [Python]
-result = layer.configure()
+layer.configure()
 ```
 
 ```go [Go]
-result, _, err := layer.Configure(ctx)
+_, err := layer.Configure(ctx)
 ```
 
 ```rust [Rust]
-let result = layer.configure()?;
+layer.configure()?;
 ```
 
 ```cpp [C++]
-auto result = layer.configure();
+layer.configure();
 ```
 
 :::
@@ -179,7 +181,7 @@ auto result = layer.configure();
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                  | `integer`                                                    | yes      | The layer or group handle.                                                                                                                                                                                                                     |
 | `reverseDepth` (TypeScript, WebAssembly, Java, Python) · `ReverseDepth` (C#, Go) · `reverse_depth` (Rust, C++) | `boolean` \| `null`                                          |          | Whether children are emitted in reverse order.                                                                                                                                                                                                 |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The layer configuration was updated
+**Returns** nothing.
 
 ## createAnimation {#createAnimation}
 
@@ -239,7 +241,7 @@ auto result = layer.create_animation(path, frames, frame_delay, loop_type, origi
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`                                           | yes      | The texture path (relative to the mapset).               |
 | `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)         | yes      | The initial position.                                    |
 
-**Returns** [Handle](/reference/sdk/models/h#Handle): The new animation handle on the layer or group
+**Returns** [Animation](/reference/sdk/classes/animation): The new animation handle on the layer or group
 
 ## createGameplayCursor {#createGameplayCursor}
 
@@ -345,7 +347,21 @@ auto result = layer.create_gameplay_cursor(beatmap, replay_path, replay_mode, ga
 
 :::
 
-**Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The group holding the cursor's sprites and commands
+**Parameters** (the fields of `LayerAutopilotCursorCreateOptions`)
+
+| Name                                                                                                     | Type                                                                 | Required | Description                                                                                                                                     |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go)                        | [Beatmap](/reference/sdk/models/b#Beatmap) \| `null`                 |          | The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.                                                               |
+| `directory` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Directory` (C#, Go)                    | `string`                                                             |          | The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).                                       |
+| `gameplay` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gameplay` (C#, Go)                      | [GameplayOptions](/reference/sdk/models/g#GameplayOptions) \| `null` |          | Gameplay appearance options shared with `Media.exportStoryboardVideo`.                                                                          |
+| `mods` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mods` (C#, Go)                              | `string`[] \| `null`                                                 |          | Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.                       |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                              | `string` \| `null`                                                   |          | An optional group/node label for `Layer2d`/`Layer3d` operations.                                                                                |
+| `replayMode` (TypeScript, WebAssembly, Java, Python) · `ReplayMode` (C#, Go) · `replay_mode` (Rust, C++) | [ReplayMode](/reference/sdk/models/r#ReplayMode) \| `null`           |          | How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor). |
+| `replayPath` (TypeScript, WebAssembly, Java, Python) · `ReplayPath` (C#, Go) · `replay_path` (Rust, C++) | `string` \| `null`                                                   |          | An `.osr` replay file whose cursor is drawn; wins over `replayMode`.                                                                            |
+| `skinPath` (TypeScript, WebAssembly, Java, Python) · `SkinPath` (C#, Go) · `skin_path` (Rust, C++)       | `string` \| `null`                                                   |          | A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).                                                 |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                            | `integer`                                                            | yes      | The layer (or group) handle to create the sprites in.                                                                                           |
+
+**Returns** [Group](/reference/sdk/classes/group): The group holding the cursor's sprites and commands
 
 ## createGameplayHitobjects {#createGameplayHitobjects}
 
@@ -417,7 +433,19 @@ auto result = layer.create_gameplay_hitobjects(beatmap, gameplay, mods, skin_pat
 
 :::
 
-**Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The group holding the gameplay's sprites and commands
+**Parameters** (the fields of `LayerHitobjectsCreateOptions`)
+
+| Name                                                                                               | Type                                                                 | Required | Description                                                                                                               |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go)                  | [Beatmap](/reference/sdk/models/b#Beatmap) \| `null`                 |          | The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.                                         |
+| `directory` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Directory` (C#, Go)              | `string`                                                             |          | The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).                 |
+| `gameplay` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gameplay` (C#, Go)                | [GameplayOptions](/reference/sdk/models/g#GameplayOptions) \| `null` |          | Gameplay appearance options shared with `Media.exportStoryboardVideo`.                                                    |
+| `mods` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mods` (C#, Go)                        | `string`[] \| `null`                                                 |          | Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations. |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                        | `string` \| `null`                                                   |          | An optional group/node label for `Layer2d`/`Layer3d` operations.                                                          |
+| `skinPath` (TypeScript, WebAssembly, Java, Python) · `SkinPath` (C#, Go) · `skin_path` (Rust, C++) | `string` \| `null`                                                   |          | A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).                           |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                                            | yes      | The layer (or group) handle to create the sprites in.                                                                     |
+
+**Returns** [Group](/reference/sdk/classes/group): The group holding the gameplay's sprites and commands
 
 ## createGameplaySpinners {#createGameplaySpinners}
 
@@ -489,7 +517,19 @@ auto result = layer.create_gameplay_spinners(beatmap, gameplay, mods, skin_path,
 
 :::
 
-**Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The group holding the spinner sprites and commands
+**Parameters** (the fields of `LayerSpinnerCreateOptions`)
+
+| Name                                                                                               | Type                                                                 | Required | Description                                                                                                               |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go)                  | [Beatmap](/reference/sdk/models/b#Beatmap) \| `null`                 |          | The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.                                         |
+| `directory` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Directory` (C#, Go)              | `string`                                                             |          | The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).                 |
+| `gameplay` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Gameplay` (C#, Go)                | [GameplayOptions](/reference/sdk/models/g#GameplayOptions) \| `null` |          | Gameplay appearance options shared with `Media.exportStoryboardVideo`.                                                    |
+| `mods` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mods` (C#, Go)                        | `string`[] \| `null`                                                 |          | Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations. |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                        | `string` \| `null`                                                   |          | An optional group/node label for `Layer2d`/`Layer3d` operations.                                                          |
+| `skinPath` (TypeScript, WebAssembly, Java, Python) · `SkinPath` (C#, Go) · `skin_path` (Rust, C++) | `string` \| `null`                                                   |          | A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).                           |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                                            | yes      | The layer (or group) handle to create the sprites in.                                                                     |
+
+**Returns** [Group](/reference/sdk/classes/group): The group holding the spinner sprites and commands
 
 ## createGroup {#createGroup}
 
@@ -537,7 +577,7 @@ auto result = layer.create_group();
 | ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
-**Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The created group handle inside the parent group
+**Returns** [Group](/reference/sdk/classes/group): The created group handle inside the parent group
 
 ## createSample {#createSample}
 
@@ -599,7 +639,7 @@ auto result = layer.create_sample(path, time, volume, layer);
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                 | `number`            | yes      | The sample time in milliseconds.                         |
 | `volume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Volume` (C#, Go)                             | `number` \| `null`  |          | The sample volume (`0..=100`).                           |
 
-**Returns** [SampleHandle](/reference/sdk/models/s#SampleHandle): The new sample handle on the layer or group
+**Returns** [Sample](/reference/sdk/classes/sample): The new sample handle on the layer or group
 
 ## createSprite {#createSprite}
 
@@ -661,7 +701,7 @@ auto result = layer.create_sprite(path, origin, position, layer);
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`                                             | yes      | The texture path (relative to the mapset).                |
 | `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The initial position; omitted means the sprite's default. |
 
-**Returns** [Handle](/reference/sdk/models/h#Handle): The new sprite handle on the layer or group
+**Returns** [Sprite](/reference/sdk/classes/sprite): The new sprite handle on the layer or group
 
 ## createText {#createText}
 
@@ -735,7 +775,7 @@ auto result = layer.create_text(text, position, unit, style, options);
 | `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)           | `string`                                       | yes      | The text.                                         |
 | `unit` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Unit` (C#, Go)           | [TextUnit](/reference/sdk/models/t#TextUnit)   |          | How the text is split into sprites.               |
 
-**Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The group holding the text's unit sprites, in reading order
+**Returns** [Group](/reference/sdk/classes/group): The group holding the text's unit sprites, in reading order
 
 ## discard {#discard}
 
@@ -783,7 +823,7 @@ auto result = layer.discard();
 | ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
-**Returns** [GroupDiscardResult](/reference/sdk/models/g#GroupDiscardResult): The remaining top-level layer count
+**Returns** `number`: The remaining top-level layer count
 
 ## discardSprite {#discardSprite}
 
@@ -832,7 +872,7 @@ auto result = layer.discard_sprite();
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the sprite was discarded
+**Returns** `boolean`: Whether the sprite was discarded
 
 ## flush {#flush}
 
@@ -880,7 +920,7 @@ auto result = layer.flush();
 | ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
-**Returns** [GroupFlushResult](/reference/sdk/models/g#GroupFlushResult): The number of sprites removed
+**Returns** `number`: The number of sprites removed
 
 ## getAnimation {#getAnimation}
 
@@ -929,7 +969,7 @@ auto result = layer.get_animation(index);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The index among the layer's sprites, animations or samples. |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The layer or group handle.                                  |
 
-**Returns** [Handle](/reference/sdk/models/h#Handle): The animation handle
+**Returns** [Animation](/reference/sdk/classes/animation): The animation handle
 
 ## getSample {#getSample}
 
@@ -978,7 +1018,7 @@ auto result = layer.get_sample(index);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The index among the layer's sprites, animations or samples. |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The layer or group handle.                                  |
 
-**Returns** [SampleHandle](/reference/sdk/models/s#SampleHandle): The sample handle
+**Returns** [Sample](/reference/sdk/classes/sample): The sample handle
 
 ## getSprite {#getSprite}
 
@@ -1027,7 +1067,7 @@ auto result = layer.get_sprite(index);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The index among the layer's sprites, animations or samples. |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The layer or group handle.                                  |
 
-**Returns** [Handle](/reference/sdk/models/h#Handle): The sprite handle
+**Returns** [Sprite](/reference/sdk/classes/sprite): The sprite handle
 
 ## indexes {#indexes}
 
@@ -1084,35 +1124,35 @@ Move the layer or group first among its siblings so it draws below them.
 ::: code-group
 
 ```ts [TypeScript]
-const result = layer.moveToBottom();
+layer.moveToBottom();
 ```
 
 ```ts [WebAssembly]
-const result = layer.moveToBottom();
+layer.moveToBottom();
 ```
 
 ```csharp [C#]
-var result = layer.MoveToBottom();
+layer.MoveToBottom();
 ```
 
 ```java [Java]
-var result = layer.moveToBottom();
+layer.moveToBottom();
 ```
 
 ```python [Python]
-result = layer.move_to_bottom()
+layer.move_to_bottom()
 ```
 
 ```go [Go]
-result, _, err := layer.MoveToBottom(ctx)
+_, err := layer.MoveToBottom(ctx)
 ```
 
 ```rust [Rust]
-let result = layer.move_to_bottom()?;
+layer.move_to_bottom()?;
 ```
 
 ```cpp [C++]
-auto result = layer.move_to_bottom();
+layer.move_to_bottom();
 ```
 
 :::
@@ -1123,7 +1163,7 @@ auto result = layer.move_to_bottom();
 | ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The layer or group was moved to draw below its siblings
+**Returns** nothing.
 
 ## moveToTop {#moveToTop}
 
@@ -1132,35 +1172,35 @@ Move the layer or group last among its siblings so it draws above them.
 ::: code-group
 
 ```ts [TypeScript]
-const result = layer.moveToTop();
+layer.moveToTop();
 ```
 
 ```ts [WebAssembly]
-const result = layer.moveToTop();
+layer.moveToTop();
 ```
 
 ```csharp [C#]
-var result = layer.MoveToTop();
+layer.MoveToTop();
 ```
 
 ```java [Java]
-var result = layer.moveToTop();
+layer.moveToTop();
 ```
 
 ```python [Python]
-result = layer.move_to_top()
+layer.move_to_top()
 ```
 
 ```go [Go]
-result, _, err := layer.MoveToTop(ctx)
+_, err := layer.MoveToTop(ctx)
 ```
 
 ```rust [Rust]
-let result = layer.move_to_top()?;
+layer.move_to_top()?;
 ```
 
 ```cpp [C++]
-auto result = layer.move_to_top();
+layer.move_to_top();
 ```
 
 :::
@@ -1171,7 +1211,7 @@ auto result = layer.move_to_top();
 | ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The layer or group was moved to draw above its siblings
+**Returns** nothing.
 
 ## reverseDepth {#reverseDepth}
 
@@ -1180,35 +1220,35 @@ Set whether the layer or group emits its children in reverse depth order.
 ::: code-group
 
 ```ts [TypeScript]
-const result = layer.reverseDepth(value);
+layer.reverseDepth(value);
 ```
 
 ```ts [WebAssembly]
-const result = layer.reverseDepth(options);
+layer.reverseDepth(options);
 ```
 
 ```csharp [C#]
-var result = layer.ReverseDepth(value);
+layer.ReverseDepth(value);
 ```
 
 ```java [Java]
-var result = layer.reverseDepth(value);
+layer.reverseDepth(value);
 ```
 
 ```python [Python]
-result = layer.reverse_depth(value)
+layer.reverse_depth(value)
 ```
 
 ```go [Go]
-result, _, err := layer.ReverseDepth(ctx, options.GroupReverseDepthOptions{Value: value})
+_, err := layer.ReverseDepth(ctx, options.GroupReverseDepthOptions{Value: value})
 ```
 
 ```rust [Rust]
-let result = layer.reverse_depth(GroupReverseDepthOptions::new(value))?;
+layer.reverse_depth(GroupReverseDepthOptions::new(value))?;
 ```
 
 ```cpp [C++]
-auto result = layer.reverse_depth(value);
+layer.reverse_depth(value);
 ```
 
 :::
@@ -1220,7 +1260,7 @@ auto result = layer.reverse_depth(value);
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle.                              |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `boolean` | yes      | Whether children are emitted in reverse order. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The layer or group reverse-depth flag was updated
+**Returns** nothing.
 
 ## samples {#samples}
 

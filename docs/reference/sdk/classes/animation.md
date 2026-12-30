@@ -117,7 +117,7 @@ auto result = animation.end_time();
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The animation's effective end time in milliseconds
+**Returns** `number`: The animation's effective end time in milliseconds
 
 ## frameAt {#frameAt}
 
@@ -265,7 +265,7 @@ auto result = animation.loop_duration();
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The duration of one animation loop in milliseconds
+**Returns** `number`: The duration of one animation loop in milliseconds
 
 ## stateAt {#stateAt}
 
@@ -365,4 +365,4 @@ auto result = animation.texture_path_at(time);
 | `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The frame-numbered texture path at the time
+**Returns** `string`: The frame-numbered texture path at the time

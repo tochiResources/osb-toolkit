@@ -103,7 +103,7 @@ auto result = OsuPlayfield::get_hitobject_stacking_offset();
 
 :::
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The base hit-object stacking offset (6.4)
+**Returns** `number`: The base hit-object stacking offset (6.4)
 
 ## getObjectRadius {#getObjectRadius}
 
@@ -145,7 +145,7 @@ auto result = OsuPlayfield::get_object_radius();
 
 :::
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The base hit-object radius (64)
+**Returns** `number`: The base hit-object radius (64)
 
 ## getPlayfieldCentre {#getPlayfieldCentre}
 

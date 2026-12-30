@@ -72,7 +72,7 @@ auto result = Vector2::add(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The first 2D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The second 2D vector. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Add two 2D vectors.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Add two 2D vectors.
 
 ## distance {#distance}
 
@@ -121,7 +121,7 @@ auto result = Vector2::distance(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The first 2D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The second 2D vector. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Return the distance between two 2D vectors.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Return the distance between two 2D vectors.
 
 ## dot {#dot}
 
@@ -170,7 +170,7 @@ auto result = Vector2::dot(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The first 2D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The second 2D vector. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Compute the dot product of two 2D vectors.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Compute the dot product of two 2D vectors.
 
 ## length {#length}
 
@@ -218,7 +218,7 @@ auto result = Vector2::length(value);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The input vector. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Return the length of a 2D vector.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Return the length of a 2D vector.
 
 ## lengthSquared {#lengthSquared}
 
@@ -266,7 +266,7 @@ auto result = Vector2::length_squared(value);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The input vector. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Return the squared length of a 2D vector.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Return the squared length of a 2D vector.
 
 ## lerp {#lerp}
 
@@ -316,7 +316,7 @@ auto result = Vector2::lerp(a, b, t);
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The vector at `t = 1`.    |
 | `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go) | `number`                                   | yes      | The interpolation factor. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Linearly interpolate between two 2D vectors.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Linearly interpolate between two 2D vectors.
 
 ## max {#max}
 
@@ -365,7 +365,7 @@ auto result = Vector2::max(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The first 2D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The second 2D vector. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Return the component-wise maximum of two 2D vectors.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Return the component-wise maximum of two 2D vectors.
 
 ## min {#min}
 
@@ -414,7 +414,7 @@ auto result = Vector2::min(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The first 2D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The second 2D vector. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Return the component-wise minimum of two 2D vectors.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Return the component-wise minimum of two 2D vectors.
 
 ## multiply {#multiply}
 
@@ -463,7 +463,7 @@ auto result = Vector2::multiply(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The first 2D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The second 2D vector. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Multiply two 2D vectors component-wise.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Multiply two 2D vectors component-wise.
 
 ## negate {#negate}
 
@@ -511,7 +511,7 @@ auto result = Vector2::negate(value);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | --------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The vector to negate. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Negate a 2D vector.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Negate a 2D vector.
 
 ## normalize {#normalize}
 
@@ -559,7 +559,7 @@ auto result = Vector2::normalize(value);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The vector to normalize. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Normalize a 2D vector to unit length.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Normalize a 2D vector to unit length.
 
 ## perpendicular {#perpendicular}
 
@@ -607,7 +607,7 @@ auto result = Vector2::perpendicular(value);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The input vector. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Return a 2D vector rotated 90 degrees counter-clockwise.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Return a 2D vector rotated 90 degrees counter-clockwise.
 
 ## reflect {#reflect}
 
@@ -656,7 +656,7 @@ auto result = Vector2::reflect(vector, normal);
 | `normal` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Normal` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The reflection normal. |
 | `vector` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Vector` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The vector to reflect. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Reflect a 2D vector about a normal.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Reflect a 2D vector about a normal.
 
 ## scale {#scale}
 
@@ -705,7 +705,7 @@ auto result = Vector2::scale(value, factor);
 | `factor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Factor` (C#, Go) | `number`                                   | yes      | The scale factor.    |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)   | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The vector to scale. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Scale a 2D vector by a scalar.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Scale a 2D vector by a scalar.
 
 ## subtract {#subtract}
 
@@ -754,4 +754,4 @@ auto result = Vector2::subtract(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The first 2D vector.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The second 2D vector. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Subtract two 2D vectors.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Subtract two 2D vectors.

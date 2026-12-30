@@ -7,6 +7,8 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
+Inherits [StoryboardObjectScene2d](/reference/sdk/classes/storyboardobjectscene2d) → [Object2d](/reference/sdk/classes/object2d).
+
 | Method                              | Summary                                                                                                                                                                                                                           |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [addTimeline](#addTimeline)         | Add a timeline context to a 2D scene and return the updated scene.                                                                                                                                                                |
@@ -78,7 +80,7 @@ auto result = scene2d.add_timeline(timeline);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)       | [Scene2d](/reference/sdk/models/s#Scene2d)                 | yes      | The scene to update. |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to add. |
 
-**Returns** [Scene2d](/reference/sdk/models/s#Scene2d): The scene with the timeline added
+**Returns** [Scene2d](/reference/sdk/classes/scene2d): The scene with the timeline added
 
 ## colorAt {#colorAt}
 
@@ -127,7 +129,7 @@ auto result = scene2d.color_at(time);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
-**Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2d scene's color at a time.
+**Returns** [Color4](/reference/sdk/models/c#Color4): Sample the 2d scene's color at a time.
 
 ## configure {#configure}
 
@@ -168,6 +170,24 @@ auto result = scene2d.configure();
 ```
 
 :::
+
+**Parameters**
+
+| Name                                                                                                                                       | Type                                                               | Required | Description                                                                                                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeSpans` (TypeScript, WebAssembly, Java, Python) · `ActiveSpans` (C#, Go) · `active_spans` (Rust, C++)                                | [ActiveSpan](/reference/sdk/models/a#ActiveSpan)[] \| `null`       |          | The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them. |
+| `commandSplitThreshold` (TypeScript, WebAssembly, Java, Python) · `CommandSplitThreshold` (C#, Go) · `command_split_threshold` (Rust, C++) | `number` \| `null`                                                 |          | The command split threshold for `.osb` export.                                                                                                                                                                                            |
+| `dofDisabled` (TypeScript, WebAssembly, Java, Python) · `DofDisabled` (C#, Go) · `dof_disabled` (Rust, C++)                                | `boolean` \| `null`                                                |          | Whether depth-of-field processing is disabled.                                                                                                                                                                                            |
+| `dofLevel` (TypeScript, WebAssembly, Java, Python) · `DofLevel` (C#, Go) · `dof_level` (Rust, C++)                                         | `integer` \| `null`                                                |          | The active depth-of-field level.                                                                                                                                                                                                          |
+| `dofSprites` (TypeScript, WebAssembly, Java, Python) · `DofSprites` (C#, Go) · `dof_sprites` (Rust, C++)                                   | [DOFSpriteInfo](/reference/sdk/models/d#DOFSpriteInfo)[] \| `null` |          | Depth-of-field fallback textures.                                                                                                                                                                                                         |
+| `effects` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Effects` (C#, Go)                                                          | [Effect](/reference/sdk/models/e#Effect)[] \| `null`               |          | The effects applied to this object and its descendants.                                                                                                                                                                                   |
+| `exclude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                          | `boolean` \| `null`                                                |          | Whether the object is excluded from output.                                                                                                                                                                                               |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                              | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null`             |          | The osu! layer assignment.                                                                                                                                                                                                                |
+| `lodDisabled` (TypeScript, WebAssembly, Java, Python) · `LodDisabled` (C#, Go) · `lod_disabled` (Rust, C++)                                | `boolean` \| `null`                                                |          | Whether level-of-detail processing is disabled.                                                                                                                                                                                           |
+| `lodLevel` (TypeScript, WebAssembly, Java, Python) · `LodLevel` (C#, Go) · `lod_level` (Rust, C++)                                         | `integer` \| `null`                                                |          | The active level-of-detail level.                                                                                                                                                                                                         |
+| `lodSprites` (TypeScript, WebAssembly, Java, Python) · `LodSprites` (C#, Go) · `lod_sprites` (Rust, C++)                                   | [LODSpriteInfo](/reference/sdk/models/l#LODSpriteInfo)[] \| `null` |          | Level-of-detail fallback textures.                                                                                                                                                                                                        |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                                                | `string` \| `null`                                                 |          | A label for debugging.                                                                                                                                                                                                                    |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)                                                              | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null`               |          |                                                                                                                                                                                                                                           |
 
 **Returns** [Scene2dInfo](/reference/sdk/models/s#Scene2dInfo): Set the 2d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
@@ -228,7 +248,7 @@ auto result = scene2d.create_camera2d(index, options);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional camera selection index. |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional camera name.            |
 
-**Returns** [Camera2d](/reference/sdk/models/c#Camera2d): Create a 2D camera value for the 2d scene.
+**Returns** [Camera2d](/reference/sdk/classes/camera2d): Create a 2D camera value for the 2d scene.
 
 ## createCamera3d {#createCamera3d}
 
@@ -289,7 +309,7 @@ auto result = scene2d.create_camera3d(index, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)           | `string` \| `null`                                                     |          | An optional camera name.                            |
 | `occlusion` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Occlusion` (C#, Go) | [OcclusionOptions](/reference/sdk/models/o#OcclusionOptions) \| `null` |          | Occlusion culling / hidden-surface removal options. |
 
-**Returns** [Camera3d](/reference/sdk/models/c#Camera3d): Create a 3D camera value for the 2d scene.
+**Returns** [Camera3d](/reference/sdk/classes/camera3d): Create a 3D camera value for the 2d scene.
 
 ## createNode {#createNode}
 
@@ -349,7 +369,7 @@ auto result = scene2d.create_node(layer, name);
 | `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
 
-**Returns** [Node2d](/reference/sdk/models/n#Node2d): Create a group node in the 2d scene.
+**Returns** [Node2d](/reference/sdk/classes/node2d): Create a group node in the 2d scene.
 
 ## getCamera {#getCamera}
 
@@ -410,7 +430,7 @@ auto result = scene2d.get_camera(index, options);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | The target scene.            |
 | `scene3d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | The target 3D scene.         |
 
-**Returns** [SceneCameraValue](/reference/sdk/models/s#SceneCameraValue): Find a camera attached to the 2d scene by index or name.
+**Returns** [Camera2d](/reference/sdk/classes/camera2d) | [Camera3d](/reference/sdk/classes/camera3d): Find a camera attached to the 2d scene by index or name.
 
 ## getCamera2d {#getCamera2d}
 
@@ -471,7 +491,7 @@ auto result = scene2d.get_camera2d(index, options);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | The target scene.            |
 | `scene3d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | The target 3D scene.         |
 
-**Returns** [Camera2d](/reference/sdk/models/c#Camera2d): Find a 2D camera attached to the 2d scene by index or name.
+**Returns** [Camera2d](/reference/sdk/classes/camera2d): Find a 2D camera attached to the 2d scene by index or name.
 
 ## getCamera3d {#getCamera3d}
 
@@ -532,7 +552,7 @@ auto result = scene2d.get_camera3d(index, options);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | The target scene.            |
 | `scene3d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | The target 3D scene.         |
 
-**Returns** [Camera3d](/reference/sdk/models/c#Camera3d): Find a 3D camera attached to the 2d scene by index or name.
+**Returns** [Camera3d](/reference/sdk/classes/camera3d): Find a 3D camera attached to the 2d scene by index or name.
 
 ## getNode {#getNode}
 
@@ -593,7 +613,7 @@ auto result = scene2d.get_node(index, options);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | The target scene, when looking inside a scene value.    |
 | `scene3d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | The target 3D scene, when looking inside a scene value. |
 
-**Returns** [Node2d](/reference/sdk/models/n#Node2d): Find a node in the 2d scene by index or name.
+**Returns** [Node2d](/reference/sdk/classes/node2d): Find a node in the 2d scene by index or name.
 
 ## info {#info}
 
@@ -690,7 +710,7 @@ auto result = scene2d.opacity_at(time);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d scene's opacity at a time.
+**Returns** `number`: Sample the 2d scene's opacity at a time.
 
 ## positionAt {#positionAt}
 
@@ -739,7 +759,7 @@ auto result = scene2d.position_at(time);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d scene's position at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2d scene's position at a time.
 
 ## rotationAt {#rotationAt}
 
@@ -788,7 +808,7 @@ auto result = scene2d.rotation_at(time);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d scene's rotation at a time.
+**Returns** `number`: Sample the 2d scene's rotation at a time.
 
 ## scaleAt {#scaleAt}
 
@@ -837,7 +857,7 @@ auto result = scene2d.scale_at(time);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d scene's scale at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2d scene's scale at a time.
 
 ## stateAt {#stateAt}
 
@@ -935,7 +955,7 @@ auto result = scene2d.world_color_at(time);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
-**Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2d scene's world color at a time.
+**Returns** [Color4](/reference/sdk/models/c#Color4): Sample the 2d scene's world color at a time.
 
 ## worldOpacityAt {#worldOpacityAt}
 
@@ -984,7 +1004,7 @@ auto result = scene2d.world_opacity_at(time);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d scene's world opacity at a time.
+**Returns** `number`: Sample the 2d scene's world opacity at a time.
 
 ## worldPositionAt {#worldPositionAt}
 
@@ -1033,7 +1053,7 @@ auto result = scene2d.world_position_at(time);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d scene's world position at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2d scene's world position at a time.
 
 ## worldRotationAt {#worldRotationAt}
 
@@ -1082,7 +1102,7 @@ auto result = scene2d.world_rotation_at(time);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d scene's world rotation at a time.
+**Returns** `number`: Sample the 2d scene's world rotation at a time.
 
 ## worldScaleAt {#worldScaleAt}
 
@@ -1131,4 +1151,4 @@ auto result = scene2d.world_scale_at(time);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d scene's world scale at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2d scene's world scale at a time.

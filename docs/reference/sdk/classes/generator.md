@@ -245,35 +245,35 @@ Register a project-relative path as a generator dependency for host watching.
 ::: code-group
 
 ```ts [TypeScript]
-const result = generator.addDependency(path);
+generator.addDependency(path);
 ```
 
 ```ts [WebAssembly]
-const result = generator.addDependency(options);
+generator.addDependency(options);
 ```
 
 ```csharp [C#]
-var result = generator.AddDependency(path);
+generator.AddDependency(path);
 ```
 
 ```java [Java]
-var result = generator.addDependency(path);
+generator.addDependency(path);
 ```
 
 ```python [Python]
-result = generator.add_dependency(path)
+generator.add_dependency(path)
 ```
 
 ```go [Go]
-result, _, err := generator.AddDependency(ctx, options.PathOptions{Path: path})
+_, err := generator.AddDependency(ctx, options.PathOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = generator.add_dependency(PathOptions::new(path))?;
+generator.add_dependency(PathOptions::new(path))?;
 ```
 
 ```cpp [C++]
-auto result = generator.add_dependency(path);
+generator.add_dependency(path);
 ```
 
 :::
@@ -284,7 +284,7 @@ auto result = generator.add_dependency(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The dependency was registered for host watching
+**Returns** nothing.
 
 ## applyGenerate {#applyGenerate}
 
@@ -293,40 +293,40 @@ Apply the generate post-process to the layer objects themselves instead of to a 
 ::: code-group
 
 ```ts [TypeScript]
-const result = generator.applyGenerate();
-const result = generator.applyGenerate(options);
+generator.applyGenerate();
+generator.applyGenerate(options);
 ```
 
 ```ts [WebAssembly]
-const result = generator.applyGenerate(options);
+generator.applyGenerate(options);
 ```
 
 ```csharp [C#]
-var result = generator.ApplyGenerate();
-var result = generator.ApplyGenerate(options);
+generator.ApplyGenerate();
+generator.ApplyGenerate(options);
 ```
 
 ```java [Java]
-var result = generator.applyGenerate();
-var result = generator.applyGenerate(options);
+generator.applyGenerate();
+generator.applyGenerate(options);
 ```
 
 ```python [Python]
-result = generator.apply_generate()
-result = generator.apply_generate(options)
+generator.apply_generate()
+generator.apply_generate(options)
 ```
 
 ```go [Go]
-result, _, err := generator.ApplyGenerate(ctx, options.GeneratorGenerateOptions{})
+_, err := generator.ApplyGenerate(ctx, options.GeneratorGenerateOptions{})
 ```
 
 ```rust [Rust]
-let result = generator.apply_generate(GeneratorGenerateOptions::default())?;
+generator.apply_generate(GeneratorGenerateOptions::default())?;
 ```
 
 ```cpp [C++]
-auto result = generator.apply_generate();
-auto result = generator.apply_generate(options);
+generator.apply_generate();
+generator.apply_generate(options);
 ```
 
 :::
@@ -337,7 +337,7 @@ auto result = generator.apply_generate(options);
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go) | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null` |          | The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The post-process was applied
+**Returns** nothing.
 
 ## assignDifficulty {#assignDifficulty}
 
@@ -490,7 +490,7 @@ auto result = generator.audio_duration();
 
 :::
 
-**Returns** [AudioDurationResult](/reference/sdk/models/a#AudioDurationResult): The loaded audio duration in milliseconds
+**Returns** `number`: The loaded audio duration in milliseconds
 
 ## beatDurationAt {#beatDurationAt}
 
@@ -538,7 +538,7 @@ auto result = generator.beat_duration_at(time);
 | --------------------------------------------------------------------------- | -------- | -------- | ------------------------- |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number` | yes      | The time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The active beatmap beat duration at the queried time
+**Returns** `number`: The active beatmap beat duration at the queried time
 
 ## beatmap {#beatmap}
 
@@ -622,7 +622,7 @@ auto result = generator.beatmap_count();
 
 :::
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The number of loaded beatmaps
+**Returns** `number`: The number of loaded beatmaps
 
 ## beatmaps {#beatmaps}
 
@@ -673,40 +673,40 @@ Snapshot the current storyboard so later changes can be rolled back.
 ::: code-group
 
 ```ts [TypeScript]
-const result = generator.beginTransaction();
+generator.beginTransaction();
 ```
 
 ```ts [WebAssembly]
-const result = generator.beginTransaction();
+generator.beginTransaction();
 ```
 
 ```csharp [C#]
-var result = generator.BeginTransaction();
+generator.BeginTransaction();
 ```
 
 ```java [Java]
-var result = generator.beginTransaction();
+generator.beginTransaction();
 ```
 
 ```python [Python]
-result = generator.begin_transaction()
+generator.begin_transaction()
 ```
 
 ```go [Go]
-result, _, err := generator.BeginTransaction(ctx)
+_, err := generator.BeginTransaction(ctx)
 ```
 
 ```rust [Rust]
-let result = generator.begin_transaction()?;
+generator.begin_transaction()?;
 ```
 
 ```cpp [C++]
-auto result = generator.begin_transaction();
+generator.begin_transaction();
 ```
 
 :::
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The storyboard snapshot was recorded for rollback
+**Returns** nothing.
 
 ## bpmAt {#bpmAt}
 
@@ -754,7 +754,7 @@ auto result = generator.bpm_at(time);
 | --------------------------------------------------------------------------- | -------- | -------- | ------------------------- |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number` | yes      | The time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The active beatmap BPM at the queried time
+**Returns** `number`: The active beatmap BPM at the queried time
 
 ## clearCache {#clearCache}
 
@@ -763,40 +763,40 @@ Clear the shared generator memory and disk cache, including cached `Generator.ap
 ::: code-group
 
 ```ts [TypeScript]
-const result = generator.clearCache();
+generator.clearCache();
 ```
 
 ```ts [WebAssembly]
-const result = generator.clearCache();
+generator.clearCache();
 ```
 
 ```csharp [C#]
-var result = generator.ClearCache();
+generator.ClearCache();
 ```
 
 ```java [Java]
-var result = generator.clearCache();
+generator.clearCache();
 ```
 
 ```python [Python]
-result = generator.clear_cache()
+generator.clear_cache()
 ```
 
 ```go [Go]
-result, _, err := generator.ClearCache(ctx)
+_, err := generator.ClearCache(ctx)
 ```
 
 ```rust [Rust]
-let result = generator.clear_cache()?;
+generator.clear_cache()?;
 ```
 
 ```cpp [C++]
-auto result = generator.clear_cache();
+generator.clear_cache();
 ```
 
 :::
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The cache was cleared
+**Returns** nothing.
 
 ## commitTransaction {#commitTransaction}
 
@@ -838,7 +838,7 @@ auto result = generator.commit_transaction();
 
 :::
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether a transaction was committed
+**Returns** `boolean`: Whether a transaction was committed
 
 ## configureContext {#configureContext}
 
@@ -1774,7 +1774,7 @@ auto result = generator.create_audio();
 
 :::
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The audio client is ready
+**Returns** [Audio](/reference/sdk/classes/audio): The audio client is ready
 
 ## createBeatmap {#createBeatmap}
 
@@ -1859,7 +1859,7 @@ auto result = generator.create_beatmap(approach_rate, options);
 | `titleUnicode` (TypeScript, WebAssembly, Java, Python) · `TitleUnicode` (C#, Go) · `title_unicode` (Rust, C++)                | `string`                                               |          | The map title in its original script.                        |
 | `version` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Version` (C#, Go)                                             | `string`                                               |          | The difficulty name.                                         |
 
-**Returns** [Beatmap](/reference/sdk/models/b#Beatmap): Create a beatmap value from typed fields and return the runtime Beatmap client.
+**Returns** [Beatmap](/reference/sdk/classes/beatmap): Create a beatmap value from typed fields and return the runtime Beatmap client.
 
 ## createCamera2d {#createCamera2d}
 
@@ -1918,7 +1918,7 @@ auto result = generator.create_camera2d(index, options);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional camera selection index.            |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional camera name for generator lookups. |
 
-**Returns** [Camera2d](/reference/sdk/models/c#Camera2d): A new 2D camera value
+**Returns** [Camera2d](/reference/sdk/classes/camera2d): A new 2D camera value
 
 ## createCamera3d {#createCamera3d}
 
@@ -1979,7 +1979,7 @@ auto result = generator.create_camera3d(index, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)           | `string` \| `null`                                                     |          | An optional camera name for generator lookups.      |
 | `occlusion` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Occlusion` (C#, Go) | [OcclusionOptions](/reference/sdk/models/o#OcclusionOptions) \| `null` |          | Occlusion culling / hidden-surface removal options. |
 
-**Returns** [Camera3d](/reference/sdk/models/c#Camera3d): A new 3D camera value
+**Returns** [Camera3d](/reference/sdk/classes/camera3d): A new 3D camera value
 
 ## createCommandLoop {#createCommandLoop}
 
@@ -2161,7 +2161,7 @@ auto result = generator.create_control_point(beat_duration, options);
 | `timingChange` (TypeScript, WebAssembly, Java, Python) · `TimingChange` (C#, Go) · `timing_change` (Rust, C++)               | `boolean`                                      |          | Whether this is a red line.             |
 | `volume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Volume` (C#, Go)                                              | `number`                                       |          | The default sample volume.              |
 
-**Returns** [ControlPoint](/reference/sdk/models/c#ControlPoint): Create a control-point value from typed fields and return the runtime ControlPoint client.
+**Returns** [ControlPoint](/reference/sdk/classes/controlpoint): Create a control-point value from typed fields and return the runtime ControlPoint client.
 
 ## createEasingIntensity {#createEasingIntensity}
 
@@ -2435,7 +2435,7 @@ auto result = generator.create_group(name, osb_layer, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
 
-**Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The created group handle
+**Returns** [Group](/reference/sdk/classes/group): The created group handle
 
 ## createNode2d {#createNode2d}
 
@@ -2495,7 +2495,7 @@ auto result = generator.create_node2d(layer, name);
 | `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
 
-**Returns** [Node2d](/reference/sdk/models/n#Node2d): A new 2D group node value
+**Returns** [Node2d](/reference/sdk/classes/node2d): A new 2D group node value
 
 ## createNode3d {#createNode3d}
 
@@ -2555,7 +2555,7 @@ auto result = generator.create_node3d(layer, name);
 | `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
 
-**Returns** [Node3d](/reference/sdk/models/n#Node3d): A new 3D group node value
+**Returns** [Node3d](/reference/sdk/classes/node3d): A new 3D group node value
 
 ## createObject2d {#createObject2d}
 
@@ -2615,7 +2615,7 @@ auto result = generator.create_object2d(layer, name);
 | `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
 
-**Returns** [Object2d](/reference/sdk/models/o#Object2d): Create an empty 2D object value.
+**Returns** [Object2d](/reference/sdk/classes/object2d): Create an empty 2D object value.
 
 ## createObject3d {#createObject3d}
 
@@ -2675,7 +2675,7 @@ auto result = generator.create_object3d(layer, name);
 | `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
 
-**Returns** [Object3d](/reference/sdk/models/o#Object3d): Create an empty 3D object value.
+**Returns** [Object3d](/reference/sdk/classes/object3d): Create an empty 3D object value.
 
 ## createSampling {#createSampling}
 
@@ -3429,7 +3429,7 @@ auto result = generator.create_scene2d(index, options);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional scene selection index.            |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional scene name for generator lookups. |
 
-**Returns** [Scene2d](/reference/sdk/models/s#Scene2d): A new empty 2D scene value
+**Returns** [Scene2d](/reference/sdk/classes/scene2d): A new empty 2D scene value
 
 ## createScene3d {#createScene3d}
 
@@ -3488,7 +3488,7 @@ auto result = generator.create_scene3d(index, options);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional scene selection index.            |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional scene name for generator lookups. |
 
-**Returns** [Scene3d](/reference/sdk/models/s#Scene3d): A new empty 3D scene value
+**Returns** [Scene3d](/reference/sdk/classes/scene3d): A new empty 3D scene value
 
 ## createTimeline {#createTimeline}
 
@@ -3619,7 +3619,7 @@ auto result = generator.create_world(children, options);
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go)                   | [TransformTimeline3d](/reference/sdk/models/t#TransformTimeline3d) \| `null` |          | The world node's per-field transform timeline applied to elements in the world.           |
 | `zDepth` (TypeScript, WebAssembly, Java, Python) · `ZDepth` (C#, Go) · `z_depth` (Rust, C++)          | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root depth-offset keyframes applied to elements in the world.                       |
 
-**Returns** [World](/reference/sdk/models/w#World): The created world value
+**Returns** [World](/reference/sdk/classes/world): The created world value
 
 ## createWorld2d {#createWorld2d}
 
@@ -3691,7 +3691,7 @@ auto result = generator.create_world2d(children, options);
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go)                   | [TransformTimeline3d](/reference/sdk/models/t#TransformTimeline3d) \| `null` |          | The world node's per-field transform timeline applied to elements in the world.           |
 | `zDepth` (TypeScript, WebAssembly, Java, Python) · `ZDepth` (C#, Go) · `z_depth` (Rust, C++)          | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root depth-offset keyframes applied to elements in the world.                       |
 
-**Returns** [World](/reference/sdk/models/w#World): Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+**Returns** [World2d](/reference/sdk/classes/world2d): Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
 
 ## createWorld3d {#createWorld3d}
 
@@ -3763,7 +3763,7 @@ auto result = generator.create_world3d(children, options);
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go)                   | [TransformTimeline3d](/reference/sdk/models/t#TransformTimeline3d) \| `null` |          | The world node's per-field transform timeline applied to elements in the world.           |
 | `zDepth` (TypeScript, WebAssembly, Java, Python) · `ZDepth` (C#, Go) · `z_depth` (Rust, C++)          | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root depth-offset keyframes applied to elements in the world.                       |
 
-**Returns** [World](/reference/sdk/models/w#World): Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+**Returns** [World3d](/reference/sdk/classes/world3d): Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
 
 ## generate {#generate}
 
@@ -3918,7 +3918,7 @@ auto result = generator.get_beatmap(name);
 | --------------------------------------------------------------------------- | -------- | -------- | ---------------------------------------- |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go) | `string` | yes      | The beatmap difficulty name (`version`). |
 
-**Returns** [Beatmap](/reference/sdk/models/b#Beatmap): The named beatmap, or null
+**Returns** [Beatmap](/reference/sdk/classes/beatmap): The named beatmap, or null
 
 ## getBitmap {#getBitmap}
 
@@ -4015,7 +4015,7 @@ auto result = generator.get_camera();
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
-**Returns** [SceneCameraValue](/reference/sdk/models/s#SceneCameraValue): The matching camera value
+**Returns** [Camera2d](/reference/sdk/classes/camera2d) | [Camera3d](/reference/sdk/classes/camera3d): The matching camera value
 
 ## getCamera2d {#getCamera2d}
 
@@ -4064,7 +4064,7 @@ auto result = generator.get_camera2d();
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
-**Returns** [Camera2d](/reference/sdk/models/c#Camera2d): The matching 2D camera value
+**Returns** [Camera2d](/reference/sdk/classes/camera2d): The matching 2D camera value
 
 ## getCamera3d {#getCamera3d}
 
@@ -4113,7 +4113,7 @@ auto result = generator.get_camera3d();
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
-**Returns** [Camera3d](/reference/sdk/models/c#Camera3d): The matching 3D camera value
+**Returns** [Camera3d](/reference/sdk/classes/camera3d): The matching 3D camera value
 
 ## getControlPoint {#getControlPoint}
 
@@ -4162,7 +4162,7 @@ auto result = generator.get_control_point();
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
-**Returns** [ControlPoint](/reference/sdk/models/c#ControlPoint): Find a control point in the generator's active beatmap by index or name.
+**Returns** [ControlPoint](/reference/sdk/classes/controlpoint): Find a control point in the generator's active beatmap by index or name.
 
 ## getFft {#getFft}
 
@@ -4293,7 +4293,7 @@ auto result = generator.get_fft_frequency(custom_frequency, options);
 | `customFrequency` (TypeScript, WebAssembly, Java, Python) · `CustomFrequency` (C#, Go) · `custom_frequency` (Rust, C++) | `number` \| `null` |          | A positive custom frequency override in hertz.                |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                             | `string` \| `null` |          | Optional audio path (relative to the mapset root) to inspect. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The FFT frequency in hertz
+**Returns** `number`: The FFT frequency in hertz
 
 ## getGroup {#getGroup}
 
@@ -4342,7 +4342,7 @@ auto result = generator.get_group();
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
-**Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The matching group handle
+**Returns** [Group](/reference/sdk/classes/group): The matching group handle
 
 ## getLayer {#getLayer}
 
@@ -4408,7 +4408,7 @@ auto result = generator.get_layer(name, osb_layer, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
 
-**Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The resolved layer handle
+**Returns** [Layer](/reference/sdk/classes/layer): The resolved layer handle
 
 ## getLayer2d {#getLayer2d}
 
@@ -4474,7 +4474,7 @@ auto result = generator.get_layer2d(name, osb_layer, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
 
-**Returns** [Layer2d](/reference/sdk/models/l#Layer2d): Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+**Returns** [Layer2d](/reference/sdk/classes/layer2d): Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
 
 ## getLayer3d {#getLayer3d}
 
@@ -4540,7 +4540,7 @@ auto result = generator.get_layer3d(name, osb_layer, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
 
-**Returns** [Layer3d](/reference/sdk/models/l#Layer3d): Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+**Returns** [Layer3d](/reference/sdk/classes/layer3d): Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
 
 ## getMapsetBitmap {#getMapsetBitmap}
 
@@ -4637,7 +4637,7 @@ auto result = generator.get_node();
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
-**Returns** [Node3d](/reference/sdk/models/n#Node3d): The matching node value
+**Returns** [Node3d](/reference/sdk/classes/node3d): The matching node value
 
 ## getNode2d {#getNode2d}
 
@@ -4686,7 +4686,7 @@ auto result = generator.get_node2d();
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
-**Returns** [Node2d](/reference/sdk/models/n#Node2d): The matching 2D node value
+**Returns** [Node2d](/reference/sdk/classes/node2d): The matching 2D node value
 
 ## getNode3d {#getNode3d}
 
@@ -4735,7 +4735,7 @@ auto result = generator.get_node3d();
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
-**Returns** [Node3d](/reference/sdk/models/n#Node3d): The matching 3D node value
+**Returns** [Node3d](/reference/sdk/classes/node3d): The matching 3D node value
 
 ## getObject2d {#getObject2d}
 
@@ -4784,7 +4784,7 @@ auto result = generator.get_object2d();
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
-**Returns** [Object2d](/reference/sdk/models/o#Object2d): Find a object object in the generator's 2d scene by index or name.
+**Returns** [Object2d](/reference/sdk/classes/object2d): Find a object object in the generator's 2d scene by index or name.
 
 ## getObject3d {#getObject3d}
 
@@ -4833,7 +4833,7 @@ auto result = generator.get_object3d();
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
-**Returns** [Object3d](/reference/sdk/models/o#Object3d): Find a object object in the generator's 3d scene by index or name.
+**Returns** [Object3d](/reference/sdk/classes/object3d): Find a object object in the generator's 3d scene by index or name.
 
 ## getProjectBitmap {#getProjectBitmap}
 
@@ -4930,7 +4930,7 @@ auto result = generator.get_scene();
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
-**Returns** [Scene](/reference/sdk/models/s#Scene): The matching scene value
+**Returns** [Scene2d](/reference/sdk/classes/scene2d): The matching scene value
 
 ## getWorld {#getWorld}
 
@@ -4979,7 +4979,7 @@ auto result = generator.get_world();
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
-**Returns** [World](/reference/sdk/models/w#World): The matching world value
+**Returns** [World](/reference/sdk/classes/world): The matching world value
 
 ## hitObjects {#hitObjects}
 
@@ -5075,7 +5075,7 @@ auto result = generator.import_osb(path, options);
 | `detectLoops` (TypeScript, WebAssembly, Java, Python) · `DetectLoops` (C#, Go) · `detect_loops` (Rust, C++) | `boolean` \| `null` |          | Detect consistently repeating commands and turn them into loop groups (default `true`; `false` keeps the authored command layout). |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`            | yes      | The `.osb` file path.                                                                                                              |
 
-**Returns** [ImportOsbResult](/reference/sdk/models/i#ImportOsbResult): The sprite count after import
+**Returns** `number`: The sprite count after import
 
 ## isWatched {#isWatched}
 
@@ -5123,7 +5123,7 @@ auto result = generator.is_watched(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path is a registered dependency
+**Returns** `boolean`: Whether the path is a registered dependency
 
 ## loadAudio {#loadAudio}
 
@@ -5171,7 +5171,7 @@ auto result = generator.load_audio(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [AudioDurationResult](/reference/sdk/models/a#AudioDurationResult): The loaded audio duration in milliseconds
+**Returns** `number`: The loaded audio duration in milliseconds
 
 ## loadBeatmap {#loadBeatmap}
 
@@ -5324,35 +5324,35 @@ Append a line to the generator log.
 ::: code-group
 
 ```ts [TypeScript]
-const result = generator.log(text);
+generator.log(text);
 ```
 
 ```ts [WebAssembly]
-const result = generator.log(options);
+generator.log(options);
 ```
 
 ```csharp [C#]
-var result = generator.Log(text);
+generator.Log(text);
 ```
 
 ```java [Java]
-var result = generator.log(text);
+generator.log(text);
 ```
 
 ```python [Python]
-result = generator.log(text)
+generator.log(text)
 ```
 
 ```go [Go]
-result, _, err := generator.Log(ctx, options.TextRequestOptions{Text: text})
+_, err := generator.Log(ctx, options.TextRequestOptions{Text: text})
 ```
 
 ```rust [Rust]
-let result = generator.log(TextRequestOptions::new(text))?;
+generator.log(TextRequestOptions::new(text))?;
 ```
 
 ```cpp [C++]
-auto result = generator.log(text);
+generator.log(text);
 ```
 
 :::
@@ -5363,7 +5363,7 @@ auto result = generator.log(text);
 | --------------------------------------------------------------------------- | -------- | -------- | ----------------- |
 | `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The line was appended to the generator log
+**Returns** nothing.
 
 ## logText {#logText}
 
@@ -5405,7 +5405,7 @@ auto result = generator.log_text();
 
 :::
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The generator log text
+**Returns** `string`: The generator log text
 
 ## random {#random}
 
@@ -5454,7 +5454,7 @@ auto result = generator.random(min, max);
 | `max` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Max` (C#, Go) | `number` | yes      | The exclusive upper bound. |
 | `min` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Min` (C#, Go) | `number` | yes      | The inclusive lower bound. |
 
-**Returns** [RandomResult](/reference/sdk/models/r#RandomResult): A deterministic random value
+**Returns** `number`: A deterministic random value
 
 ## randomInt {#randomInt}
 
@@ -5593,7 +5593,7 @@ auto result = generator.read_mapset_file(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The mapset file's text contents
+**Returns** `string`: The mapset file's text contents
 
 ## readProjectFile {#readProjectFile}
 
@@ -5641,7 +5641,7 @@ auto result = generator.read_project_file(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The project file's text contents
+**Returns** `string`: The project file's text contents
 
 ## rollbackTransaction {#rollbackTransaction}
 
@@ -5683,7 +5683,7 @@ auto result = generator.rollback_transaction();
 
 :::
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether a transaction was rolled back
+**Returns** `boolean`: Whether a transaction was rolled back
 
 ## sampling {#sampling}
 
@@ -5863,7 +5863,7 @@ auto result = generator.select_beatmap(name);
 | --------------------------------------------------------------------------- | -------- | -------- | ---------------------------------------- |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go) | `string` | yes      | The beatmap difficulty name (`version`). |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether a beatmap with the name exists and is now active
+**Returns** `boolean`: Whether a beatmap with the name exists and is now active
 
 ## selectDifficulty {#selectDifficulty}
 
@@ -5918,7 +5918,7 @@ auto result = generator.select_difficulty(difficulty, options);
 | `mapset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mapset` (C#, Go)         | `string` \| `null`  |          | The mapset name (defaults to the active mapset).             |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go)     | `integer` \| `null` |          | The target timeline index (defaults to the active timeline). |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the difficulty was selected
+**Returns** `boolean`: Whether the difficulty was selected
 
 ## selectMapset {#selectMapset}
 
@@ -5972,7 +5972,7 @@ auto result = generator.select_mapset(name, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)         | `string`            | yes      | The mapset name to activate.                                 |
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | `integer` \| `null` |          | The target timeline index (defaults to the active timeline). |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the mapset was selected
+**Returns** `boolean`: Whether the mapset was selected
 
 ## selectTimeline {#selectTimeline}
 
@@ -6031,7 +6031,7 @@ auto result = generator.select_timeline(index, options);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The timeline index to select (by list position when `name` is absent). |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The timeline name to select.                                           |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether a matching timeline was selected
+**Returns** `boolean`: Whether a matching timeline was selected
 
 ## setLog {#setLog}
 
@@ -6040,35 +6040,35 @@ Replace the generator log text.
 ::: code-group
 
 ```ts [TypeScript]
-const result = generator.setLog(text);
+generator.setLog(text);
 ```
 
 ```ts [WebAssembly]
-const result = generator.setLog(options);
+generator.setLog(options);
 ```
 
 ```csharp [C#]
-var result = generator.SetLog(text);
+generator.SetLog(text);
 ```
 
 ```java [Java]
-var result = generator.setLog(text);
+generator.setLog(text);
 ```
 
 ```python [Python]
-result = generator.set_log(text)
+generator.set_log(text)
 ```
 
 ```go [Go]
-result, _, err := generator.SetLog(ctx, options.TextRequestOptions{Text: text})
+_, err := generator.SetLog(ctx, options.TextRequestOptions{Text: text})
 ```
 
 ```rust [Rust]
-let result = generator.set_log(TextRequestOptions::new(text))?;
+generator.set_log(TextRequestOptions::new(text))?;
 ```
 
 ```cpp [C++]
-auto result = generator.set_log(text);
+generator.set_log(text);
 ```
 
 :::
@@ -6079,7 +6079,7 @@ auto result = generator.set_log(text);
 | --------------------------------------------------------------------------- | -------- | -------- | ----------------- |
 | `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The generator log text was replaced
+**Returns** nothing.
 
 ## spriteCount {#spriteCount}
 
@@ -6121,7 +6121,7 @@ auto result = generator.sprite_count();
 
 :::
 
-**Returns** [SpriteCountResult](/reference/sdk/models/s#SpriteCountResult): The storyboard sprite count
+**Returns** `number`: The storyboard sprite count
 
 ## storyboard {#storyboard}
 

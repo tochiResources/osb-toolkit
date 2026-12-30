@@ -89,7 +89,7 @@ auto result = Keyframe::align_keyframes(beat, options);
 | `offset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Offset` (C#, Go)           | `number` \| `null`                                                               |          | The alignment offset.                                     |
 | `subdivision` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Subdivision` (C#, Go) | `integer` \| `null`                                                              |          | The alignment subdivision.                                |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The aligned keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The aligned keyframe channel or command list
 
 ## call {#call}
 
@@ -143,7 +143,7 @@ auto result = Keyframe::call(name, input);
 | `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
-**Returns** [HelperResult](/reference/sdk/models/h#HelperResult): The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
+**Returns** `unknown`: The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
 
 ## easeKeyframes {#easeKeyframes}
 
@@ -200,7 +200,7 @@ auto result = Keyframe::ease_keyframes(easing, options);
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
 | `samples` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Samples` (C#, Go)   | `integer` \| `null`                                                              |          | The sample count.                                         |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The re-eased keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The re-eased keyframe channel or command list
 
 ## flatten {#flatten}
 
@@ -263,7 +263,7 @@ auto result = Keyframe::flatten(axis, options);
 | `mode` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mode` (C#, Go)         | [FlattenMode](/reference/sdk/models/f#FlattenMode) \| `null`                     |          | The flatten mode.                                         |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)       | `number` \| `null`                                                               |          | The constant value when `mode` is `value`.                |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The flattened keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The flattened keyframe channel or command list
 
 ## loopKeyframes {#loopKeyframes}
 
@@ -327,7 +327,7 @@ auto result = Keyframe::loop_keyframes(channel, options);
 | `pingPong` (TypeScript, WebAssembly, Java, Python) · `PingPong` (C#, Go) · `ping_pong` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether repeats ping-pong.                                |
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                      | `number` \| `null`                                                               |          | The range start time.                                     |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The looped keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The looped keyframe channel or command list
 
 ## mergeKeyframes {#mergeKeyframes}
 
@@ -384,7 +384,7 @@ auto result = Keyframe::merge_keyframes(other, options);
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
 | `other` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Other` (C#, Go)       | [Channel2d](/reference/sdk/models/c#Channel2d)                                   | yes      | The second keyframe channel.                              |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The merged keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The merged keyframe channel or command list
 
 ## mirror {#mirror}
 
@@ -446,7 +446,7 @@ auto result = Keyframe::mirror(axis, options);
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
 | `pivot` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pivot` (C#, Go)       | `number` \| `null`                                                               |          | The mirror pivot value.                                   |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The mirrored keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The mirrored keyframe channel or command list
 
 ## offsetKeyframes {#offsetKeyframes}
 
@@ -508,7 +508,7 @@ auto result = Keyframe::offset_keyframes(channel, options);
 | `deltaChannel` (TypeScript, WebAssembly, Java, Python) · `DeltaChannel` (C#, Go) · `delta_channel` (Rust, C++) | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | A delta channel for offsetting.                           |
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                                    | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The offset keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The offset keyframe channel or command list
 
 ## pulse {#pulse}
 
@@ -571,7 +571,7 @@ auto result = Keyframe::pulse(amplitude, options);
 | `phase` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Phase` (C#, Go)         | `number` \| `null` |          | The pulse phase.      |
 | `step` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Step` (C#, Go)           | `number` \| `null` |          | The sample step.      |
 
-**Returns** [ChannelResult](/reference/sdk/models/c#ChannelResult): The generated pulse channel
+**Returns** [Channel2d](/reference/sdk/models/c#Channel2d): The generated pulse channel
 
 ## randomize {#randomize}
 
@@ -636,7 +636,7 @@ auto result = Keyframe::randomize(axis, options);
 | `seed` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Seed` (C#, Go)         | `integer` \| `null`                                                              |          | The deterministic randomization seed.                     |
 | `step` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Step` (C#, Go)         | `number` \| `null`                                                               |          | The sample step.                                          |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The randomized keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The randomized keyframe channel or command list
 
 ## repeatKeyframes {#repeatKeyframes}
 
@@ -700,7 +700,7 @@ auto result = Keyframe::repeat_keyframes(channel, options);
 | `pingPong` (TypeScript, WebAssembly, Java, Python) · `PingPong` (C#, Go) · `ping_pong` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether repeats ping-pong.                                |
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                      | `number` \| `null`                                                               |          | The range start time.                                     |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The repeated keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The repeated keyframe channel or command list
 
 ## resampleKeyframes {#resampleKeyframes}
 
@@ -762,7 +762,7 @@ auto result = Keyframe::resample_keyframes(channel, options);
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
 | `step` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Step` (C#, Go)         | `number` \| `null`                                                               |          | The sample step.                                          |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The resampled keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The resampled keyframe channel or command list
 
 ## reverseKeyframes {#reverseKeyframes}
 
@@ -824,7 +824,7 @@ auto result = Keyframe::reverse_keyframes(channel, options);
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                                               |          | The range start time.                                     |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The reversed keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The reversed keyframe channel or command list
 
 ## scaleKeyframes {#scaleKeyframes}
 
@@ -880,7 +880,7 @@ auto result = Keyframe::scale_keyframes(factor, options);
 | `factor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Factor` (C#, Go)     | `number`                                                                         | yes      | The scaling factor.                                       |
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The scaled keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The scaled keyframe channel or command list
 
 ## scatter {#scatter}
 
@@ -942,7 +942,7 @@ auto result = Keyframe::scatter(count, options);
 | `seed` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Seed` (C#, Go)     | `integer` \| `null`                                  |          | The deterministic randomization seed. |
 | `spread` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Spread` (C#, Go) | `number` \| `null`                                   |          | The scatter spread.                   |
 
-**Returns** [Vector3ListResult](/reference/sdk/models/v#Vector3ListResult): The seeded scattered 3D points
+**Returns** [Vector3](/reference/sdk/models/v#Vector3)[]: The seeded scattered 3D points
 
 ## simplifyKeyframes {#simplifyKeyframes}
 
@@ -1004,7 +1004,7 @@ auto result = Keyframe::simplify_keyframes(channel, options);
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)           | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
 | `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go) | `number` \| `null`                                                               |          | The simplification tolerance.                             |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The simplified keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The simplified keyframe channel or command list
 
 ## smoothKeyframes {#smoothKeyframes}
 
@@ -1065,7 +1065,7 @@ auto result = Keyframe::smooth_keyframes(channel, options);
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
 | `window` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Window` (C#, Go)     | `integer` \| `null`                                                              |          | The smoothing window size.                                |
 
-**Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The smoothed keyframe channel or command list
+**Returns** [KeyframeTransformValue](/reference/sdk/models/k#KeyframeTransformValue): The smoothed keyframe channel or command list
 
 ## stagger {#stagger}
 
@@ -1114,4 +1114,4 @@ auto result = Keyframe::stagger(index, step);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The stagger index. |
 | `step` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Step` (C#, Go)   | `number`  | yes      | The stagger step.  |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The stagger offset in milliseconds
+**Returns** `number`: The stagger offset in milliseconds

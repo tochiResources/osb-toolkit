@@ -156,7 +156,7 @@ auto result = IO::absolute(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The absolute path
+**Returns** `string`: The absolute path
 
 ## absoluteSync {#absoluteSync}
 
@@ -204,7 +204,7 @@ auto result = IO::absolute_sync(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The absolute path
+**Returns** `string`: The absolute path
 
 ## append {#append}
 
@@ -213,35 +213,35 @@ Append bytes to a file, creating it when missing.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.append(path, content);
+await IO.append(path, content);
 ```
 
 ```ts [WebAssembly]
-const result = IO.append(options);
+IO.append(options);
 ```
 
 ```csharp [C#]
-var result = IO.Append(path, content);
+IO.Append(path, content);
 ```
 
 ```java [Java]
-var result = IO.append(path, content);
+IO.append(path, content);
 ```
 
 ```python [Python]
-result = IO.append(path, content)
+IO.append(path, content)
 ```
 
 ```go [Go]
-result, _, err := client.IO.Append(ctx, options.IoWriteOptions{Content: content, Path: path})
+_, err := client.IO.Append(ctx, options.IoWriteOptions{Content: content, Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::append(IoWriteOptions::new(content, path))?;
+IO::append(IoWriteOptions::new(content, path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::append(path, content);
+IO::append(path, content);
 ```
 
 :::
@@ -253,7 +253,7 @@ auto result = IO::append(path, content);
 | `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to write.        |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`    | yes      | The destination file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The bytes were appended
+**Returns** nothing.
 
 ## appendBlob {#appendBlob}
 
@@ -262,35 +262,35 @@ Append a binary payload to a file, creating it when missing.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.appendBlob(path, blob);
+await IO.appendBlob(path, blob);
 ```
 
 ```ts [WebAssembly]
-const result = IO.appendBlob(options);
+IO.appendBlob(options);
 ```
 
 ```csharp [C#]
-var result = IO.AppendBlob(path, blob);
+IO.AppendBlob(path, blob);
 ```
 
 ```java [Java]
-var result = IO.appendBlob(path, blob);
+IO.appendBlob(path, blob);
 ```
 
 ```python [Python]
-result = IO.append_blob(path, blob)
+IO.append_blob(path, blob)
 ```
 
 ```go [Go]
-result, _, err := client.IO.AppendBlob(ctx, options.IoWriteBlobOptions{Blob: blob, Path: path})
+_, err := client.IO.AppendBlob(ctx, options.IoWriteBlobOptions{Blob: blob, Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::append_blob(IoWriteBlobOptions::new(blob, path))?;
+IO::append_blob(IoWriteBlobOptions::new(blob, path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::append_blob(path, blob);
+IO::append_blob(path, blob);
 ```
 
 :::
@@ -302,7 +302,7 @@ auto result = IO::append_blob(path, blob);
 | `blob` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Blob` (C#, Go) | [IoBlob](/reference/sdk/models/i#IoBlob) | yes      | The blob to write.         |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string`                                 | yes      | The destination file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The blob was appended
+**Returns** nothing.
 
 ## appendBlobSync {#appendBlobSync}
 
@@ -311,35 +311,35 @@ Append a binary payload to a file, creating it when missing. Synchronous variant
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.appendBlobSync(path, blob);
+IO.appendBlobSync(path, blob);
 ```
 
 ```ts [WebAssembly]
-const result = IO.appendBlobSync(options);
+IO.appendBlobSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.AppendBlobSync(path, blob);
+IO.AppendBlobSync(path, blob);
 ```
 
 ```java [Java]
-var result = IO.appendBlobSync(path, blob);
+IO.appendBlobSync(path, blob);
 ```
 
 ```python [Python]
-result = IO.append_blob_sync(path, blob)
+IO.append_blob_sync(path, blob)
 ```
 
 ```go [Go]
-result, _, err := client.IO.AppendBlobSync(ctx, options.IoWriteBlobOptions{Blob: blob, Path: path})
+_, err := client.IO.AppendBlobSync(ctx, options.IoWriteBlobOptions{Blob: blob, Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::append_blob_sync(IoWriteBlobOptions::new(blob, path))?;
+IO::append_blob_sync(IoWriteBlobOptions::new(blob, path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::append_blob_sync(path, blob);
+IO::append_blob_sync(path, blob);
 ```
 
 :::
@@ -351,7 +351,7 @@ auto result = IO::append_blob_sync(path, blob);
 | `blob` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Blob` (C#, Go) | [IoBlob](/reference/sdk/models/i#IoBlob) | yes      | The blob to write.         |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string`                                 | yes      | The destination file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The blob was appended
+**Returns** nothing.
 
 ## appendBuffer {#appendBuffer}
 
@@ -360,35 +360,35 @@ Append a byte buffer to a file, creating it when missing.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.appendBuffer(path, buffer);
+await IO.appendBuffer(path, buffer);
 ```
 
 ```ts [WebAssembly]
-const result = IO.appendBuffer(options);
+IO.appendBuffer(options);
 ```
 
 ```csharp [C#]
-var result = IO.AppendBuffer(path, buffer);
+IO.AppendBuffer(path, buffer);
 ```
 
 ```java [Java]
-var result = IO.appendBuffer(path, buffer);
+IO.appendBuffer(path, buffer);
 ```
 
 ```python [Python]
-result = IO.append_buffer(path, buffer)
+IO.append_buffer(path, buffer)
 ```
 
 ```go [Go]
-result, _, err := client.IO.AppendBuffer(ctx, options.IoWriteBufferOptions{Buffer: buffer, Path: path})
+_, err := client.IO.AppendBuffer(ctx, options.IoWriteBufferOptions{Buffer: buffer, Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::append_buffer(IoWriteBufferOptions::new(buffer, path))?;
+IO::append_buffer(IoWriteBufferOptions::new(buffer, path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::append_buffer(path, buffer);
+IO::append_buffer(path, buffer);
 ```
 
 :::
@@ -400,7 +400,7 @@ auto result = IO::append_buffer(path, buffer);
 | `buffer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Buffer` (C#, Go) | [IoBuffer](/reference/sdk/models/i#IoBuffer) | yes      | The buffer to write.       |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                     | yes      | The destination file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The buffer was appended
+**Returns** nothing.
 
 ## appendBufferSync {#appendBufferSync}
 
@@ -409,35 +409,35 @@ Append a byte buffer to a file, creating it when missing. Synchronous variant of
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.appendBufferSync(path, buffer);
+IO.appendBufferSync(path, buffer);
 ```
 
 ```ts [WebAssembly]
-const result = IO.appendBufferSync(options);
+IO.appendBufferSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.AppendBufferSync(path, buffer);
+IO.AppendBufferSync(path, buffer);
 ```
 
 ```java [Java]
-var result = IO.appendBufferSync(path, buffer);
+IO.appendBufferSync(path, buffer);
 ```
 
 ```python [Python]
-result = IO.append_buffer_sync(path, buffer)
+IO.append_buffer_sync(path, buffer)
 ```
 
 ```go [Go]
-result, _, err := client.IO.AppendBufferSync(ctx, options.IoWriteBufferOptions{Buffer: buffer, Path: path})
+_, err := client.IO.AppendBufferSync(ctx, options.IoWriteBufferOptions{Buffer: buffer, Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::append_buffer_sync(IoWriteBufferOptions::new(buffer, path))?;
+IO::append_buffer_sync(IoWriteBufferOptions::new(buffer, path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::append_buffer_sync(path, buffer);
+IO::append_buffer_sync(path, buffer);
 ```
 
 :::
@@ -449,7 +449,7 @@ auto result = IO::append_buffer_sync(path, buffer);
 | `buffer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Buffer` (C#, Go) | [IoBuffer](/reference/sdk/models/i#IoBuffer) | yes      | The buffer to write.       |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                     | yes      | The destination file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The buffer was appended
+**Returns** nothing.
 
 ## appendString {#appendString}
 
@@ -458,35 +458,35 @@ Append UTF-8 text to a file, creating it when missing.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.appendString(path, content);
+await IO.appendString(path, content);
 ```
 
 ```ts [WebAssembly]
-const result = IO.appendString(options);
+IO.appendString(options);
 ```
 
 ```csharp [C#]
-var result = IO.AppendString(path, content);
+IO.AppendString(path, content);
 ```
 
 ```java [Java]
-var result = IO.appendString(path, content);
+IO.appendString(path, content);
 ```
 
 ```python [Python]
-result = IO.append_string(path, content)
+IO.append_string(path, content)
 ```
 
 ```go [Go]
-result, _, err := client.IO.AppendString(ctx, options.IoWriteTextOptions{Content: content, Path: path})
+_, err := client.IO.AppendString(ctx, options.IoWriteTextOptions{Content: content, Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::append_string(IoWriteTextOptions::new(content, path))?;
+IO::append_string(IoWriteTextOptions::new(content, path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::append_string(path, content);
+IO::append_string(path, content);
 ```
 
 :::
@@ -498,7 +498,7 @@ auto result = IO::append_string(path, content);
 | `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `string` | yes      | The UTF-8 text to write.   |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` | yes      | The destination file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The text was appended
+**Returns** nothing.
 
 ## appendStringSync {#appendStringSync}
 
@@ -507,35 +507,35 @@ Append UTF-8 text to a file, creating it when missing. Synchronous variant of `I
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.appendStringSync(path, content);
+IO.appendStringSync(path, content);
 ```
 
 ```ts [WebAssembly]
-const result = IO.appendStringSync(options);
+IO.appendStringSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.AppendStringSync(path, content);
+IO.AppendStringSync(path, content);
 ```
 
 ```java [Java]
-var result = IO.appendStringSync(path, content);
+IO.appendStringSync(path, content);
 ```
 
 ```python [Python]
-result = IO.append_string_sync(path, content)
+IO.append_string_sync(path, content)
 ```
 
 ```go [Go]
-result, _, err := client.IO.AppendStringSync(ctx, options.IoWriteTextOptions{Content: content, Path: path})
+_, err := client.IO.AppendStringSync(ctx, options.IoWriteTextOptions{Content: content, Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::append_string_sync(IoWriteTextOptions::new(content, path))?;
+IO::append_string_sync(IoWriteTextOptions::new(content, path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::append_string_sync(path, content);
+IO::append_string_sync(path, content);
 ```
 
 :::
@@ -547,7 +547,7 @@ auto result = IO::append_string_sync(path, content);
 | `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `string` | yes      | The UTF-8 text to write.   |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` | yes      | The destination file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The text was appended
+**Returns** nothing.
 
 ## appendSync {#appendSync}
 
@@ -556,35 +556,35 @@ Append bytes to a file, creating it when missing. Synchronous variant of `IO.app
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.appendSync(path, content);
+IO.appendSync(path, content);
 ```
 
 ```ts [WebAssembly]
-const result = IO.appendSync(options);
+IO.appendSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.AppendSync(path, content);
+IO.AppendSync(path, content);
 ```
 
 ```java [Java]
-var result = IO.appendSync(path, content);
+IO.appendSync(path, content);
 ```
 
 ```python [Python]
-result = IO.append_sync(path, content)
+IO.append_sync(path, content)
 ```
 
 ```go [Go]
-result, _, err := client.IO.AppendSync(ctx, options.IoWriteOptions{Content: content, Path: path})
+_, err := client.IO.AppendSync(ctx, options.IoWriteOptions{Content: content, Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::append_sync(IoWriteOptions::new(content, path))?;
+IO::append_sync(IoWriteOptions::new(content, path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::append_sync(path, content);
+IO::append_sync(path, content);
 ```
 
 :::
@@ -596,7 +596,7 @@ auto result = IO::append_sync(path, content);
 | `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to write.        |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`    | yes      | The destination file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The bytes were appended
+**Returns** nothing.
 
 ## cancelStream {#cancelStream}
 
@@ -605,35 +605,35 @@ Close and discard any open stream session without persisting a write stream's by
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.cancelStream(id);
+await IO.cancelStream(id);
 ```
 
 ```ts [WebAssembly]
-const result = IO.cancelStream(options);
+IO.cancelStream(options);
 ```
 
 ```csharp [C#]
-var result = IO.CancelStream(id);
+IO.CancelStream(id);
 ```
 
 ```java [Java]
-var result = IO.cancelStream(id);
+IO.cancelStream(id);
 ```
 
 ```python [Python]
-result = IO.cancel_stream(id)
+IO.cancel_stream(id)
 ```
 
 ```go [Go]
-result, _, err := client.IO.CancelStream(ctx, options.IoStreamIdOptions{Id: id})
+_, err := client.IO.CancelStream(ctx, options.IoStreamIdOptions{Id: id})
 ```
 
 ```rust [Rust]
-let result = IO::cancel_stream(IoStreamIdOptions::new(id))?;
+IO::cancel_stream(IoStreamIdOptions::new(id))?;
 ```
 
 ```cpp [C++]
-auto result = IO::cancel_stream(id);
+IO::cancel_stream(id);
 ```
 
 :::
@@ -644,7 +644,7 @@ auto result = IO::cancel_stream(id);
 | ----------------------------------------------------------------------- | -------- | -------- | ---------------------- |
 | `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The stream session was discarded
+**Returns** nothing.
 
 ## cancelStreamSync {#cancelStreamSync}
 
@@ -653,35 +653,35 @@ Close and discard any open stream session without persisting a write stream's by
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.cancelStreamSync(id);
+IO.cancelStreamSync(id);
 ```
 
 ```ts [WebAssembly]
-const result = IO.cancelStreamSync(options);
+IO.cancelStreamSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.CancelStreamSync(id);
+IO.CancelStreamSync(id);
 ```
 
 ```java [Java]
-var result = IO.cancelStreamSync(id);
+IO.cancelStreamSync(id);
 ```
 
 ```python [Python]
-result = IO.cancel_stream_sync(id)
+IO.cancel_stream_sync(id)
 ```
 
 ```go [Go]
-result, _, err := client.IO.CancelStreamSync(ctx, options.IoStreamIdOptions{Id: id})
+_, err := client.IO.CancelStreamSync(ctx, options.IoStreamIdOptions{Id: id})
 ```
 
 ```rust [Rust]
-let result = IO::cancel_stream_sync(IoStreamIdOptions::new(id))?;
+IO::cancel_stream_sync(IoStreamIdOptions::new(id))?;
 ```
 
 ```cpp [C++]
-auto result = IO::cancel_stream_sync(id);
+IO::cancel_stream_sync(id);
 ```
 
 :::
@@ -692,7 +692,7 @@ auto result = IO::cancel_stream_sync(id);
 | ----------------------------------------------------------------------- | -------- | -------- | ---------------------- |
 | `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The stream session was discarded
+**Returns** nothing.
 
 ## closeReadStream {#closeReadStream}
 
@@ -701,35 +701,35 @@ Close and release an open read stream session.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.closeReadStream(id);
+await IO.closeReadStream(id);
 ```
 
 ```ts [WebAssembly]
-const result = IO.closeReadStream(options);
+IO.closeReadStream(options);
 ```
 
 ```csharp [C#]
-var result = IO.CloseReadStream(id);
+IO.CloseReadStream(id);
 ```
 
 ```java [Java]
-var result = IO.closeReadStream(id);
+IO.closeReadStream(id);
 ```
 
 ```python [Python]
-result = IO.close_read_stream(id)
+IO.close_read_stream(id)
 ```
 
 ```go [Go]
-result, _, err := client.IO.CloseReadStream(ctx, options.IoStreamIdOptions{Id: id})
+_, err := client.IO.CloseReadStream(ctx, options.IoStreamIdOptions{Id: id})
 ```
 
 ```rust [Rust]
-let result = IO::close_read_stream(IoStreamIdOptions::new(id))?;
+IO::close_read_stream(IoStreamIdOptions::new(id))?;
 ```
 
 ```cpp [C++]
-auto result = IO::close_read_stream(id);
+IO::close_read_stream(id);
 ```
 
 :::
@@ -740,7 +740,7 @@ auto result = IO::close_read_stream(id);
 | ----------------------------------------------------------------------- | -------- | -------- | ---------------------- |
 | `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The read stream was closed
+**Returns** nothing.
 
 ## closeReadStreamSync {#closeReadStreamSync}
 
@@ -749,35 +749,35 @@ Close and release an open read stream session. Synchronous variant of `IO.closeR
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.closeReadStreamSync(id);
+IO.closeReadStreamSync(id);
 ```
 
 ```ts [WebAssembly]
-const result = IO.closeReadStreamSync(options);
+IO.closeReadStreamSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.CloseReadStreamSync(id);
+IO.CloseReadStreamSync(id);
 ```
 
 ```java [Java]
-var result = IO.closeReadStreamSync(id);
+IO.closeReadStreamSync(id);
 ```
 
 ```python [Python]
-result = IO.close_read_stream_sync(id)
+IO.close_read_stream_sync(id)
 ```
 
 ```go [Go]
-result, _, err := client.IO.CloseReadStreamSync(ctx, options.IoStreamIdOptions{Id: id})
+_, err := client.IO.CloseReadStreamSync(ctx, options.IoStreamIdOptions{Id: id})
 ```
 
 ```rust [Rust]
-let result = IO::close_read_stream_sync(IoStreamIdOptions::new(id))?;
+IO::close_read_stream_sync(IoStreamIdOptions::new(id))?;
 ```
 
 ```cpp [C++]
-auto result = IO::close_read_stream_sync(id);
+IO::close_read_stream_sync(id);
 ```
 
 :::
@@ -788,7 +788,7 @@ auto result = IO::close_read_stream_sync(id);
 | ----------------------------------------------------------------------- | -------- | -------- | ---------------------- |
 | `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The read stream was closed
+**Returns** nothing.
 
 ## closeWriteStream {#closeWriteStream}
 
@@ -893,35 +893,35 @@ Copy a file from one path to another.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.copy(from, to);
+await IO.copy(from, to);
 ```
 
 ```ts [WebAssembly]
-const result = IO.copy(options);
+IO.copy(options);
 ```
 
 ```csharp [C#]
-var result = IO.Copy(from, to);
+IO.Copy(from, to);
 ```
 
 ```java [Java]
-var result = IO.copy(from, to);
+IO.copy(from, to);
 ```
 
 ```python [Python]
-result = IO.copy(from, to)
+IO.copy(from, to)
 ```
 
 ```go [Go]
-result, _, err := client.IO.Copy(ctx, options.IoTransferOptions{From: from, To: to})
+_, err := client.IO.Copy(ctx, options.IoTransferOptions{From: from, To: to})
 ```
 
 ```rust [Rust]
-let result = IO::copy(IoTransferOptions::new(from, to))?;
+IO::copy(IoTransferOptions::new(from, to))?;
 ```
 
 ```cpp [C++]
-auto result = IO::copy(from, to);
+IO::copy(from, to);
 ```
 
 :::
@@ -933,7 +933,7 @@ auto result = IO::copy(from, to);
 | `from` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `From` (C#, Go) | `string` | yes      | The source path.      |
 | `to` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was copied
+**Returns** nothing.
 
 ## copySync {#copySync}
 
@@ -942,35 +942,35 @@ Copy a file from one path to another. Synchronous variant of `IO.copy`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.copySync(from, to);
+IO.copySync(from, to);
 ```
 
 ```ts [WebAssembly]
-const result = IO.copySync(options);
+IO.copySync(options);
 ```
 
 ```csharp [C#]
-var result = IO.CopySync(from, to);
+IO.CopySync(from, to);
 ```
 
 ```java [Java]
-var result = IO.copySync(from, to);
+IO.copySync(from, to);
 ```
 
 ```python [Python]
-result = IO.copy_sync(from, to)
+IO.copy_sync(from, to)
 ```
 
 ```go [Go]
-result, _, err := client.IO.CopySync(ctx, options.IoTransferOptions{From: from, To: to})
+_, err := client.IO.CopySync(ctx, options.IoTransferOptions{From: from, To: to})
 ```
 
 ```rust [Rust]
-let result = IO::copy_sync(IoTransferOptions::new(from, to))?;
+IO::copy_sync(IoTransferOptions::new(from, to))?;
 ```
 
 ```cpp [C++]
-auto result = IO::copy_sync(from, to);
+IO::copy_sync(from, to);
 ```
 
 :::
@@ -982,7 +982,7 @@ auto result = IO::copy_sync(from, to);
 | `from` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `From` (C#, Go) | `string` | yes      | The source path.      |
 | `to` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was copied
+**Returns** nothing.
 
 ## createDirAll {#createDirAll}
 
@@ -991,35 +991,35 @@ Create a directory and any missing parents.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.createDirAll(path);
+await IO.createDirAll(path);
 ```
 
 ```ts [WebAssembly]
-const result = IO.createDirAll(options);
+IO.createDirAll(options);
 ```
 
 ```csharp [C#]
-var result = IO.CreateDirAll(path);
+IO.CreateDirAll(path);
 ```
 
 ```java [Java]
-var result = IO.createDirAll(path);
+IO.createDirAll(path);
 ```
 
 ```python [Python]
-result = IO.create_dir_all(path)
+IO.create_dir_all(path)
 ```
 
 ```go [Go]
-result, _, err := client.IO.CreateDirAll(ctx, options.PathOptions{Path: path})
+_, err := client.IO.CreateDirAll(ctx, options.PathOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::create_dir_all(PathOptions::new(path))?;
+IO::create_dir_all(PathOptions::new(path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::create_dir_all(path);
+IO::create_dir_all(path);
 ```
 
 :::
@@ -1030,7 +1030,7 @@ auto result = IO::create_dir_all(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The directory was created
+**Returns** nothing.
 
 ## createDirAllSync {#createDirAllSync}
 
@@ -1039,35 +1039,35 @@ Create a directory and any missing parents. Synchronous variant of `IO.createDir
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.createDirAllSync(path);
+IO.createDirAllSync(path);
 ```
 
 ```ts [WebAssembly]
-const result = IO.createDirAllSync(options);
+IO.createDirAllSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.CreateDirAllSync(path);
+IO.CreateDirAllSync(path);
 ```
 
 ```java [Java]
-var result = IO.createDirAllSync(path);
+IO.createDirAllSync(path);
 ```
 
 ```python [Python]
-result = IO.create_dir_all_sync(path)
+IO.create_dir_all_sync(path)
 ```
 
 ```go [Go]
-result, _, err := client.IO.CreateDirAllSync(ctx, options.PathOptions{Path: path})
+_, err := client.IO.CreateDirAllSync(ctx, options.PathOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::create_dir_all_sync(PathOptions::new(path))?;
+IO::create_dir_all_sync(PathOptions::new(path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::create_dir_all_sync(path);
+IO::create_dir_all_sync(path);
 ```
 
 :::
@@ -1078,7 +1078,7 @@ auto result = IO::create_dir_all_sync(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The directory was created
+**Returns** nothing.
 
 ## createTempDir {#createTempDir}
 
@@ -1131,7 +1131,7 @@ auto result = IO::create_temp_dir(prefix);
 | ------------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------- |
 | `prefix` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The directory-name prefix (default `osbtk`). |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The created temporary directory path
+**Returns** `string`: The created temporary directory path
 
 ## createTempDirSync {#createTempDirSync}
 
@@ -1184,7 +1184,7 @@ auto result = IO::create_temp_dir_sync(prefix);
 | ------------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------- |
 | `prefix` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The directory-name prefix (default `osbtk`). |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The created temporary directory path
+**Returns** `string`: The created temporary directory path
 
 ## environment {#environment}
 
@@ -1226,7 +1226,7 @@ auto result = IO::environment();
 
 :::
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The detected host environment name
+**Returns** `string`: The detected host environment name
 
 ## environmentSync {#environmentSync}
 
@@ -1268,7 +1268,7 @@ auto result = IO::environment_sync();
 
 :::
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The detected host environment name
+**Returns** `string`: The detected host environment name
 
 ## exists {#exists}
 
@@ -1316,7 +1316,7 @@ auto result = IO::exists(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path exists
+**Returns** `boolean`: Whether the path exists
 
 ## existsSync {#existsSync}
 
@@ -1364,7 +1364,7 @@ auto result = IO::exists_sync(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path exists
+**Returns** `boolean`: Whether the path exists
 
 ## exportOsb {#exportOsb}
 
@@ -1418,7 +1418,7 @@ auto result = IO::export_osb(text, options);
 | `exportSettings` (TypeScript, WebAssembly, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings.         |
 | `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)                                          | `string`                                                           | yes      | The `.osb` storyboard text to re-export. |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The exported `.osb` text
+**Returns** `string`: The exported `.osb` text
 
 ## exportOsu {#exportOsu}
 
@@ -1569,7 +1569,7 @@ auto result = IO::export_storyboard(storyboard, options);
 | `exportSettings` (TypeScript, WebAssembly, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings. |
 | `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go)                              | [Storyboard](/reference/sdk/models/s#Storyboard)                   | yes      | The storyboard model to export.  |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The exported `.osb` text
+**Returns** `string`: The exported `.osb` text
 
 ## fileSize {#fileSize}
 
@@ -1617,7 +1617,7 @@ auto result = IO::file_size(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The file size in bytes
+**Returns** `number`: The file size in bytes
 
 ## fileSizeSync {#fileSizeSync}
 
@@ -1665,7 +1665,7 @@ auto result = IO::file_size_sync(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The file size in bytes
+**Returns** `number`: The file size in bytes
 
 ## importOsb {#importOsb}
 
@@ -1877,7 +1877,7 @@ auto result = IO::inject_osu_events(osu, storyboard, layers, options);
 | `osu` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Osu` (C#, Go)                                            | `string`                                                           | yes      | The `.osu` file text.                                                                       |
 | `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go)                              | [Storyboard](/reference/sdk/models/s#Storyboard)                   | yes      | The storyboard whose events are written.                                                    |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The `.osu` text with the storyboard events
+**Returns** `string`: The `.osu` text with the storyboard events
 
 ## installGlobalHost {#installGlobalHost}
 
@@ -1919,7 +1919,7 @@ auto result = IO::install_global_host();
 
 :::
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The detected host environment name
+**Returns** `string`: The detected host environment name
 
 ## installGlobalHostSync {#installGlobalHostSync}
 
@@ -1961,7 +1961,7 @@ auto result = IO::install_global_host_sync();
 
 :::
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The detected host environment name
+**Returns** `string`: The detected host environment name
 
 ## isDir {#isDir}
 
@@ -2009,7 +2009,7 @@ auto result = IO::is_dir(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path is a directory
+**Returns** `boolean`: Whether the path is a directory
 
 ## isDirSync {#isDirSync}
 
@@ -2057,7 +2057,7 @@ auto result = IO::is_dir_sync(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path is a directory
+**Returns** `boolean`: Whether the path is a directory
 
 ## isFile {#isFile}
 
@@ -2105,7 +2105,7 @@ auto result = IO::is_file(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path is a file
+**Returns** `boolean`: Whether the path is a file
 
 ## isFileSync {#isFileSync}
 
@@ -2153,7 +2153,7 @@ auto result = IO::is_file_sync(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path is a file
+**Returns** `boolean`: Whether the path is a file
 
 ## list {#list}
 
@@ -2405,7 +2405,7 @@ auto result = IO::modified_time(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The modification time in milliseconds since the Unix epoch
+**Returns** `number`: The modification time in milliseconds since the Unix epoch
 
 ## modifiedTimeSync {#modifiedTimeSync}
 
@@ -2453,7 +2453,7 @@ auto result = IO::modified_time_sync(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The modification time in milliseconds since the Unix epoch
+**Returns** `number`: The modification time in milliseconds since the Unix epoch
 
 ## openReadStream {#openReadStream}
 
@@ -3529,7 +3529,7 @@ auto result = IO::read_string(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The file's UTF-8 text
+**Returns** `string`: The file's UTF-8 text
 
 ## readStringSync {#readStringSync}
 
@@ -3577,7 +3577,7 @@ auto result = IO::read_string_sync(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The file's UTF-8 text
+**Returns** `string`: The file's UTF-8 text
 
 ## readSync {#readSync}
 
@@ -3634,35 +3634,35 @@ Remove an empty directory.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.removeDir(path);
+await IO.removeDir(path);
 ```
 
 ```ts [WebAssembly]
-const result = IO.removeDir(options);
+IO.removeDir(options);
 ```
 
 ```csharp [C#]
-var result = IO.RemoveDir(path);
+IO.RemoveDir(path);
 ```
 
 ```java [Java]
-var result = IO.removeDir(path);
+IO.removeDir(path);
 ```
 
 ```python [Python]
-result = IO.remove_dir(path)
+IO.remove_dir(path)
 ```
 
 ```go [Go]
-result, _, err := client.IO.RemoveDir(ctx, options.PathOptions{Path: path})
+_, err := client.IO.RemoveDir(ctx, options.PathOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::remove_dir(PathOptions::new(path))?;
+IO::remove_dir(PathOptions::new(path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::remove_dir(path);
+IO::remove_dir(path);
 ```
 
 :::
@@ -3673,7 +3673,7 @@ auto result = IO::remove_dir(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The directory was removed
+**Returns** nothing.
 
 ## removeDirAll {#removeDirAll}
 
@@ -3682,35 +3682,35 @@ Remove a directory and everything inside it.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.removeDirAll(path);
+await IO.removeDirAll(path);
 ```
 
 ```ts [WebAssembly]
-const result = IO.removeDirAll(options);
+IO.removeDirAll(options);
 ```
 
 ```csharp [C#]
-var result = IO.RemoveDirAll(path);
+IO.RemoveDirAll(path);
 ```
 
 ```java [Java]
-var result = IO.removeDirAll(path);
+IO.removeDirAll(path);
 ```
 
 ```python [Python]
-result = IO.remove_dir_all(path)
+IO.remove_dir_all(path)
 ```
 
 ```go [Go]
-result, _, err := client.IO.RemoveDirAll(ctx, options.PathOptions{Path: path})
+_, err := client.IO.RemoveDirAll(ctx, options.PathOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::remove_dir_all(PathOptions::new(path))?;
+IO::remove_dir_all(PathOptions::new(path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::remove_dir_all(path);
+IO::remove_dir_all(path);
 ```
 
 :::
@@ -3721,7 +3721,7 @@ auto result = IO::remove_dir_all(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The directory was removed
+**Returns** nothing.
 
 ## removeDirAllSync {#removeDirAllSync}
 
@@ -3730,35 +3730,35 @@ Remove a directory and everything inside it. Synchronous variant of `IO.removeDi
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.removeDirAllSync(path);
+IO.removeDirAllSync(path);
 ```
 
 ```ts [WebAssembly]
-const result = IO.removeDirAllSync(options);
+IO.removeDirAllSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.RemoveDirAllSync(path);
+IO.RemoveDirAllSync(path);
 ```
 
 ```java [Java]
-var result = IO.removeDirAllSync(path);
+IO.removeDirAllSync(path);
 ```
 
 ```python [Python]
-result = IO.remove_dir_all_sync(path)
+IO.remove_dir_all_sync(path)
 ```
 
 ```go [Go]
-result, _, err := client.IO.RemoveDirAllSync(ctx, options.PathOptions{Path: path})
+_, err := client.IO.RemoveDirAllSync(ctx, options.PathOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::remove_dir_all_sync(PathOptions::new(path))?;
+IO::remove_dir_all_sync(PathOptions::new(path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::remove_dir_all_sync(path);
+IO::remove_dir_all_sync(path);
 ```
 
 :::
@@ -3769,7 +3769,7 @@ auto result = IO::remove_dir_all_sync(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The directory was removed
+**Returns** nothing.
 
 ## removeDirSync {#removeDirSync}
 
@@ -3778,35 +3778,35 @@ Remove an empty directory. Synchronous variant of `IO.removeDir`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.removeDirSync(path);
+IO.removeDirSync(path);
 ```
 
 ```ts [WebAssembly]
-const result = IO.removeDirSync(options);
+IO.removeDirSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.RemoveDirSync(path);
+IO.RemoveDirSync(path);
 ```
 
 ```java [Java]
-var result = IO.removeDirSync(path);
+IO.removeDirSync(path);
 ```
 
 ```python [Python]
-result = IO.remove_dir_sync(path)
+IO.remove_dir_sync(path)
 ```
 
 ```go [Go]
-result, _, err := client.IO.RemoveDirSync(ctx, options.PathOptions{Path: path})
+_, err := client.IO.RemoveDirSync(ctx, options.PathOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::remove_dir_sync(PathOptions::new(path))?;
+IO::remove_dir_sync(PathOptions::new(path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::remove_dir_sync(path);
+IO::remove_dir_sync(path);
 ```
 
 :::
@@ -3817,7 +3817,7 @@ auto result = IO::remove_dir_sync(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The directory was removed
+**Returns** nothing.
 
 ## removeFile {#removeFile}
 
@@ -3826,35 +3826,35 @@ Remove a file.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.removeFile(path);
+await IO.removeFile(path);
 ```
 
 ```ts [WebAssembly]
-const result = IO.removeFile(options);
+IO.removeFile(options);
 ```
 
 ```csharp [C#]
-var result = IO.RemoveFile(path);
+IO.RemoveFile(path);
 ```
 
 ```java [Java]
-var result = IO.removeFile(path);
+IO.removeFile(path);
 ```
 
 ```python [Python]
-result = IO.remove_file(path)
+IO.remove_file(path)
 ```
 
 ```go [Go]
-result, _, err := client.IO.RemoveFile(ctx, options.PathOptions{Path: path})
+_, err := client.IO.RemoveFile(ctx, options.PathOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::remove_file(PathOptions::new(path))?;
+IO::remove_file(PathOptions::new(path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::remove_file(path);
+IO::remove_file(path);
 ```
 
 :::
@@ -3865,7 +3865,7 @@ auto result = IO::remove_file(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was removed
+**Returns** nothing.
 
 ## removeFileSync {#removeFileSync}
 
@@ -3874,35 +3874,35 @@ Remove a file. Synchronous variant of `IO.removeFile`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.removeFileSync(path);
+IO.removeFileSync(path);
 ```
 
 ```ts [WebAssembly]
-const result = IO.removeFileSync(options);
+IO.removeFileSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.RemoveFileSync(path);
+IO.RemoveFileSync(path);
 ```
 
 ```java [Java]
-var result = IO.removeFileSync(path);
+IO.removeFileSync(path);
 ```
 
 ```python [Python]
-result = IO.remove_file_sync(path)
+IO.remove_file_sync(path)
 ```
 
 ```go [Go]
-result, _, err := client.IO.RemoveFileSync(ctx, options.PathOptions{Path: path})
+_, err := client.IO.RemoveFileSync(ctx, options.PathOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::remove_file_sync(PathOptions::new(path))?;
+IO::remove_file_sync(PathOptions::new(path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::remove_file_sync(path);
+IO::remove_file_sync(path);
 ```
 
 :::
@@ -3913,7 +3913,7 @@ auto result = IO::remove_file_sync(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was removed
+**Returns** nothing.
 
 ## rename {#rename}
 
@@ -3922,35 +3922,35 @@ Rename or move a file from one path to another.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.rename(from, to);
+await IO.rename(from, to);
 ```
 
 ```ts [WebAssembly]
-const result = IO.rename(options);
+IO.rename(options);
 ```
 
 ```csharp [C#]
-var result = IO.Rename(from, to);
+IO.Rename(from, to);
 ```
 
 ```java [Java]
-var result = IO.rename(from, to);
+IO.rename(from, to);
 ```
 
 ```python [Python]
-result = IO.rename(from, to)
+IO.rename(from, to)
 ```
 
 ```go [Go]
-result, _, err := client.IO.Rename(ctx, options.IoTransferOptions{From: from, To: to})
+_, err := client.IO.Rename(ctx, options.IoTransferOptions{From: from, To: to})
 ```
 
 ```rust [Rust]
-let result = IO::rename(IoTransferOptions::new(from, to))?;
+IO::rename(IoTransferOptions::new(from, to))?;
 ```
 
 ```cpp [C++]
-auto result = IO::rename(from, to);
+IO::rename(from, to);
 ```
 
 :::
@@ -3962,7 +3962,7 @@ auto result = IO::rename(from, to);
 | `from` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `From` (C#, Go) | `string` | yes      | The source path.      |
 | `to` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was renamed
+**Returns** nothing.
 
 ## renameSync {#renameSync}
 
@@ -3971,35 +3971,35 @@ Rename or move a file from one path to another. Synchronous variant of `IO.renam
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.renameSync(from, to);
+IO.renameSync(from, to);
 ```
 
 ```ts [WebAssembly]
-const result = IO.renameSync(options);
+IO.renameSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.RenameSync(from, to);
+IO.RenameSync(from, to);
 ```
 
 ```java [Java]
-var result = IO.renameSync(from, to);
+IO.renameSync(from, to);
 ```
 
 ```python [Python]
-result = IO.rename_sync(from, to)
+IO.rename_sync(from, to)
 ```
 
 ```go [Go]
-result, _, err := client.IO.RenameSync(ctx, options.IoTransferOptions{From: from, To: to})
+_, err := client.IO.RenameSync(ctx, options.IoTransferOptions{From: from, To: to})
 ```
 
 ```rust [Rust]
-let result = IO::rename_sync(IoTransferOptions::new(from, to))?;
+IO::rename_sync(IoTransferOptions::new(from, to))?;
 ```
 
 ```cpp [C++]
-auto result = IO::rename_sync(from, to);
+IO::rename_sync(from, to);
 ```
 
 :::
@@ -4011,7 +4011,7 @@ auto result = IO::rename_sync(from, to);
 | `from` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `From` (C#, Go) | `string` | yes      | The source path.      |
 | `to` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was renamed
+**Returns** nothing.
 
 ## saveFile {#saveFile}
 
@@ -4142,40 +4142,40 @@ Set when a file was last modified, in milliseconds since the Unix epoch (default
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.setModifiedTime(path);
-const result = await IO.setModifiedTime(path, options);
+await IO.setModifiedTime(path);
+await IO.setModifiedTime(path, options);
 ```
 
 ```ts [WebAssembly]
-const result = IO.setModifiedTime(options);
+IO.setModifiedTime(options);
 ```
 
 ```csharp [C#]
-var result = IO.SetModifiedTime(path);
-var result = IO.SetModifiedTime(path, options);
+IO.SetModifiedTime(path);
+IO.SetModifiedTime(path, options);
 ```
 
 ```java [Java]
-var result = IO.setModifiedTime(path);
-var result = IO.setModifiedTime(path, options);
+IO.setModifiedTime(path);
+IO.setModifiedTime(path, options);
 ```
 
 ```python [Python]
-result = IO.set_modified_time(path)
-result = IO.set_modified_time(path, options)
+IO.set_modified_time(path)
+IO.set_modified_time(path, options)
 ```
 
 ```go [Go]
-result, _, err := client.IO.SetModifiedTime(ctx, options.IoSetModifiedOptions{Path: path})
+_, err := client.IO.SetModifiedTime(ctx, options.IoSetModifiedOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::set_modified_time(IoSetModifiedOptions::new(path))?;
+IO::set_modified_time(IoSetModifiedOptions::new(path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::set_modified_time(path);
-auto result = IO::set_modified_time(path, options);
+IO::set_modified_time(path);
+IO::set_modified_time(path, options);
 ```
 
 :::
@@ -4187,7 +4187,7 @@ auto result = IO::set_modified_time(path, options);
 | `modifiedMs` (TypeScript, WebAssembly, Java, Python) · `ModifiedMs` (C#, Go) · `modified_ms` (Rust, C++) | `number` \| `null` |          | The modification time in milliseconds since the Unix epoch (default: now). |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                              | `string`           | yes      | The file path.                                                             |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The modification time was set
+**Returns** nothing.
 
 ## setModifiedTimeSync {#setModifiedTimeSync}
 
@@ -4196,40 +4196,40 @@ Set when a file was last modified, in milliseconds since the Unix epoch (default
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.setModifiedTimeSync(path);
-const result = IO.setModifiedTimeSync(path, options);
+IO.setModifiedTimeSync(path);
+IO.setModifiedTimeSync(path, options);
 ```
 
 ```ts [WebAssembly]
-const result = IO.setModifiedTimeSync(options);
+IO.setModifiedTimeSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.SetModifiedTimeSync(path);
-var result = IO.SetModifiedTimeSync(path, options);
+IO.SetModifiedTimeSync(path);
+IO.SetModifiedTimeSync(path, options);
 ```
 
 ```java [Java]
-var result = IO.setModifiedTimeSync(path);
-var result = IO.setModifiedTimeSync(path, options);
+IO.setModifiedTimeSync(path);
+IO.setModifiedTimeSync(path, options);
 ```
 
 ```python [Python]
-result = IO.set_modified_time_sync(path)
-result = IO.set_modified_time_sync(path, options)
+IO.set_modified_time_sync(path)
+IO.set_modified_time_sync(path, options)
 ```
 
 ```go [Go]
-result, _, err := client.IO.SetModifiedTimeSync(ctx, options.IoSetModifiedOptions{Path: path})
+_, err := client.IO.SetModifiedTimeSync(ctx, options.IoSetModifiedOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::set_modified_time_sync(IoSetModifiedOptions::new(path))?;
+IO::set_modified_time_sync(IoSetModifiedOptions::new(path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::set_modified_time_sync(path);
-auto result = IO::set_modified_time_sync(path, options);
+IO::set_modified_time_sync(path);
+IO::set_modified_time_sync(path, options);
 ```
 
 :::
@@ -4241,7 +4241,7 @@ auto result = IO::set_modified_time_sync(path, options);
 | `modifiedMs` (TypeScript, WebAssembly, Java, Python) · `ModifiedMs` (C#, Go) · `modified_ms` (Rust, C++) | `number` \| `null` |          | The modification time in milliseconds since the Unix epoch (default: now). |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                              | `string`           | yes      | The file path.                                                             |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The modification time was set
+**Returns** nothing.
 
 ## stat {#stat}
 
@@ -4379,7 +4379,7 @@ auto result = IO::temp_dir();
 
 :::
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The temporary directory path
+**Returns** `string`: The temporary directory path
 
 ## tempDirSync {#tempDirSync}
 
@@ -4421,7 +4421,7 @@ auto result = IO::temp_dir_sync();
 
 :::
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The temporary directory path
+**Returns** `string`: The temporary directory path
 
 ## tempPath {#tempPath}
 
@@ -4474,7 +4474,7 @@ auto result = IO::temp_path(prefix);
 | ------------------------------------------------------------------------------- | ------------------ | -------- | --------------------------------------- |
 | `prefix` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The file-name prefix (default `osbtk`). |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The unique temporary path
+**Returns** `string`: The unique temporary path
 
 ## tempPathSync {#tempPathSync}
 
@@ -4527,7 +4527,7 @@ auto result = IO::temp_path_sync(prefix);
 | ------------------------------------------------------------------------------- | ------------------ | -------- | --------------------------------------- |
 | `prefix` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The file-name prefix (default `osbtk`). |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The unique temporary path
+**Returns** `string`: The unique temporary path
 
 ## touch {#touch}
 
@@ -4536,35 +4536,35 @@ Create a file when it is missing, then set its modification time to now.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.touch(path);
+await IO.touch(path);
 ```
 
 ```ts [WebAssembly]
-const result = IO.touch(options);
+IO.touch(options);
 ```
 
 ```csharp [C#]
-var result = IO.Touch(path);
+IO.Touch(path);
 ```
 
 ```java [Java]
-var result = IO.touch(path);
+IO.touch(path);
 ```
 
 ```python [Python]
-result = IO.touch(path)
+IO.touch(path)
 ```
 
 ```go [Go]
-result, _, err := client.IO.Touch(ctx, options.PathOptions{Path: path})
+_, err := client.IO.Touch(ctx, options.PathOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::touch(PathOptions::new(path))?;
+IO::touch(PathOptions::new(path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::touch(path);
+IO::touch(path);
 ```
 
 :::
@@ -4575,7 +4575,7 @@ auto result = IO::touch(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was touched
+**Returns** nothing.
 
 ## touchSync {#touchSync}
 
@@ -4584,35 +4584,35 @@ Create a file when it is missing, then set its modification time to now. Synchro
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.touchSync(path);
+IO.touchSync(path);
 ```
 
 ```ts [WebAssembly]
-const result = IO.touchSync(options);
+IO.touchSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.TouchSync(path);
+IO.TouchSync(path);
 ```
 
 ```java [Java]
-var result = IO.touchSync(path);
+IO.touchSync(path);
 ```
 
 ```python [Python]
-result = IO.touch_sync(path)
+IO.touch_sync(path)
 ```
 
 ```go [Go]
-result, _, err := client.IO.TouchSync(ctx, options.PathOptions{Path: path})
+_, err := client.IO.TouchSync(ctx, options.PathOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::touch_sync(PathOptions::new(path))?;
+IO::touch_sync(PathOptions::new(path))?;
 ```
 
 ```cpp [C++]
-auto result = IO::touch_sync(path);
+IO::touch_sync(path);
 ```
 
 :::
@@ -4623,7 +4623,7 @@ auto result = IO::touch_sync(path);
 | --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was touched
+**Returns** nothing.
 
 ## write {#write}
 
@@ -4877,35 +4877,35 @@ Append a chunk of bytes to an open write stream.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.writeStreamChunk(id, content);
+await IO.writeStreamChunk(id, content);
 ```
 
 ```ts [WebAssembly]
-const result = IO.writeStreamChunk(options);
+IO.writeStreamChunk(options);
 ```
 
 ```csharp [C#]
-var result = IO.WriteStreamChunk(id, content);
+IO.WriteStreamChunk(id, content);
 ```
 
 ```java [Java]
-var result = IO.writeStreamChunk(id, content);
+IO.writeStreamChunk(id, content);
 ```
 
 ```python [Python]
-result = IO.write_stream_chunk(id, content)
+IO.write_stream_chunk(id, content)
 ```
 
 ```go [Go]
-result, _, err := client.IO.WriteStreamChunk(ctx, options.IoWriteStreamChunkOptions{Content: content, Id: id})
+_, err := client.IO.WriteStreamChunk(ctx, options.IoWriteStreamChunkOptions{Content: content, Id: id})
 ```
 
 ```rust [Rust]
-let result = IO::write_stream_chunk(IoWriteStreamChunkOptions::new(content, id))?;
+IO::write_stream_chunk(IoWriteStreamChunkOptions::new(content, id))?;
 ```
 
 ```cpp [C++]
-auto result = IO::write_stream_chunk(id, content);
+IO::write_stream_chunk(id, content);
 ```
 
 :::
@@ -4917,7 +4917,7 @@ auto result = IO::write_stream_chunk(id, content);
 | `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to append to the stream.                      |
 | `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go)           | `string`    | yes      | The stream session id returned by `IO.openWriteStream`. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The chunk was appended
+**Returns** nothing.
 
 ## writeStreamChunkSync {#writeStreamChunkSync}
 
@@ -4926,35 +4926,35 @@ Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writ
 ::: code-group
 
 ```ts [TypeScript]
-const result = IO.writeStreamChunkSync(id, content);
+IO.writeStreamChunkSync(id, content);
 ```
 
 ```ts [WebAssembly]
-const result = IO.writeStreamChunkSync(options);
+IO.writeStreamChunkSync(options);
 ```
 
 ```csharp [C#]
-var result = IO.WriteStreamChunkSync(id, content);
+IO.WriteStreamChunkSync(id, content);
 ```
 
 ```java [Java]
-var result = IO.writeStreamChunkSync(id, content);
+IO.writeStreamChunkSync(id, content);
 ```
 
 ```python [Python]
-result = IO.write_stream_chunk_sync(id, content)
+IO.write_stream_chunk_sync(id, content)
 ```
 
 ```go [Go]
-result, _, err := client.IO.WriteStreamChunkSync(ctx, options.IoWriteStreamChunkOptions{Content: content, Id: id})
+_, err := client.IO.WriteStreamChunkSync(ctx, options.IoWriteStreamChunkOptions{Content: content, Id: id})
 ```
 
 ```rust [Rust]
-let result = IO::write_stream_chunk_sync(IoWriteStreamChunkOptions::new(content, id))?;
+IO::write_stream_chunk_sync(IoWriteStreamChunkOptions::new(content, id))?;
 ```
 
 ```cpp [C++]
-auto result = IO::write_stream_chunk_sync(id, content);
+IO::write_stream_chunk_sync(id, content);
 ```
 
 :::
@@ -4966,7 +4966,7 @@ auto result = IO::write_stream_chunk_sync(id, content);
 | `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to append to the stream.                      |
 | `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go)           | `string`    | yes      | The stream session id returned by `IO.openWriteStream`. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The chunk was appended
+**Returns** nothing.
 
 ## writeString {#writeString}
 

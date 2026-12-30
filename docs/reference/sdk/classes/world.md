@@ -7,6 +7,10 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
+Inherits [StoryboardObjectGenerator](/reference/sdk/classes/storyboardobjectgenerator).
+
+Derived classes: [World2d](/reference/sdk/classes/world2d), [World3d](/reference/sdk/classes/world3d).
+
 | Method                            | Summary                                                                                                                      |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | [activeCamera](#activeCamera)     | Select the active world camera: the active-command camera with the largest index.                                            |
@@ -228,7 +232,7 @@ auto result = world.add_camera(camera);
 | `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [SceneCameraValue](/reference/sdk/models/s#SceneCameraValue) | yes      | The camera to add.   |
 | `world` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `World` (C#, Go)   | [World](/reference/sdk/models/w#World)                       | yes      | The world to update. |
 
-**Returns** [World](/reference/sdk/models/w#World): The world with the camera added
+**Returns** [World](/reference/sdk/classes/world): The world with the camera added
 
 ## addScene {#addScene}
 
@@ -277,7 +281,7 @@ auto result = world.add_scene(scene);
 | `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene](/reference/sdk/models/s#Scene) | yes      | The scene to add.    |
 | `world` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `World` (C#, Go) | [World](/reference/sdk/models/w#World) | yes      | The world to update. |
 
-**Returns** [World](/reference/sdk/models/w#World): The world with the scene added
+**Returns** [World](/reference/sdk/classes/world): The world with the scene added
 
 ## addTimeline {#addTimeline}
 
@@ -326,7 +330,7 @@ auto result = world.add_timeline(timeline);
 | `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to add. |
 | `world` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `World` (C#, Go)       | [World](/reference/sdk/models/w#World)                     | yes      | The world to update. |
 
-**Returns** [World](/reference/sdk/models/w#World): The world with the timeline added
+**Returns** [World](/reference/sdk/classes/world): The world with the timeline added
 
 ## generate {#generate}
 

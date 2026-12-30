@@ -95,7 +95,7 @@ auto result = Command::align_commands(commands, options);
 | `subdivision` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Subdivision` (C#, Go)             | `integer` \| `null`                                              |          | The alignment subdivision.   |
 | `valueStep` (TypeScript, WebAssembly, Java, Python) · `ValueStep` (C#, Go) · `value_step` (Rust, C++) | `number` \| `null`                                               |          | The value quantization step. |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list aligned to the beat grid and value step
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The command list aligned to the beat grid and value step
 
 ## applyBezier {#applyBezier}
 
@@ -154,7 +154,7 @@ auto result = Command::apply_bezier(commands, kind, x1, y1, x2, y2, options);
 | `y1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y1` (C#, Go)             | `number`                                                               | yes      | The cubic-bezier y1 control point. |
 | `y2` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y2` (C#, Go)             | `number`                                                               | yes      | The cubic-bezier y2 control point. |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list re-eased with the cubic-bezier curve
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The command list re-eased with the cubic-bezier curve
 
 ## applyEasing {#applyEasing}
 
@@ -210,7 +210,7 @@ auto result = Command::apply_easing(commands, kind, easing, options);
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) | yes      | The command kind.    |
 | `samples` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Samples` (C#, Go)   | `integer` \| `null`                                                    |          | The sample count.    |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list re-eased across the requested spans
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The command list re-eased across the requested spans
 
 ## call {#call}
 
@@ -264,7 +264,7 @@ auto result = Command::call(name, input);
 | `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The transformed command list
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The transformed command list
 
 ## createAnchor {#createAnchor}
 
@@ -1063,7 +1063,7 @@ auto result = Command::duplicate_commands(commands, options);
 | `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)       | `integer` \| `null`                                              |          | The duplication count.       |
 | `offset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Offset` (C#, Go)     | `number` \| `null`                                               |          | The duplication time offset. |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list with duplicated copies appended
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The command list with duplicated copies appended
 
 ## filterCommands {#filterCommands}
 
@@ -1119,7 +1119,7 @@ auto result = Command::filter_commands(commands, options);
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | A command kind filter. |
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                                               |          | The range start.       |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list after filtering matches
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The command list after filtering matches
 
 ## flattenCommands {#flattenCommands}
 
@@ -1175,7 +1175,7 @@ auto result = Command::flatten_commands(commands, options);
 | `mode` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mode` (C#, Go)         | [FlattenMode](/reference/sdk/models/f#FlattenMode) \| `null`                     |          | The flatten mode.                          |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)       | `number` \| `null`                                                               |          | The constant value when `mode` is `value`. |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The commands flattened to a constant value or mode
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The commands flattened to a constant value or mode
 
 ## mapCommands {#mapCommands}
 
@@ -1230,7 +1230,7 @@ auto result = Command::map_commands(commands, options);
 | `valueOffset` (TypeScript, WebAssembly, Java, Python) · `ValueOffset` (C#, Go) · `value_offset` (Rust, C++) | `number` \| `null`                                               |          | The value offset.   |
 | `valueScale` (TypeScript, WebAssembly, Java, Python) · `ValueScale` (C#, Go) · `value_scale` (Rust, C++)    | `number` \| `null`                                               |          | The value scale.    |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list with scalar values mapped
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The command list with scalar values mapped
 
 ## mergeCommands {#mergeCommands}
 
@@ -1284,7 +1284,7 @@ auto result = Command::merge_commands(commands, options);
 | `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go)   | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.  |
 | `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go) | `number` \| `null`                                               |          | The merge tolerance. |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list with adjacent compatible commands merged
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The command list with adjacent compatible commands merged
 
 ## quantizeCommands {#quantizeCommands}
 
@@ -1339,7 +1339,7 @@ auto result = Command::quantize_commands(commands, options);
 | `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)    | `number` \| `null`                                               |          | The time quantization step.  |
 | `valueStep` (TypeScript, WebAssembly, Java, Python) · `ValueStep` (C#, Go) · `value_step` (Rust, C++) | `number` \| `null`                                               |          | The value quantization step. |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list quantized in time and value
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The command list quantized in time and value
 
 ## randomizeCommands {#randomizeCommands}
 
@@ -1395,7 +1395,7 @@ auto result = Command::randomize_commands(commands, options);
 | `min` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Min` (C#, Go)           | `number` \| `null`                                               |          | The randomization minimum.            |
 | `seed` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Seed` (C#, Go)         | `integer` \| `null`                                              |          | The deterministic randomization seed. |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list with seeded value jitter applied
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The command list with seeded value jitter applied
 
 ## removeCommands {#removeCommands}
 
@@ -1451,7 +1451,7 @@ auto result = Command::remove_commands(commands, options);
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | A command kind filter. |
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                                               |          | The range start.       |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list with matching commands removed
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The command list with matching commands removed
 
 ## reverseCommands {#reverseCommands}
 
@@ -1501,7 +1501,7 @@ auto result = Command::reverse_commands(commands, start, end);
 | `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)           | `number`                                                         | yes      | The range end.      |
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number`                                                         | yes      | The range start.    |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The reversed command list
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The reversed command list
 
 ## scaleCommands {#scaleCommands}
 
@@ -1556,7 +1556,7 @@ auto result = Command::scale_commands(commands, factor, options);
 | `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.      |
 | `factor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Factor` (C#, Go)     | `number`                                                         | yes      | The scaling factor.      |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The commands with times scaled around the anchor
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The commands with times scaled around the anchor
 
 ## selectCommands {#selectCommands}
 
@@ -1612,7 +1612,7 @@ auto result = Command::select_commands(commands, options);
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | A command kind filter. |
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                                               |          | The range start.       |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The commands matching the kind and time filter
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The commands matching the kind and time filter
 
 ## setEasing {#setEasing}
 
@@ -1661,7 +1661,7 @@ auto result = Command::set_easing(commands, easing);
 | `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.  |
 | `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)     | [EasingValue](/reference/sdk/models/e#EasingValue)               | yes      | The easing function. |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list with the easing updated
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The command list with the easing updated
 
 ## shiftCommands {#shiftCommands}
 
@@ -1710,7 +1710,7 @@ auto result = Command::shift_commands(commands, delta);
 | `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands. |
 | `delta` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Delta` (C#, Go)       | `number`                                                         | yes      | The shift delta.    |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The commands with start and end times shifted
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The commands with start and end times shifted
 
 ## splitCommands {#splitCommands}
 
@@ -1759,4 +1759,4 @@ auto result = Command::split_commands(commands, at);
 | `at` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `At` (C#, Go)             | `number`                                                         | yes      | The split time.     |
 | `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands. |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list split at the requested time
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The command list split at the requested time

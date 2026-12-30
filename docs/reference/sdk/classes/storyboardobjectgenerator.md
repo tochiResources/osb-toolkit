@@ -7,6 +7,8 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
+Derived classes: [World](/reference/sdk/classes/world).
+
 | Method                                      | Summary                                                                                                                                                                         |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [createEffectLayer](#createEffectLayer)     | Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects). |
@@ -77,7 +79,7 @@ auto result = storyboard_object_generator.create_effect_layer(index, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use. |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer.                    |
 
-**Returns** [EffectLayer](/reference/sdk/models/e#EffectLayer): Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
+**Returns** [EffectLayer](/reference/sdk/classes/effectlayer): Resolve or create a storyboard layer and bind it to the effect-layer model (an adjustment-like layer whose effects apply recursively to its sprites, groups and scene objects).
 
 ## createEffectLayer2d {#createEffectLayer2d}
 
@@ -138,7 +140,7 @@ auto result = storyboard_object_generator.create_effect_layer2d(index, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use. |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer.                    |
 
-**Returns** [Layer2d](/reference/sdk/models/l#Layer2d): Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+**Returns** [EffectLayer2d](/reference/sdk/classes/effectlayer2d): Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
 
 ## createEffectLayer3d {#createEffectLayer3d}
 
@@ -199,7 +201,7 @@ auto result = storyboard_object_generator.create_effect_layer3d(index, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use. |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer.                    |
 
-**Returns** [Layer3d](/reference/sdk/models/l#Layer3d): Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+**Returns** [EffectLayer3d](/reference/sdk/classes/effectlayer3d): Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
 
 ## getEffectLayer {#getEffectLayer}
 
@@ -260,7 +262,7 @@ auto result = storyboard_object_generator.get_effect_layer(index, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use. |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer.                    |
 
-**Returns** [EffectLayer](/reference/sdk/models/e#EffectLayer): Resolve or create a storyboard layer and bind it to the effect-layer model.
+**Returns** [EffectLayer](/reference/sdk/classes/effectlayer): Resolve or create a storyboard layer and bind it to the effect-layer model.
 
 ## getEffectLayer2d {#getEffectLayer2d}
 
@@ -321,7 +323,7 @@ auto result = storyboard_object_generator.get_effect_layer2d(index, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use. |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer.                    |
 
-**Returns** [Layer2d](/reference/sdk/models/l#Layer2d): Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
+**Returns** [EffectLayer2d](/reference/sdk/classes/effectlayer2d): Resolve or create a storyboard layer and bind it to the 2D effect-layer model.
 
 ## getEffectLayer3d {#getEffectLayer3d}
 
@@ -382,7 +384,7 @@ auto result = storyboard_object_generator.get_effect_layer3d(index, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use. |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer.                    |
 
-**Returns** [Layer3d](/reference/sdk/models/l#Layer3d): Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
+**Returns** [EffectLayer3d](/reference/sdk/classes/effectlayer3d): Resolve or create a storyboard layer and bind it to the 3D effect-layer model.
 
 ## getLayer2d {#getLayer2d}
 
@@ -448,7 +450,7 @@ auto result = storyboard_object_generator.get_layer2d(name, osb_layer, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
 
-**Returns** [Layer2d](/reference/sdk/models/l#Layer2d): Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+**Returns** [Layer2d](/reference/sdk/classes/layer2d): Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
 
 ## getLayer3d {#getLayer3d}
 
@@ -514,4 +516,4 @@ auto result = storyboard_object_generator.get_layer3d(name, osb_layer, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
 
-**Returns** [Layer3d](/reference/sdk/models/l#Layer3d): Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+**Returns** [Layer3d](/reference/sdk/classes/layer3d): Resolve or create a storyboard layer by name or index and bind it to the 3D object model.

@@ -33,35 +33,35 @@ Save (see `Sqlite.save`) and close a database; a mounted database is unmounted f
 ::: code-group
 
 ```ts [TypeScript]
-const result = Sqlite.close(handle);
+Sqlite.close(handle);
 ```
 
 ```ts [WebAssembly]
-const result = Sqlite.close(options);
+Sqlite.close(options);
 ```
 
 ```csharp [C#]
-var result = Sqlite.Close(handle);
+Sqlite.Close(handle);
 ```
 
 ```java [Java]
-var result = Sqlite.close(handle);
+Sqlite.close(handle);
 ```
 
 ```python [Python]
-result = Sqlite.close(handle)
+Sqlite.close(handle)
 ```
 
 ```go [Go]
-result, _, err := client.Sqlite.Close(ctx, options.SqliteHandleOptions{Handle: handle})
+_, err := client.Sqlite.Close(ctx, options.SqliteHandleOptions{Handle: handle})
 ```
 
 ```rust [Rust]
-let result = Sqlite::close(SqliteHandleOptions::new(handle))?;
+Sqlite::close(SqliteHandleOptions::new(handle))?;
 ```
 
 ```cpp [C++]
-auto result = Sqlite::close(handle);
+Sqlite::close(handle);
 ```
 
 :::
@@ -72,7 +72,7 @@ auto result = Sqlite::close(handle);
 | ------------------------------------------------------------------------------- | --------- | -------- | --------------------------------------- |
 | `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The database was closed
+**Returns** nothing.
 
 ## defaults {#defaults}
 
@@ -178,35 +178,35 @@ Run several `;`-separated SQL statements without parameters (schema setup, migra
 ::: code-group
 
 ```ts [TypeScript]
-const result = Sqlite.executeBatch(handle, sql);
+Sqlite.executeBatch(handle, sql);
 ```
 
 ```ts [WebAssembly]
-const result = Sqlite.executeBatch(options);
+Sqlite.executeBatch(options);
 ```
 
 ```csharp [C#]
-var result = Sqlite.ExecuteBatch(handle, sql);
+Sqlite.ExecuteBatch(handle, sql);
 ```
 
 ```java [Java]
-var result = Sqlite.executeBatch(handle, sql);
+Sqlite.executeBatch(handle, sql);
 ```
 
 ```python [Python]
-result = Sqlite.execute_batch(handle, sql)
+Sqlite.execute_batch(handle, sql)
 ```
 
 ```go [Go]
-result, _, err := client.Sqlite.ExecuteBatch(ctx, options.SqliteBatchOptions{Handle: handle, Sql: sql})
+_, err := client.Sqlite.ExecuteBatch(ctx, options.SqliteBatchOptions{Handle: handle, Sql: sql})
 ```
 
 ```rust [Rust]
-let result = Sqlite::execute_batch(SqliteBatchOptions::new(handle, sql))?;
+Sqlite::execute_batch(SqliteBatchOptions::new(handle, sql))?;
 ```
 
 ```cpp [C++]
-auto result = Sqlite::execute_batch(handle, sql);
+Sqlite::execute_batch(handle, sql);
 ```
 
 :::
@@ -218,7 +218,7 @@ auto result = Sqlite::execute_batch(handle, sql);
 | `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
 | `sql` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sql` (C#, Go)       | `string`  | yes      | The SQL statements.                     |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The statements ran
+**Returns** nothing.
 
 ## migrate {#migrate}
 
@@ -282,40 +282,40 @@ Make a database the file system of every `IO` operation (and the project tools) 
 ::: code-group
 
 ```ts [TypeScript]
-const result = Sqlite.mount(handle);
-const result = Sqlite.mount(handle, options);
+Sqlite.mount(handle);
+Sqlite.mount(handle, options);
 ```
 
 ```ts [WebAssembly]
-const result = Sqlite.mount(options);
+Sqlite.mount(options);
 ```
 
 ```csharp [C#]
-var result = Sqlite.Mount(handle);
-var result = Sqlite.Mount(handle, options);
+Sqlite.Mount(handle);
+Sqlite.Mount(handle, options);
 ```
 
 ```java [Java]
-var result = Sqlite.mount(handle);
-var result = Sqlite.mount(handle, options);
+Sqlite.mount(handle);
+Sqlite.mount(handle, options);
 ```
 
 ```python [Python]
-result = Sqlite.mount(handle)
-result = Sqlite.mount(handle, options)
+Sqlite.mount(handle)
+Sqlite.mount(handle, options)
 ```
 
 ```go [Go]
-result, _, err := client.Sqlite.Mount(ctx, options.SqliteMountOptions{Handle: handle})
+_, err := client.Sqlite.Mount(ctx, options.SqliteMountOptions{Handle: handle})
 ```
 
 ```rust [Rust]
-let result = Sqlite::mount(SqliteMountOptions::new(handle))?;
+Sqlite::mount(SqliteMountOptions::new(handle))?;
 ```
 
 ```cpp [C++]
-auto result = Sqlite::mount(handle);
-auto result = Sqlite::mount(handle, options);
+Sqlite::mount(handle);
+Sqlite::mount(handle, options);
 ```
 
 :::
@@ -328,7 +328,7 @@ auto result = Sqlite::mount(handle, options);
 | `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go)   | `integer`                                                                | yes      | The database handle from `Sqlite.open`.                                                                                                                                                            |
 | `table` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Table` (C#, Go)     | `string` \| `null`                                                       |          | The table that holds the files (default: the configured default table, `osbtk_files` unless changed; created when missing). ASCII letters, digits and `_`, not starting with a digit or `sqlite_`. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The database was mounted
+**Returns** nothing.
 
 ## open {#open}
 
@@ -533,7 +533,7 @@ auto result = Sqlite::save(handle);
 | ------------------------------------------------------------------------------- | --------- | -------- | --------------------------------------- |
 | `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the database was written
+**Returns** `boolean`: Whether the database was written
 
 ## serialize {#serialize}
 
@@ -651,35 +651,35 @@ Set a database's schema version (`PRAGMA user_version`).
 ::: code-group
 
 ```ts [TypeScript]
-const result = Sqlite.setUserVersion(handle, version);
+Sqlite.setUserVersion(handle, version);
 ```
 
 ```ts [WebAssembly]
-const result = Sqlite.setUserVersion(options);
+Sqlite.setUserVersion(options);
 ```
 
 ```csharp [C#]
-var result = Sqlite.SetUserVersion(handle, version);
+Sqlite.SetUserVersion(handle, version);
 ```
 
 ```java [Java]
-var result = Sqlite.setUserVersion(handle, version);
+Sqlite.setUserVersion(handle, version);
 ```
 
 ```python [Python]
-result = Sqlite.set_user_version(handle, version)
+Sqlite.set_user_version(handle, version)
 ```
 
 ```go [Go]
-result, _, err := client.Sqlite.SetUserVersion(ctx, options.SqliteUserVersionOptions{Handle: handle, Version: version})
+_, err := client.Sqlite.SetUserVersion(ctx, options.SqliteUserVersionOptions{Handle: handle, Version: version})
 ```
 
 ```rust [Rust]
-let result = Sqlite::set_user_version(SqliteUserVersionOptions::new(handle, version))?;
+Sqlite::set_user_version(SqliteUserVersionOptions::new(handle, version))?;
 ```
 
 ```cpp [C++]
-auto result = Sqlite::set_user_version(handle, version);
+Sqlite::set_user_version(handle, version);
 ```
 
 :::
@@ -691,7 +691,7 @@ auto result = Sqlite::set_user_version(handle, version);
 | `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go)   | `integer` | yes      | The database handle from `Sqlite.open`.     |
 | `version` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Version` (C#, Go) | `integer` | yes      | The schema version (`PRAGMA user_version`). |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The schema version was set
+**Returns** nothing.
 
 ## unmount {#unmount}
 
@@ -700,40 +700,40 @@ Return the `IO` operations to the file system below the mounted database.
 ::: code-group
 
 ```ts [TypeScript]
-const result = Sqlite.unmount();
+Sqlite.unmount();
 ```
 
 ```ts [WebAssembly]
-const result = Sqlite.unmount();
+Sqlite.unmount();
 ```
 
 ```csharp [C#]
-var result = Sqlite.Unmount();
+Sqlite.Unmount();
 ```
 
 ```java [Java]
-var result = Sqlite.unmount();
+Sqlite.unmount();
 ```
 
 ```python [Python]
-result = Sqlite.unmount()
+Sqlite.unmount()
 ```
 
 ```go [Go]
-result, _, err := client.Sqlite.Unmount(ctx)
+_, err := client.Sqlite.Unmount(ctx)
 ```
 
 ```rust [Rust]
-let result = Sqlite::unmount()?;
+Sqlite::unmount()?;
 ```
 
 ```cpp [C++]
-auto result = Sqlite::unmount();
+Sqlite::unmount();
 ```
 
 :::
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): The database was unmounted
+**Returns** nothing.
 
 ## userVersion {#userVersion}
 
@@ -781,7 +781,7 @@ auto result = Sqlite::user_version(handle);
 | ------------------------------------------------------------------------------- | --------- | -------- | --------------------------------------- |
 | `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The schema version
+**Returns** `number`: The schema version
 
 ## version {#version}
 
@@ -823,4 +823,4 @@ auto result = Sqlite::version();
 
 :::
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The SQLite version
+**Returns** `string`: The SQLite version

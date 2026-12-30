@@ -7,6 +7,8 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
+Derived classes: [Node2d](/reference/sdk/classes/node2d), [StoryboardObjectScene2d](/reference/sdk/classes/storyboardobjectscene2d).
+
 | Method                                | Summary                                                                                                                                                                                                                            |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [addChild](#addChild)                 | Append a child object to a 2D parent object and return the updated object.                                                                                                                                                         |
@@ -96,7 +98,7 @@ auto result = object2d.add_child(child);
 | `child` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Child` (C#, Go)   | [Node2dChild](/reference/sdk/models/n#Node2dChild) | yes      | The child node, storyboard sprite or storyboard layer/group to append. |
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d)       | yes      | The 2D object to update.                                               |
 
-**Returns** [Object2d](/reference/sdk/models/o#Object2d): Append a child object to a 2D parent object and return the updated object.
+**Returns** [Object2d](/reference/sdk/classes/object2d): Append a child object to a 2D parent object and return the updated object.
 
 ## addChildren {#addChildren}
 
@@ -145,7 +147,7 @@ auto result = object2d.add_children(children);
 | `children` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Children` (C#, Go) | [Node2dChild](/reference/sdk/models/n#Node2dChild)[] | yes      | The child nodes, storyboard sprites and storyboard layers/groups to append. |
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)     | [Object2d](/reference/sdk/models/o#Object2d)         | yes      | The 2D object to update.                                                    |
 
-**Returns** [Object2d](/reference/sdk/models/o#Object2d): Append several children to a 2D parent object and return the updated object.
+**Returns** [Object2d](/reference/sdk/classes/object2d): Append several children to a 2D parent object and return the updated object.
 
 ## anchorAt {#anchorAt}
 
@@ -194,7 +196,7 @@ auto result = object2d.anchor_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2D object's local anchor at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2D object's local anchor at a time.
 
 ## anchorXAt {#anchorXAt}
 
@@ -243,7 +245,7 @@ auto result = object2d.anchor_x_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D object's local X anchor at a time.
+**Returns** `number`: Sample the 2D object's local X anchor at a time.
 
 ## anchorYAt {#anchorYAt}
 
@@ -292,7 +294,7 @@ auto result = object2d.anchor_y_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D object's local Y anchor at a time.
+**Returns** `number`: Sample the 2D object's local Y anchor at a time.
 
 ## color {#color}
 
@@ -301,45 +303,45 @@ Apply a color command to the 2D object and its descendants.
 ::: code-group
 
 ```ts [TypeScript]
-const result = object2d.color(time, color);
-const result = object2d.color(startTime, endTime, startColor, endColor);
-const result = object2d.color(easing, startTime, endTime, startColor, endColor);
+object2d.color(time, color);
+object2d.color(startTime, endTime, startColor, endColor);
+object2d.color(easing, startTime, endTime, startColor, endColor);
 ```
 
 ```ts [WebAssembly]
-const result = object2d.color(options);
+object2d.color(options);
 ```
 
 ```csharp [C#]
-var result = object2d.Color(time, color);
-var result = object2d.Color(startTime, endTime, startColor, endColor);
-var result = object2d.Color(easing, startTime, endTime, startColor, endColor);
+object2d.Color(time, color);
+object2d.Color(startTime, endTime, startColor, endColor);
+object2d.Color(easing, startTime, endTime, startColor, endColor);
 ```
 
 ```java [Java]
-var result = object2d.color(time, color);
-var result = object2d.color(startTime, endTime, startColor, endColor);
-var result = object2d.color(easing, startTime, endTime, startColor, endColor);
+object2d.color(time, color);
+object2d.color(startTime, endTime, startColor, endColor);
+object2d.color(easing, startTime, endTime, startColor, endColor);
 ```
 
 ```python [Python]
-result = object2d.color(time, color)
-result = object2d.color(startTime, endTime, startColor, endColor)
-result = object2d.color(easing, startTime, endTime, startColor, endColor)
+object2d.color(time, color)
+object2d.color(startTime, endTime, startColor, endColor)
+object2d.color(easing, startTime, endTime, startColor, endColor)
 ```
 
 ```go [Go]
-result, _, err := object2d.Color(ctx, options.Object2dColorOptions{StartTime: startTime})
+_, err := object2d.Color(ctx, options.Object2dColorOptions{StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = object2d.color(Object2dColorOptions::new(start_time))?;
+object2d.color(Object2dColorOptions::new(start_time))?;
 ```
 
 ```cpp [C++]
-auto result = object2d.color(time, color);
-auto result = object2d.color(start_time, end_time, start_color, end_color);
-auto result = object2d.color(easing, start_time, end_time, start_color, end_color);
+object2d.color(time, color);
+object2d.color(start_time, end_time, start_color, end_color);
+object2d.color(easing, start_time, end_time, start_color, end_color);
 ```
 
 :::
@@ -356,7 +358,7 @@ auto result = object2d.color(easing, start_time, end_time, start_color, end_colo
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | The color at the start.                 |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Apply a color command to the 2D object and its descendants.
+**Returns** nothing.
 
 ## colorAt {#colorAt}
 
@@ -405,7 +407,7 @@ auto result = object2d.color_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2D object's color at a time.
+**Returns** [Color4](/reference/sdk/models/c#Color4): Sample the 2D object's color at a time.
 
 ## colorEasingAt {#colorEasingAt}
 
@@ -454,7 +456,7 @@ auto result = object2d.color_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
 
 ## colorHsb {#colorHsb}
 
@@ -463,45 +465,45 @@ Apply a color-HSB command to the 2D object and its descendants.
 ::: code-group
 
 ```ts [TypeScript]
-const result = object2d.colorHsb(time, color);
-const result = object2d.colorHsb(startTime, endTime, startColor, endColor);
-const result = object2d.colorHsb(easing, startTime, endTime, startColor, endColor);
+object2d.colorHsb(time, color);
+object2d.colorHsb(startTime, endTime, startColor, endColor);
+object2d.colorHsb(easing, startTime, endTime, startColor, endColor);
 ```
 
 ```ts [WebAssembly]
-const result = object2d.colorHsb(options);
+object2d.colorHsb(options);
 ```
 
 ```csharp [C#]
-var result = object2d.ColorHsb(time, color);
-var result = object2d.ColorHsb(startTime, endTime, startColor, endColor);
-var result = object2d.ColorHsb(easing, startTime, endTime, startColor, endColor);
+object2d.ColorHsb(time, color);
+object2d.ColorHsb(startTime, endTime, startColor, endColor);
+object2d.ColorHsb(easing, startTime, endTime, startColor, endColor);
 ```
 
 ```java [Java]
-var result = object2d.colorHsb(time, color);
-var result = object2d.colorHsb(startTime, endTime, startColor, endColor);
-var result = object2d.colorHsb(easing, startTime, endTime, startColor, endColor);
+object2d.colorHsb(time, color);
+object2d.colorHsb(startTime, endTime, startColor, endColor);
+object2d.colorHsb(easing, startTime, endTime, startColor, endColor);
 ```
 
 ```python [Python]
-result = object2d.color_hsb(time, color)
-result = object2d.color_hsb(startTime, endTime, startColor, endColor)
-result = object2d.color_hsb(easing, startTime, endTime, startColor, endColor)
+object2d.color_hsb(time, color)
+object2d.color_hsb(startTime, endTime, startColor, endColor)
+object2d.color_hsb(easing, startTime, endTime, startColor, endColor)
 ```
 
 ```go [Go]
-result, _, err := object2d.ColorHsb(ctx, options.Object2dColorOptions{StartTime: startTime})
+_, err := object2d.ColorHsb(ctx, options.Object2dColorOptions{StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = object2d.color_hsb(Object2dColorOptions::new(start_time))?;
+object2d.color_hsb(Object2dColorOptions::new(start_time))?;
 ```
 
 ```cpp [C++]
-auto result = object2d.color_hsb(time, color);
-auto result = object2d.color_hsb(start_time, end_time, start_color, end_color);
-auto result = object2d.color_hsb(easing, start_time, end_time, start_color, end_color);
+object2d.color_hsb(time, color);
+object2d.color_hsb(start_time, end_time, start_color, end_color);
+object2d.color_hsb(easing, start_time, end_time, start_color, end_color);
 ```
 
 :::
@@ -518,7 +520,7 @@ auto result = object2d.color_hsb(easing, start_time, end_time, start_color, end_
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | The color at the start.                 |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Apply a color-HSB command to the 2D object and its descendants.
+**Returns** nothing.
 
 ## colorHsbAt {#colorHsbAt}
 
@@ -567,7 +569,7 @@ auto result = object2d.color_hsb_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2D object's color-HSB value at a time.
+**Returns** [Color4](/reference/sdk/models/c#Color4): Sample the 2D object's color-HSB value at a time.
 
 ## colorHsbEasingAt {#colorHsbEasingAt}
 
@@ -616,7 +618,7 @@ auto result = object2d.color_hsb_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
 
 ## configure {#configure}
 
@@ -658,6 +660,24 @@ auto result = object2d.configure();
 
 :::
 
+**Parameters**
+
+| Name                                                                                                                                       | Type                                                               | Required | Description                                                                                                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeSpans` (TypeScript, WebAssembly, Java, Python) · `ActiveSpans` (C#, Go) · `active_spans` (Rust, C++)                                | [ActiveSpan](/reference/sdk/models/a#ActiveSpan)[] \| `null`       |          | The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them. |
+| `commandSplitThreshold` (TypeScript, WebAssembly, Java, Python) · `CommandSplitThreshold` (C#, Go) · `command_split_threshold` (Rust, C++) | `number` \| `null`                                                 |          | The command split threshold for `.osb` export.                                                                                                                                                                                            |
+| `dofDisabled` (TypeScript, WebAssembly, Java, Python) · `DofDisabled` (C#, Go) · `dof_disabled` (Rust, C++)                                | `boolean` \| `null`                                                |          | Whether depth-of-field processing is disabled.                                                                                                                                                                                            |
+| `dofLevel` (TypeScript, WebAssembly, Java, Python) · `DofLevel` (C#, Go) · `dof_level` (Rust, C++)                                         | `integer` \| `null`                                                |          | The active depth-of-field level.                                                                                                                                                                                                          |
+| `dofSprites` (TypeScript, WebAssembly, Java, Python) · `DofSprites` (C#, Go) · `dof_sprites` (Rust, C++)                                   | [DOFSpriteInfo](/reference/sdk/models/d#DOFSpriteInfo)[] \| `null` |          | Depth-of-field fallback textures.                                                                                                                                                                                                         |
+| `effects` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Effects` (C#, Go)                                                          | [Effect](/reference/sdk/models/e#Effect)[] \| `null`               |          | The effects applied to this object and its descendants.                                                                                                                                                                                   |
+| `exclude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                          | `boolean` \| `null`                                                |          | Whether the object is excluded from output.                                                                                                                                                                                               |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                              | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null`             |          | The osu! layer assignment.                                                                                                                                                                                                                |
+| `lodDisabled` (TypeScript, WebAssembly, Java, Python) · `LodDisabled` (C#, Go) · `lod_disabled` (Rust, C++)                                | `boolean` \| `null`                                                |          | Whether level-of-detail processing is disabled.                                                                                                                                                                                           |
+| `lodLevel` (TypeScript, WebAssembly, Java, Python) · `LodLevel` (C#, Go) · `lod_level` (Rust, C++)                                         | `integer` \| `null`                                                |          | The active level-of-detail level.                                                                                                                                                                                                         |
+| `lodSprites` (TypeScript, WebAssembly, Java, Python) · `LodSprites` (C#, Go) · `lod_sprites` (Rust, C++)                                   | [LODSpriteInfo](/reference/sdk/models/l#LODSpriteInfo)[] \| `null` |          | Level-of-detail fallback textures.                                                                                                                                                                                                        |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                                                | `string` \| `null`                                                 |          | A label for debugging.                                                                                                                                                                                                                    |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                                                            | [Object2d](/reference/sdk/models/o#Object2d) \| `null`             |          |                                                                                                                                                                                                                                           |
+
 **Returns** [Object2dInfo](/reference/sdk/models/o#Object2dInfo): Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
 ## fade {#fade}
@@ -667,45 +687,45 @@ Apply an opacity fade command to the 2D object and its descendants.
 ::: code-group
 
 ```ts [TypeScript]
-const result = object2d.fade(time, fade);
-const result = object2d.fade(startTime, endTime, startFade, endFade);
-const result = object2d.fade(easing, startTime, endTime, startFade, endFade);
+object2d.fade(time, fade);
+object2d.fade(startTime, endTime, startFade, endFade);
+object2d.fade(easing, startTime, endTime, startFade, endFade);
 ```
 
 ```ts [WebAssembly]
-const result = object2d.fade(options);
+object2d.fade(options);
 ```
 
 ```csharp [C#]
-var result = object2d.Fade(time, fade);
-var result = object2d.Fade(startTime, endTime, startFade, endFade);
-var result = object2d.Fade(easing, startTime, endTime, startFade, endFade);
+object2d.Fade(time, fade);
+object2d.Fade(startTime, endTime, startFade, endFade);
+object2d.Fade(easing, startTime, endTime, startFade, endFade);
 ```
 
 ```java [Java]
-var result = object2d.fade(time, fade);
-var result = object2d.fade(startTime, endTime, startFade, endFade);
-var result = object2d.fade(easing, startTime, endTime, startFade, endFade);
+object2d.fade(time, fade);
+object2d.fade(startTime, endTime, startFade, endFade);
+object2d.fade(easing, startTime, endTime, startFade, endFade);
 ```
 
 ```python [Python]
-result = object2d.fade(time, fade)
-result = object2d.fade(startTime, endTime, startFade, endFade)
-result = object2d.fade(easing, startTime, endTime, startFade, endFade)
+object2d.fade(time, fade)
+object2d.fade(startTime, endTime, startFade, endFade)
+object2d.fade(easing, startTime, endTime, startFade, endFade)
 ```
 
 ```go [Go]
-result, _, err := object2d.Fade(ctx, options.Object2dFadeOptions{StartTime: startTime})
+_, err := object2d.Fade(ctx, options.Object2dFadeOptions{StartTime: startTime})
 ```
 
 ```rust [Rust]
-let result = object2d.fade(Object2dFadeOptions::new(start_time))?;
+object2d.fade(Object2dFadeOptions::new(start_time))?;
 ```
 
 ```cpp [C++]
-auto result = object2d.fade(time, fade);
-auto result = object2d.fade(start_time, end_time, start_fade, end_fade);
-auto result = object2d.fade(easing, start_time, end_time, start_fade, end_fade);
+object2d.fade(time, fade);
+object2d.fade(start_time, end_time, start_fade, end_fade);
+object2d.fade(easing, start_time, end_time, start_fade, end_fade);
 ```
 
 :::
@@ -722,7 +742,7 @@ auto result = object2d.fade(easing, start_time, end_time, start_fade, end_fade);
 | `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number` \| `null`                                     |          | The opacity at the start.               |
 | `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Apply an opacity fade command to the 2D object and its descendants.
+**Returns** nothing.
 
 ## fadeEasingAt {#fadeEasingAt}
 
@@ -771,7 +791,7 @@ auto result = object2d.fade_easing_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+**Returns** `number`: Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
 
 ## getChild {#getChild}
 
@@ -820,7 +840,7 @@ auto result = object2d.get_child(index);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)   | `integer`                                    | yes      | The zero-based child index. |
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D parent object.       |
 
-**Returns** [Node2d](/reference/sdk/models/n#Node2d): Return the child at an index of a 2D parent object, such as one unit of a text.
+**Returns** [Node2d](/reference/sdk/classes/node2d): Return the child at an index of a 2D parent object, such as one unit of a text.
 
 ## info {#info}
 
@@ -917,7 +937,7 @@ auto result = object2d.is_active(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Return whether the 2D object has active commands at a time.
+**Returns** `boolean`: Return whether the 2D object has active commands at a time.
 
 ## opacityAt {#opacityAt}
 
@@ -966,7 +986,7 @@ auto result = object2d.opacity_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D object's opacity at a time.
+**Returns** `number`: Sample the 2D object's opacity at a time.
 
 ## parent {#parent}
 
@@ -1076,7 +1096,7 @@ auto result = object2d.position_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2D object's local position at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2D object's local position at a time.
 
 ## positionXAt {#positionXAt}
 
@@ -1125,7 +1145,7 @@ auto result = object2d.position_x_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D object's local X position at a time.
+**Returns** `number`: Sample the 2D object's local X position at a time.
 
 ## positionYAt {#positionYAt}
 
@@ -1174,7 +1194,7 @@ auto result = object2d.position_y_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D object's local Y position at a time.
+**Returns** `number`: Sample the 2D object's local Y position at a time.
 
 ## removeChild {#removeChild}
 
@@ -1223,7 +1243,7 @@ auto result = object2d.remove_child(index);
 | `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)   | `integer`                                    | yes      | The zero-based child index. |
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to update.    |
 
-**Returns** [Object2d](/reference/sdk/models/o#Object2d): Remove a child by index from a 2D parent object and return the updated object.
+**Returns** [Object2d](/reference/sdk/classes/object2d): Remove a child by index from a 2D parent object and return the updated object.
 
 ## removeChildren {#removeChildren}
 
@@ -1272,7 +1292,7 @@ auto result = object2d.remove_children(indexes);
 | `indexes` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Indexes` (C#, Go) | `integer`[]                                  | yes      | The zero-based child indexes. |
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)   | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to update.      |
 
-**Returns** [Object2d](/reference/sdk/models/o#Object2d): Remove several children by index from a 2D parent object and return the updated object.
+**Returns** [Object2d](/reference/sdk/classes/object2d): Remove several children by index from a 2D parent object and return the updated object.
 
 ## rotationAt {#rotationAt}
 
@@ -1321,7 +1341,7 @@ auto result = object2d.rotation_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D object's local rotation at a time.
+**Returns** `number`: Sample the 2D object's local rotation at a time.
 
 ## rotationXAt {#rotationXAt}
 
@@ -1370,7 +1390,7 @@ auto result = object2d.rotation_x_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D object's local X rotation at a time.
+**Returns** `number`: Sample the 2D object's local X rotation at a time.
 
 ## rotationYAt {#rotationYAt}
 
@@ -1419,7 +1439,7 @@ auto result = object2d.rotation_y_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D object's local Y rotation at a time.
+**Returns** `number`: Sample the 2D object's local Y rotation at a time.
 
 ## scaleAt {#scaleAt}
 
@@ -1468,7 +1488,7 @@ auto result = object2d.scale_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2D object's local scale at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2D object's local scale at a time.
 
 ## scaleXAt {#scaleXAt}
 
@@ -1517,7 +1537,7 @@ auto result = object2d.scale_x_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D object's local X scale at a time.
+**Returns** `number`: Sample the 2D object's local X scale at a time.
 
 ## scaleYAt {#scaleYAt}
 
@@ -1566,7 +1586,7 @@ auto result = object2d.scale_y_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D object's local Y scale at a time.
+**Returns** `number`: Sample the 2D object's local Y scale at a time.
 
 ## setExclude {#setExclude}
 
@@ -1575,35 +1595,35 @@ Set whether the 2D object is excluded from output.
 ::: code-group
 
 ```ts [TypeScript]
-const result = object2d.setExclude(exclude);
+object2d.setExclude(exclude);
 ```
 
 ```ts [WebAssembly]
-const result = object2d.setExclude(options);
+object2d.setExclude(options);
 ```
 
 ```csharp [C#]
-var result = object2d.SetExclude(exclude);
+object2d.SetExclude(exclude);
 ```
 
 ```java [Java]
-var result = object2d.setExclude(exclude);
+object2d.setExclude(exclude);
 ```
 
 ```python [Python]
-result = object2d.set_exclude(exclude)
+object2d.set_exclude(exclude)
 ```
 
 ```go [Go]
-result, _, err := object2d.SetExclude(ctx, options.Object2dExcludeOptions{Exclude: exclude})
+_, err := object2d.SetExclude(ctx, options.Object2dExcludeOptions{Exclude: exclude})
 ```
 
 ```rust [Rust]
-let result = object2d.set_exclude(Object2dExcludeOptions::new(exclude))?;
+object2d.set_exclude(Object2dExcludeOptions::new(exclude))?;
 ```
 
 ```cpp [C++]
-auto result = object2d.set_exclude(exclude);
+object2d.set_exclude(exclude);
 ```
 
 :::
@@ -1615,7 +1635,7 @@ auto result = object2d.set_exclude(exclude);
 | `exclude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Exclude` (C#, Go) | `boolean`                                    | yes      | Whether the object is excluded from output. |
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)   | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to update.                    |
 
-**Returns** [OkResult](/reference/sdk/models/o#OkResult): Set whether the 2D object is excluded from output.
+**Returns** nothing.
 
 ## stateAt {#stateAt}
 
@@ -1761,7 +1781,7 @@ auto result = object2d.world_anchor_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2D object's world anchor at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2D object's world anchor at a time.
 
 ## worldColorAt {#worldColorAt}
 
@@ -1810,7 +1830,7 @@ auto result = object2d.world_color_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2D object's world color at a time.
+**Returns** [Color4](/reference/sdk/models/c#Color4): Sample the 2D object's world color at a time.
 
 ## worldOpacityAt {#worldOpacityAt}
 
@@ -1859,7 +1879,7 @@ auto result = object2d.world_opacity_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D object's world opacity at a time.
+**Returns** `number`: Sample the 2D object's world opacity at a time.
 
 ## worldPositionAt {#worldPositionAt}
 
@@ -1908,7 +1928,7 @@ auto result = object2d.world_position_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2D object's world position at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2D object's world position at a time.
 
 ## worldRotationAt {#worldRotationAt}
 
@@ -1957,7 +1977,7 @@ auto result = object2d.world_rotation_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D object's world rotation at a time.
+**Returns** `number`: Sample the 2D object's world rotation at a time.
 
 ## worldScaleAt {#worldScaleAt}
 
@@ -2006,4 +2026,4 @@ auto result = object2d.world_scale_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2D object's world scale at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2D object's world scale at a time.

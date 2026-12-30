@@ -198,4 +198,4 @@ auto result = Adapter::unregister(id);
 | ----------------------------------------------------------------------- | -------- | -------- | --------------- |
 | `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The adapter id. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether an adapter was removed
+**Returns** `boolean`: Whether an adapter was removed

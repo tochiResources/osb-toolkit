@@ -7,6 +7,8 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
+Inherits [Sprite2d](/reference/sdk/classes/sprite2d) → [Node2d](/reference/sdk/classes/node2d) → [Object2d](/reference/sdk/classes/object2d).
+
 | Method                          | Summary                                                                                                                                                                                                                                                |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [additiveAt](#additiveAt)       | Return whether the 2d line is additive at a time.                                                                                                                                                                                                      |
@@ -73,7 +75,7 @@ auto result = line2d.additive_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Return whether the 2d line is additive at a time.
+**Returns** `boolean`: Return whether the 2d line is additive at a time.
 
 ## anchorAt {#anchorAt}
 
@@ -122,7 +124,7 @@ auto result = line2d.anchor_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d line's local anchor at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2d line's local anchor at a time.
 
 ## colorAt {#colorAt}
 
@@ -171,7 +173,7 @@ auto result = line2d.color_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2d line's color at a time.
+**Returns** [Color4](/reference/sdk/models/c#Color4): Sample the 2d line's color at a time.
 
 ## configure {#configure}
 
@@ -212,6 +214,30 @@ auto result = line2d.configure();
 ```
 
 :::
+
+**Parameters**
+
+| Name                                                                                                                                       | Type                                                               | Required | Description                                                                                                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeSpans` (TypeScript, WebAssembly, Java, Python) · `ActiveSpans` (C#, Go) · `active_spans` (Rust, C++)                                | [ActiveSpan](/reference/sdk/models/a#ActiveSpan)[] \| `null`       |          | The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them. |
+| `commandSplitThreshold` (TypeScript, WebAssembly, Java, Python) · `CommandSplitThreshold` (C#, Go) · `command_split_threshold` (Rust, C++) | `number` \| `null`                                                 |          | The command split threshold for `.osb` export.                                                                                                                                                                                            |
+| `dofDisabled` (TypeScript, WebAssembly, Java, Python) · `DofDisabled` (C#, Go) · `dof_disabled` (Rust, C++)                                | `boolean` \| `null`                                                |          | Whether depth-of-field processing is disabled.                                                                                                                                                                                            |
+| `dofLevel` (TypeScript, WebAssembly, Java, Python) · `DofLevel` (C#, Go) · `dof_level` (Rust, C++)                                         | `integer` \| `null`                                                |          | The active depth-of-field level.                                                                                                                                                                                                          |
+| `dofSprites` (TypeScript, WebAssembly, Java, Python) · `DofSprites` (C#, Go) · `dof_sprites` (Rust, C++)                                   | [DOFSpriteInfo](/reference/sdk/models/d#DOFSpriteInfo)[] \| `null` |          | Depth-of-field fallback textures.                                                                                                                                                                                                         |
+| `effects` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Effects` (C#, Go)                                                          | [Effect](/reference/sdk/models/e#Effect)[] \| `null`               |          | The effects applied to this object and its descendants.                                                                                                                                                                                   |
+| `exclude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                          | `boolean` \| `null`                                                |          | Whether the object is excluded from output.                                                                                                                                                                                               |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                              | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null`             |          | The osu! layer assignment.                                                                                                                                                                                                                |
+| `lodDisabled` (TypeScript, WebAssembly, Java, Python) · `LodDisabled` (C#, Go) · `lod_disabled` (Rust, C++)                                | `boolean` \| `null`                                                |          | Whether level-of-detail processing is disabled.                                                                                                                                                                                           |
+| `lodLevel` (TypeScript, WebAssembly, Java, Python) · `LodLevel` (C#, Go) · `lod_level` (Rust, C++)                                         | `integer` \| `null`                                                |          | The active level-of-detail level.                                                                                                                                                                                                         |
+| `lodSprites` (TypeScript, WebAssembly, Java, Python) · `LodSprites` (C#, Go) · `lod_sprites` (Rust, C++)                                   | [LODSpriteInfo](/reference/sdk/models/l#LODSpriteInfo)[] \| `null` |          | Level-of-detail fallback textures.                                                                                                                                                                                                        |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                                                | `string` \| `null`                                                 |          | A label for debugging.                                                                                                                                                                                                                    |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                                                            | [Object2d](/reference/sdk/models/o#Object2d) \| `null`             |          |                                                                                                                                                                                                                                           |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go)                                                            | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) \| `null`           |          |                                                                                                                                                                                                                                           |
+| `texturePath` (TypeScript, WebAssembly, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++)                                | `string` \| `null`                                                 |          | The sprite texture path.                                                                                                                                                                                                                  |
+| `bitmapSize` (TypeScript, WebAssembly, Java, Python) · `BitmapSize` (C#, Go) · `bitmap_size` (Rust, C++)                                   | `number`[] \| `null`                                               |          | The texture size used for scale conversion.                                                                                                                                                                                               |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                                                                  | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`           |          |                                                                                                                                                                                                                                           |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                                                              | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`           |          |                                                                                                                                                                                                                                           |
+| `thickness` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Thickness` (C#, Go)                                                      | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`           |          |                                                                                                                                                                                                                                           |
 
 **Returns** [Line2dInfo](/reference/sdk/models/l#Line2dInfo): Set the 2d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
@@ -311,7 +337,7 @@ auto result = line2d.end_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d line's end point at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2d line's end point at a time.
 
 ## info {#info}
 
@@ -457,7 +483,7 @@ auto result = line2d.opacity_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d line's opacity at a time.
+**Returns** `number`: Sample the 2d line's opacity at a time.
 
 ## positionAt {#positionAt}
 
@@ -506,7 +532,7 @@ auto result = line2d.position_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d line's local position at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2d line's local position at a time.
 
 ## rotationAt {#rotationAt}
 
@@ -555,7 +581,7 @@ auto result = line2d.rotation_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d line's local rotation at a time.
+**Returns** `number`: Sample the 2d line's local rotation at a time.
 
 ## scaleAt {#scaleAt}
 
@@ -604,7 +630,7 @@ auto result = line2d.scale_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d line's local scale at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2d line's local scale at a time.
 
 ## startAt {#startAt}
 
@@ -653,7 +679,7 @@ auto result = line2d.start_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d line's start point at a time.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Sample the 2d line's start point at a time.
 
 ## stateAt {#stateAt}
 
@@ -751,7 +777,7 @@ auto result = line2d.texture_path_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): Return the 2d line's active texture path at a time.
+**Returns** `string`: Return the 2d line's active texture path at a time.
 
 ## thicknessAt {#thicknessAt}
 
@@ -800,4 +826,4 @@ auto result = line2d.thickness_at(time);
 | `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d line's thickness at a time.
+**Returns** `number`: Sample the 2d line's thickness at a time.

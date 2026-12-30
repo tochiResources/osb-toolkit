@@ -67,7 +67,7 @@ auto result = Quaternion::conjugate(quaternion);
 | --------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------- |
 | `quaternion` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Quaternion` (C#, Go) | [Quaternion](/reference/sdk/models/q#Quaternion) | yes      | The input quaternion. |
 
-**Returns** [QuaternionResult](/reference/sdk/models/q#QuaternionResult): Return the conjugate of a quaternion.
+**Returns** [Quaternion](/reference/sdk/models/q#Quaternion): Return the conjugate of a quaternion.
 
 ## dot {#dot}
 
@@ -116,7 +116,7 @@ auto result = Quaternion::dot(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Quaternion](/reference/sdk/models/q#Quaternion) | yes      | The first quaternion.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Quaternion](/reference/sdk/models/q#Quaternion) | yes      | The second quaternion. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Compute the dot product of two quaternions.
+**Returns** `number`: Compute the dot product of two quaternions.
 
 ## fromAxisAngle {#fromAxisAngle}
 
@@ -165,7 +165,7 @@ auto result = Quaternion::from_axis_angle(axis, angle);
 | `angle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Angle` (C#, Go) | `number`                                   | yes      | The rotation angle in radians. |
 | `axis` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Axis` (C#, Go)   | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The rotation axis.             |
 
-**Returns** [QuaternionResult](/reference/sdk/models/q#QuaternionResult): Build a quaternion from an axis and an angle (radians).
+**Returns** [Quaternion](/reference/sdk/models/q#Quaternion): Build a quaternion from an axis and an angle (radians).
 
 ## fromEuler {#fromEuler}
 
@@ -215,7 +215,7 @@ auto result = Quaternion::from_euler(x, y, z);
 | `y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y` (C#, Go) | `number` | yes      | The Y rotation in radians. |
 | `z` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Z` (C#, Go) | `number` | yes      | The Z rotation in radians. |
 
-**Returns** [QuaternionResult](/reference/sdk/models/q#QuaternionResult): Build a quaternion from intrinsic XYZ Euler angles (radians).
+**Returns** [Quaternion](/reference/sdk/models/q#Quaternion): Build a quaternion from intrinsic XYZ Euler angles (radians).
 
 ## identity {#identity}
 
@@ -257,7 +257,7 @@ auto result = Quaternion::identity();
 
 :::
 
-**Returns** [QuaternionResult](/reference/sdk/models/q#QuaternionResult): Return the identity quaternion.
+**Returns** [Quaternion](/reference/sdk/models/q#Quaternion): Return the identity quaternion.
 
 ## length {#length}
 
@@ -305,7 +305,7 @@ auto result = Quaternion::length(quaternion);
 | --------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------- |
 | `quaternion` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Quaternion` (C#, Go) | [Quaternion](/reference/sdk/models/q#Quaternion) | yes      | The input quaternion. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the length of a quaternion.
+**Returns** `number`: Return the length of a quaternion.
 
 ## multiply {#multiply}
 
@@ -354,7 +354,7 @@ auto result = Quaternion::multiply(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Quaternion](/reference/sdk/models/q#Quaternion) | yes      | The left quaternion.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Quaternion](/reference/sdk/models/q#Quaternion) | yes      | The right quaternion. |
 
-**Returns** [QuaternionResult](/reference/sdk/models/q#QuaternionResult): Multiply two quaternions.
+**Returns** [Quaternion](/reference/sdk/models/q#Quaternion): Multiply two quaternions.
 
 ## normalize {#normalize}
 
@@ -402,7 +402,7 @@ auto result = Quaternion::normalize(quaternion);
 | --------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ---------------------------- |
 | `quaternion` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Quaternion` (C#, Go) | [Quaternion](/reference/sdk/models/q#Quaternion) | yes      | The quaternion to normalize. |
 
-**Returns** [QuaternionResult](/reference/sdk/models/q#QuaternionResult): Normalize a quaternion to unit length.
+**Returns** [Quaternion](/reference/sdk/models/q#Quaternion): Normalize a quaternion to unit length.
 
 ## rotateVector {#rotateVector}
 
@@ -451,7 +451,7 @@ auto result = Quaternion::rotate_vector(quaternion, vector);
 | `quaternion` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Quaternion` (C#, Go) | [Quaternion](/reference/sdk/models/q#Quaternion) | yes      | The rotation quaternion. |
 | `vector` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Vector` (C#, Go)         | [Vector3](/reference/sdk/models/v#Vector3)       | yes      | The vector to rotate.    |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Rotate a 3D vector by a quaternion.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Rotate a 3D vector by a quaternion.
 
 ## slerp {#slerp}
 
@@ -501,7 +501,7 @@ auto result = Quaternion::slerp(a, b, t);
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Quaternion](/reference/sdk/models/q#Quaternion) | yes      | The quaternion at `t = 1`. |
 | `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go) | `number`                                         | yes      | The interpolation factor.  |
 
-**Returns** [QuaternionResult](/reference/sdk/models/q#QuaternionResult): Spherically interpolate between two quaternions.
+**Returns** [Quaternion](/reference/sdk/models/q#Quaternion): Spherically interpolate between two quaternions.
 
 ## toMatrix {#toMatrix}
 
@@ -549,4 +549,4 @@ auto result = Quaternion::to_matrix(quaternion);
 | --------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | -------------------------- |
 | `quaternion` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Quaternion` (C#, Go) | [Quaternion](/reference/sdk/models/q#Quaternion) | yes      | The quaternion to convert. |
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Convert a quaternion to a rotation matrix.
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Convert a quaternion to a rotation matrix.

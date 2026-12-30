@@ -72,7 +72,7 @@ auto result = Matrix4::determinant(value);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The input matrix. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Compute the determinant of a 4x4 matrix.
+**Returns** `number`: Compute the determinant of a 4x4 matrix.
 
 ## fromEuler {#fromEuler}
 
@@ -122,7 +122,7 @@ auto result = Matrix4::from_euler(x, y, z);
 | `y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y` (C#, Go) | `number` | yes      | The Y rotation in radians. |
 | `z` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Z` (C#, Go) | `number` | yes      | The Z rotation in radians. |
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a rotation matrix from intrinsic XYZ Euler angles (radians).
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Build a rotation matrix from intrinsic XYZ Euler angles (radians).
 
 ## fromQuaternion {#fromQuaternion}
 
@@ -170,7 +170,7 @@ auto result = Matrix4::from_quaternion(quaternion);
 | --------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | -------------------------- |
 | `quaternion` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Quaternion` (C#, Go) | [Quaternion](/reference/sdk/models/q#Quaternion) | yes      | The quaternion to convert. |
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Convert a quaternion to a rotation matrix.
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Convert a quaternion to a rotation matrix.
 
 ## identity {#identity}
 
@@ -212,7 +212,7 @@ auto result = Matrix4::identity();
 
 :::
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Return the 4x4 identity matrix.
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Return the 4x4 identity matrix.
 
 ## lookAt {#lookAt}
 
@@ -262,7 +262,7 @@ auto result = Matrix4::look_at(eye, target, up);
 | `target` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Target` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The look-at target. |
 | `up` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Up` (C#, Go)         | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The up vector.      |
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a right-handed look-at view matrix.
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Build a right-handed look-at view matrix.
 
 ## multiply {#multiply}
 
@@ -311,7 +311,7 @@ auto result = Matrix4::multiply(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The left matrix.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The right matrix. |
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Multiply two 4x4 matrices.
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Multiply two 4x4 matrices.
 
 ## orthographic {#orthographic}
 
@@ -364,7 +364,7 @@ auto result = Matrix4::orthographic(left, right, bottom, top, near, far);
 | `right` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Right` (C#, Go)   | `number` | yes      | The right clip plane.   |
 | `top` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Top` (C#, Go)       | `number` | yes      | The top clip plane.     |
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a right-handed orthographic projection matrix.
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Build a right-handed orthographic projection matrix.
 
 ## perspective {#perspective}
 
@@ -415,7 +415,7 @@ auto result = Matrix4::perspective(fov_y, aspect, near, far);
 | `fovY` (TypeScript, WebAssembly, Java, Python) · `FovY` (C#, Go) · `fov_y` (Rust, C++) | `number` | yes      | The vertical field of view in radians. |
 | `near` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Near` (C#, Go)            | `number` | yes      | The near clip distance.                |
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a right-handed perspective projection matrix.
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Build a right-handed perspective projection matrix.
 
 ## rotationX {#rotationX}
 
@@ -463,7 +463,7 @@ auto result = Matrix4::rotation_x(angle);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------------------ |
 | `angle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Angle` (C#, Go) | `number` | yes      | The rotation angle in radians. |
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a rotation matrix around the X axis (radians).
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Build a rotation matrix around the X axis (radians).
 
 ## rotationY {#rotationY}
 
@@ -511,7 +511,7 @@ auto result = Matrix4::rotation_y(angle);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------------------ |
 | `angle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Angle` (C#, Go) | `number` | yes      | The rotation angle in radians. |
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a rotation matrix around the Y axis (radians).
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Build a rotation matrix around the Y axis (radians).
 
 ## rotationZ {#rotationZ}
 
@@ -559,7 +559,7 @@ auto result = Matrix4::rotation_z(angle);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------------------ |
 | `angle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Angle` (C#, Go) | `number` | yes      | The rotation angle in radians. |
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a rotation matrix around the Z axis (radians).
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Build a rotation matrix around the Z axis (radians).
 
 ## scale {#scale}
 
@@ -607,7 +607,7 @@ auto result = Matrix4::scale(scale);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------- |
 | `scale` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scale` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The per-axis scale. |
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a scale matrix.
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Build a scale matrix.
 
 ## transformPoint {#transformPoint}
 
@@ -656,7 +656,7 @@ auto result = Matrix4::transform_point(matrix, point);
 | `matrix` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Matrix` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The transform matrix.   |
 | `point` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Point` (C#, Go)   | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The point to transform. |
 
-**Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Project a 3D point through a 4x4 matrix.
+**Returns** [Vector3](/reference/sdk/models/v#Vector3): Project a 3D point through a 4x4 matrix.
 
 ## transformVector {#transformVector}
 
@@ -705,7 +705,7 @@ auto result = Matrix4::transform_vector(matrix, vector);
 | `matrix` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Matrix` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The transform matrix.    |
 | `vector` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Vector` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The vector to transform. |
 
-**Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Transform a 4D vector by a 4x4 matrix.
+**Returns** [Vector4](/reference/sdk/models/v#Vector4): Transform a 4D vector by a 4x4 matrix.
 
 ## translation {#translation}
 
@@ -753,7 +753,7 @@ auto result = Matrix4::translation(translation);
 | ----------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------- |
 | `translation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Translation` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The translation vector. |
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a translation matrix.
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Build a translation matrix.
 
 ## transpose {#transpose}
 
@@ -801,4 +801,4 @@ auto result = Matrix4::transpose(value);
 | ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The matrix to transpose. |
 
-**Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Transpose a 4x4 matrix.
+**Returns** [Matrix4](/reference/sdk/models/m#Matrix4): Transpose a 4x4 matrix.

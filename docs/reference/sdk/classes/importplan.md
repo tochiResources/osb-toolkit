@@ -140,7 +140,7 @@ auto result = ImportPlan::base_name(mapset, options);
 | `mapset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mapset` (C#, Go) | `string`           | yes      | The mapset folder name (e.g. `37292 Chata - Remind`). |
 | `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)   | `string` \| `null` |          | The beatmap title.                                    |
 
-**Returns** [StringResult](/reference/sdk/models/s#StringResult): The base name
+**Returns** `string`: The base name
 
 ## create {#create}
 

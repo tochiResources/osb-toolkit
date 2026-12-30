@@ -15,13 +15,21 @@ import { join } from 'node:path';
 
 import { formatGenerated, generateMarkdownFile } from '@deltabox/toolchain/config';
 
+import type { Operation as ContractOperation } from './generate-openapi/osb_client/shared';
+import {
+    ancestorChain,
+    childrenByParent,
+    classHierarchy,
+    contractOperations,
+    flattenSchemas,
+    resultTypeText,
+} from './sdk-reference-info';
+import type { Schema } from './sdk-reference-info';
 import { root } from './sdk-targets';
 
 const sdkDir = join(root, 'packages', 'openapi', 'sdk');
 const outDir = join(root, 'docs', 'reference', 'sdk');
 const base = '/reference/sdk';
-
-type Schema = Record<string, any>;
 
 interface Overload {
     parameters: { name: string; fields: string[] }[];
@@ -84,6 +92,9 @@ function loadSdks(): Sdk[] {
         const file = byId.get(id);
         if (!file) throw new Error(`sdk-reference: no ${id} document in ${sdkDir}`);
         const spec = JSON.parse(readFileSync(join(sdkDir, file), 'utf8')) as Schema;
+        if (spec.components?.schemas) {
+            spec.components.schemas = flattenSchemas(spec.components.schemas);
+        }
         const methods = new Map<string, MethodExtension>();
         for (const item of Object.values<Schema>(spec.paths ?? {})) {
             for (const operation of Object.values<Schema>(item)) {
@@ -309,15 +320,38 @@ const KIND_TEXT: Record<Kind, string> = {
     value: 'A value type: its methods are called on a value and return a new one.',
 };
 
-function classPage(sdks: Sdk[], name: string, operations: Operation[]): string {
+interface ClassTree {
+    ancestors: Map<string, string[]>;
+    derived: Map<string, string[]>;
+}
+
+function classPage(
+    sdks: Sdk[],
+    name: string,
+    operations: Operation[],
+    contractOps: Map<string, ContractOperation>,
+    tree: ClassTree
+): string {
     const lines: string[] = [KIND_TEXT[kindOf(sdks, operations)], ''];
+    const ancestors = tree.ancestors.get(name) ?? [];
+    if (ancestors.length > 0) {
+        lines.push(`Inherits ${ancestors.map(classLink).join(' → ')}.`, '');
+    }
+    const derived = tree.derived.get(name) ?? [];
+    if (derived.length > 0) {
+        lines.push(`Derived classes: ${derived.map(classLink).join(', ')}.`, '');
+    }
     lines.push('| Method | Summary |', '| --- | --- |');
     for (const op of operations) lines.push(`| [${op.name}](#${op.name}) | ${cell(op.summary)} |`);
     for (const op of operations) {
         lines.push('', `## ${op.name} {#${op.name}}`, '');
         const text = op.description ?? op.summary;
         if (text) lines.push(prose(text), '');
-        const returns = Boolean(op.response);
+        const contractOp = contractOps.get(op.id);
+        const resultType = contractOp
+            ? resultTypeText(contractOp, classLink, modelLink)
+            : typeOf(op.response).replaceAll('\\|', '|');
+        const returns = resultType !== null;
         lines.push('::: code-group', '');
         for (const { id, fence } of LANGUAGES) {
             const sdk = sdks.find(entry => entry.info.id === id)!;
@@ -342,7 +376,7 @@ function classPage(sdks: Sdk[], name: string, operations: Operation[]): string {
         }
         lines.push(
             returns
-                ? `**Returns** ${typeOf(op.response).replaceAll('\\|', '|')}${op.responseDescription ? `: ${prose(op.responseDescription)}` : ''}`
+                ? `**Returns** ${resultType}${op.responseDescription ? `: ${prose(op.responseDescription)}` : ''}`
                 : '**Returns** nothing.'
         );
     }
@@ -351,9 +385,23 @@ function classPage(sdks: Sdk[], name: string, operations: Operation[]): string {
 
 // ---- models --------------------------------------------------------------------
 
-function modelSection(sdks: Sdk[], name: string, schema: Schema): string[] {
+function modelSection(
+    sdks: Sdk[],
+    name: string,
+    schema: Schema,
+    modelParents: Map<string, string>,
+    modelDerived: Map<string, string[]>
+): string[] {
     const lines = [`## ${name} {#${name}}`, ''];
     if (schema.description) lines.push(prose(schema.description), '');
+    const ancestors = ancestorChain(modelParents, name);
+    if (ancestors.length > 0) {
+        lines.push(`Inherits ${ancestors.map(modelLink).join(' → ')}.`, '');
+    }
+    const derived = modelDerived.get(name) ?? [];
+    if (derived.length > 0) {
+        lines.push(`Derived models: ${derived.map(modelLink).join(', ')}.`, '');
+    }
     if (schema.enum) {
         lines.push(`One of ${typeOf(schema).replaceAll('\\|', '|').replaceAll(' | ', ', ')}.`, '');
     } else if (schema.oneOf ?? schema.anyOf) {
@@ -379,6 +427,14 @@ async function main(): Promise<void> {
     const sdks = loadSdks();
     const classes = operationsByClass(sdks);
     const schemas = sdks[0]!.spec.components?.schemas ?? {};
+    const classTree = classHierarchy();
+    const contractOps = contractOperations();
+    const modelParents = new Map<string, string>();
+    for (const [name, schema] of Object.entries(schemas)) {
+        const parent = schema['x-osbtk-parent'];
+        if (parent) modelParents.set(name, parent);
+    }
+    const modelDerived = childrenByParent(modelParents);
     rmSync(outDir, { recursive: true, force: true });
 
     const kinds: Record<Kind, string[]> = { library: [], runtime: [], value: [] };
@@ -387,7 +443,7 @@ async function main(): Promise<void> {
         await page(
             join(outDir, 'classes', `${slug(name)}.md`),
             name,
-            classPage(sdks, name, operations),
+            classPage(sdks, name, operations, contractOps, classTree),
             [2]
         );
     }
@@ -398,7 +454,9 @@ async function main(): Promise<void> {
         letters.set(letter, [...(letters.get(letter) ?? []), name]);
     }
     for (const [letter, names] of letters) {
-        const body = names.flatMap(name => modelSection(sdks, name, schemas[name]!)).join('\n');
+        const body = names
+            .flatMap(name => modelSection(sdks, name, schemas[name]!, modelParents, modelDerived))
+            .join('\n');
         await page(join(outDir, 'models', `${slug(letter)}.md`), `Models · ${letter}`, body, [2]);
     }
 
@@ -407,6 +465,15 @@ async function main(): Promise<void> {
         '(`packages/openapi/osbtk.openapi.json`). Each class page shows every method',
         'as a call in each SDK, with its parameters and its return type; the models',
         'list each field under its name in each SDK.',
+        '',
+        'Factories return the concrete runtime class (for example `Layer2d.createSprite`',
+        'returns `Sprite2d`, not the generic `Object2d` base). Runtime classes mirror the',
+        'native value hierarchy: `Object2d` → `Node2d` → `Sprite2d`, with `Line2d`,',
+        '`Triangle2d`, `Mesh2d` and `Animation2d` derived from `Sprite2d`; `Camera2d` derives',
+        'from `Node2d` and `Scene2d` from `Object2d` via `StoryboardObjectScene2d`, and the 3D',
+        'classes mirror the same tree from `Object3d`. Class and model pages list inherited',
+        'and derived types; methods',
+        'and fields inherited from a base type are documented on the base page.',
         '',
         '## SDKs',
         '',

@@ -254,13 +254,21 @@ export function generateDocs(): void {
                 if (op) operation['x-osbtk-sdk-method'] = operationExtension(contract, profile, op);
             }
         }
-        for (const schema of Object.values<any>(spec.components?.schemas ?? {})) {
+        const applyMemberNames = (schema: any): void => {
+            if (!schema || typeof schema !== 'object') return;
             for (const [name, property] of Object.entries<any>(schema.properties ?? {})) {
                 const member = cased(name, profile.members);
                 if (member !== name && property && typeof property === 'object') {
                     property['x-osbtk-sdk-name'] = member;
                 }
             }
+            for (const key of ['allOf', 'oneOf', 'anyOf']) {
+                for (const part of schema[key] ?? []) applyMemberNames(part);
+            }
+            applyMemberNames(schema.items);
+        };
+        for (const schema of Object.values<any>(spec.components?.schemas ?? {})) {
+            applyMemberNames(schema);
         }
         const file = `osbtk.${profile.id}.openapi.json`;
         writeFileSync(join(output, file), `${JSON.stringify(spec, null, 2)}\n`, 'utf8');

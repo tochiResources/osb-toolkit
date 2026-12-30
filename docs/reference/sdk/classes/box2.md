@@ -60,7 +60,7 @@ auto result = Box2::center(value);
 | ----------------------------------------------------------------------------- | ------------------------------------ | -------- | -------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Box2](/reference/sdk/models/b#Box2) | yes      | The input box. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Return the center point of a 2D bounding box.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Return the center point of a 2D bounding box.
 
 ## contains {#contains}
 
@@ -109,7 +109,7 @@ auto result = Box2::contains(point, value);
 | `point` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Point` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The point to test. |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Box2](/reference/sdk/models/b#Box2)       | yes      | The input box.     |
 
-**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Return whether a point lies inside or on a 2D bounding box.
+**Returns** `boolean`: Return whether a point lies inside or on a 2D bounding box.
 
 ## fromCenterSize {#fromCenterSize}
 
@@ -158,7 +158,7 @@ auto result = Box2::from_center_size(center, size);
 | `center` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Center` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The box center.           |
 | `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)     | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The box width and height. |
 
-**Returns** [Box2Result](/reference/sdk/models/b#Box2Result): Build a 2D bounding box from its center and size.
+**Returns** [Box2](/reference/sdk/models/b#Box2): Build a 2D bounding box from its center and size.
 
 ## size {#size}
 
@@ -206,4 +206,4 @@ auto result = Box2::size(value);
 | ----------------------------------------------------------------------------- | ------------------------------------ | -------- | -------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Box2](/reference/sdk/models/b#Box2) | yes      | The input box. |
 
-**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Return the width and height of a 2D bounding box as a vector.
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): Return the width and height of a 2D bounding box as a vector.

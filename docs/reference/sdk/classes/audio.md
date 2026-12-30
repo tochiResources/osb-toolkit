@@ -54,7 +54,7 @@ auto result = audio.audio_duration();
 
 :::
 
-**Returns** [AudioDurationResult](/reference/sdk/models/a#AudioDurationResult): The loaded audio duration
+**Returns** `number`: The loaded audio duration
 
 ## fft {#fft}
 
@@ -247,4 +247,4 @@ auto result = audio.get_fft_frequency(custom_frequency, options);
 | `customFrequency` (TypeScript, WebAssembly, Java, Python) · `CustomFrequency` (C#, Go) · `custom_frequency` (Rust, C++) | `number` \| `null` |          | A positive custom frequency override in hertz.                |
 | `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                             | `string` \| `null` |          | Optional audio path (relative to the mapset root) to inspect. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The FFT frequency in hertz
+**Returns** `number`: The FFT frequency in hertz

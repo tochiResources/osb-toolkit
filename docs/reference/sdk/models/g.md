@@ -9,6 +9,8 @@ outline: [2]
 
 Shared gameplay creation options for a layer operation.
 
+Derived models: [Layer2dHitobjectsCreateRequest](/reference/sdk/models/l#Layer2dHitobjectsCreateRequest), [Layer2dSpinnerCreateRequest](/reference/sdk/models/l#Layer2dSpinnerCreateRequest), [Layer3dHitobjectsCreateRequest](/reference/sdk/models/l#Layer3dHitobjectsCreateRequest), [Layer3dSpinnerCreateRequest](/reference/sdk/models/l#Layer3dSpinnerCreateRequest), [LayerHitobjectsCreateRequest](/reference/sdk/models/l#LayerHitobjectsCreateRequest), [LayerSpinnerCreateRequest](/reference/sdk/models/l#LayerSpinnerCreateRequest).
+
 | Name                                                                                               | Type                                                                 | Required | Description                                                                                                               |
 | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go)                  | [Beatmap](/reference/sdk/models/b#Beatmap) \| `null`                 |          | The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.                                         |
@@ -21,6 +23,8 @@ Shared gameplay creation options for a layer operation.
 ## GameplayCursorCreateOptions {#GameplayCursorCreateOptions}
 
 Shared gameplay creation options for an autopilot/replay cursor operation.
+
+Derived models: [Layer2dAutopilotCursorCreateRequest](/reference/sdk/models/l#Layer2dAutopilotCursorCreateRequest), [Layer3dAutopilotCursorCreateRequest](/reference/sdk/models/l#Layer3dAutopilotCursorCreateRequest), [LayerAutopilotCursorCreateRequest](/reference/sdk/models/l#LayerAutopilotCursorCreateRequest).
 
 | Name                                                                                                     | Type                                                                 | Required | Description                                                                                                                                     |
 | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |

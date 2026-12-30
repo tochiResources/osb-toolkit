@@ -70,7 +70,7 @@ auto result = beatmap.beat_duration_at(time);
 | `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model whose timing is queried. |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.            |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The beat duration at the time
+**Returns** `number`: The beat duration at the time
 
 ## bpmAt {#bpmAt}
 
@@ -119,7 +119,7 @@ auto result = beatmap.bpm_at(time);
 | `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model whose timing is queried. |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.            |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The BPM at the time
+**Returns** `number`: The BPM at the time
 
 ## configure {#configure}
 
@@ -172,7 +172,7 @@ auto result = beatmap.configure();
 | `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                     | `string` \| `null`                                   |          | The map title.         |
 | `version` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Version` (C#, Go)                                 | `string` \| `null`                                   |          | The difficulty name.   |
 
-**Returns** [Beatmap](/reference/sdk/models/b#Beatmap): Update the beatmap runtime value's metadata fields and return it.
+**Returns** [Beatmap](/reference/sdk/classes/beatmap): Update the beatmap runtime value's metadata fields and return it.
 
 ## controlPointAt {#controlPointAt}
 
@@ -320,7 +320,7 @@ auto result = beatmap.difficulty_range(difficulty, min, mid, max);
 | `mid` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mid` (C#, Go)               | `number` | yes      | The output value at difficulty `5`.       |
 | `min` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Min` (C#, Go)               | `number` | yes      | The output value at difficulty `0`.       |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The scaled difficulty value
+**Returns** `number`: The scaled difficulty value
 
 ## hitObjectCount {#hitObjectCount}
 
@@ -368,7 +368,7 @@ auto result = beatmap.hit_object_count();
 | --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
 | `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The number of hit objects
+**Returns** `number`: The number of hit objects
 
 ## hitObjects {#hitObjects}
 
@@ -526,7 +526,7 @@ auto result = beatmap.info();
 | --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
 | `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
 
-**Returns** [Beatmap](/reference/sdk/models/b#Beatmap): The beatmap model
+**Returns** [Beatmap](/reference/sdk/classes/beatmap): The beatmap model
 
 ## timingPointAt {#timingPointAt}
 
@@ -575,7 +575,7 @@ auto result = beatmap.timing_point_at(time);
 | `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model whose timing is queried. |
 | `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.            |
 
-**Returns** [ControlPoint](/reference/sdk/models/c#ControlPoint): The active red timing point
+**Returns** [ControlPoint](/reference/sdk/classes/controlpoint): The active red timing point
 
 ## timingPoints {#timingPoints}
 

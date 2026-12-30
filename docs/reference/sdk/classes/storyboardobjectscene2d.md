@@ -7,6 +7,10 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
+Inherits [Object2d](/reference/sdk/classes/object2d).
+
+Derived classes: [Scene2d](/reference/sdk/classes/scene2d).
+
 | Method                    | Summary                                                                                   |
 | ------------------------- | ----------------------------------------------------------------------------------------- |
 | [getLayer2d](#getLayer2d) | Resolve or create a storyboard layer by name or index and bind it to the 2D object model. |
@@ -76,7 +80,7 @@ auto result = storyboard_object_scene2d.get_layer2d(name, osb_layer, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
 
-**Returns** [Layer2d](/reference/sdk/models/l#Layer2d): Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+**Returns** [Layer2d](/reference/sdk/classes/layer2d): Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
 
 ## getLayer3d {#getLayer3d}
 
@@ -142,4 +146,4 @@ auto result = storyboard_object_scene2d.get_layer3d(name, osb_layer, options);
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
 | `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
 
-**Returns** [Layer3d](/reference/sdk/models/l#Layer3d): Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+**Returns** [Layer3d](/reference/sdk/classes/layer3d): Resolve or create a storyboard layer by name or index and bind it to the 3D object model.

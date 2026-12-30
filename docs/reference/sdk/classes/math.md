@@ -86,7 +86,7 @@ auto result = Math::abs(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the absolute value.
+**Returns** `number`: Return the absolute value.
 
 ## acos {#acos}
 
@@ -134,7 +134,7 @@ auto result = Math::acos(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the arccosine in radians.
+**Returns** `number`: Return the arccosine in radians.
 
 ## asin {#asin}
 
@@ -182,7 +182,7 @@ auto result = Math::asin(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the arcsine in radians.
+**Returns** `number`: Return the arcsine in radians.
 
 ## atan {#atan}
 
@@ -230,7 +230,7 @@ auto result = Math::atan(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the arctangent in radians.
+**Returns** `number`: Return the arctangent in radians.
 
 ## atan2 {#atan2}
 
@@ -279,7 +279,7 @@ auto result = Math::atan2(y, x);
 | `x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `X` (C#, Go) | `number` | yes      | The denominator (X coordinate). |
 | `y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y` (C#, Go) | `number` | yes      | The numerator (Y coordinate).   |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the four-quadrant arctangent of `y / x`.
+**Returns** `number`: Return the four-quadrant arctangent of `y / x`.
 
 ## ceil {#ceil}
 
@@ -327,7 +327,7 @@ auto result = Math::ceil(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Round up to the nearest integer.
+**Returns** `number`: Round up to the nearest integer.
 
 ## clamp {#clamp}
 
@@ -377,7 +377,7 @@ auto result = Math::clamp(value, min, max);
 | `min` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Min` (C#, Go)     | `number` | yes      | The lower bound.    |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The value to clamp. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Clamp a value to the inclusive range `min..=max`.
+**Returns** `number`: Clamp a value to the inclusive range `min..=max`.
 
 ## clamp01 {#clamp01}
 
@@ -425,7 +425,7 @@ auto result = Math::clamp01(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The value to clamp. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Clamp a value to the interval `0.0..=1.0`.
+**Returns** `number`: Clamp a value to the interval `0.0..=1.0`.
 
 ## cos {#cos}
 
@@ -473,7 +473,7 @@ auto result = Math::cos(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the cosine of an angle in radians.
+**Returns** `number`: Return the cosine of an angle in radians.
 
 ## degrees {#degrees}
 
@@ -521,7 +521,7 @@ auto result = Math::degrees(radians);
 | --------------------------------------------------------------------------------- | -------- | -------- | --------------------- |
 | `radians` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Radians` (C#, Go) | `number` | yes      | The angle in radians. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Convert radians to degrees.
+**Returns** `number`: Convert radians to degrees.
 
 ## exp {#exp}
 
@@ -569,7 +569,7 @@ auto result = Math::exp(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return `e` raised to the value.
+**Returns** `number`: Return `e` raised to the value.
 
 ## floor {#floor}
 
@@ -617,7 +617,7 @@ auto result = Math::floor(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Round down to the nearest integer.
+**Returns** `number`: Round down to the nearest integer.
 
 ## hypot {#hypot}
 
@@ -666,7 +666,7 @@ auto result = Math::hypot(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The first leg.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The second leg. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the Euclidean distance from the origin to the point `(a, b)`.
+**Returns** `number`: Return the Euclidean distance from the origin to the point `(a, b)`.
 
 ## lerp {#lerp}
 
@@ -716,7 +716,7 @@ auto result = Math::lerp(a, b, t);
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The value at `t = 1`.     |
 | `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go) | `number` | yes      | The interpolation factor. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Linearly interpolate between two scalars by `t`.
+**Returns** `number`: Linearly interpolate between two scalars by `t`.
 
 ## log {#log}
 
@@ -764,7 +764,7 @@ auto result = Math::log(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the natural logarithm.
+**Returns** `number`: Return the natural logarithm.
 
 ## log10 {#log10}
 
@@ -812,7 +812,7 @@ auto result = Math::log10(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the base-10 logarithm.
+**Returns** `number`: Return the base-10 logarithm.
 
 ## log2 {#log2}
 
@@ -860,7 +860,7 @@ auto result = Math::log2(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the base-2 logarithm.
+**Returns** `number`: Return the base-2 logarithm.
 
 ## mapRange {#mapRange}
 
@@ -912,7 +912,7 @@ auto result = Math::map_range(value, in_min, in_max, out_min, out_max);
 | `outMin` (TypeScript, WebAssembly, Java, Python) · `OutMin` (C#, Go) · `out_min` (Rust, C++) | `number` | yes      | The output value at `inMin`. |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)                | `number` | yes      | The value to remap.          |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Remap a value from one range to another.
+**Returns** `number`: Remap a value from one range to another.
 
 ## max {#max}
 
@@ -961,7 +961,7 @@ auto result = Math::max(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The first scalar operand.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The second scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the larger of two scalars.
+**Returns** `number`: Return the larger of two scalars.
 
 ## min {#min}
 
@@ -1010,7 +1010,7 @@ auto result = Math::min(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The first scalar operand.  |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The second scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the smaller of two scalars.
+**Returns** `number`: Return the smaller of two scalars.
 
 ## pow {#pow}
 
@@ -1059,7 +1059,7 @@ auto result = Math::pow(a, b);
 | `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The base.     |
 | `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The exponent. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Raise `a` to the power `b`.
+**Returns** `number`: Raise `a` to the power `b`.
 
 ## radians {#radians}
 
@@ -1107,7 +1107,7 @@ auto result = Math::radians(degrees);
 | --------------------------------------------------------------------------------- | -------- | -------- | --------------------- |
 | `degrees` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Degrees` (C#, Go) | `number` | yes      | The angle in degrees. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Convert degrees to radians.
+**Returns** `number`: Convert degrees to radians.
 
 ## round {#round}
 
@@ -1155,7 +1155,7 @@ auto result = Math::round(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Round to the nearest integer.
+**Returns** `number`: Round to the nearest integer.
 
 ## roundTo {#roundTo}
 
@@ -1204,7 +1204,7 @@ auto result = Math::round_to(value, digits);
 | `digits` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Digits` (C#, Go) | `integer` | yes      | The number of decimal places. |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)   | `number`  | yes      | The value to round.           |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Round a value to the requested number of decimal digits.
+**Returns** `number`: Round a value to the requested number of decimal digits.
 
 ## sign {#sign}
 
@@ -1252,7 +1252,7 @@ auto result = Math::sign(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the sign of a value (`-1`, `0` or `1`).
+**Returns** `number`: Return the sign of a value (`-1`, `0` or `1`).
 
 ## sin {#sin}
 
@@ -1300,7 +1300,7 @@ auto result = Math::sin(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the sine of an angle in radians.
+**Returns** `number`: Return the sine of an angle in radians.
 
 ## smoothstep {#smoothstep}
 
@@ -1350,7 +1350,7 @@ auto result = Math::smoothstep(edge0, edge1, x);
 | `edge1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Edge1` (C#, Go) | `number` | yes      | The upper edge.   |
 | `x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `X` (C#, Go)         | `number` | yes      | The sample point. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Evaluate a smooth Hermite interpolation between two edges.
+**Returns** `number`: Evaluate a smooth Hermite interpolation between two edges.
 
 ## sqrt {#sqrt}
 
@@ -1398,7 +1398,7 @@ auto result = Math::sqrt(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the square root.
+**Returns** `number`: Return the square root.
 
 ## tan {#tan}
 
@@ -1446,7 +1446,7 @@ auto result = Math::tan(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the tangent of an angle in radians.
+**Returns** `number`: Return the tangent of an angle in radians.
 
 ## trunc {#trunc}
 
@@ -1494,4 +1494,4 @@ auto result = Math::trunc(value);
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
 | `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Truncate toward zero.
+**Returns** `number`: Truncate toward zero.

@@ -235,7 +235,7 @@ auto result = Curve::curvature(curve, t, options);
 | `curve` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Curve` (C#, Go)                                | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.                                                           |
 | `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)                                        | `number`                                       | yes      | The position in `0.0..=1.0`.                                         |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The curvature at `t`
+**Returns** `number`: The curvature at `t`
 
 ## distanceTo {#distanceTo}
 
@@ -284,7 +284,7 @@ auto result = Curve::distance_to(curve, point);
 | `curve` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Curve` (C#, Go) | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.       |
 | `point` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Point` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2)     | yes      | The query point. |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The distance from a point to the curve
+**Returns** `number`: The distance from a point to the curve
 
 ## ellipse {#ellipse}
 
@@ -485,7 +485,7 @@ auto result = Curve::length(curve);
 | ----------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ----------- |
 | `curve` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Curve` (C#, Go) | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.  |
 
-**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The curve's arc length
+**Returns** `number`: The curve's arc length
 
 ## lineIntersect {#lineIntersect}
 
@@ -536,7 +536,7 @@ auto result = Curve::line_intersect(a1, a2, b1, b2);
 | `b1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B1` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The second segment's start. |
 | `b2` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B2` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The second segment's end.   |
 
-**Returns** [OptionalPointResult](/reference/sdk/models/o#OptionalPointResult): The intersection point, or null
+**Returns** [Vector2](/reference/sdk/models/v#Vector2) | `null`: The intersection point, or null
 
 ## normal {#normal}
 

@@ -7902,7 +7902,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Animation"
               }
             },
             "type": "object"
@@ -7924,14 +7925,16 @@
                 "type": [
                   "integer",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "AnimationFrame"
               },
               "animationFrameTexturePath": {
                 "description": "The active animation frame texture path, when animated.",
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "AnimationFrameTexturePath"
               }
             },
             "type": "object"
@@ -7965,7 +7968,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Animation"
               }
             },
             "type": "object"
@@ -7987,14 +7991,16 @@
                 "type": [
                   "integer",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "AnimationFrame"
               },
               "animationFrameTexturePath": {
                 "description": "The active animation frame texture path, when animated.",
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "AnimationFrameTexturePath"
               }
             },
             "type": "object"
@@ -8053,14 +8059,16 @@
                 "type": [
                   "integer",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "Animation_frame"
               },
               "animation_frame_texture_path": {
                 "description": "The active animation frame texture path, when animated.",
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "Animation_frame_texture_path"
               }
             },
             "type": "object"
@@ -9076,12 +9084,14 @@
                 "enum": [
                   "scalar"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Kind"
               },
               "value": {
                 "description": "A scalar value.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "Value"
               }
             },
             "required": [
@@ -9098,11 +9108,13 @@
                 "enum": [
                   "vector2"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Kind"
               },
               "value": {
                 "$ref": "#/components/schemas/Vector2",
-                "description": "A 2D value."
+                "description": "A 2D value.",
+                "x-osbtk-sdk-name": "Value"
               }
             },
             "required": [
@@ -9119,11 +9131,13 @@
                 "enum": [
                   "color"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Kind"
               },
               "value": {
                 "$ref": "#/components/schemas/Color4",
-                "description": "A color."
+                "description": "A color.",
+                "x-osbtk-sdk-name": "Value"
               }
             },
             "required": [
@@ -10080,7 +10094,8 @@
                 "type": [
                   "integer",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "CameraIndex"
               },
               "timeline": {
                 "oneOf": [
@@ -10091,11 +10106,13 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Timeline"
               },
               "zoom": {
                 "$ref": "#/components/schemas/Vector2",
-                "description": "The sampled zoom."
+                "description": "The sampled zoom.",
+                "x-osbtk-sdk-name": "Zoom"
               }
             },
             "type": "object"
@@ -10127,7 +10144,8 @@
             "properties": {
               "zoom": {
                 "$ref": "#/components/schemas/Vector2",
-                "description": "Sampled zoom."
+                "description": "Sampled zoom.",
+                "x-osbtk-sdk-name": "Zoom"
               }
             },
             "type": "object"
@@ -10420,7 +10438,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Occlusion"
               }
             },
             "type": "object"
@@ -10482,37 +10501,44 @@
                 "type": [
                   "integer",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "CameraIndex"
               },
               "dofFocus": {
                 "description": "The depth-of-field focus distance.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "DofFocus"
               },
               "dofMaxBlur": {
                 "description": "The depth-of-field maximum blur.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "DofMaxBlur"
               },
               "dofRange": {
                 "description": "The depth-of-field range.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "DofRange"
               },
               "farClip": {
                 "description": "The far clip plane.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "FarClip"
               },
               "farFade": {
                 "description": "The far fade distance.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "FarFade"
               },
               "horizontalFov": {
                 "description": "The horizontal field of view in degrees.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "HorizontalFov"
               },
               "kind": {
                 "oneOf": [
@@ -10523,17 +10549,20 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Kind"
               },
               "nearClip": {
                 "description": "The near clip plane.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "NearClip"
               },
               "nearFade": {
                 "description": "The near fade distance.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "NearFade"
               },
               "occlusion": {
                 "oneOf": [
@@ -10544,7 +10573,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Occlusion"
               },
               "resolution": {
                 "description": "The output resolution `[width, height]`.",
@@ -10555,16 +10585,19 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "Resolution"
               },
               "roll": {
                 "description": "The camera roll in radians.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "Roll"
               },
               "target": {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "The camera target."
+                "description": "The camera target.",
+                "x-osbtk-sdk-name": "Target"
               },
               "timeline": {
                 "oneOf": [
@@ -10575,21 +10608,25 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Timeline"
               },
               "up": {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "The camera up vector."
+                "description": "The camera up vector.",
+                "x-osbtk-sdk-name": "Up"
               },
               "verticalFov": {
                 "description": "The vertical field of view in degrees.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "VerticalFov"
               },
               "viewHeight": {
                 "description": "The orthographic view height.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "ViewHeight"
               }
             },
             "type": "object"
@@ -10672,47 +10709,56 @@
               "aspectRatio": {
                 "description": "The camera aspect ratio.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "AspectRatio"
               },
               "dofFocus": {
                 "description": "DOF focus.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "DofFocus"
               },
               "dofMaxBlur": {
                 "description": "DOF max blur.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "DofMaxBlur"
               },
               "dofRange": {
                 "description": "DOF range.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "DofRange"
               },
               "farClip": {
                 "description": "Far clip.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "FarClip"
               },
               "farFade": {
                 "description": "Far fade.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "FarFade"
               },
               "focusDistance": {
                 "description": "The focus distance.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "FocusDistance"
               },
               "nearClip": {
                 "description": "Near clip.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "NearClip"
               },
               "nearFade": {
                 "description": "Near fade.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "NearFade"
               },
               "occlusion": {
                 "oneOf": [
@@ -10723,16 +10769,19 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Occlusion"
               },
               "resolutionScale": {
                 "description": "Screen pixels per world unit.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "ResolutionScale"
               },
               "viewProjection": {
                 "$ref": "#/components/schemas/Matrix4",
-                "description": "The camera view-projection matrix."
+                "description": "The camera view-projection matrix.",
+                "x-osbtk-sdk-name": "ViewProjection"
               }
             },
             "type": "object"
@@ -13659,12 +13708,14 @@
                 "enum": [
                   "scalar"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Kind"
               },
               "value": {
                 "description": "A scalar value.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "Value"
               }
             },
             "required": [
@@ -13681,11 +13732,13 @@
                 "enum": [
                   "vector2"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Kind"
               },
               "value": {
                 "$ref": "#/components/schemas/Vector2",
-                "description": "A 2D value."
+                "description": "A 2D value.",
+                "x-osbtk-sdk-name": "Value"
               }
             },
             "required": [
@@ -13702,11 +13755,13 @@
                 "enum": [
                   "color"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Kind"
               },
               "value": {
                 "$ref": "#/components/schemas/Color4",
-                "description": "A color value."
+                "description": "A color value.",
+                "x-osbtk-sdk-name": "Value"
               }
             },
             "required": [
@@ -13723,11 +13778,13 @@
                 "enum": [
                   "parameter"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Kind"
               },
               "value": {
                 "$ref": "#/components/schemas/ParameterValue",
-                "description": "A parameter value."
+                "description": "A parameter value.",
+                "x-osbtk-sdk-name": "Value"
               }
             },
             "required": [
@@ -13744,7 +13801,8 @@
                 "enum": [
                   "none"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Kind"
               }
             },
             "required": [
@@ -55707,11 +55765,13 @@
             "properties": {
               "output": {
                 "description": "The output image path (its extension selects the format).",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Output"
               },
               "path": {
                 "description": "The input image path.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Path"
               }
             },
             "required": [
@@ -55867,11 +55927,13 @@
             "properties": {
               "output": {
                 "description": "The output image path (its extension selects the format).",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Output"
               },
               "path": {
                 "description": "The input image path.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Path"
               }
             },
             "required": [
@@ -55944,11 +56006,13 @@
             "properties": {
               "output": {
                 "description": "The output image path (its extension selects the format).",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Output"
               },
               "path": {
                 "description": "The input image path.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Path"
               }
             },
             "required": [
@@ -55999,11 +56063,13 @@
             "properties": {
               "output": {
                 "description": "The output image path (its extension selects the format).",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Output"
               },
               "path": {
                 "description": "The input image path.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Path"
               }
             },
             "required": [
@@ -56385,11 +56451,13 @@
             "properties": {
               "output": {
                 "description": "The output image path (its extension selects the format).",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Output"
               },
               "path": {
                 "description": "The input image path.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Path"
               }
             },
             "required": [
@@ -56465,11 +56533,13 @@
             "properties": {
               "output": {
                 "description": "The output image path (its extension selects the format).",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Output"
               },
               "path": {
                 "description": "The input image path.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Path"
               }
             },
             "required": [
@@ -59310,7 +59380,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer2d",
-                "description": "The layer to create the cursor on."
+                "description": "The layer to create the cursor on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59331,7 +59402,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer2d",
-                "description": "The layer to create the objects on."
+                "description": "The layer to create the objects on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59352,7 +59424,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer2d",
-                "description": "The layer the object is created on."
+                "description": "The layer the object is created on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59373,7 +59446,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer2d",
-                "description": "The layer the object is created on."
+                "description": "The layer the object is created on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59425,7 +59499,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer2d",
-                "description": "The layer to create the spinners on."
+                "description": "The layer to create the spinners on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59446,7 +59521,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer2d",
-                "description": "The layer the object is created on."
+                "description": "The layer the object is created on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59520,7 +59596,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer2d",
-                "description": "The layer the object is created on."
+                "description": "The layer the object is created on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59574,7 +59651,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer3d",
-                "description": "The layer to create the cursor on."
+                "description": "The layer to create the cursor on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59595,7 +59673,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer3d",
-                "description": "The layer to create the objects on."
+                "description": "The layer to create the objects on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59616,7 +59695,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer3d",
-                "description": "The layer the object is created on."
+                "description": "The layer the object is created on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59637,7 +59717,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer3d",
-                "description": "The layer the object is created on."
+                "description": "The layer the object is created on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59658,7 +59739,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer3d",
-                "description": "The layer the object is created on."
+                "description": "The layer the object is created on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59710,7 +59792,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer3d",
-                "description": "The layer to create the spinners on."
+                "description": "The layer to create the spinners on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59731,7 +59814,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer3d",
-                "description": "The layer the object is created on."
+                "description": "The layer the object is created on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59805,7 +59889,8 @@
             "properties": {
               "layer": {
                 "$ref": "#/components/schemas/Layer3d",
-                "description": "The layer the object is created on."
+                "description": "The layer the object is created on.",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59827,7 +59912,8 @@
               "layer": {
                 "description": "The layer (or group) handle to create the sprites in.",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59943,7 +60029,8 @@
               "layer": {
                 "description": "The layer (or group) handle to create the sprites in.",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -59987,7 +60074,8 @@
               "layer": {
                 "description": "The layer (or group) handle to create the sprites in.",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "Layer"
               }
             },
             "required": [
@@ -60151,7 +60239,8 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "end": {
                 "oneOf": [
@@ -60162,7 +60251,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "End"
               },
               "start": {
                 "oneOf": [
@@ -60173,7 +60263,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Start"
               },
               "thickness": {
                 "oneOf": [
@@ -60184,7 +60275,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Thickness"
               }
             },
             "type": "object"
@@ -60256,7 +60348,8 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "end": {
                 "oneOf": [
@@ -60267,7 +60360,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "End"
               },
               "start": {
                 "oneOf": [
@@ -60278,7 +60372,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Start"
               },
               "thickness": {
                 "oneOf": [
@@ -60289,7 +60384,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Thickness"
               }
             },
             "type": "object"
@@ -60314,20 +60410,24 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "end": {
                 "$ref": "#/components/schemas/Vector2",
-                "description": "The sampled end point."
+                "description": "The sampled end point.",
+                "x-osbtk-sdk-name": "End"
               },
               "start": {
                 "$ref": "#/components/schemas/Vector2",
-                "description": "The sampled start point."
+                "description": "The sampled start point.",
+                "x-osbtk-sdk-name": "Start"
               },
               "thickness": {
                 "description": "The sampled thickness.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "Thickness"
               }
             },
             "type": "object"
@@ -60352,7 +60452,8 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "capOverlap": {
                 "description": "The extended-line cap overlap.",
@@ -60360,14 +60461,16 @@
                 "type": [
                   "number",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "CapOverlap"
               },
               "capSprite": {
                 "description": "The optional extended-line cap sprite.",
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "CapSprite"
               },
               "edgeOverlap": {
                 "description": "The extended-line edge overlap.",
@@ -60375,70 +60478,80 @@
                 "type": [
                   "number",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "EdgeOverlap"
               },
               "edgeSprite": {
                 "description": "The optional extended-line edge sprite.",
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "EdgeSprite"
               },
               "enableEndCap": {
                 "description": "Whether the extended-line end cap is enabled.",
                 "type": [
                   "boolean",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "EnableEndCap"
               },
               "enableStartCap": {
                 "description": "Whether the extended-line start cap is enabled.",
                 "type": [
                   "boolean",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "EnableStartCap"
               },
               "end": {
                 "description": "The line end keyframes.",
                 "items": {
                   "$ref": "#/components/schemas/Keyframe3"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "End"
               },
               "endThickness": {
                 "description": "Extended-line end thickness keyframes.",
                 "items": {
                   "$ref": "#/components/schemas/Keyframe1"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "EndThickness"
               },
               "orientedCaps": {
                 "description": "Whether extended-line caps rotate with the line direction.",
                 "type": [
                   "boolean",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "OrientedCaps"
               },
               "start": {
                 "description": "The line start keyframes.",
                 "items": {
                   "$ref": "#/components/schemas/Keyframe3"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Start"
               },
               "startThickness": {
                 "description": "Extended-line start thickness keyframes.",
                 "items": {
                   "$ref": "#/components/schemas/Keyframe1"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "StartThickness"
               },
               "thickness": {
                 "description": "The line thickness keyframes.",
                 "items": {
                   "$ref": "#/components/schemas/Keyframe1"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Thickness"
               }
             },
             "type": "object"
@@ -60619,7 +60732,8 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "capOverlap": {
                 "description": "The extended-line cap overlap.",
@@ -60627,14 +60741,16 @@
                 "type": [
                   "number",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "CapOverlap"
               },
               "capSprite": {
                 "description": "The optional extended-line cap sprite.",
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "CapSprite"
               },
               "edgeOverlap": {
                 "description": "The extended-line edge overlap.",
@@ -60642,70 +60758,80 @@
                 "type": [
                   "number",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "EdgeOverlap"
               },
               "edgeSprite": {
                 "description": "The optional extended-line edge sprite.",
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "EdgeSprite"
               },
               "enableEndCap": {
                 "description": "Whether the extended-line end cap is enabled.",
                 "type": [
                   "boolean",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "EnableEndCap"
               },
               "enableStartCap": {
                 "description": "Whether the extended-line start cap is enabled.",
                 "type": [
                   "boolean",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "EnableStartCap"
               },
               "end": {
                 "description": "The line end keyframes.",
                 "items": {
                   "$ref": "#/components/schemas/Keyframe3"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "End"
               },
               "endThickness": {
                 "description": "Extended-line end thickness keyframes.",
                 "items": {
                   "$ref": "#/components/schemas/Keyframe1"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "EndThickness"
               },
               "orientedCaps": {
                 "description": "Whether extended-line caps rotate with the line direction.",
                 "type": [
                   "boolean",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "OrientedCaps"
               },
               "start": {
                 "description": "The line start keyframes.",
                 "items": {
                   "$ref": "#/components/schemas/Keyframe3"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Start"
               },
               "startThickness": {
                 "description": "Extended-line start thickness keyframes.",
                 "items": {
                   "$ref": "#/components/schemas/Keyframe1"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "StartThickness"
               },
               "thickness": {
                 "description": "The line thickness keyframes.",
                 "items": {
                   "$ref": "#/components/schemas/Keyframe1"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Thickness"
               }
             },
             "type": "object"
@@ -60730,20 +60856,24 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "end": {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "The sampled end point."
+                "description": "The sampled end point.",
+                "x-osbtk-sdk-name": "End"
               },
               "start": {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "The sampled start point."
+                "description": "The sampled start point.",
+                "x-osbtk-sdk-name": "Start"
               },
               "thickness": {
                 "description": "The sampled thickness.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "Thickness"
               }
             },
             "type": "object"
@@ -62612,14 +62742,16 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "faces": {
                 "description": "The mesh faces.",
                 "items": {
                   "$ref": "#/components/schemas/MeshFace"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Faces"
               },
               "materials": {
                 "additionalProperties": {
@@ -62629,21 +62761,24 @@
                 "propertyNames": {
                   "type": "string"
                 },
-                "type": "object"
+                "type": "object",
+                "x-osbtk-sdk-name": "Materials"
               },
               "points": {
                 "description": "The mesh point channels.",
                 "items": {
                   "$ref": "#/components/schemas/Channel2d"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Points"
               },
               "vertices": {
                 "description": "The mesh vertices.",
                 "items": {
                   "$ref": "#/components/schemas/Vector2"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Vertices"
               }
             },
             "type": "object"
@@ -62715,25 +62850,29 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "faces": {
                 "description": "The mesh faces.",
                 "items": {
                   "$ref": "#/components/schemas/MeshFace"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Faces"
               },
               "fileType": {
                 "description": "The source file type.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "FileType"
               },
               "maps": {
                 "description": "The texture maps used by the mesh.",
                 "items": {
                   "type": "string"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Maps"
               },
               "materials": {
                 "additionalProperties": {
@@ -62743,35 +62882,40 @@
                 "propertyNames": {
                   "type": "string"
                 },
-                "type": "object"
+                "type": "object",
+                "x-osbtk-sdk-name": "Materials"
               },
               "points": {
                 "description": "The mesh points.",
                 "items": {
                   "$ref": "#/components/schemas/Channel2d"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Points"
               },
               "shaders": {
                 "description": "The shaders used by the mesh.",
                 "items": {
                   "type": "string"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Shaders"
               },
               "textures": {
                 "description": "The textures/maps used by the mesh.",
                 "items": {
                   "type": "string"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Textures"
               },
               "vertices": {
                 "description": "The mesh vertices.",
                 "items": {
                   "$ref": "#/components/schemas/Vector2"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Vertices"
               }
             },
             "type": "object"
@@ -62818,25 +62962,29 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "faces": {
                 "description": "The mesh faces.",
                 "items": {
                   "$ref": "#/components/schemas/MeshFace"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Faces"
               },
               "fileType": {
                 "description": "The source file type.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "FileType"
               },
               "maps": {
                 "description": "The texture maps used by the mesh.",
                 "items": {
                   "type": "string"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Maps"
               },
               "materials": {
                 "additionalProperties": {
@@ -62846,35 +62994,40 @@
                 "propertyNames": {
                   "type": "string"
                 },
-                "type": "object"
+                "type": "object",
+                "x-osbtk-sdk-name": "Materials"
               },
               "points": {
                 "description": "The mesh points.",
                 "items": {
                   "$ref": "#/components/schemas/Vector2"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Points"
               },
               "shaders": {
                 "description": "The shaders used by the mesh.",
                 "items": {
                   "type": "string"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Shaders"
               },
               "textures": {
                 "description": "The textures/maps used by the mesh.",
                 "items": {
                   "type": "string"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Textures"
               },
               "vertices": {
                 "description": "The mesh vertices.",
                 "items": {
                   "$ref": "#/components/schemas/Vector2"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Vertices"
               }
             },
             "type": "object"
@@ -62899,14 +63052,16 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "faces": {
                 "description": "The mesh faces.",
                 "items": {
                   "$ref": "#/components/schemas/MeshFace"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Faces"
               },
               "materials": {
                 "additionalProperties": {
@@ -62916,7 +63071,8 @@
                 "propertyNames": {
                   "type": "string"
                 },
-                "type": "object"
+                "type": "object",
+                "x-osbtk-sdk-name": "Materials"
               },
               "points": {
                 "description": "The mesh point channels.",
@@ -62926,14 +63082,16 @@
                   },
                   "type": "array"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Points"
               },
               "vertices": {
                 "description": "The mesh vertices.",
                 "items": {
                   "$ref": "#/components/schemas/Vector3"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Vertices"
               }
             },
             "type": "object"
@@ -62972,25 +63130,29 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "faces": {
                 "description": "The mesh faces.",
                 "items": {
                   "$ref": "#/components/schemas/MeshFace"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Faces"
               },
               "fileType": {
                 "description": "The parsed source file type (`obj`, `stl`, `gltf`, ...).",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "FileType"
               },
               "maps": {
                 "description": "The texture maps used by the mesh.",
                 "items": {
                   "type": "string"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Maps"
               },
               "materials": {
                 "additionalProperties": {
@@ -63000,7 +63162,8 @@
                 "propertyNames": {
                   "type": "string"
                 },
-                "type": "object"
+                "type": "object",
+                "x-osbtk-sdk-name": "Materials"
               },
               "points": {
                 "description": "The mesh point keyframe channels.",
@@ -63010,28 +63173,32 @@
                   },
                   "type": "array"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Points"
               },
               "shaders": {
                 "description": "The shaders used by the mesh.",
                 "items": {
                   "type": "string"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Shaders"
               },
               "textures": {
                 "description": "The textures used by the mesh.",
                 "items": {
                   "type": "string"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Textures"
               },
               "vertices": {
                 "description": "The mesh vertices.",
                 "items": {
                   "$ref": "#/components/schemas/Vector3"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Vertices"
               }
             },
             "type": "object"
@@ -63078,25 +63245,29 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "faces": {
                 "description": "The mesh faces.",
                 "items": {
                   "$ref": "#/components/schemas/MeshFace"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Faces"
               },
               "fileType": {
                 "description": "The parsed source file type.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "FileType"
               },
               "maps": {
                 "description": "The texture maps used by the mesh.",
                 "items": {
                   "type": "string"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Maps"
               },
               "materials": {
                 "additionalProperties": {
@@ -63106,35 +63277,40 @@
                 "propertyNames": {
                   "type": "string"
                 },
-                "type": "object"
+                "type": "object",
+                "x-osbtk-sdk-name": "Materials"
               },
               "points": {
                 "description": "The mesh points.",
                 "items": {
                   "$ref": "#/components/schemas/Vector3"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Points"
               },
               "shaders": {
                 "description": "The shaders used by the mesh.",
                 "items": {
                   "type": "string"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Shaders"
               },
               "textures": {
                 "description": "The textures used by the mesh.",
                 "items": {
                   "type": "string"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Textures"
               },
               "vertices": {
                 "description": "The mesh vertices.",
                 "items": {
                   "$ref": "#/components/schemas/Vector3"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Vertices"
               }
             },
             "type": "object"
@@ -64010,7 +64186,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Origin"
               }
             },
             "type": "object"
@@ -64064,57 +64241,69 @@
             "properties": {
               "anchor": {
                 "$ref": "#/components/schemas/Vector2",
-                "description": "The initial anchor offset."
+                "description": "The initial anchor offset.",
+                "x-osbtk-sdk-name": "Anchor"
               },
               "endTime": {
                 "description": "The latest command time, or `0` when the object has none.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "EndTime"
               },
               "flipH": {
                 "description": "Whether the initial sprite is horizontally flipped.",
-                "type": "boolean"
+                "type": "boolean",
+                "x-osbtk-sdk-name": "FlipH"
               },
               "flipV": {
                 "description": "Whether the initial sprite is vertically flipped.",
-                "type": "boolean"
+                "type": "boolean",
+                "x-osbtk-sdk-name": "FlipV"
               },
               "loopCount": {
                 "description": "The number of loop groups.",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "LoopCount"
               },
               "opacity": {
                 "description": "The initial opacity in `0..=1`.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "Opacity"
               },
               "origin": {
                 "$ref": "#/components/schemas/OsbOrigin",
-                "description": "The sprite anchor origin."
+                "description": "The sprite anchor origin.",
+                "x-osbtk-sdk-name": "Origin"
               },
               "position": {
                 "$ref": "#/components/schemas/Vector2",
-                "description": "The initial position."
+                "description": "The initial position.",
+                "x-osbtk-sdk-name": "Position"
               },
               "rotation": {
                 "description": "The initial rotation in radians.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "Rotation"
               },
               "scale": {
                 "$ref": "#/components/schemas/Vector2",
-                "description": "The initial scale."
+                "description": "The initial scale.",
+                "x-osbtk-sdk-name": "Scale"
               },
               "startTime": {
                 "description": "The earliest command time, or `0` when the object has none.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "StartTime"
               },
               "triggerCount": {
                 "description": "The number of trigger groups.",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "TriggerCount"
               }
             },
             "type": "object"
@@ -64371,33 +64560,40 @@
             "properties": {
               "origin": {
                 "$ref": "#/components/schemas/OsbOrigin",
-                "description": "The sampled origin anchor."
+                "description": "The sampled origin anchor.",
+                "x-osbtk-sdk-name": "Origin"
               },
               "worldAnchor": {
                 "$ref": "#/components/schemas/Vector2",
-                "description": "The world-space anchor offset."
+                "description": "The world-space anchor offset.",
+                "x-osbtk-sdk-name": "WorldAnchor"
               },
               "worldColor": {
                 "$ref": "#/components/schemas/Color4",
-                "description": "The world-space tint."
+                "description": "The world-space tint.",
+                "x-osbtk-sdk-name": "WorldColor"
               },
               "worldOpacity": {
                 "description": "The world-space opacity.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "WorldOpacity"
               },
               "worldPosition": {
                 "$ref": "#/components/schemas/Vector2",
-                "description": "The world-space position."
+                "description": "The world-space position.",
+                "x-osbtk-sdk-name": "WorldPosition"
               },
               "worldRotation": {
                 "description": "The world-space rotation in radians.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "WorldRotation"
               },
               "worldScale": {
                 "$ref": "#/components/schemas/Vector2",
-                "description": "The world-space scale."
+                "description": "The world-space scale.",
+                "x-osbtk-sdk-name": "WorldScale"
               }
             },
             "type": "object"
@@ -65383,7 +65579,8 @@
                 "type": [
                   "integer",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "Origin"
               },
               "pivot": {
                 "oneOf": [
@@ -65394,7 +65591,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Pivot"
               },
               "sortIndex": {
                 "description": "The sort key used by index sorters.",
@@ -65402,7 +65600,8 @@
                 "type": [
                   "number",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "SortIndex"
               },
               "sorter": {
                 "oneOf": [
@@ -65413,7 +65612,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Sorter"
               },
               "zDepth": {
                 "description": "The painter's-algorithm depth.",
@@ -65421,7 +65621,8 @@
                 "type": [
                   "number",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "ZDepth"
               }
             },
             "type": "object"
@@ -65475,26 +65676,31 @@
             "properties": {
               "dimensions": {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "The object dimensions."
+                "description": "The object dimensions.",
+                "x-osbtk-sdk-name": "Dimensions"
               },
               "endTime": {
                 "description": "The latest command time, or `0` when the object has none.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "EndTime"
               },
               "loopCount": {
                 "description": "The number of loop groups.",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "LoopCount"
               },
               "opacity": {
                 "description": "The initial opacity in `0..=1`.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "Opacity"
               },
               "orientation": {
                 "$ref": "#/components/schemas/Vector4",
-                "description": "Quaternion rotation `[x, y, z, w]`."
+                "description": "Quaternion rotation `[x, y, z, w]`.",
+                "x-osbtk-sdk-name": "Orientation"
               },
               "origin": {
                 "description": "The sprite anchor origin id (`0..8`).",
@@ -65503,38 +65709,46 @@
                 "type": [
                   "integer",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "Origin"
               },
               "pivot": {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "The local pivot."
+                "description": "The local pivot.",
+                "x-osbtk-sdk-name": "Pivot"
               },
               "position": {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "The initial position."
+                "description": "The initial position.",
+                "x-osbtk-sdk-name": "Position"
               },
               "rotation": {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "The initial Euler rotation in radians."
+                "description": "The initial Euler rotation in radians.",
+                "x-osbtk-sdk-name": "Rotation"
               },
               "rotationX": {
                 "description": "Independent X-axis rotation in radians.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "RotationX"
               },
               "rotationY": {
                 "description": "Independent Y-axis rotation in radians.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "RotationY"
               },
               "rotationZ": {
                 "description": "Independent Z-axis rotation in radians.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "RotationZ"
               },
               "scale": {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "The initial scale."
+                "description": "The initial scale.",
+                "x-osbtk-sdk-name": "Scale"
               },
               "sortIndex": {
                 "description": "The sort key used by index sorters.",
@@ -65542,7 +65756,8 @@
                 "type": [
                   "number",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "SortIndex"
               },
               "sorter": {
                 "oneOf": [
@@ -65553,26 +65768,31 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Sorter"
               },
               "startTime": {
                 "description": "The earliest command time, or `0` when the object has none.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "StartTime"
               },
               "texturePath": {
                 "description": "The texture path or sprite path.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "TexturePath"
               },
               "triggerCount": {
                 "description": "The number of trigger groups.",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "TriggerCount"
               },
               "zDepth": {
                 "description": "The painter's-algorithm depth.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "ZDepth"
               }
             },
             "type": "object"
@@ -65841,7 +66061,8 @@
             "properties": {
               "dimensions": {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "The object dimensions."
+                "description": "The object dimensions.",
+                "x-osbtk-sdk-name": "Dimensions"
               },
               "origin": {
                 "description": "The sampled anchor origin id.",
@@ -65850,7 +66071,8 @@
                 "type": [
                   "integer",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "Origin"
               },
               "sortIndex": {
                 "description": "The sort key used by index sorters.",
@@ -65858,7 +66080,8 @@
                 "type": [
                   "number",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "SortIndex"
               },
               "sorter": {
                 "oneOf": [
@@ -65869,19 +66092,23 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Sorter"
               },
               "worldPosition": {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "The world-space position."
+                "description": "The world-space position.",
+                "x-osbtk-sdk-name": "WorldPosition"
               },
               "worldRotation": {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "The world-space rotation."
+                "description": "The world-space rotation.",
+                "x-osbtk-sdk-name": "WorldRotation"
               },
               "worldScale": {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "The world-space scale."
+                "description": "The world-space scale.",
+                "x-osbtk-sdk-name": "WorldScale"
               }
             },
             "type": "object"
@@ -66418,7 +66645,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Object"
               }
             },
             "type": "object"
@@ -67119,7 +67347,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Object"
               }
             },
             "type": "object"
@@ -68748,7 +68977,8 @@
               "flipHorizontal": {
                 "description": "Horizontal-flip amount.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "FlipHorizontal"
               }
             },
             "required": [
@@ -68763,7 +68993,8 @@
               "flipVertical": {
                 "description": "Vertical-flip amount.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "FlipVertical"
               }
             },
             "required": [
@@ -68778,7 +69009,8 @@
               "additive": {
                 "description": "Additive-blend amount.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "Additive"
               }
             },
             "required": [
@@ -70486,17 +70718,20 @@
                 "items": {
                   "$ref": "#/components/schemas/ActiveSpan"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "ActiveSpans"
               },
               "layer": {
                 "description": "The layer index the sample lives on.",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "Layer"
               },
               "sample": {
                 "description": "The sample index within its layer.",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "Sample"
               }
             },
             "required": [
@@ -72084,7 +72319,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Scene"
               }
             },
             "type": "object"
@@ -72156,7 +72392,8 @@
                 "type": [
                   "number",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "EndTime"
               },
               "root": {
                 "oneOf": [
@@ -72167,7 +72404,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Root"
               },
               "sceneIndex": {
                 "description": "The scene selection index.",
@@ -72175,7 +72413,8 @@
                 "type": [
                   "integer",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "SceneIndex"
               },
               "startTime": {
                 "description": "The bake start time in milliseconds.",
@@ -72183,12 +72422,14 @@
                 "type": [
                   "number",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "StartTime"
               },
               "timelineCount": {
                 "description": "The number of hosted timelines.",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "TimelineCount"
               }
             },
             "type": "object"
@@ -72405,7 +72646,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Scene"
               }
             },
             "type": "object"
@@ -72440,11 +72682,13 @@
                 "items": {
                   "$ref": "#/components/schemas/Node3dInfo"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Nodes"
               },
               "options": {
                 "$ref": "#/components/schemas/BakeOptions",
-                "description": "The bake options."
+                "description": "The bake options.",
+                "x-osbtk-sdk-name": "Options"
               },
               "sceneIndex": {
                 "description": "The scene selection index.",
@@ -72452,12 +72696,14 @@
                 "type": [
                   "integer",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "SceneIndex"
               },
               "timelineCount": {
                 "description": "The number of hosted timelines.",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "TimelineCount"
               }
             },
             "type": "object"
@@ -73504,7 +73750,8 @@
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "TexturePath"
               }
             },
             "type": "object"
@@ -73634,29 +73881,34 @@
             "properties": {
               "additive": {
                 "description": "Whether the sprite starts additive.",
-                "type": "boolean"
+                "type": "boolean",
+                "x-osbtk-sdk-name": "Additive"
               },
               "color": {
                 "$ref": "#/components/schemas/Color4",
-                "description": "The sprite tint color."
+                "description": "The sprite tint color.",
+                "x-osbtk-sdk-name": "Color"
               },
               "dofSprites": {
                 "description": "Depth-of-field fallback sprites.",
                 "items": {
                   "$ref": "#/components/schemas/DOFSpriteInfo"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "DofSprites"
               },
               "lodSprites": {
                 "description": "Level-of-detail fallback sprites.",
                 "items": {
                   "$ref": "#/components/schemas/LODSpriteInfo"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "LodSprites"
               },
               "texturePath": {
                 "description": "The sprite texture path.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "TexturePath"
               }
             },
             "type": "object"
@@ -73674,19 +73926,23 @@
             "properties": {
               "additive": {
                 "description": "Whether the sprite composites additively.",
-                "type": "boolean"
+                "type": "boolean",
+                "x-osbtk-sdk-name": "Additive"
               },
               "dof": {
                 "$ref": "#/components/schemas/DOFSpriteInfo",
-                "description": "The depth-of-field fallback sprite state."
+                "description": "The depth-of-field fallback sprite state.",
+                "x-osbtk-sdk-name": "Dof"
               },
               "lod": {
                 "$ref": "#/components/schemas/LODSpriteInfo",
-                "description": "The level-of-detail fallback sprite state."
+                "description": "The level-of-detail fallback sprite state.",
+                "x-osbtk-sdk-name": "Lod"
               },
               "texturePath": {
                 "description": "The active texture path.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "TexturePath"
               }
             },
             "type": "object"
@@ -73707,7 +73963,8 @@
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "TexturePath"
               }
             },
             "type": "object"
@@ -73834,29 +74091,34 @@
             "properties": {
               "additive": {
                 "description": "Whether the sprite starts additive.",
-                "type": "boolean"
+                "type": "boolean",
+                "x-osbtk-sdk-name": "Additive"
               },
               "color": {
                 "$ref": "#/components/schemas/Color4",
-                "description": "The sprite tint color."
+                "description": "The sprite tint color.",
+                "x-osbtk-sdk-name": "Color"
               },
               "dofSprites": {
                 "description": "Depth-of-field fallback sprites.",
                 "items": {
                   "$ref": "#/components/schemas/DOFSpriteInfo"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "DofSprites"
               },
               "lodSprites": {
                 "description": "Level-of-detail fallback sprites.",
                 "items": {
                   "$ref": "#/components/schemas/LODSpriteInfo"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "LodSprites"
               },
               "texturePath": {
                 "description": "The sprite texture path.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "TexturePath"
               }
             },
             "type": "object"
@@ -73874,19 +74136,23 @@
             "properties": {
               "additive": {
                 "description": "Whether the sprite composites additively.",
-                "type": "boolean"
+                "type": "boolean",
+                "x-osbtk-sdk-name": "Additive"
               },
               "dof": {
                 "$ref": "#/components/schemas/DOFSpriteInfo",
-                "description": "The depth-of-field fallback sprite state."
+                "description": "The depth-of-field fallback sprite state.",
+                "x-osbtk-sdk-name": "Dof"
               },
               "lod": {
                 "$ref": "#/components/schemas/LODSpriteInfo",
-                "description": "The level-of-detail fallback sprite state."
+                "description": "The level-of-detail fallback sprite state.",
+                "x-osbtk-sdk-name": "Lod"
               },
               "texturePath": {
                 "description": "The active texture path.",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "TexturePath"
               }
             },
             "type": "object"
@@ -74754,13 +75020,15 @@
             "properties": {
               "axis": {
                 "$ref": "#/components/schemas/LegacyAxis",
-                "description": "The anchor axis."
+                "description": "The anchor axis.",
+                "x-osbtk-sdk-name": "Axis"
               },
               "mode": {
                 "enum": [
                   "legacy"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Mode"
               }
             },
             "required": [
@@ -74774,17 +75042,20 @@
             "properties": {
               "auto_flip": {
                 "$ref": "#/components/schemas/AutoFlipSettings",
-                "description": "Auto-flip settings."
+                "description": "Auto-flip settings.",
+                "x-osbtk-sdk-name": "Auto_flip"
               },
               "axis": {
                 "$ref": "#/components/schemas/LegacyAxis",
-                "description": "The anchor axis."
+                "description": "The anchor axis.",
+                "x-osbtk-sdk-name": "Axis"
               },
               "mode": {
                 "enum": [
                   "autoFlip"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Mode"
               }
             },
             "required": [
@@ -74798,17 +75069,20 @@
             "properties": {
               "anchor": {
                 "$ref": "#/components/schemas/AxisAnchor",
-                "description": "The anchor axis."
+                "description": "The anchor axis.",
+                "x-osbtk-sdk-name": "Anchor"
               },
               "mode": {
                 "enum": [
                   "free"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Mode"
               },
               "origin_correction": {
                 "description": "Whether to apply the origin correction.",
-                "type": "boolean"
+                "type": "boolean",
+                "x-osbtk-sdk-name": "Origin_correction"
               }
             },
             "required": [
@@ -74824,7 +75098,8 @@
                 "enum": [
                   "mesh"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Mode"
               }
             },
             "required": [
@@ -74838,13 +75113,15 @@
             "properties": {
               "kind": {
                 "$ref": "#/components/schemas/BillboardKind",
-                "description": "The billboard mode."
+                "description": "The billboard mode.",
+                "x-osbtk-sdk-name": "Kind"
               },
               "mode": {
                 "enum": [
                   "billboard"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Mode"
               }
             },
             "required": [
@@ -74860,18 +75137,21 @@
                 "description": "Maximum slices.",
                 "format": "int32",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "Max_slices"
               },
               "mode": {
                 "enum": [
                   "hybrid"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Mode"
               },
               "upgrade_threshold_px": {
                 "description": "Distortion threshold in pixels.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "Upgrade_threshold_px"
               }
             },
             "required": [
@@ -74894,7 +75174,8 @@
                 "enum": [
                   "affine"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Mode"
               }
             },
             "required": [
@@ -74910,13 +75191,15 @@
                 "enum": [
                   "strips"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Mode"
               },
               "slices": {
                 "description": "Number of slices.",
                 "format": "int32",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "Slices"
               }
             },
             "required": [
@@ -74932,19 +75215,22 @@
                 "enum": [
                   "grid"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Mode"
               },
               "slices_x": {
                 "description": "Columns.",
                 "format": "int32",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "Slices_x"
               },
               "slices_y": {
                 "description": "Rows.",
                 "format": "int32",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "Slices_y"
               }
             },
             "required": [
@@ -74960,18 +75246,21 @@
                 "description": "Maximum slices.",
                 "format": "int32",
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "Max_slices"
               },
               "mode": {
                 "enum": [
                   "adaptive"
                 ],
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Mode"
               },
               "threshold_px": {
                 "description": "Per-cell distortion threshold in pixels.",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "Threshold_px"
               }
             },
             "required": [
@@ -75921,63 +76210,74 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "x-osbtk-sdk-name": "Animation"
               },
               "commandSplitThreshold": {
                 "description": "The command split threshold for `.osb` export (`0` disables splitting).",
                 "format": "double",
-                "type": "number"
+                "type": "number",
+                "x-osbtk-sdk-name": "CommandSplitThreshold"
               },
               "commands": {
                 "description": "The sprite's top-level commands.",
                 "items": {
                   "$ref": "#/components/schemas/StoryboardCommand"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Commands"
               },
               "effects": {
                 "description": "The effects attached to this sprite (including effects inherited from an\neffect layer).",
                 "items": {
                   "$ref": "#/components/schemas/Effect"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Effects"
               },
               "exclude": {
                 "description": "Whether the sprite is excluded from output (`DiscardSprite`).",
-                "type": "boolean"
+                "type": "boolean",
+                "x-osbtk-sdk-name": "Exclude"
               },
               "index": {
                 "default": 0,
                 "description": "The sprite's zero-based index within its layer.",
                 "minimum": 0,
                 "readOnly": true,
-                "type": "integer"
+                "type": "integer",
+                "x-osbtk-sdk-name": "Index"
               },
               "loops": {
                 "description": "The sprite's loop groups.",
                 "items": {
                   "$ref": "#/components/schemas/StoryboardLoop"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Loops"
               },
               "name": {
                 "description": "The sprite's name (authoring metadata; empty by default).",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "Name"
               },
               "origin": {
                 "$ref": "#/components/schemas/OsbOrigin",
-                "description": "The sprite anchor origin."
+                "description": "The sprite anchor origin.",
+                "x-osbtk-sdk-name": "Origin"
               },
               "texturePath": {
                 "description": "The sprite's texture path (relative to the mapset).",
-                "type": "string"
+                "type": "string",
+                "x-osbtk-sdk-name": "TexturePath"
               },
               "triggers": {
                 "description": "The sprite's trigger groups.",
                 "items": {
                   "$ref": "#/components/schemas/StoryboardTrigger"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Triggers"
               }
             },
             "required": [
@@ -78894,14 +79194,16 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "points": {
                 "description": "The triangle point channels.",
                 "items": {
                   "$ref": "#/components/schemas/Channel2d"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Points"
               }
             },
             "type": "object"
@@ -78973,14 +79275,16 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "points": {
                 "description": "The triangle point channels.",
                 "items": {
                   "$ref": "#/components/schemas/Channel2d"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Points"
               }
             },
             "type": "object"
@@ -79005,14 +79309,16 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "points": {
                 "description": "The sampled triangle points.",
                 "items": {
                   "$ref": "#/components/schemas/Vector2"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Points"
               }
             },
             "type": "object"
@@ -79037,7 +79343,8 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "points": {
                 "description": "The triangle point channels.",
@@ -79047,7 +79354,8 @@
                   },
                   "type": "array"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Points"
               }
             },
             "type": "object"
@@ -79116,7 +79424,8 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "points": {
                 "description": "The three triangle point keyframe channels.",
@@ -79126,7 +79435,8 @@
                   },
                   "type": "array"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Points"
               }
             },
             "type": "object"
@@ -79151,14 +79461,16 @@
                 "type": [
                   "array",
                   "null"
-                ]
+                ],
+                "x-osbtk-sdk-name": "BitmapSize"
               },
               "points": {
                 "description": "The sampled triangle points.",
                 "items": {
                   "$ref": "#/components/schemas/Vector3"
                 },
-                "type": "array"
+                "type": "array",
+                "x-osbtk-sdk-name": "Points"
               }
             },
             "type": "object"

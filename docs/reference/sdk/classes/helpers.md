@@ -65,7 +65,7 @@ auto result = Helpers::call(name, input);
 | `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
-**Returns** [HelperResult](/reference/sdk/models/h#HelperResult): The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
+**Returns** `unknown`: The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
 
 ## commands {#commands}
 
@@ -119,7 +119,7 @@ auto result = Helpers::commands(name, input);
 | `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
-**Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The transformed command list
+**Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]: The transformed command list
 
 ## keyframes {#keyframes}
 
@@ -173,4 +173,4 @@ auto result = Helpers::keyframes(name, input);
 | `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
-**Returns** [HelperResult](/reference/sdk/models/h#HelperResult): The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
+**Returns** `unknown`: The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
