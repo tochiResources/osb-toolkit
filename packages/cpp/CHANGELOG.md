@@ -1,8 +1,54 @@
 # Changelog
 
-## 0.21.4 (December 2026)
+## 0.22.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+#### Api
+<ul>
+<li>
+<details>
+<summary>Default plan sampling by sprite size (<a href="https://github.com/tochiResources/osb-toolkit/commit/4b6edf9">#4b6edf9</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Default `ImportPlan` layers to `draft` sampling when both sprite dimensions are below 50 px and to `bilinear` otherwise; an explicit `sampling` option still overrides every layer. Add `mapsetPath` to `ImportPlanOptions` to resolve sprite paths for dimension probes.
+- Use the same size fallback for `.aep` export layers without sampling, and regenerate OpenAPI models and SDK reference docs.
+
+</details>
+</li>
+</ul>
+
+- Add plan sampling mode for After Effects exports ([#1575588](https://github.com/tochiResources/osb-toolkit/commit/1575588) by [T0chi](https://github.com/T0chi))
+
+#### Runtime
+- Sample gameplay and skin textures bilinearly ([#b47881e](https://github.com/tochiResources/osb-toolkit/commit/b47881e) by [T0chi](https://github.com/T0chi))
+- Fold a plain or `"cycle"` `loopOut()` expression into an osu! loop when baking ([#4f55c28](https://github.com/tochiResources/osb-toolkit/commit/4f55c28) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Runtime
+- Disable sprite splitting by default in export settings ([#ffcd577](https://github.com/tochiResources/osb-toolkit/commit/ffcd577) by [T0chi](https://github.com/T0chi))
+- Bundle the default skin's follow points and slider placeholders ([#b086243](https://github.com/tochiResources/osb-toolkit/commit/b086243) by [T0chi](https://github.com/T0chi))
+- Skip guide layers when baking After Effects projects ([#26d158f](https://github.com/tochiResources/osb-toolkit/commit/26d158f) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Documentation</summary>
+
+- Show concrete return types and type hierarchies in the SDK reference ([#17d5aec](https://github.com/tochiResources/osb-toolkit/commit/17d5aec) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.21.4 (December 2026)
 
 <details>
 <summary>Bug fixes</summary>
@@ -11,8 +57,6 @@
 - Keep the storyboard alive in the `osb_client` test instead of reading a dangling reference ([#e23cf38](https://github.com/tochiResources/osb-toolkit/commit/e23cf38) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
 
 
 ## 0.21.3 (December 2026)

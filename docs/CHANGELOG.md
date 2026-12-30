@@ -1,8 +1,52 @@
 # Changelog
 
-## 0.19.6 (December 2026)
+## 0.20.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+#### Api
+<ul>
+<li>
+<details>
+<summary>Default plan sampling by sprite size (<a href="https://github.com/tochiResources/osb-toolkit/commit/4b6edf9076e37d044eea2bac327008f2ff78691c">#4b6edf9</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Default `ImportPlan` layers to `draft` sampling when both sprite dimensions are below 50 px and to `bilinear` otherwise; an explicit `sampling` option still overrides every layer. Add `mapsetPath` to `ImportPlanOptions` to resolve sprite paths for dimension probes.
+- Use the same size fallback for `.aep` export layers without sampling, and regenerate OpenAPI models and SDK reference docs.
+
+</details>
+</li>
+</ul>
+
+- Add plan sampling mode for After Effects exports ([#1575588](https://github.com/tochiResources/osb-toolkit/commit/1575588) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Documentation</summary>
+
+- Refresh stale authoring guide, commands and package versions ([#c3b3eee](https://github.com/tochiResources/osb-toolkit/commit/c3b3eee) by [T0chi](https://github.com/T0chi))
+- Show concrete return types and type hierarchies in the SDK reference ([#17d5aec](https://github.com/tochiResources/osb-toolkit/commit/17d5aec) by [T0chi](https://github.com/T0chi))
+- Add the architecture diagrams to the docs site ([#c4bcd2b](https://github.com/tochiResources/osb-toolkit/commit/c4bcd2b) by [T0chi](https://github.com/T0chi))
+- Use the `@tochii/cep` favicon for the documentation site ([#23c2d31](https://github.com/tochiResources/osb-toolkit/commit/23c2d31) by [T0chi](https://github.com/T0chi))
+- Add `osb-gpu`, `osb-gameplay` and `osb-sqlite` to the architecture diagrams, fix stale edges ([#bfffb8e](https://github.com/tochiResources/osb-toolkit/commit/bfffb8e) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Build system</summary>
+
+#### Deps
+- Bump `@deltabox/toolchain` to `3.5.1` and drop the Railway `CI=` docs build workaround ([#e11edc5](https://github.com/tochiResources/osb-toolkit/commit/e11edc5) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.19.6 (December 2026)
 
 <details>
 <summary>Build system</summary>
@@ -11,9 +55,6 @@
 - Add a `railpack.json` for Railway and raise the docs build heap to 8 GB ([#c203ef5](https://github.com/tochiResources/osb-toolkit/commit/c203ef5) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.19.5 (December 2026)
 

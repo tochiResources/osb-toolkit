@@ -1,8 +1,50 @@
 # Changelog
 
-## 0.20.1 (December 2026)
+## 0.21.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+#### Api
+<ul>
+<li>
+<details>
+<summary>Default plan sampling by sprite size (<a href="https://github.com/tochiResources/osb-toolkit/commit/4b6edf9076e37d044eea2bac327008f2ff78691c">#4b6edf9</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Default `ImportPlan` layers to `draft` sampling when both sprite dimensions are below 50 px and to `bilinear` otherwise; an explicit `sampling` option still overrides every layer. Add `mapsetPath` to `ImportPlanOptions` to resolve sprite paths for dimension probes.
+- Use the same size fallback for `.aep` export layers without sampling, and regenerate OpenAPI models and SDK reference docs.
+
+</details>
+</li>
+</ul>
+
+- Add plan sampling mode for After Effects exports ([#1575588](https://github.com/tochiResources/osb-toolkit/commit/1575588) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Documentation</summary>
+
+- Refresh stale authoring guide, commands and package versions ([#c3b3eee](https://github.com/tochiResources/osb-toolkit/commit/c3b3eee) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Build system</summary>
+
+- Spread `baseTsdownConfig` into the package `pack` configs ([#9e30fb3](https://github.com/tochiResources/osb-toolkit/commit/9e30fb3) by [T0chi](https://github.com/T0chi))
+
+#### Deps
+- Bump `@deltabox/toolchain` to `3.5.1` and drop the Railway `CI=` docs build workaround ([#e11edc5](https://github.com/tochiResources/osb-toolkit/commit/e11edc5) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.20.1 (December 2026)
 
 <details>
 <summary>Tests</summary>
@@ -11,9 +53,6 @@
 - Accept any `@deltabox/toolchain` version in the catalog layout test ([#8c1bcbb](https://github.com/tochiResources/osb-toolkit/commit/8c1bcbb) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.20.0 (December 2026)
 
