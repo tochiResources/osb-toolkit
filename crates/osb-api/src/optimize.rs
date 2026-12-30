@@ -20,7 +20,7 @@ pub struct ExportSettings {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub use_float_for_time: Option<bool>,
     /// Split sprites whose command count exceeds `commandSplitThreshold`
-    /// (default `true`).
+    /// (default `false`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub optimise_sprites: Option<bool>,
     /// Detect consistently repeating commands and export them as loop groups
@@ -42,7 +42,7 @@ impl ExportSettings {
         osb_runtime::optimize::ExportSettings {
             use_float_for_move: self.use_float_for_move.unwrap_or(true),
             use_float_for_time: self.use_float_for_time.unwrap_or(true),
-            optimise_sprites: self.optimise_sprites.unwrap_or(true),
+            optimise_sprites: self.optimise_sprites.unwrap_or(false),
             detect_loops: self.detect_loops.unwrap_or(true),
             number_precision: self.number_precision,
             number_format: self.number_format.clone(),

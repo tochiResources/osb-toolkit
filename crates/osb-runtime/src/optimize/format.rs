@@ -4,9 +4,8 @@ use super::*;
 /// Writer/export controls for `.osb` text output.
 ///
 /// The defaults preserve the historical lossless exporter output (float moves
-/// and times, no rounding, shortest number formatting) while enabling
-/// per-sprite command-count splitting when a sprite sets
-/// `command_split_threshold`.
+/// and times, no rounding, shortest number formatting) with per-sprite
+/// command-count splitting disabled unless enabled explicitly.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ExportSettings {
     /// Emit move coordinates as floating-point values (`false` rounds them to
@@ -15,7 +14,8 @@ pub struct ExportSettings {
     /// Emit command/sample times as floating-point values (`false` truncates
     /// them to whole milliseconds).
     pub use_float_for_time: bool,
-    /// Split sprites whose command count exceeds `command_split_threshold`.
+    /// Split sprites whose command count exceeds `command_split_threshold`
+    /// (disabled by default).
     pub optimise_sprites: bool,
     /// Detect consistently repeating commands and export them as loop groups.
     pub detect_loops: bool,
@@ -27,13 +27,13 @@ pub struct ExportSettings {
 }
 
 impl ExportSettings {
-    /// Default export settings: float moves/times, sprite optimisation enabled,
+    /// Default export settings: float moves/times, sprite splitting disabled,
     /// full-precision number formatting.
     pub fn lossless() -> Self {
         ExportSettings {
             use_float_for_move: true,
             use_float_for_time: true,
-            optimise_sprites: true,
+            optimise_sprites: false,
             detect_loops: true,
             number_precision: None,
             number_format: None,

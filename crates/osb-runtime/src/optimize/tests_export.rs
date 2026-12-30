@@ -107,6 +107,7 @@ fn export_splits_sprites_by_command_split_threshold() {
         &storyboard,
         &ExportSettings {
             detect_loops: false,
+            optimise_sprites: true,
             ..ExportSettings::default()
         },
     );
@@ -136,6 +137,32 @@ fn export_splits_sprites_by_command_split_threshold() {
 }
 
 #[test]
+fn default_export_settings_do_not_split_sprites() {
+    let mut storyboard = Storyboard::new();
+    let sprite = storyboard
+        .layer("Foreground")
+        .create_sprite("sb/dot.png", OsbOrigin::Centre);
+    sprite.command_split_threshold = 2.0;
+    for index in 0..5 {
+        let start = index as f64 * 100.0;
+        sprite.fade(start, start + 100.0, 0.0, 1.0, OsbEasing::None);
+    }
+    let text = export_osb_with_settings(
+        &storyboard,
+        &ExportSettings {
+            detect_loops: false,
+            ..ExportSettings::default()
+        },
+    );
+    assert_eq!(
+        text.lines()
+            .filter(|line| line.starts_with("Sprite,"))
+            .count(),
+        1
+    );
+}
+
+#[test]
 fn animation_split_uses_last_frame_after_loop_once_end() {
     let mut storyboard = Storyboard::new();
     let animation = storyboard.layer("Foreground").create_animation(
@@ -155,6 +182,7 @@ fn animation_split_uses_last_frame_after_loop_once_end() {
         &storyboard,
         &ExportSettings {
             detect_loops: false,
+            optimise_sprites: true,
             ..ExportSettings::default()
         },
     );
