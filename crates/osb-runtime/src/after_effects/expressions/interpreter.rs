@@ -1,7 +1,6 @@
 //! Tree-walking interpreter for the bounded ExtendScript expression subset.
 
 use std::collections::HashMap;
-use std::time::Instant;
 
 use super::builtins;
 use super::host::ExprHost;
@@ -28,7 +27,7 @@ pub(super) struct Interpreter<'a> {
     pub(super) host: &'a mut dyn ExprHost,
     pub(super) limits: ExprLimits,
     pub(super) fuel: u64,
-    pub(super) started: Instant,
+    pub(super) started: Option<std::time::Instant>,
     pub(super) scopes: Vec<HashMap<String, Value>>,
     pub(super) functions: HashMap<String, UserFunction>,
     pub(super) call_depth: usize,
@@ -36,6 +35,17 @@ pub(super) struct Interpreter<'a> {
     pub(super) rng: SplitMix64,
     pub(super) rng_seed: u64,
     pub(super) posterize_fps: Option<f64>,
+}
+
+#[cfg(not(all(target_arch = "wasm32", target_os = "unknown")))]
+fn wall_clock_start() -> Option<std::time::Instant> {
+    Some(std::time::Instant::now())
+}
+
+/// `wasm32-unknown-unknown` has no wall clock (`Instant::now` panics).
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
+fn wall_clock_start() -> Option<std::time::Instant> {
+    None
 }
 
 pub fn evaluate(
@@ -49,7 +59,7 @@ pub fn evaluate(
         host,
         limits: *limits,
         fuel: limits.max_fuel,
-        started: Instant::now(),
+        started: wall_clock_start(),
         scopes: vec![HashMap::new()],
         functions: HashMap::new(),
         call_depth: 0,
@@ -106,8 +116,8 @@ fn collect_functions(statements: &[Stmt], out: &mut HashMap<String, UserFunction
 
 impl Interpreter<'_> {
     pub(super) fn burn(&mut self, amount: u64) -> ExprResult<()> {
-        if let Some(limit) = self.limits.wall_time_ms {
-            if self.started.elapsed().as_millis() as u64 > limit {
+        if let (Some(limit), Some(started)) = (self.limits.wall_time_ms, self.started) {
+            if started.elapsed().as_millis() as u64 > limit {
                 return Err(ExprError::Budget("wall time limit exceeded".into()));
             }
         }
