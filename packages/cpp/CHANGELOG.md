@@ -1,8 +1,30 @@
 # Changelog
 
-## 0.22.0 (December 2026)
+## 0.22.2 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Runtime
+<ul>
+<li>
+<details>
+<summary>Avoid wall clock on wasm32-unknown-unknown (<a href="https://github.com/tochiResources/osb-toolkit/commit/cdd1424">#cdd1424</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Expression evaluation called Instant::now() unconditionally, which panics on wasm32-unknown-unknown and aborted After Effects exports that contain time-remap or other sampled expressions. Keep the wall-time budget on native targets and rely on the deterministic fuel budget on wasm.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.22.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -44,8 +66,6 @@
 - Show concrete return types and type hierarchies in the SDK reference ([#17d5aec](https://github.com/tochiResources/osb-toolkit/commit/17d5aec) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
 
 
 ## 0.21.4 (December 2026)
