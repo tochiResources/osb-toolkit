@@ -52,9 +52,10 @@ calls on the same input:
   keeps the outputs under `artifacts/media-bench/<id>/` (plus `report.md`), and
   records timings in the media section below and in
   `artifacts/media-bench/results.json`. Run it locally with
-  `yarn bench:media`; `yarn bench:media --write` updates the media section of
-  this page. It is not run by CI (`--seconds`, `--runs` and `--only <ids>`
-  override the defaults).
+  `yarn bench:media`; `yarn bench:media --full --write` also renders each
+  storyboard's full-length video and updates the media section of this page
+  (`--full` alone keeps the full videos; `--seconds`, `--runs` and
+  `--only <ids>` override the clip settings). It is not run by CI.
 
 The scenarios:
 
@@ -416,7 +417,7 @@ Media clips (video/GIF/frames at the preview time, retained under
 `artifacts/media-bench/`, local only and never run by CI):
 
 ```sh
-yarn bench:media --write
+yarn bench:media --full --write
 yarn bench:media --only 2301567,582089 --seconds 15 --runs 1
 ```
 

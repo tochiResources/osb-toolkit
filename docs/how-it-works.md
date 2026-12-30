@@ -13,10 +13,10 @@ contract, the runtime crates implement it, and every SDK is generated or thin.
 ## 1. Contract
 
 `crates/osb-api` declares the wire contract (one tag per class, one
-`operationId` per operation). `yarn openapi` emits the OpenAPI document and the
-per-language clients and models, and a test in `crates/osb-api/src/doc.rs`
-enforces that every `operationId` is scoped to its tag and matches its path
-segment.
+`operationId` per operation). `npx tsx scripts/generate-openapi/index.ts` emits
+the OpenAPI document and the per-language clients and models, and a test in
+`crates/osb-api/src/doc/tests.rs` enforces that every `operationId` is scoped to
+its tag and matches its path segment.
 
 ## 2. Engine
 
@@ -56,9 +56,12 @@ The generated clients install a small interceptor that routes each call to the
 binary native bridge; requests and results travel as binary wire frames with
 typed model codecs (progress frames stream incrementally, and raw byte fields
 stay `Uint8Array`/`bytes` without base64). Stateless tags (any tag without an
-`x-osbtk-runtime` operation) are static clients that cannot be instantiated. `Generator` is the
-only explicitly initialized runtime client; `Layer`, `Group`, `Sprite`,
-`Animation`, `Sample` and `Audio` are factory-created runtime clients.
+`x-osbtk-runtime` operation) are static clients that cannot be instantiated.
+Runtime value clients (`Scene2d`, `Node2d`, `Sprite2d`, `Beatmap`, ...) can be
+constructed directly around their value models or obtained from factories;
+handle-backed clients (`Layer`, `Group`, `Sprite`, `Animation`, `Sample`,
+`Audio`) are factory-created; and `Generator` owns a live runtime session,
+usually created with `createStoryboard`.
 
 Generated packages live under `packages/{js,wasm,cpp,csharp,go,java,python}` (with
 the OpenAPI contract in `packages/openapi`), and the Rust SDK lives in

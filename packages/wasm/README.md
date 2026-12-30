@@ -1,6 +1,6 @@
 # `@tochii/osb-sdk-wasm`
 
-[![version](https://img.shields.io/badge/version-0.17.0-blue)](https://github.com/tochiResources/osb-toolkit/releases/latest)
+[![version](https://img.shields.io/badge/version-0.20.0-blue)](https://github.com/tochiResources/osb-toolkit/releases/latest)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](../../LICENSE)
 [![docs](https://img.shields.io/badge/docs-osbtk.tochi.moe-blue)](https://osbtk.tochi.moe)
 

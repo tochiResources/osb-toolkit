@@ -2,8 +2,8 @@
 
 The SDKs expose one class tree: `Generator`/`Layer`/`Sprite` for the live
 storyboard, `Scene2d`/`Scene3d` for scene values, `Parsing` for `.osu`/`.osb`
-input, `Optimize` for `.osb` transformation/export, and `Core` for the
-non-runtime surface.
+input, `Optimize` for `.osb` transformation/export, and stateless library
+classes such as `Engine`, `Color`, `Math` and `Origin` for core helpers.
 
 There is **no separate `Generator.exportOsb` operation**. `.osb` export is the
 optimizer's lossless exporter, exposed as `Optimize.optimizeOsb`; with all
@@ -81,10 +81,11 @@ const same = createStoryboard({ width: 800, height: 600 }, generator => {
 Explicit `new Generator(...)` / `generator.dispose()` remains available for
 hosts that need to manage the runtime lifetime themselves.
 `GeneratorOptions` extends `GeneratorContextOptions` with an optional
-`configuration` fallback used by the generated clients. `Generator` is the only
-runtime client that can be initialized explicitly; remember to dispose it after
-use. The public `Generator` owns the runtime bridge and its factory-created
-clients share it.
+`configuration` fallback used by the generated clients. `Generator` owns a live
+runtime session; remember to dispose it after use. The public `Generator` owns
+the runtime bridge and its factory-created clients share it. Runtime value
+clients such as `Scene2d`, `Node2d`, `Sprite2d`, `Beatmap` and `Camera2d` can
+also be constructed directly around value models.
 
 ## Generated package and category layout
 
@@ -351,11 +352,9 @@ const parsed = client.parsing.parseOsb(text);
 
 // Losslessly re-serialize, or optimize with the same pass.
 const { osb: exported, stats } = client.optimize.optimizeOsb(text, {
-    options: {
-        removeRedundant: false,
-        deduplicate: false,
-        mergeAdjacent: false,
-    },
+    removeRedundant: false,
+    deduplicate: false,
+    mergeAdjacent: false,
 });
 const written = await client.io.writeString({ path: 'storyboard.out.osb', content: exported });
 console.log(parsed.spriteCount, stats);
@@ -366,8 +365,8 @@ To export the **live authored model** (the object returned by
 `Optimize.optimizeStoryboard`:
 
 ```ts
-const model = sb.storyboard();
-const { osb: text, stats } = client.optimize.optimizeStoryboard({}, model);
+const model = generator.storyboard();
+const { osb: text, stats } = client.optimize.optimizeStoryboard(model, {});
 ```
 
 With all options off it serializes the model to `.osb`; the same options as
@@ -420,37 +419,25 @@ either the options value or its required-field tuple. The callback returns a
 `Result`, so the built model or another derived value can escape the scope:
 
 ```rust
-use osb_sdk::osb_client::{
-    create_storyboard, CommandOptions, CreateSpriteOptions, LayerHandleOptions,
-};
+use osb_sdk::models::{OsbEasing, OsbOrigin, Vector2};
+use osb_sdk::osb_client::{create_storyboard, CreateSpriteOptions};
 
-let storyboard = create_storyboard(|sb| {
-    let mut layer = sb.get_layer(LayerHandleOptions {
-        name: Some("Foreground".to_string()),
-        index: None,
-        osb_layer: None,
-    })?;
+let storyboard = create_storyboard(|sb| -> Result<_, Box<dyn std::error::Error>> {
+    let mut layer = sb.get_layer("Foreground")?;
     let mut sprite = layer.create_sprite(CreateSpriteOptions {
-        path: "sb/dot.png".to_string(),
-        origin: osb_sdk::models::OsbOrigin::Centre,
-        position: None,
-        layer: None,
+        position: Some(Vector2::new(320.0, 240.0)),
+        ..CreateSpriteOptions::new("sb/dot.png".into(), OsbOrigin::Centre)
     })?;
-    sprite.command(CommandOptions {
-        kind: "move".to_string(),
-        start_time: 0.0,
-        end_time: 1000.0,
-        easing: osb_sdk::models::Easing::OutQuad,
-        start: Some(serde_json::json!({ "x": 320.0, "y": 240.0 })),
-        end: Some(serde_json::json!({ "x": 320.0, "y": 100.0 })),
-        parameter: None,
-        start_value: None,
-        end_value: None,
-        cubic_bezier: None,
-    })?;
+    sprite.move_(
+        OsbEasing::OutQuad,
+        0.0,
+        1000.0,
+        Vector2::new(320.0, 240.0),
+        Vector2::new(320.0, 100.0),
+    )?;
     drop(sprite);
     drop(layer);
-    sb.storyboard()
+    Ok(sb.storyboard())
 })?;
 ```
 
@@ -463,7 +450,8 @@ drop it after use when initialized explicitly.
 
 For `.osb` text use `Optimize::optimize_osb` (lossless when every option is
 false) and `Parsing::parse_osb`/`parse_osu` for input. The runtime's scene bake
-is `Generator.generateScene` with a `scene2d` or `scene3d` input; it returns the baked model.
+is `Generator.generateScene` with a `Scene` value (`{ scene2d }` or
+`{ scene3d }`); it returns the baked model.
 
 ## C# / Java / Python / Go / C++
 
@@ -532,86 +520,108 @@ The public superset `Generator` owns the runtime in every SDK (C#
 Python `osbtk.Generator`, Go `client/runtime.Generator`, Rust
 `osb_client::Generator`, C++ `osbtk::osb_client::Generator`); create it directly
 for hosts that manage the lifetime themselves and dispose/close it afterwards.
-Stateless clients are static and cannot be initialized; only `Generator` is
-explicitly constructible among runtime clients.
+Stateless clients are static and cannot be initialized. Among runtime clients,
+`Generator` owns a live session, runtime value clients (`Scene2d`, `Node2d`,
+`Beatmap`, ...) can be constructed directly around a value model, and
+handle-based clients come from factory methods.
 Read the built model with `Storyboard`/`storyboard()`; parse and export with each
 SDK's `Parsing` and `Optimize` clients.
 
 ## Scene values
 
-These snippets use `client`, created with `const client = createClient();`.
-Scenes are values and bake themselves. Generators create scenes, cameras,
-worlds, groups and timelines; layers and groups create layer-bound storyboard
-sprites, animations and samples; and the 2D/3D scene value clients create their
-node leaves.
+Scene value clients (`new Scene2d()` / `new Scene3d()`) create nodes and
+layer-bound leaves; generators create scenes, cameras, worlds, groups and
+timelines. A `Scene2d` value is `{ root }`; a `Scene3d` value is `{ nodes,
+options? }`. Bake them with `generator.generateScene(...)`, or add them to a
+`World` and call `World.generate`.
 
 ```ts
-const root = client.scene2d.createNode({ name: 'root' });
-const sprite = client.scene2d.createSprite({
-    texturePath: 'sb/dot.png',
-    origin: OsbOrigin.Centre,
+const generator = new Generator();
+const sceneClient = new Scene2d();
+const root = sceneClient.createNode({ name: 'root', layer: OsbLayer.Foreground });
+const layer = sceneClient.getLayer2d('main', OsbLayer.Foreground);
+const sprite = layer.createSprite('sb/dot.png', OsbOrigin.Centre);
+const line = layer.createLine('sb/line.png', [100, 100], OsbOrigin.CentreLeft);
+const triangle = layer.createTriangle('sb/tri.png', [100, 100], OsbOrigin.TopLeft);
+const mesh = layer.createMesh('sb/mesh.png', OsbOrigin.TopLeft, null, {
+    bitmapSize: [100, 100],
 });
-const scene = client.scene2d.addChild(sprite, { root });
-const storyboard = client.scene2d.generate(scene); // Storyboard model
+
+const rootNode = new Object2d(root.value);
+let withChildren = rootNode.addChild(sprite.value).addChild(line.value);
+withChildren = withChildren.addChild(triangle.value).addChild(mesh.value);
+const scene = { root: withChildren.value };
+const storyboard = generator.generateScene({ scene2d: scene });
+rootNode.dispose();
+sceneClient.dispose();
+generator.dispose();
 ```
 
-`Scene2d` also accepts `Line2d`, `Triangle2d` and `Mesh2d` leaves. `Line2d`
+`Scene2d` layers create `Line2d`, `Triangle2d` and `Mesh2d` leaves with
+`layer.createLine`, `layer.createTriangle` and `layer.createMesh`. `Line2d`
 resolves its animated start/end/thickness to one stretched sprite, `Triangle2d`
 to two filled sprites, and `Mesh2d` to one or two sprites per face (honouring
-material names). Their factories are `Line2d.create`, `Triangle2d.create` and
-`Mesh2d.create` on the same entry point as the scene clients.
+material names).
 
-`Scene3d` mirrors this with `createNode`, `createSprite`, `createLine`,
-`createTriangle`, `createMesh`, `addChild`, `timeRange` and `generate`; cameras
-belong to worlds, not scenes:
+`Scene3d` uses the same shape: create nodes with `sceneClient.createNode(...)`,
+get a 3D layer with `sceneClient.getLayer3d(...)`, create leaves with that
+layer's `createSprite`/`createLine`/`createLineEx`/`createTriangle`/`createMesh`,
+and add them to an `Object3d` tree. A 3D scene value is passed to
+`generateScene({ scene3d })` and bakes through the default camera; use
+`World.generate` to bake through a world-hosted camera.
 
 ```ts
-const sprite = client.scene3d.createSprite({ texturePath: 'sb/dot.png', origin: 4 });
-const node = client.scene3d.createNode({ name: 'root' });
-const scene3d = client.scene3d.addChild(sprite, { nodes: [node] });
-const values = createStoryboard(generator => {
-    const scene = generator.generateScene({
-        scene: { scene3d: { nodes: scene3d.nodes, options: { endTime: 0 } } },
-    });
-    return { sprite, node, scene };
-});
-```
+const generator = new Generator();
+const sceneClient = new Scene3d();
+const node = sceneClient.createNode({ name: 'root', layer: OsbLayer.Foreground });
+const layer = sceneClient.getLayer3d('main');
+const sprite = layer.createSprite('sb/dot3d.png', 4);
 
-`Scene3d.generate` bakes through a default camera. Use `World.generate` to bake
-through a camera hosted by a world.
+const rootNode = new Object3d();
+const withChildren = rootNode.addChild(node.value).addChild(sprite.value);
+const scene3d = {
+    nodes: withChildren.value.children ?? [],
+    options: { endTime: 100 },
+};
+const storyboard = generator.generateScene({ scene3d });
+rootNode.dispose();
+sceneClient.dispose();
+generator.dispose();
+```
 
 ### Scene-object client inheritance
 
-The generated scene-object clients use a real inheritance hierarchy over
-abstract base classes instead of duplicating operations per class:
+The public scene-object clients share one hierarchy over the generated base
+classes:
 
-- `Object2d` (abstract) -> `Node2d`, `Sprite2d` (abstract) ->
-  `Line2d` / `Triangle2d` / `Mesh2d`.
-- `Object3d` (abstract) -> `Node3d`, `Sprite3d` (abstract) ->
-  `Line3d` / `Triangle3d` / `Mesh3d`.
-- Runtime `Animation` inherits `Sprite`, the abstract effect generator
-  subclasses the abstract generated `Generator` base and adds abstract
-  `generate()`, and the effect-layer clients `EffectLayer`/`EffectLayer2d`/
-  `EffectLayer3d` derive from `Layer`/`Layer2d`/`Layer3d` with the effect
-  add/remove/get operations.
+- `Object2d` -> `Node2d` -> `Sprite2d` -> `Line2d`, `Triangle2d`, `Mesh2d` and
+  `Animation2d`. `Camera2d` derives from `Node2d`, and `StoryboardObjectScene2d`
+  -> `Scene2d` derives from `Object2d`.
+- `Object3d` -> `Node3d` -> `Sprite3d` -> `Line3d`, `Triangle3d`, `Mesh3d` and
+  `Animation3d`. `Camera3d` derives from `Node3d`, and `StoryboardObjectScene3d`
+  -> `Scene3d` derives from `Object3d`.
+- Runtime `Animation` inherits `Sprite`; the effect-layer clients
+  `EffectLayer`/`EffectLayer2d`/`EffectLayer3d` derive from
+  `Layer`/`Layer2d`/`Layer3d` with the effect add/remove/get operations;
+  `World` inherits `StoryboardObjectGenerator`, and `World2d`/`World3d` inherit
+  `World`.
 
-Base classes cannot be instantiated directly; the 2D and 3D trees stay
-independent so 2D operations never leak into 3D leaves. Shared operations such
-as `addChild`, `addChildren` and `stateAt` are declared once on
-`Object2d`/`Object3d` and inherited by `Node2d`/`Node3d`, `Sprite2d`/`Sprite3d`
-and the concrete line/triangle/mesh leaves. TypeScript, C#, Java, Python and C++
-use native `abstract` classes/inheritance; Go embeds base structs so methods are
-promoted; Rust expresses the tree with `Object2d`/`Object3d` hierarchy traits,
-`Deref` forwarding on scene leaves and `Object2dOps`/`Object3dOps` trait
-supertraits for the generated `osb_client` classes.
+Shared operations such as `addChild`, `addChildren` and `stateAt` are declared
+once on `Object2d`/`Object3d` and inherited by their descendants. The generated
+base/subset classes are abstract; the public runtime value clients are concrete
+and can wrap a value directly or be obtained from factories. TypeScript, C#,
+Java, Python and C++ use native inheritance; Go embeds base structs so methods
+are promoted; Rust expresses the tree with `Object2d`/`Object3d` hierarchy
+traits, `Deref` forwarding on scene leaves and `Object2dOps`/`Object3dOps`
+trait supertraits for the generated `osb_client` classes.
 
 ### Generic storyboard sprites and sprite groups as children
 
 Every child operation accepts an existing scene node, a generic
 `StoryboardSprite`, or a `StoryboardLayer` (a layer or sprite group):
-`Node2d`/`Object2d`/`Scene2d` `addChild` and `addChildren`, and
-`Node3d`/`Object3d`/`Scene3d` `addChild` and `addChildren` (union schemas
-`Node2dChild` and `Node3dChild`).
+`Object2d` and its node/leaf descendants expose `addChild` and `addChildren`,
+and `Object3d` and its descendants do likewise (union schemas `Node2dChild` and
+`Node3dChild`).
 
 - A `StoryboardSprite` becomes a 2D sprite node (a `Sprite2d` leaf plus
   `Transform2d` channels) or a 3D sprite node (`kind: "sprite"` with
@@ -635,8 +645,14 @@ The runtime traits also provide bulk `add_children` helpers mirroring the
 reference toolkit's `Add(children)` node API.
 
 ```ts
-const scene = client.scene2d.addChildren([sprite, storyboardLayer], { root });
-const scene3d = client.scene3d.addChildren([sprite, storyboardLayer], { nodes: [] });
+const rootNode = new Object2d(root.value);
+const scene = {
+    root: rootNode.addChildren([sprite.value, storyboardLayer.value]).value,
+};
+const rootNode3d = new Object3d();
+const scene3d = {
+    nodes: rootNode3d.addChildren([sprite.value, storyboardLayer.value]).value.children ?? [],
+};
 ```
 
 `Parsing.parseObj`/`parseStl`/`parseGltf`, `Subdivision.sprite`,
@@ -650,10 +666,10 @@ Generator-level helpers are also generated (`getLayer`, `createGroup`,
 their dimension-specific `getNode2d`/`getNode3d`, `getCamera2d`/`getCamera3d`
 counterparts.
 
-`getLayer` is the only layer get-or-create entry point. It accepts a `name`
-(resolving an existing layer or creating a named custom layer on first use with
-an optional `osbLayer` assignment) or an `index` (searching layers in draw order,
-optionally filtered by `osbLayer`):
+For legacy storyboard layers, `getLayer` is the only get-or-create entry point.
+It accepts a `name` (resolving an existing layer or creating a named custom
+layer on first use with an optional `osbLayer` assignment) or an `index`
+(searching layers in draw order, optionally filtered by `osbLayer`):
 
 ```ts
 const lyrics = sb.getLayer('Lyrics', OsbLayer.Overlay); // resolves or creates
@@ -690,11 +706,11 @@ storyboard layers, sprites and scene objects. They expose `addEffect`,
 with positional overloads (`addEffect(effect)`, `removeEffect(index)`,
 `getEffect(index)`, ...) alongside the options-object forms.
 
-All 308 EffectCraft effects have static factory classes named
-`<Category>Effects` (for example `BlurSharpenEffects`, `ColorCorrectionEffects`,
-`StylizeEffects`, `ThreeDChannelEffects`, ...) with a `create<Effect>(...)`
-operation per effect. A factory takes the effect's visible parameters and
-merges EffectCraft's defaults, returning the unified `Effect` model:
+Every EffectCraft effect has a static factory method on a `<Category>Effects`
+class (for example `BlurSharpenEffects`, `ColorCorrectionEffects`,
+`StylizeEffects`, `ThreeDChannelEffects`, ...), named `create<Effect>(...)`. A
+factory takes the effect's visible parameters and merges EffectCraft's defaults,
+returning the unified `Effect` model:
 
 ```ts
 createStoryboard(generator => {
@@ -732,14 +748,15 @@ added to worlds and timelines. The active camera and active scene are the
 active-command entries with the largest index:
 
 ```ts
-const world = sb.createWorld({ name: 'main' });
-const scene = sb.createScene2d();
-const timeline = sb.createTimeline({ name: 'context' });
+const world = generator.createWorld({ name: 'main' });
+const scene = generator.createScene2d();
+const timeline = generator.createTimeline({ name: 'context' });
 
-const camA = client.camera2d.create();
-const camB = { ...client.camera2d.create(), index: 10 };
-const withCamera = client.world.addCamera({ world, camera: { camera2d: camB } });
-const active = client.world.activeCamera({ world: withCamera, time: 0 });
+const camA = generator.createCamera2d();
+const camB = generator.createCamera2d(10, { name: 'high' });
+let withCamera = world.addCamera({ camera: { camera2d: camA.value } });
+withCamera = withCamera.addCamera({ camera: { camera2d: camB.value } });
+const active = withCamera.activeCamera({ time: 0 });
 ```
 
 Worlds also inherit node transform fields (`position`, `scale`, `rotation`,
@@ -769,9 +786,11 @@ const bpm = sb.bpmAt({ time: 0 });
 const context = sb.activeContext({ time: 0 });
 ```
 
-The stateless `World.*` and `TimelineContext.*` clients provide the same value
-operations (`assignMapset`, `assignDifficulty`, `selectMapset`,
-`selectDifficulty`, `activeBeatmap`, `contextInfo`) for editor tooling.
+The stateless `TimelineContext.*` client provides the mapset/difficulty value
+operations (`create`, `assignMapset`, `assignDifficulty`, `selectMapset`,
+`selectDifficulty`, `activeBeatmap`, `contextInfo`, `addScene`) for editor
+tooling. `World.*` provides `activeCamera`, `activeScene`, `activeTimeline`,
+`addScene`, `addCamera`, `addTimeline`, `space`, `timeRange` and `generate`.
 
 **3D depth ordering.** 3D bakes (`depthSort`, on by default) order visible
 sprites that overlap on screen by camera/painter depth (the projected camera
@@ -1023,7 +1042,10 @@ runtime handles (SQLite databases, sessions) do not carry over.
 ## Progress callbacks
 
 Export and import operations accept an optional `onProgress(event)` callback
-on their options object (see the JavaScript SDK README for the event shape).
+on their options object. In the JavaScript/TypeScript SDK the callback receives
+a `ProgressEvent` (`operation`, `phase`, `current`, optional
+`total`/`fraction`/`percent`/`message`, and `done`).
+
 The Rust core exposes the same sink through
 `osb_native::exec_binary_with_progress(request, frame_callback)`,
 `osb_native::exec_with_progress(request, callback)` and

@@ -30,7 +30,7 @@ yarn test
 ```bash
 yarn build          # TypeScript packages (debug/dev profile)
 yarn build:native   # the osb-native C ABI (debug/dev profile)
-yarn openapi        # regenerate the contract and every SDK
+npx tsx scripts/generate-openapi/index.ts  # regenerate the contract and every SDK
 ```
 
 Rust and SDK builds default to the debug/dev profile. Only build for release when
