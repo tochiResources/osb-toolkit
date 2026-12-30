@@ -1,8 +1,29 @@
 # Changelog
 
-## 0.22.0 (December 2026)
+## 0.22.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Documentation</summary>
+
+<ul>
+<li>
+<details>
+<summary>Link internal repository paths to GitHub (<a href="https://github.com/tochiResources/osb-toolkit/commit/5520a495b6c396ec0468a2dde817a95304d18e36">#5520a49</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Wrap source, fixture, script, package and artifact references in the guide, example indexes and generated docs as repository links. Add a shared linkifier for generated example pages and benchmark media reports.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.22.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -68,9 +89,6 @@
 #### Updated
 - `@tochii/osb-toolkit`
   - `@deltabox/toolchain` `^3.5.0` → `^3.5.1`
-
-<!-- release:end -->
-
 
 ## 0.21.7 (December 2026)
 

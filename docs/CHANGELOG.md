@@ -1,8 +1,29 @@
 # Changelog
 
-## 0.20.0 (December 2026)
+## 0.20.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Documentation</summary>
+
+<ul>
+<li>
+<details>
+<summary>Link internal repository paths to GitHub (<a href="https://github.com/tochiResources/osb-toolkit/commit/5520a495b6c396ec0468a2dde817a95304d18e36">#5520a49</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Wrap source, fixture, script, package and artifact references in the guide, example indexes and generated docs as repository links. Add a shared linkifier for generated example pages and benchmark media reports.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.20.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -42,9 +63,6 @@
 - Bump `@deltabox/toolchain` to `3.5.1` and drop the Railway `CI=` docs build workaround ([#e11edc5](https://github.com/tochiResources/osb-toolkit/commit/e11edc5) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.19.6 (December 2026)
 
